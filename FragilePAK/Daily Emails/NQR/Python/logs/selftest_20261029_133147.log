@@ -1,0 +1,11 @@
+Started    : 2026-10-29 13:31:47   (log: Python/logs/selftest_20261029_133147.log)
+NQR folder : /sessions/rcw-01g1y67c6y2zzxqzrxh26sof/tmp/tmpriieobi9
+Report week: Monday 02 Nov 2026  (source: Monday 26 Oct 2026)
+SQL 'today': Mon 02 Nov 2026
+Last week  : /sessions/rcw-01g1y67c6y2zzxqzrxh26sof/tmp/tmpriieobi9/20261026/formulas
+This week  : /sessions/rcw-01g1y67c6y2zzxqzrxh26sof/tmp/tmpriieobi9/20261102/formulas
+SQL folder : /sessions/rcw-01g1y67c6y2zzxqzrxh26sof/tmp/tmpriieobi9/sql
+Steps      : prepare, populate, finalize, xlsb
+
+Last week's folder does not exist: /sessions/rcw-01g1y67c6y2zzxqzrxh26sof/tmp/tmpriieobi9/20261026/formulas
+Use --date YYYYMMDD so that the date minus 7 days is an existing week folder.

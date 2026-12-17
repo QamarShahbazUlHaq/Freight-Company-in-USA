@@ -1,0 +1,1846 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0820.1137                               -->
+<workbook original-version='18.1' source-build='2025.2.1 (20252.25.0710.1712)' source-platform='mac' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location id='test' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='FCT_ORDERS (Primary SQL - TAGNET Database)' inline='true' name='federated.1p1w6i41xjwgq81di4yxa1flihyw' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Primary SQL - TAGNET Database' name='publishedConnection.08rxank1xg5msj12rdd8s17io61t'>
+            <connection class='publishedConnection' resourceId='ece1a754-e7f2-4c70-9765-ba907bb4ee15' resourceName='Primary SQL - TAGNET Database' server-oauth='' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='publishedConnection.08rxank1xg5msj12rdd8s17io61t' name='FCT_DELIVERIES_AND_APPROVED' table='[6b16cd80-c051-4344-b183-badd91b52307].[FCT_DELIVERIES_AND_APPROVED]' type='table' />
+          <relation connection='publishedConnection.08rxank1xg5msj12rdd8s17io61t' name='FCT_NQR_ORDERS' table='[cb44f5c4-482d-461c-9355-c5eb69983942].[FCT_NQR_ORDERS]' type='table' />
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>95ee2966-595b-3758-8f9a-bd0a48f05e60</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[95ee2966-595b-3758-8f9a-bd0a48f05e60]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>95ee2966-595b-3758-8f9a-bd0a48f05e60</remote-alias>
+            <caption>Customer Name</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>301cde4d-87f1-3539-bfc5-277cb4605cab</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[301cde4d-87f1-3539-bfc5-277cb4605cab]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>301cde4d-87f1-3539-bfc5-277cb4605cab</remote-alias>
+            <caption>Sub Customer Name</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>9e28a43c-c1df-31f2-8a18-9311061de625</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[9e28a43c-c1df-31f2-8a18-9311061de625]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>9e28a43c-c1df-31f2-8a18-9311061de625</remote-alias>
+            <caption>PRO Number</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>60361f98-f894-3286-a554-e1e4485646ef</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[60361f98-f894-3286-a554-e1e4485646ef]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>60361f98-f894-3286-a554-e1e4485646ef</remote-alias>
+            <caption>Reference1</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>8dcc8868-56fc-324e-b4cd-22071f393612</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[8dcc8868-56fc-324e-b4cd-22071f393612]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>8dcc8868-56fc-324e-b4cd-22071f393612</remote-alias>
+            <caption>Reference2</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>8c029263-40b5-3494-99bf-b73ec26f23ca</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[8c029263-40b5-3494-99bf-b73ec26f23ca]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>8c029263-40b5-3494-99bf-b73ec26f23ca</remote-alias>
+            <caption>Service Level</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dd008d69-3d3e-36c3-ba2a-4d4dcbdf309a</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[dd008d69-3d3e-36c3-ba2a-4d4dcbdf309a]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>dd008d69-3d3e-36c3-ba2a-4d4dcbdf309a</remote-alias>
+            <caption>Service Provider</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>e6a800ea-ea36-34f0-95b1-216346ea7cc1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[e6a800ea-ea36-34f0-95b1-216346ea7cc1]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>e6a800ea-ea36-34f0-95b1-216346ea7cc1</remote-alias>
+            <caption>Shipper</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>77ea25f3-70ca-3cb4-83c4-c712b4d02bb8</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[77ea25f3-70ca-3cb4-83c4-c712b4d02bb8]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>77ea25f3-70ca-3cb4-83c4-c712b4d02bb8</remote-alias>
+            <caption>Customer</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>5bea6c0c-e259-36d4-a9a1-d0b22298199d</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[5bea6c0c-e259-36d4-a9a1-d0b22298199d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>5bea6c0c-e259-36d4-a9a1-d0b22298199d</remote-alias>
+            <caption>Consignee</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1187aae8-2ecc-3ff2-b59d-a4b4484e3605</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[1187aae8-2ecc-3ff2-b59d-a4b4484e3605]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>1187aae8-2ecc-3ff2-b59d-a4b4484e3605</remote-alias>
+            <caption>Order Status</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dde85aab-b6b9-34d1-b232-1b67ca95e59d</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[dde85aab-b6b9-34d1-b232-1b67ca95e59d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>dde85aab-b6b9-34d1-b232-1b67ca95e59d</remote-alias>
+            <caption>Pickup zip</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>6db3dc85-0b3a-3c4e-a4fe-e931d545975d</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[6db3dc85-0b3a-3c4e-a4fe-e931d545975d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>6db3dc85-0b3a-3c4e-a4fe-e931d545975d</remote-alias>
+            <caption>Service Provider Zip</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c16b0502-ccb2-3113-abfb-0c2d09b5acb2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[c16b0502-ccb2-3113-abfb-0c2d09b5acb2]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>c16b0502-ccb2-3113-abfb-0c2d09b5acb2</remote-alias>
+            <caption>Deliver Zip</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cddb4ceb-1d6c-3e79-81e6-1789fddbb7be</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[cddb4ceb-1d6c-3e79-81e6-1789fddbb7be]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>cddb4ceb-1d6c-3e79-81e6-1789fddbb7be</remote-alias>
+            <caption>Load State</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c27cb6b4-77e0-32d8-9d65-0fc3a9b1e262</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[c27cb6b4-77e0-32d8-9d65-0fc3a9b1e262]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>c27cb6b4-77e0-32d8-9d65-0fc3a9b1e262</remote-alias>
+            <caption>Unload State</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>b029080f-5719-35e6-ba58-6643906dade3</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[b029080f-5719-35e6-ba58-6643906dade3]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>b029080f-5719-35e6-ba58-6643906dade3</remote-alias>
+            <caption>Zone</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>f3897fcf-ddbb-3ccf-b68c-6f845e6259de</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[f3897fcf-ddbb-3ccf-b68c-6f845e6259de]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>f3897fcf-ddbb-3ccf-b68c-6f845e6259de</remote-alias>
+            <caption>Last Miles Distance</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>bace1c70-52db-3aa3-9023-49c82f4eec60</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[bace1c70-52db-3aa3-9023-49c82f4eec60]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>bace1c70-52db-3aa3-9023-49c82f4eec60</remote-alias>
+            <caption>Date Added</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>2f5e7f12-e442-3a82-8869-a690985a678c</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[2f5e7f12-e442-3a82-8869-a690985a678c]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>2f5e7f12-e442-3a82-8869-a690985a678c</remote-alias>
+            <caption>Pickup Ready</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>280b52e0-f6de-38e8-aa2c-696d57a375ae</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[280b52e0-f6de-38e8-aa2c-696d57a375ae]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>280b52e0-f6de-38e8-aa2c-696d57a375ae</remote-alias>
+            <caption>Pickup</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1f7c912e-9519-38c7-af81-afa2a71bd7d6</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[1f7c912e-9519-38c7-af81-afa2a71bd7d6]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>1f7c912e-9519-38c7-af81-afa2a71bd7d6</remote-alias>
+            <caption>Onboard</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>a424a826-3283-399b-92bb-3d79c23f399b</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[a424a826-3283-399b-92bb-3d79c23f399b]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>a424a826-3283-399b-92bb-3d79c23f399b</remote-alias>
+            <caption>FirstLineHaul Depart</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>bb098c2e-d055-3863-a9e1-7bfa8d81e96a</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[bb098c2e-d055-3863-a9e1-7bfa8d81e96a]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>bb098c2e-d055-3863-a9e1-7bfa8d81e96a</remote-alias>
+            <caption>LastLineHaul Arrive</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>74544a78-a5d1-3ae6-8bbe-5602f877337c</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[74544a78-a5d1-3ae6-8bbe-5602f877337c]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>74544a78-a5d1-3ae6-8bbe-5602f877337c</remote-alias>
+            <caption>RE Date</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d3d5c9f2-3999-32e3-9a6c-88534f8abfef</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[d3d5c9f2-3999-32e3-9a6c-88534f8abfef]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d3d5c9f2-3999-32e3-9a6c-88534f8abfef</remote-alias>
+            <caption>1st Contact</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>a13c67fa-9549-3980-95b8-1553a4c69e99</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[a13c67fa-9549-3980-95b8-1553a4c69e99]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>a13c67fa-9549-3980-95b8-1553a4c69e99</remote-alias>
+            <caption>First Call</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c5789c3a-bc28-3a59-b1d0-15de2cfcc51b</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[c5789c3a-bc28-3a59-b1d0-15de2cfcc51b]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>c5789c3a-bc28-3a59-b1d0-15de2cfcc51b</remote-alias>
+            <caption>NR Date</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>44129c71-dbf3-36d8-a804-30a8dd47c087</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[44129c71-dbf3-36d8-a804-30a8dd47c087]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>44129c71-dbf3-36d8-a804-30a8dd47c087</remote-alias>
+            <caption>Scheduled Online</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>89cfab6a-cab1-3ed2-bec9-560b05d2a09e</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[89cfab6a-cab1-3ed2-bec9-560b05d2a09e]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>89cfab6a-cab1-3ed2-bec9-560b05d2a09e</remote-alias>
+            <caption>Scheduled Manually</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>a855b9f7-e27b-398f-b4d4-a2c997c75146</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[a855b9f7-e27b-398f-b4d4-a2c997c75146]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>a855b9f7-e27b-398f-b4d4-a2c997c75146</remote-alias>
+            <caption>Time Window Start</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c29a598f-a198-337a-b57b-be9cc423fcb9</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[c29a598f-a198-337a-b57b-be9cc423fcb9]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>c29a598f-a198-337a-b57b-be9cc423fcb9</remote-alias>
+            <caption>Time Window End</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>b511285a-399c-3dcc-b8ee-d25b51de0757</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[b511285a-399c-3dcc-b8ee-d25b51de0757]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>b511285a-399c-3dcc-b8ee-d25b51de0757</remote-alias>
+            <caption>First Available FA</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>9f2306bb-10fc-3b9e-9ea2-8005c9dbb03a</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[9f2306bb-10fc-3b9e-9ea2-8005c9dbb03a]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>9f2306bb-10fc-3b9e-9ea2-8005c9dbb03a</remote-alias>
+            <caption>First Available CP</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1b990713-2a2a-309b-8b8a-42d98fdd4e2f</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[1b990713-2a2a-309b-8b8a-42d98fdd4e2f]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>1b990713-2a2a-309b-8b8a-42d98fdd4e2f</remote-alias>
+            <caption>Scheduled For</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>6bdcde19-8204-3c14-8c9c-c8f3edc76633</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[6bdcde19-8204-3c14-8c9c-c8f3edc76633]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>6bdcde19-8204-3c14-8c9c-c8f3edc76633</remote-alias>
+            <caption>Delivered</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>a05c3c84-eabd-3519-a318-407d39280c83</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[a05c3c84-eabd-3519-a318-407d39280c83]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>a05c3c84-eabd-3519-a318-407d39280c83</remote-alias>
+            <caption>Total Contacts</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ecd2ba4f-0d02-353e-9306-a05f4c79042e</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[ecd2ba4f-0d02-353e-9306-a05f4c79042e]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>ecd2ba4f-0d02-353e-9306-a05f4c79042e</remote-alias>
+            <caption>AC</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>00b9630c-10cc-3872-ad59-fcbf54f5d78b</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[00b9630c-10cc-3872-ad59-fcbf54f5d78b]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>00b9630c-10cc-3872-ad59-fcbf54f5d78b</remote-alias>
+            <caption>BP</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ced5e6fd-da72-3fbc-8188-f01867801734</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[ced5e6fd-da72-3fbc-8188-f01867801734]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>ced5e6fd-da72-3fbc-8188-f01867801734</remote-alias>
+            <caption>CC</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>8583ea03-b6da-35ef-8ae5-a5cfb62b6bbc</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[8583ea03-b6da-35ef-8ae5-a5cfb62b6bbc]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>8583ea03-b6da-35ef-8ae5-a5cfb62b6bbc</remote-alias>
+            <caption>CI</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d79202bc-e4ac-34d0-90d5-1f90451ffd9a</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[d79202bc-e4ac-34d0-90d5-1f90451ffd9a]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d79202bc-e4ac-34d0-90d5-1f90451ffd9a</remote-alias>
+            <caption>CP</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>63bcf6d7-0f07-3c68-97fe-839eb943fc2c</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[63bcf6d7-0f07-3c68-97fe-839eb943fc2c]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>63bcf6d7-0f07-3c68-97fe-839eb943fc2c</remote-alias>
+            <caption>DA</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>b70d1af4-3bd6-3161-badd-fc9df331173b</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[b70d1af4-3bd6-3161-badd-fc9df331173b]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>b70d1af4-3bd6-3161-badd-fc9df331173b</remote-alias>
+            <caption>DF</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>0eca6fdd-8776-3eb5-a281-5183984b99e4</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[0eca6fdd-8776-3eb5-a281-5183984b99e4]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>0eca6fdd-8776-3eb5-a281-5183984b99e4</remote-alias>
+            <caption>DR</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>41e6c443-18bc-30a3-b042-23cb28f3b589</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[41e6c443-18bc-30a3-b042-23cb28f3b589]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>41e6c443-18bc-30a3-b042-23cb28f3b589</remote-alias>
+            <caption>DS</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>0c7837be-4971-35c9-8c1e-741f52bd29c7</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[0c7837be-4971-35c9-8c1e-741f52bd29c7]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>0c7837be-4971-35c9-8c1e-741f52bd29c7</remote-alias>
+            <caption>ED</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>8a07d332-a8e8-3afc-86c1-9350084ca41e</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[8a07d332-a8e8-3afc-86c1-9350084ca41e]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>8a07d332-a8e8-3afc-86c1-9350084ca41e</remote-alias>
+            <caption>OH</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1071b068-6c18-3faf-bb2a-cb6fb1bde6e6</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[1071b068-6c18-3faf-bb2a-cb6fb1bde6e6]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>1071b068-6c18-3faf-bb2a-cb6fb1bde6e6</remote-alias>
+            <caption>OS</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>eb616823-5134-3507-b06c-a5fb9478c8ac</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[eb616823-5134-3507-b06c-a5fb9478c8ac]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>eb616823-5134-3507-b06c-a5fb9478c8ac</remote-alias>
+            <caption>QP</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>4e59e7bd-c304-39c0-89ea-e572dc958119</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[4e59e7bd-c304-39c0-89ea-e572dc958119]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>4e59e7bd-c304-39c0-89ea-e572dc958119</remote-alias>
+            <caption>RA</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>757b8e08-a8b7-3742-8657-75f5170b822d</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[757b8e08-a8b7-3742-8657-75f5170b822d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>757b8e08-a8b7-3742-8657-75f5170b822d</remote-alias>
+            <caption>SR</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>74c25a08-646e-3f3b-a31c-fa06b7ad2da9</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[74c25a08-646e-3f3b-a31c-fa06b7ad2da9]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>74c25a08-646e-3f3b-a31c-fa06b7ad2da9</remote-alias>
+            <caption>NR</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>57e1ed88-157c-3c6e-8aee-d64a26655bb5</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[57e1ed88-157c-3c6e-8aee-d64a26655bb5]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>57e1ed88-157c-3c6e-8aee-d64a26655bb5</remote-alias>
+            <caption>NA</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d94ce2db-ea77-3c62-9b0d-f7985d97dca0</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[d94ce2db-ea77-3c62-9b0d-f7985d97dca0]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d94ce2db-ea77-3c62-9b0d-f7985d97dca0</remote-alias>
+            <caption>ST</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>df75a242-f734-393c-a735-8b148f3818ba</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[df75a242-f734-393c-a735-8b148f3818ba]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>df75a242-f734-393c-a735-8b148f3818ba</remote-alias>
+            <caption>TB</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>f145ecf7-968d-3dde-9207-f0c30361bbc9</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[f145ecf7-968d-3dde-9207-f0c30361bbc9]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>f145ecf7-968d-3dde-9207-f0c30361bbc9</remote-alias>
+            <caption>TS</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>308bc071-ecb5-3ddb-baf7-8c2af5ac574e</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[308bc071-ecb5-3ddb-baf7-8c2af5ac574e]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>308bc071-ecb5-3ddb-baf7-8c2af5ac574e</remote-alias>
+            <caption>UP</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>39f35a63-6d88-3fbf-a9a6-888776df6c95</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[39f35a63-6d88-3fbf-a9a6-888776df6c95]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>39f35a63-6d88-3fbf-a9a6-888776df6c95</remote-alias>
+            <caption>WD</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>9552603e-5b68-3d50-90f0-aef73a4ee1d0</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[9552603e-5b68-3d50-90f0-aef73a4ee1d0]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>9552603e-5b68-3d50-90f0-aef73a4ee1d0</remote-alias>
+            <caption>WI</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1749bb10-24df-3004-aef5-ed5f914839c5</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[1749bb10-24df-3004-aef5-ed5f914839c5]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>1749bb10-24df-3004-aef5-ed5f914839c5</remote-alias>
+            <caption>WS</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fbc16356-865d-33da-b2c2-aeb39998a225</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[fbc16356-865d-33da-b2c2-aeb39998a225]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>fbc16356-865d-33da-b2c2-aeb39998a225</remote-alias>
+            <caption>IS</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>01577452-176c-3847-b9d4-49496bb4214d</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[01577452-176c-3847-b9d4-49496bb4214d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>01577452-176c-3847-b9d4-49496bb4214d</remote-alias>
+            <caption>NC</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>b68be3e6-b081-3712-8f83-6b2eedca2843</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[b68be3e6-b081-3712-8f83-6b2eedca2843]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>b68be3e6-b081-3712-8f83-6b2eedca2843</remote-alias>
+            <caption>MB</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>9da1b170-c6b2-3bd4-9e34-c312bb173e88</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[9da1b170-c6b2-3bd4-9e34-c312bb173e88]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>9da1b170-c6b2-3bd4-9e34-c312bb173e88</remote-alias>
+            <caption>RH</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3544b8a8-b75f-31dc-804e-a2c9df5a185d</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[3544b8a8-b75f-31dc-804e-a2c9df5a185d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>3544b8a8-b75f-31dc-804e-a2c9df5a185d</remote-alias>
+            <caption>RI</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>b7ca02cb-331d-3543-8ec0-ee68f51025aa</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[b7ca02cb-331d-3543-8ec0-ee68f51025aa]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>b7ca02cb-331d-3543-8ec0-ee68f51025aa</remote-alias>
+            <caption>CR</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>5b5d3fa9-6092-3ce4-ae56-03c57d36fa99</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[5b5d3fa9-6092-3ce4-ae56-03c57d36fa99]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>5b5d3fa9-6092-3ce4-ae56-03c57d36fa99</remote-alias>
+            <caption>LS</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>a820f264-3078-37e6-b23e-4d7538b8bf6d</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[a820f264-3078-37e6-b23e-4d7538b8bf6d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>a820f264-3078-37e6-b23e-4d7538b8bf6d</remote-alias>
+            <caption>DW</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d5263c3a-f094-3573-9798-c9d4e9d9d9bc</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[d5263c3a-f094-3573-9798-c9d4e9d9d9bc]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d5263c3a-f094-3573-9798-c9d4e9d9d9bc</remote-alias>
+            <caption>Q1</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>32450ed4-9e2b-3964-afd6-98427510ac79</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[32450ed4-9e2b-3964-afd6-98427510ac79]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>32450ed4-9e2b-3964-afd6-98427510ac79</remote-alias>
+            <caption>Q2</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d7c3fecd-5642-386d-8c8a-a0cd0c0b0c87</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[d7c3fecd-5642-386d-8c8a-a0cd0c0b0c87]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d7c3fecd-5642-386d-8c8a-a0cd0c0b0c87</remote-alias>
+            <caption>Q3</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>508eae0d-517e-3c54-9375-8da8c350ab2b</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[508eae0d-517e-3c54-9375-8da8c350ab2b]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>508eae0d-517e-3c54-9375-8da8c350ab2b</remote-alias>
+            <caption>Q4</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>08f9b804-3d14-30cc-84ce-977e07c1282d</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[08f9b804-3d14-30cc-84ce-977e07c1282d]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>08f9b804-3d14-30cc-84ce-977e07c1282d</remote-alias>
+            <caption>Q5</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>9338a35a-7583-3ee5-bf17-7c67710530d0</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[9338a35a-7583-3ee5-bf17-7c67710530d0]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>9338a35a-7583-3ee5-bf17-7c67710530d0</remote-alias>
+            <caption>Q6</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d6b4dcbd-b725-3d2e-bdca-0639254eae5b</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[d6b4dcbd-b725-3d2e-bdca-0639254eae5b]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d6b4dcbd-b725-3d2e-bdca-0639254eae5b</remote-alias>
+            <caption>Q7</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3824f28e-62c1-346f-9fdb-365095295baa</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[3824f28e-62c1-346f-9fdb-365095295baa]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>3824f28e-62c1-346f-9fdb-365095295baa</remote-alias>
+            <caption>Miles</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>471922b5-3f3b-30e9-8d9b-a781a5302e3c</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[471922b5-3f3b-30e9-8d9b-a781a5302e3c]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>471922b5-3f3b-30e9-8d9b-a781a5302e3c</remote-alias>
+            <caption>Pickup2</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>30f71b2e-02ae-31e3-ae61-a1cdc10d31eb</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[30f71b2e-02ae-31e3-ae61-a1cdc10d31eb]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>30f71b2e-02ae-31e3-ae61-a1cdc10d31eb</remote-alias>
+            <caption>LineHaul Transit</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>4d20bfa4-6509-3538-98ab-6a15067e8676</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[4d20bfa4-6509-3538-98ab-6a15067e8676]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>4d20bfa4-6509-3538-98ab-6a15067e8676</remote-alias>
+            <caption>FCP Transit</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3e35eca1-d960-3963-b523-2263c919931a</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[3e35eca1-d960-3963-b523-2263c919931a]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>3e35eca1-d960-3963-b523-2263c919931a</remote-alias>
+            <caption>Total Tansit</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1d76f95d-a682-3d14-be92-704df317fcd2</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[1d76f95d-a682-3d14-be92-704df317fcd2]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>1d76f95d-a682-3d14-be92-704df317fcd2</remote-alias>
+            <caption>Re-Fa</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>8bb15116-46a7-310e-8ac7-a2bb5a55755f</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[8bb15116-46a7-310e-8ac7-a2bb5a55755f]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>8bb15116-46a7-310e-8ac7-a2bb5a55755f</remote-alias>
+            <caption>FA Total Transit</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>8862ef5f-9954-3ce9-a352-80ebc3ddd86e</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[8862ef5f-9954-3ce9-a352-80ebc3ddd86e]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>8862ef5f-9954-3ce9-a352-80ebc3ddd86e</remote-alias>
+            <caption>First Contact Days</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3c269fae-00ba-307a-9145-1bc4c05e4365</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[3c269fae-00ba-307a-9145-1bc4c05e4365]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>3c269fae-00ba-307a-9145-1bc4c05e4365</remote-alias>
+            <caption>Exceptions Count</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>7977bcaa-4713-3261-834d-fd2ba084b8cb</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[7977bcaa-4713-3261-834d-fd2ba084b8cb]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>7977bcaa-4713-3261-834d-fd2ba084b8cb</remote-alias>
+            <caption>Uncontrollable</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>412f2755-1915-3fc4-8435-96bda2b7edfd</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[412f2755-1915-3fc4-8435-96bda2b7edfd]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>412f2755-1915-3fc4-8435-96bda2b7edfd</remote-alias>
+            <caption>Controllable</caption>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3b6c1514-2529-30c2-b9cc-05abd01fcb31</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[3b6c1514-2529-30c2-b9cc-05abd01fcb31]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>3b6c1514-2529-30c2-b9cc-05abd01fcb31</remote-alias>
+            <caption>Range</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d04b9369-7224-3b1b-bd44-5921e8fd917c</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[d04b9369-7224-3b1b-bd44-5921e8fd917c]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>d04b9369-7224-3b1b-bd44-5921e8fd917c</remote-alias>
+            <caption>Survey</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3a22bae1-78a8-321e-9f8f-8529d48e53cd</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[3a22bae1-78a8-321e-9f8f-8529d48e53cd]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>3a22bae1-78a8-321e-9f8f-8529d48e53cd</remote-alias>
+            <caption>Customer Class</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>5792990a-766e-3f6d-8b6f-4aa6095f9f81</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[5792990a-766e-3f6d-8b6f-4aa6095f9f81]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>5792990a-766e-3f6d-8b6f-4aa6095f9f81</remote-alias>
+            <caption>T/F</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c966ae83-70ba-363c-9467-406034e709ee</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[c966ae83-70ba-363c-9467-406034e709ee]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>c966ae83-70ba-363c-9467-406034e709ee</remote-alias>
+            <caption>Time Window</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>a483408d-3022-3ec1-86f1-5feae3707d99</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[a483408d-3022-3ec1-86f1-5feae3707d99]</local-name>
+            <parent-name>[FCT_DELIVERIES_AND_APPROVED]</parent-name>
+            <remote-alias>a483408d-3022-3ec1-86f1-5feae3707d99</remote-alias>
+            <caption>Tempur Zone</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d8f528e1-285b-39ff-93c1-78ac60c169e7</remote-name>
+            <remote-type>0</remote-type>
+            <local-name>[d8f528e1-285b-39ff-93c1-78ac60c169e7]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>d8f528e1-285b-39ff-93c1-78ac60c169e7</remote-alias>
+            <caption>Zipcode</caption>
+            <local-type>string</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>55bb2af6-851b-358b-9ef1-81321b431015</remote-name>
+            <remote-type>0</remote-type>
+            <local-name>[55bb2af6-851b-358b-9ef1-81321b431015]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>55bb2af6-851b-358b-9ef1-81321b431015</remote-alias>
+            <caption>zipcode Ul</caption>
+            <local-type>string</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ef79d749-38bb-3a15-961f-2892aa1e17e5</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ef79d749-38bb-3a15-961f-2892aa1e17e5]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>ef79d749-38bb-3a15-961f-2892aa1e17e5</remote-alias>
+            <caption>Partner Name</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>bcf90f98-49d7-3487-aaa0-37b602f2aaa6</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bcf90f98-49d7-3487-aaa0-37b602f2aaa6]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>bcf90f98-49d7-3487-aaa0-37b602f2aaa6</remote-alias>
+            <caption>Shipper Name</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>817ab84f-0cbd-3b50-8aca-75eb62bb2158</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[817ab84f-0cbd-3b50-8aca-75eb62bb2158]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>817ab84f-0cbd-3b50-8aca-75eb62bb2158</remote-alias>
+            <caption>Customer</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>b3271576-fdbb-3453-a19e-8db85f5bdc14</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[b3271576-fdbb-3453-a19e-8db85f5bdc14]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>b3271576-fdbb-3453-a19e-8db85f5bdc14</remote-alias>
+            <caption>Partner Primary Order ID</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c52b988b-0c01-388a-80b2-f722302a2c09</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[c52b988b-0c01-388a-80b2-f722302a2c09]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>c52b988b-0c01-388a-80b2-f722302a2c09</remote-alias>
+            <caption>Ld Zipcode</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>418a2d05-0506-34bd-a2b2-d98db338e2bc</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[418a2d05-0506-34bd-a2b2-d98db338e2bc]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>418a2d05-0506-34bd-a2b2-d98db338e2bc</remote-alias>
+            <caption>Ulzipcode</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>50067577-bc90-37c7-9488-747f86048dfe</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[50067577-bc90-37c7-9488-747f86048dfe]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>50067577-bc90-37c7-9488-747f86048dfe</remote-alias>
+            <caption>State</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>da0132e4-7fe1-30e8-b687-2cee2c606d0a</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[da0132e4-7fe1-30e8-b687-2cee2c606d0a]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>da0132e4-7fe1-30e8-b687-2cee2c606d0a</remote-alias>
+            <caption>Date Added</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d83ffbc7-43c4-3ff8-a0fa-caf969f53162</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[d83ffbc7-43c4-3ff8-a0fa-caf969f53162]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>d83ffbc7-43c4-3ff8-a0fa-caf969f53162</remote-alias>
+            <caption>Onboard</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>5872bba3-fe89-3d7c-9794-af5aab30a231</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[5872bba3-fe89-3d7c-9794-af5aab30a231]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>5872bba3-fe89-3d7c-9794-af5aab30a231</remote-alias>
+            <caption>Delivered</caption>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>48cb55df-7b9c-39b8-8e85-738098c77cd9</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[48cb55df-7b9c-39b8-8e85-738098c77cd9]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>48cb55df-7b9c-39b8-8e85-738098c77cd9</remote-alias>
+            <caption>Return</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>2a0244e9-c017-35c3-b93b-eafdfce934b0</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[2a0244e9-c017-35c3-b93b-eafdfce934b0]</local-name>
+            <parent-name>[FCT_NQR_ORDERS]</parent-name>
+            <remote-alias>2a0244e9-c017-35c3-b93b-eafdfce934b0</remote-alias>
+            <caption>Final Mile?</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='BP' datatype='integer' name='[00b9630c-10cc-3872-ad59-fcbf54f5d78b]' role='measure' type='quantitative' />
+      <column caption='NC' datatype='integer' name='[01577452-176c-3847-b9d4-49496bb4214d]' role='measure' type='quantitative' />
+      <column caption='Q5' datatype='string' name='[08f9b804-3d14-30cc-84ce-977e07c1282d]' role='dimension' type='nominal' />
+      <column caption='ED' datatype='integer' name='[0c7837be-4971-35c9-8c1e-741f52bd29c7]' role='measure' type='quantitative' />
+      <column caption='DR' datatype='integer' name='[0eca6fdd-8776-3eb5-a281-5183984b99e4]' role='measure' type='quantitative' />
+      <column caption='OS' datatype='integer' name='[1071b068-6c18-3faf-bb2a-cb6fb1bde6e6]' role='measure' type='quantitative' />
+      <column caption='Order Status' datatype='string' name='[1187aae8-2ecc-3ff2-b59d-a4b4484e3605]' role='dimension' type='nominal' />
+      <column caption='WS' datatype='integer' name='[1749bb10-24df-3004-aef5-ed5f914839c5]' role='measure' type='quantitative' />
+      <column caption='Scheduled For' datatype='datetime' name='[1b990713-2a2a-309b-8b8a-42d98fdd4e2f]' role='dimension' type='ordinal' />
+      <column caption='Re-Fa' datatype='integer' name='[1d76f95d-a682-3d14-be92-704df317fcd2]' role='measure' type='quantitative' />
+      <column caption='Onboard' datatype='datetime' name='[1f7c912e-9519-38c7-af81-afa2a71bd7d6]' role='dimension' type='ordinal' />
+      <column caption='Pickup' datatype='datetime' name='[280b52e0-f6de-38e8-aa2c-696d57a375ae]' role='dimension' type='ordinal' />
+      <column caption='Final Mile?' datatype='string' name='[2a0244e9-c017-35c3-b93b-eafdfce934b0]' role='dimension' type='nominal' />
+      <column caption='Pickup Ready' datatype='datetime' name='[2f5e7f12-e442-3a82-8869-a690985a678c]' role='dimension' type='ordinal' />
+      <column caption='Sub Customer Name' datatype='string' name='[301cde4d-87f1-3539-bfc5-277cb4605cab]' role='dimension' type='nominal' />
+      <column caption='UP' datatype='integer' name='[308bc071-ecb5-3ddb-baf7-8c2af5ac574e]' role='measure' type='quantitative' />
+      <column caption='LineHaul Transit' datatype='integer' name='[30f71b2e-02ae-31e3-ae61-a1cdc10d31eb]' role='measure' type='quantitative' />
+      <column caption='Q2' datatype='string' name='[32450ed4-9e2b-3964-afd6-98427510ac79]' role='dimension' type='nominal' />
+      <column caption='RI' datatype='integer' name='[3544b8a8-b75f-31dc-804e-a2c9df5a185d]' role='measure' type='quantitative' />
+      <column caption='Miles' datatype='string' name='[3824f28e-62c1-346f-9fdb-365095295baa]' role='dimension' type='nominal' />
+      <column caption='WD' datatype='integer' name='[39f35a63-6d88-3fbf-a9a6-888776df6c95]' role='measure' type='quantitative' />
+      <column caption='Customer Class' datatype='string' name='[3a22bae1-78a8-321e-9f8f-8529d48e53cd]' role='dimension' type='nominal' />
+      <column caption='Range' datatype='string' name='[3b6c1514-2529-30c2-b9cc-05abd01fcb31]' role='dimension' type='nominal' />
+      <column caption='Exceptions Count' datatype='integer' name='[3c269fae-00ba-307a-9145-1bc4c05e4365]' role='measure' type='quantitative' />
+      <column caption='Total Tansit' datatype='integer' name='[3e35eca1-d960-3963-b523-2263c919931a]' role='measure' type='quantitative' />
+      <column caption='Controllable' datatype='integer' name='[412f2755-1915-3fc4-8435-96bda2b7edfd]' role='measure' type='quantitative' />
+      <column caption='Ulzipcode' datatype='string' name='[418a2d05-0506-34bd-a2b2-d98db338e2bc]' role='dimension' type='nominal' />
+      <column caption='DS' datatype='integer' name='[41e6c443-18bc-30a3-b042-23cb28f3b589]' role='measure' type='quantitative' />
+      <column caption='Scheduled Online' datatype='datetime' name='[44129c71-dbf3-36d8-a804-30a8dd47c087]' role='dimension' type='ordinal' />
+      <column caption='Pickup2' datatype='integer' name='[471922b5-3f3b-30e9-8d9b-a781a5302e3c]' role='measure' type='quantitative' />
+      <column caption='Return' datatype='string' name='[48cb55df-7b9c-39b8-8e85-738098c77cd9]' role='dimension' type='nominal' />
+      <column caption='FCP Transit' datatype='integer' name='[4d20bfa4-6509-3538-98ab-6a15067e8676]' role='measure' type='quantitative' />
+      <column caption='RA' datatype='integer' name='[4e59e7bd-c304-39c0-89ea-e572dc958119]' role='measure' type='quantitative' />
+      <column caption='State' datatype='string' name='[50067577-bc90-37c7-9488-747f86048dfe]' role='dimension' type='nominal' />
+      <column caption='Q4' datatype='string' name='[508eae0d-517e-3c54-9375-8da8c350ab2b]' role='dimension' type='nominal' />
+      <column caption='zipcode Ul' datatype='string' name='[55bb2af6-851b-358b-9ef1-81321b431015]' role='dimension' type='nominal' />
+      <column caption='T/F' datatype='string' name='[5792990a-766e-3f6d-8b6f-4aa6095f9f81]' role='dimension' type='nominal' />
+      <column caption='NA' datatype='integer' name='[57e1ed88-157c-3c6e-8aee-d64a26655bb5]' role='measure' type='quantitative' />
+      <column caption='Delivered (FCT_NQR_ORDERS)' datatype='datetime' name='[5872bba3-fe89-3d7c-9794-af5aab30a231]' role='dimension' type='ordinal' />
+      <column caption='LS' datatype='integer' name='[5b5d3fa9-6092-3ce4-ae56-03c57d36fa99]' role='measure' type='quantitative' />
+      <column caption='Consignee' datatype='string' name='[5bea6c0c-e259-36d4-a9a1-d0b22298199d]' role='dimension' type='nominal' />
+      <column caption='Reference1' datatype='string' name='[60361f98-f894-3286-a554-e1e4485646ef]' role='dimension' type='nominal' />
+      <column caption='DA' datatype='integer' name='[63bcf6d7-0f07-3c68-97fe-839eb943fc2c]' role='measure' type='quantitative' />
+      <column caption='Delivered' datatype='datetime' name='[6bdcde19-8204-3c14-8c9c-c8f3edc76633]' role='dimension' type='ordinal' />
+      <column caption='Service Provider Zip' datatype='string' name='[6db3dc85-0b3a-3c4e-a4fe-e931d545975d]' role='dimension' type='nominal' />
+      <column caption='RE Date' datatype='datetime' name='[74544a78-a5d1-3ae6-8bbe-5602f877337c]' role='dimension' type='ordinal' />
+      <column caption='NR' datatype='integer' name='[74c25a08-646e-3f3b-a31c-fa06b7ad2da9]' role='measure' type='quantitative' />
+      <column caption='SR' datatype='integer' name='[757b8e08-a8b7-3742-8657-75f5170b822d]' role='measure' type='quantitative' />
+      <column caption='Customer' datatype='string' name='[77ea25f3-70ca-3cb4-83c4-c712b4d02bb8]' role='dimension' type='nominal' />
+      <column caption='Uncontrollable' datatype='integer' name='[7977bcaa-4713-3261-834d-fd2ba084b8cb]' role='measure' type='quantitative' />
+      <column caption='Customer (FCT_NQR_ORDERS)' datatype='string' name='[817ab84f-0cbd-3b50-8aca-75eb62bb2158]' role='dimension' type='nominal' />
+      <column caption='CI' datatype='integer' name='[8583ea03-b6da-35ef-8ae5-a5cfb62b6bbc]' role='measure' type='quantitative' />
+      <column caption='First Contact Days' datatype='integer' name='[8862ef5f-9954-3ce9-a352-80ebc3ddd86e]' role='measure' type='quantitative' />
+      <column caption='Scheduled Manually' datatype='datetime' name='[89cfab6a-cab1-3ed2-bec9-560b05d2a09e]' role='dimension' type='ordinal' />
+      <column caption='OH' datatype='integer' name='[8a07d332-a8e8-3afc-86c1-9350084ca41e]' role='measure' type='quantitative' />
+      <column caption='FA Total Transit' datatype='integer' name='[8bb15116-46a7-310e-8ac7-a2bb5a55755f]' role='measure' type='quantitative' />
+      <column caption='Service Level' datatype='string' name='[8c029263-40b5-3494-99bf-b73ec26f23ca]' role='dimension' type='nominal' />
+      <column caption='Reference2' datatype='string' name='[8dcc8868-56fc-324e-b4cd-22071f393612]' role='dimension' type='nominal' />
+      <column caption='Q6' datatype='string' name='[9338a35a-7583-3ee5-bf17-7c67710530d0]' role='dimension' type='nominal' />
+      <column caption='WI' datatype='integer' name='[9552603e-5b68-3d50-90f0-aef73a4ee1d0]' role='measure' type='quantitative' />
+      <column caption='Customer Name' datatype='string' name='[95ee2966-595b-3758-8f9a-bd0a48f05e60]' role='dimension' type='nominal' />
+      <column caption='RH' datatype='integer' name='[9da1b170-c6b2-3bd4-9e34-c312bb173e88]' role='measure' type='quantitative' />
+      <column caption='PRO Number' datatype='string' name='[9e28a43c-c1df-31f2-8a18-9311061de625]' role='dimension' type='nominal' />
+      <column caption='First Available CP' datatype='string' name='[9f2306bb-10fc-3b9e-9ea2-8005c9dbb03a]' role='dimension' type='nominal' />
+      <column caption='FCT_DELIVERIES_AND_APPROVED' datatype='table' name='[__tableau_internal_object_id__].[FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF]' role='measure' type='quantitative' />
+      <column caption='FCT_NQR_ORDERS' datatype='table' name='[__tableau_internal_object_id__].[FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4]' role='measure' type='quantitative' />
+      <column caption='Total Contacts' datatype='integer' name='[a05c3c84-eabd-3519-a318-407d39280c83]' role='measure' type='quantitative' />
+      <column caption='First Call' datatype='datetime' name='[a13c67fa-9549-3980-95b8-1553a4c69e99]' role='dimension' type='ordinal' />
+      <column caption='FirstLineHaul Depart' datatype='datetime' name='[a424a826-3283-399b-92bb-3d79c23f399b]' role='dimension' type='ordinal' />
+      <column caption='Tempur Zone' datatype='string' name='[a483408d-3022-3ec1-86f1-5feae3707d99]' role='dimension' type='nominal' />
+      <column caption='DW' datatype='integer' name='[a820f264-3078-37e6-b23e-4d7538b8bf6d]' role='measure' type='quantitative' />
+      <column caption='Time Window Start' datatype='string' name='[a855b9f7-e27b-398f-b4d4-a2c997c75146]' role='dimension' type='nominal' />
+      <column caption='Zone' datatype='string' name='[b029080f-5719-35e6-ba58-6643906dade3]' role='dimension' type='nominal' />
+      <column caption='Partner Primary Order ID' datatype='string' name='[b3271576-fdbb-3453-a19e-8db85f5bdc14]' role='dimension' type='nominal' />
+      <column caption='First Available FA' datatype='string' name='[b511285a-399c-3dcc-b8ee-d25b51de0757]' role='dimension' type='nominal' />
+      <column caption='MB' datatype='integer' name='[b68be3e6-b081-3712-8f83-6b2eedca2843]' role='measure' type='quantitative' />
+      <column caption='DF' datatype='integer' name='[b70d1af4-3bd6-3161-badd-fc9df331173b]' role='measure' type='quantitative' />
+      <column caption='CR' datatype='integer' name='[b7ca02cb-331d-3543-8ec0-ee68f51025aa]' role='measure' type='quantitative' />
+      <column caption='Date Added' datatype='datetime' name='[bace1c70-52db-3aa3-9023-49c82f4eec60]' role='dimension' type='ordinal' />
+      <column caption='LastLineHaul Arrive' datatype='datetime' name='[bb098c2e-d055-3863-a9e1-7bfa8d81e96a]' role='dimension' type='ordinal' />
+      <column caption='Shipper Name' datatype='string' name='[bcf90f98-49d7-3487-aaa0-37b602f2aaa6]' role='dimension' type='nominal' />
+      <column caption='Deliver Zip' datatype='string' name='[c16b0502-ccb2-3113-abfb-0c2d09b5acb2]' role='dimension' type='nominal' />
+      <column caption='Unload State' datatype='string' name='[c27cb6b4-77e0-32d8-9d65-0fc3a9b1e262]' role='dimension' type='nominal' />
+      <column caption='Time Window End' datatype='string' name='[c29a598f-a198-337a-b57b-be9cc423fcb9]' role='dimension' type='nominal' />
+      <column caption='Ld Zipcode' datatype='string' name='[c52b988b-0c01-388a-80b2-f722302a2c09]' role='dimension' type='nominal' />
+      <column caption='NR Date' datatype='datetime' name='[c5789c3a-bc28-3a59-b1d0-15de2cfcc51b]' role='dimension' type='ordinal' />
+      <column caption='Time Window' datatype='string' name='[c966ae83-70ba-363c-9467-406034e709ee]' role='dimension' type='nominal' />
+      <column caption='Load State' datatype='string' name='[cddb4ceb-1d6c-3e79-81e6-1789fddbb7be]' role='dimension' type='nominal' />
+      <column caption='CC' datatype='integer' name='[ced5e6fd-da72-3fbc-8188-f01867801734]' role='measure' type='quantitative' />
+      <column caption='Survey' datatype='string' name='[d04b9369-7224-3b1b-bd44-5921e8fd917c]' role='dimension' type='nominal' />
+      <column caption='1st Contact' datatype='datetime' name='[d3d5c9f2-3999-32e3-9a6c-88534f8abfef]' role='dimension' type='ordinal' />
+      <column caption='Q1' datatype='string' name='[d5263c3a-f094-3573-9798-c9d4e9d9d9bc]' role='dimension' type='nominal' />
+      <column caption='Q7' datatype='string' name='[d6b4dcbd-b725-3d2e-bdca-0639254eae5b]' role='dimension' type='nominal' />
+      <column caption='CP' datatype='integer' name='[d79202bc-e4ac-34d0-90d5-1f90451ffd9a]' role='measure' type='quantitative' />
+      <column caption='Q3' datatype='string' name='[d7c3fecd-5642-386d-8c8a-a0cd0c0b0c87]' role='dimension' type='nominal' />
+      <column caption='Onboard (FCT_NQR_ORDERS)' datatype='datetime' name='[d83ffbc7-43c4-3ff8-a0fa-caf969f53162]' role='dimension' type='ordinal' />
+      <column caption='Zipcode' datatype='string' name='[d8f528e1-285b-39ff-93c1-78ac60c169e7]' role='dimension' type='nominal' />
+      <column caption='ST' datatype='integer' name='[d94ce2db-ea77-3c62-9b0d-f7985d97dca0]' role='measure' type='quantitative' />
+      <column caption='Date Added (FCT_NQR_ORDERS)' datatype='datetime' name='[da0132e4-7fe1-30e8-b687-2cee2c606d0a]' role='dimension' type='ordinal' />
+      <column caption='Service Provider' datatype='string' name='[dd008d69-3d3e-36c3-ba2a-4d4dcbdf309a]' role='dimension' type='nominal' />
+      <column caption='Pickup zip' datatype='string' name='[dde85aab-b6b9-34d1-b232-1b67ca95e59d]' role='dimension' type='nominal' />
+      <column caption='TB' datatype='integer' name='[df75a242-f734-393c-a735-8b148f3818ba]' role='measure' type='quantitative' />
+      <column caption='Shipper' datatype='string' name='[e6a800ea-ea36-34f0-95b1-216346ea7cc1]' role='dimension' type='nominal' />
+      <column caption='QP' datatype='integer' name='[eb616823-5134-3507-b06c-a5fb9478c8ac]' role='measure' type='quantitative' />
+      <column caption='AC' datatype='integer' name='[ecd2ba4f-0d02-353e-9306-a05f4c79042e]' role='measure' type='quantitative' />
+      <column caption='Partner Name' datatype='string' name='[ef79d749-38bb-3a15-961f-2892aa1e17e5]' role='dimension' type='nominal' />
+      <column caption='TS' datatype='integer' name='[f145ecf7-968d-3dde-9207-f0c30361bbc9]' role='measure' type='quantitative' />
+      <column caption='Last Miles Distance' datatype='integer' name='[f3897fcf-ddbb-3ccf-b68c-6f845e6259de]' role='measure' type='quantitative' />
+      <column caption='IS' datatype='integer' name='[fbc16356-865d-33da-b2c2-aeb39998a225]' role='measure' type='quantitative' />
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='false' object-id='' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='/Users/user/Desktop/FCT_ORDERS (Primary SQL - TAGNET Database).hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='09/08/2025 12:28:51 PM' username='masked_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='FCT_ORDERS (Primary SQL - TAGNET Database)' increment-value='%null%' refresh-type='create' rows-inserted='20767' timestamp-start='2025-09-08 12:28:41.096' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>13ca5e78-fa10-34dd-9153-5397814ef0cb</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[13ca5e78-fa10-34dd-9153-5397814ef0cb]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>13ca5e78-fa10-34dd-9153-5397814ef0cb</remote-alias>
+              <ordinal>0</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>835</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>a62f3a8d-1737-3b82-978b-0a45b0324b1f</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[a62f3a8d-1737-3b82-978b-0a45b0324b1f]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>a62f3a8d-1737-3b82-978b-0a45b0324b1f</remote-alias>
+              <ordinal>1</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>129</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>98c916c9-f058-39a2-a2d9-fdb346dd03e4</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[98c916c9-f058-39a2-a2d9-fdb346dd03e4]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>98c916c9-f058-39a2-a2d9-fdb346dd03e4</remote-alias>
+              <ordinal>2</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>835</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>34aee8df-8adc-3024-81e7-79a3aa84b10a</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[34aee8df-8adc-3024-81e7-79a3aa84b10a]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>34aee8df-8adc-3024-81e7-79a3aa84b10a</remote-alias>
+              <ordinal>3</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>20767</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>f322dda9-b674-3d05-926d-e4a3d1469c40</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[f322dda9-b674-3d05-926d-e4a3d1469c40]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>f322dda9-b674-3d05-926d-e4a3d1469c40</remote-alias>
+              <ordinal>4</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>58</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>95cc7d77-cb2d-3e85-862b-9799bfaa3e09</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[95cc7d77-cb2d-3e85-862b-9799bfaa3e09]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>95cc7d77-cb2d-3e85-862b-9799bfaa3e09</remote-alias>
+              <ordinal>5</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>16543</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>a6853e25-a141-3700-b72e-36f41c3c7d9c</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[a6853e25-a141-3700-b72e-36f41c3c7d9c]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>a6853e25-a141-3700-b72e-36f41c3c7d9c</remote-alias>
+              <ordinal>6</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>24138582-4865-334f-bf61-d2df5743e08e</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[24138582-4865-334f-bf61-d2df5743e08e]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>24138582-4865-334f-bf61-d2df5743e08e</remote-alias>
+              <ordinal>7</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>21</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>36150b02-2f1c-35a9-8e34-57bd5a1e2290</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[36150b02-2f1c-35a9-8e34-57bd5a1e2290]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>36150b02-2f1c-35a9-8e34-57bd5a1e2290</remote-alias>
+              <ordinal>8</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>7e93c4e6-3fcf-3833-98eb-e98a2626cbe2</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[7e93c4e6-3fcf-3833-98eb-e98a2626cbe2]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>7e93c4e6-3fcf-3833-98eb-e98a2626cbe2</remote-alias>
+              <ordinal>9</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>daa5fcf8-5767-3837-8e5a-338ff8b747d3</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[daa5fcf8-5767-3837-8e5a-338ff8b747d3]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>daa5fcf8-5767-3837-8e5a-338ff8b747d3</remote-alias>
+              <ordinal>10</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>10</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>5bfaadee-b461-37e6-bead-01fa59244fb7</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[5bfaadee-b461-37e6-bead-01fa59244fb7]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>5bfaadee-b461-37e6-bead-01fa59244fb7</remote-alias>
+              <ordinal>11</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ff95fbb0-66d7-3012-80ee-e0587b8115c7</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ff95fbb0-66d7-3012-80ee-e0587b8115c7]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ff95fbb0-66d7-3012-80ee-e0587b8115c7</remote-alias>
+              <ordinal>12</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>2da0634d-0b60-31b6-8722-3baf169269f2</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[2da0634d-0b60-31b6-8722-3baf169269f2]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>2da0634d-0b60-31b6-8722-3baf169269f2</remote-alias>
+              <ordinal>13</ordinal>
+              <family>FCT_ORDERS</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='FCT_DELIVERIES_AND_APPROVED' id='FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF'>
+            <properties context=''>
+              <relation connection='publishedConnection.08rxank1xg5msj12rdd8s17io61t' name='FCT_DELIVERIES_AND_APPROVED' table='[6b16cd80-c051-4344-b183-badd91b52307].[FCT_DELIVERIES_AND_APPROVED]' type='table' />
+            </properties>
+          </object>
+          <object caption='FCT_NQR_ORDERS' id='FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4'>
+            <properties context=''>
+              <relation connection='publishedConnection.08rxank1xg5msj12rdd8s17io61t' name='FCT_NQR_ORDERS' table='[cb44f5c4-482d-461c-9355-c5eb69983942].[FCT_NQR_ORDERS]' type='table' />
+            </properties>
+          </object>
+          <object caption='FCT_ORDERS' id='FCT_ORDERS_C51046E7A6024F5DA5FC9453D3F9CABE'>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[9e28a43c-c1df-31f2-8a18-9311061de625]' />
+              <expression op='[b3271576-fdbb-3453-a19e-8db85f5bdc14]' />
+            </expression>
+            <first-end-point object-id='FCT_DELIVERIES_AND_APPROVED_E603AC4E4A5A41468CD118D493D30BEF' />
+            <second-end-point object-id='FCT_NQR_ORDERS_19705142D05B4F0CA51EDF9EB0C501A4' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <repository-location id='Sheet1' path='/t/fragilepaktableau/workbooks/test' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FCT_ORDERS (Primary SQL - TAGNET Database)' name='federated.1p1w6i41xjwgq81di4yxa1flihyw' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1p1w6i41xjwgq81di4yxa1flihyw'>
+            <column caption='Ld Zipcode' datatype='string' name='[c52b988b-0c01-388a-80b2-f722302a2c09]' role='dimension' type='nominal' />
+            <column-instance column='[c52b988b-0c01-388a-80b2-f722302a2c09]' derivation='None' name='[none:c52b988b-0c01-388a-80b2-f722302a2c09:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.1p1w6i41xjwgq81di4yxa1flihyw].[none:c52b988b-0c01-388a-80b2-f722302a2c09:nk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{075A15D2-60B7-4F95-BD2F-856998FF3644}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Sheet 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1p1w6i41xjwgq81di4yxa1flihyw].[none:c52b988b-0c01-388a-80b2-f722302a2c09:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{91036774-A9F5-4883-8D12-7D3A99638115}' />
+    </window>
+  </windows>
+</workbook>

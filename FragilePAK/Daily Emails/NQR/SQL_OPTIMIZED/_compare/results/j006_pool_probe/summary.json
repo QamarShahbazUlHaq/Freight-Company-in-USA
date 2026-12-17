@@ -1,0 +1,26 @@
+[
+ {
+  "name": "p1",
+  "label": "a",
+  "file": "SQL_OPTIMIZED/_compare/probe/c.sql",
+  "seconds": 0.33,
+  "rows": 1,
+  "cols": 1
+ },
+ {
+  "name": "p2",
+  "label": "a",
+  "file": "SQL_OPTIMIZED/_compare/probe/a.sql",
+  "seconds": 0.33,
+  "rows": 1,
+  "cols": 1
+ },
+ {
+  "name": "p3",
+  "label": "b",
+  "file": "SQL_OPTIMIZED/_compare/probe/b.sql",
+  "seconds": 0.34,
+  "rows": 1,
+  "cols": 2
+ }
+]

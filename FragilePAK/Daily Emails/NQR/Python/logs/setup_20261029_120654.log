@@ -1,0 +1,220 @@
+== 1. Homebrew ==
+Homebrew is not installed - installing it now with the official installer from brew.sh.
+It will ask for your Mac login password (nothing shows while you type) and to press RETURN.
+==> Checking for `sudo` access (which may request your password)...
+==> This script will install:
+/opt/homebrew/bin/brew
+/opt/homebrew/share/doc/homebrew
+/opt/homebrew/share/man/man1/brew.1
+/opt/homebrew/share/zsh/site-functions/_brew
+/opt/homebrew/etc/bash_completion.d/brew
+/opt/homebrew
+/etc/paths.d/homebrew
+==> The following new directories will be created:
+/opt/homebrew/bin
+/opt/homebrew/etc
+/opt/homebrew/include
+/opt/homebrew/lib
+/opt/homebrew/sbin
+/opt/homebrew/share
+/opt/homebrew/var
+/opt/homebrew/opt
+/opt/homebrew/share/zsh
+/opt/homebrew/share/zsh/site-functions
+/opt/homebrew/var/homebrew
+/opt/homebrew/var/homebrew/linked
+/opt/homebrew/Cellar
+/opt/homebrew/Caskroom
+/opt/homebrew/Frameworks
+
+Press RETURN/ENTER to continue or any other key to abort:
+==> /usr/bin/sudo /usr/bin/install -d -o user -g admin -m 0755 /opt/homebrew
+==> Found Git: /Library/Developer/CommandLineTools/usr/bin/git
+==> Downloading and installing Homebrew...
+remote: Enumerating objects: 369130, done.        
+remote: Counting objects:   0% (1/172)        remote: Counting objects:   1% (2/172)        remote: Counting objects:   2% (4/172)        remote: Counting objects:   3% (6/172)        remote: Counting objects:   4% (7/172)        remote: Counting objects:   5% (9/172)        remote: Counting objects:   6% (11/172)        remote: Counting objects:   7% (13/172)        remote: Counting objects:   8% (14/172)        remote: Counting objects:   9% (16/172)        remote: Counting objects:  10% (18/172)        remote: Counting objects:  11% (19/172)        remote: Counting objects:  12% (21/172)        remote: Counting objects:  13% (23/172)        remote: Counting objects:  14% (25/172)        remote: Counting objects:  15% (26/172)        remote: Counting objects:  16% (28/172)        remote: Counting objects:  17% (30/172)        remote: Counting objects:  18% (31/172)        remote: Counting objects:  19% (33/172)        remote: Counting objects:  20% (35/172)        remote: Counting objects:  21% (37/172)        remote: Counting objects:  22% (38/172)        remote: Counting objects:  23% (40/172)        remote: Counting objects:  24% (42/172)        remote: Counting objects:  25% (43/172)        remote: Counting objects:  26% (45/172)        remote: Counting objects:  27% (47/172)        remote: Counting objects:  28% (49/172)        remote: Counting objects:  29% (50/172)        remote: Counting objects:  30% (52/172)        remote: Counting objects:  31% (54/172)        remote: Counting objects:  32% (56/172)        remote: Counting objects:  33% (57/172)        remote: Counting objects:  34% (59/172)        remote: Counting objects:  35% (61/172)        remote: Counting objects:  36% (62/172)        remote: Counting objects:  37% (64/172)        remote: Counting objects:  38% (66/172)        remote: Counting objects:  39% (68/172)        remote: Counting objects:  40% (69/172)        remote: Counting objects:  41% (71/172)        remote: Counting objects:  42% (73/172)        remote: Counting objects:  43% (74/172)        remote: Counting objects:  44% (76/172)        remote: Counting objects:  45% (78/172)        remote: Counting objects:  46% (80/172)        remote: Counting objects:  47% (81/172)        remote: Counting objects:  48% (83/172)        remote: Counting objects:  49% (85/172)        remote: Counting objects:  50% (86/172)        remote: Counting objects:  51% (88/172)        remote: Counting objects:  52% (90/172)        remote: Counting objects:  53% (92/172)        remote: Counting objects:  54% (93/172)        remote: Counting objects:  55% (95/172)        remote: Counting objects:  56% (97/172)        remote: Counting objects:  57% (99/172)        remote: Counting objects:  58% (100/172)        remote: Counting objects:  59% (102/172)        remote: Counting objects:  60% (104/172)        remote: Counting objects:  61% (105/172)        remote: Counting objects:  62% (107/172)        remote: Counting objects:  63% (109/172)        remote: Counting objects:  64% (111/172)        remote: Counting objects:  65% (112/172)        remote: Counting objects:  66% (114/172)        remote: Counting objects:  67% (116/172)        remote: Counting objects:  68% (117/172)        remote: Counting objects:  69% (119/172)        remote: Counting objects:  70% (121/172)        remote: Counting objects:  71% (123/172)        remote: Counting objects:  72% (124/172)        remote: Counting objects:  73% (126/172)        remote: Counting objects:  74% (128/172)        remote: Counting objects:  75% (129/172)        remote: Counting objects:  76% (131/172)        remote: Counting objects:  77% (133/172)        remote: Counting objects:  78% (135/172)        remote: Counting objects:  79% (136/172)        remote: Counting objects:  80% (138/172)        remote: Counting objects:  81% (140/172)        remote: Counting objects:  82% (142/172)        remote: Counting objects:  83% (143/172)        remote: Counting objects:  84% (145/172)        remote: Counting objects:  85% (147/172)        remote: Counting objects:  86% (148/172)        remote: Counting objects:  87% (150/172)        remote: Counting objects:  88% (152/172)        remote: Counting objects:  89% (154/172)        remote: Counting objects:  90% (155/172)        remote: Counting objects:  91% (157/172)        remote: Counting objects:  92% (159/172)        remote: Counting objects:  93% (160/172)        remote: Counting objects:  94% (162/172)        remote: Counting objects:  95% (164/172)        remote: Counting objects:  96% (166/172)        remote: Counting objects:  97% (167/172)        remote: Counting objects:  98% (169/172)        remote: Counting objects:  99% (171/172)        remote: Counting objects: 100% (172/172)        remote: Counting objects: 100% (172/172), done.        
+remote: Compressing objects:   0% (1/144)        remote: Compressing objects:   1% (2/144)        remote: Compressing objects:   2% (3/144)        remote: Compressing objects:   3% (5/144)        remote: Compressing objects:   4% (6/144)        remote: Compressing objects:   5% (8/144)        remote: Compressing objects:   6% (9/144)        remote: Compressing objects:   7% (11/144)        remote: Compressing objects:   8% (12/144)        remote: Compressing objects:   9% (13/144)        remote: Compressing objects:  10% (15/144)        remote: Compressing objects:  11% (16/144)        remote: Compressing objects:  12% (18/144)        remote: Compressing objects:  13% (19/144)        remote: Compressing objects:  14% (21/144)        remote: Compressing objects:  15% (22/144)        remote: Compressing objects:  16% (24/144)        remote: Compressing objects:  17% (25/144)        remote: Compressing objects:  18% (26/144)        remote: Compressing objects:  19% (28/144)        remote: Compressing objects:  20% (29/144)        remote: Compressing objects:  21% (31/144)        remote: Compressing objects:  22% (32/144)        remote: Compressing objects:  23% (34/144)        remote: Compressing objects:  24% (35/144)        remote: Compressing objects:  25% (36/144)        remote: Compressing objects:  26% (38/144)        remote: Compressing objects:  27% (39/144)        remote: Compressing objects:  28% (41/144)        remote: Compressing objects:  29% (42/144)        remote: Compressing objects:  30% (44/144)        remote: Compressing objects:  31% (45/144)        remote: Compressing objects:  32% (47/144)        remote: Compressing objects:  33% (48/144)        remote: Compressing objects:  34% (49/144)        remote: Compressing objects:  35% (51/144)        remote: Compressing objects:  36% (52/144)        remote: Compressing objects:  37% (54/144)        remote: Compressing objects:  38% (55/144)        remote: Compressing objects:  39% (57/144)        remote: Compressing objects:  40% (58/144)        remote: Compressing objects:  41% (60/144)        remote: Compressing objects:  42% (61/144)        remote: Compressing objects:  43% (62/144)        remote: Compressing objects:  44% (64/144)        remote: Compressing objects:  45% (65/144)        remote: Compressing objects:  46% (67/144)        remote: Compressing objects:  47% (68/144)        remote: Compressing objects:  48% (70/144)        remote: Compressing objects:  49% (71/144)        remote: Compressing objects:  50% (72/144)        remote: Compressing objects:  51% (74/144)        remote: Compressing objects:  52% (75/144)        remote: Compressing objects:  53% (77/144)        remote: Compressing objects:  54% (78/144)        remote: Compressing objects:  55% (80/144)        remote: Compressing objects:  56% (81/144)        remote: Compressing objects:  57% (83/144)        remote: Compressing objects:  58% (84/144)        remote: Compressing objects:  59% (85/144)        remote: Compressing objects:  60% (87/144)        remote: Compressing objects:  61% (88/144)        remote: Compressing objects:  62% (90/144)        remote: Compressing objects:  63% (91/144)        remote: Compressing objects:  64% (93/144)        remote: Compressing objects:  65% (94/144)        remote: Compressing objects:  66% (96/144)        remote: Compressing objects:  67% (97/144)        remote: Compressing objects:  68% (98/144)        remote: Compressing objects:  69% (100/144)        remote: Compressing objects:  70% (101/144)        remote: Compressing objects:  71% (103/144)        remote: Compressing objects:  72% (104/144)        remote: Compressing objects:  73% (106/144)        remote: Compressing objects:  74% (107/144)        remote: Compressing objects:  75% (108/144)        remote: Compressing objects:  76% (110/144)        remote: Compressing objects:  77% (111/144)        remote: Compressing objects:  78% (113/144)        remote: Compressing objects:  79% (114/144)        remote: Compressing objects:  80% (116/144)        remote: Compressing objects:  81% (117/144)        remote: Compressing objects:  82% (119/144)        remote: Compressing objects:  83% (120/144)        remote: Compressing objects:  84% (121/144)        remote: Compressing objects:  85% (123/144)        remote: Compressing objects:  86% (124/144)        remote: Compressing objects:  87% (126/144)        remote: Compressing objects:  88% (127/144)        remote: Compressing objects:  89% (129/144)        remote: Compressing objects:  90% (130/144)        remote: Compressing objects:  91% (132/144)        remote: Compressing objects:  92% (133/144)        remote: Compressing objects:  93% (134/144)        remote: Compressing objects:  94% (136/144)        remote: Compressing objects:  95% (137/144)        remote: Compressing objects:  96% (139/144)        remote: Compressing objects:  97% (140/144)        remote: Compressing objects:  98% (142/144)        remote: Compressing objects:  99% (143/144)        remote: Compressing objects: 100% (144/144)        remote: Compressing objects: 100% (144/144), done.        
+remote: Total 369130 (delta 50), reused 105 (delta 26), pack-reused 368958 (from 2)        
+remote: Enumerating objects: 55, done.        
+remote: Counting objects:   3% (1/33)        remote: Counting objects:   6% (2/33)        remote: Counting objects:   9% (3/33)        remote: Counting objects:  12% (4/33)        remote: Counting objects:  15% (5/33)        remote: Counting objects:  18% (6/33)        remote: Counting objects:  21% (7/33)        remote: Counting objects:  24% (8/33)        remote: Counting objects:  27% (9/33)        remote: Counting objects:  30% (10/33)        remote: Counting objects:  33% (11/33)        remote: Counting objects:  36% (12/33)        remote: Counting objects:  39% (13/33)        remote: Counting objects:  42% (14/33)        remote: Counting objects:  45% (15/33)        remote: Counting objects:  48% (16/33)        remote: Counting objects:  51% (17/33)        remote: Counting objects:  54% (18/33)        remote: Counting objects:  57% (19/33)        remote: Counting objects:  60% (20/33)        remote: Counting objects:  63% (21/33)        remote: Counting objects:  66% (22/33)        remote: Counting objects:  69% (23/33)        remote: Counting objects:  72% (24/33)        remote: Counting objects:  75% (25/33)        remote: Counting objects:  78% (26/33)        remote: Counting objects:  81% (27/33)        remote: Counting objects:  84% (28/33)        remote: Counting objects:  87% (29/33)        remote: Counting objects:  90% (30/33)        remote: Counting objects:  93% (31/33)        remote: Counting objects:  96% (32/33)        remote: Counting objects: 100% (33/33)        remote: Counting objects: 100% (33/33), done.        
+remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)        
+==> /usr/bin/sudo /usr/bin/install -o root -g wheel -m 0644 /var/folders/8d/1kp2p6t97951z6xt51y1j6jm0000gn/T/tmp.jPCp1ou2Rg /etc/paths.d/homebrew
+==> Updating Homebrew...
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:43ff285a82f48c84a06d0676a3800815a19d290d32e44182ddd7a6e95478e18e
+##O#-  #                                                                                                                ##O=#    #                                                                                                              #=#=- #    #                                                                                                            -#O=#   #    #                                                                                                          -=#=-#    #    #                                                                                                                                                                                                                            0.5%####                                                                                                                3.7%#############                                                                                                      11.7%###################                                                                                                17.1%#########################################                                                                          36.8%###################################################                                                                45.9%#############################################################                                                      54.8%########################################################################                                           64.0%###################################################################################                                73.6%#############################################################################################                      82.9%#########################################################################################################          93.1%################################################################################################################# 100.0%
+==> Pouring portable-ruby-4.0.9.arm64_big_sur.bottle.tar.gz
+==> Installation successful!
+
+==> Homebrew has enabled anonymous aggregate formulae and cask analytics.
+Read the analytics documentation (and how to opt-out) here:
+  https://docs.brew.sh/Analytics
+No analytics data has been sent yet (nor will any be during this install run).
+
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+
+==> Next steps:
+- Run these commands in your terminal to add Homebrew to your PATH:
+    echo >> /Users/user/.zprofile
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/user/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+- Run brew help to get started
+- Further documentation:
+    https://docs.brew.sh
+
+Homebrew 7.0.11
+== 2. Microsoft ODBC driver for SQL Server ==
+==> Downloading bottle manifests
+✔︎ Bottle Manifest unixodbc (2.3.14)
+==> Would install 1 formula:
+unixodbc 2.3.14
+==> Would install 2 dependencies for unixodbc:
+m4       1.4.21
+libtool  2.6.2
+==> Fetching downloads for: unixodbc
+✔︎ Bottle Manifest m4 (1.4.21)
+✔︎ Bottle Manifest libtool (2.6.2)
+✔︎ Bottle unixodbc (2.3.14)
+✔︎ Bottle m4 (1.4.21)
+✔︎ Bottle libtool (2.6.2)
+==> Installing dependencies for unixodbc: m4 and libtool
+==> Installing unixodbc dependency: m4 (1.4.21)
+==> Pouring m4--1.4.21.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/m4/1.4.21: 14 files, 819.2KB
+==> Installing unixodbc dependency: libtool (2.6.2)
+==> Pouring libtool--2.6.2.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libtool/2.6.2: 78 files, 4.2MB
+==> Installing unixodbc
+==> Pouring unixodbc--2.3.14.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/unixodbc/2.3.14: 48 files, 2.2MB
+==> Tapping microsoft/mssql-release
+Cloning into '/opt/homebrew/Library/Taps/microsoft/homebrew-mssql-release'...
+Tapped 60 formulae (114 files, 313.2KB).
+Error: Refusing to load formula microsoft/mssql-release/msodbcsql17 from untrusted tap microsoft/mssql-release.
+Run `brew trust --formula microsoft/mssql-release/msodbcsql17` or `brew trust microsoft/mssql-release` to trust it.
+== 3. Python environment (.venv in the Python folder) ==
+Warning: The following taps are not trusted:
+  microsoft/mssql-release
+
+Homebrew is currently ignoring formulae, casks and commands
+from these taps because tap trust is required.
+Untap them with:
+  brew untap microsoft/mssql-release
+Trust specific formulae, casks and commands with:
+  brew trust --formula <user>/<tap>/<formula>
+  brew trust --cask <user>/<tap>/<cask>
+  brew trust --command <user>/<tap>/<command>
+Whole-tap trust is broader and includes all current and future formulae,
+casks and commands from the listed taps. Trust whole taps with:
+  brew trust microsoft/mssql-release
+For more information, see:
+  https://docs.brew.sh/Tap-Trust
+==> Downloading bottle manifests
+✔︎ Bottle Manifest python@3.12 (3.12.16)
+==> Would install 1 formula:
+python@3.12 3.12.16
+==> Would install 6 dependencies for python@3.12:
+mpdecimal        4.0.1
+ca-certificates  2026-10-20
+openssl@3        3.5.9
+readline         8.3.6
+sqlite           3.54.1
+xz               5.8.4
+==> Fetching downloads for: python@3.12
+✔︎ Bottle Manifest ca-certificates (2026-10-20)
+✔︎ Bottle Manifest readline (8.3.6)
+✔︎ Bottle Manifest sqlite (3.54.1)
+✔︎ Bottle Manifest openssl@3 (3.5.9)
+✔︎ Bottle Manifest mpdecimal (4.0.1)
+✔︎ Bottle Manifest xz (5.8.4)
+✔︎ Bottle ca-certificates (2026-10-20)
+✔︎ Bottle readline (8.3.6)
+✔︎ Bottle xz (5.8.4)
+✔︎ Bottle sqlite (3.54.1)
+✔︎ Bottle python@3.12 (3.12.16)
+✔︎ Bottle mpdecimal (4.0.1)
+✔︎ Bottle openssl@3 (3.5.9)
+==> Installing dependencies for python@3.12: mpdecimal, ca-certificates, openssl@3, readline, sqlite and xz
+==> Installing python@3.12 dependency: mpdecimal (4.0.1)
+==> Pouring mpdecimal--4.0.1.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/mpdecimal/4.0.1: 22 files, 627.4KB
+==> Installing python@3.12 dependency: ca-certificates (2026-10-20)
+==> Pouring ca-certificates--2026-10-20.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ca-certificates/2026-10-20: 5 files, 196.1KB
+==> Installing python@3.12 dependency: openssl@3 (3.5.9)
+==> Pouring openssl@3--3.5.9.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openssl@3/3.5.9: 7,596 files, 37.3MB
+==> Installing python@3.12 dependency: readline (8.3.6)
+==> Pouring readline--8.3.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/readline/8.3.6: 56 files, 2.6MB
+==> Installing python@3.12 dependency: sqlite (3.54.1)
+==> Pouring sqlite--3.54.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/sqlite/3.54.1: 13 files, 5.4MB
+==> Installing python@3.12 dependency: xz (5.8.4)
+==> Pouring xz--5.8.4.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xz/5.8.4: 96 files, 2.7MB
+==> Installing python@3.12
+==> Pouring python@3.12--3.12.16.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/python@3.12/3.12.16: 3,618 files, 68.5MB
+==> Caveats
+==> python@3.12
+Python is installed as
+  /opt/homebrew/bin/python3.12
+
+Unversioned and major-versioned symlinks `python`, `python3`, `python-config`, `python3-config`, `pip`, `pip3`, etc. pointing to
+`python3.12`, `python3.12-config`, `pip3.12` etc., respectively, are installed into
+  /opt/homebrew/opt/python@3.12/libexec/bin
+
+If you do not need a specific version of Python, and always want Homebrew's `python3` in your PATH:
+  brew install python3
+
+`idle3.12` requires tkinter, which is available separately:
+  brew install python-tk@3.12
+
+`dbm.gnu` is available separately:
+  brew install python-gdbm@3.12
+
+For more information about Homebrew and Python, see: https://docs.brew.sh/Homebrew-and-Python
+Python 3.12.16
+Requirement already satisfied: pip in ./.venv/lib/python3.12/site-packages (26.2.2)
+Collecting openpyxl>=3.1 (from -r requirements.txt (line 1))
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting xlwings>=0.30 (from -r requirements.txt (line 2))
+  Downloading xlwings-0.37.8-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.3 kB)
+Collecting pyodbc>=5.0 (from -r requirements.txt (line 3))
+  Downloading pyodbc-5.3.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting et-xmlfile (from openpyxl>=3.1->-r requirements.txt (line 1))
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Collecting psutil>=2.0.0 (from xlwings>=0.30->-r requirements.txt (line 2))
+  Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+Collecting appscript>=1.0.1 (from xlwings>=0.30->-r requirements.txt (line 2))
+  Downloading appscript-1.5.0-cp312-cp312-macosx_10_13_universal2.whl.metadata (529 bytes)
+Collecting lxml>=4.7.1 (from appscript>=1.0.1->xlwings>=0.30->-r requirements.txt (line 2))
+  Downloading lxml-6.1.3-cp312-cp312-macosx_10_13_universal2.whl.metadata (3.3 kB)
+Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Downloading xlwings-0.37.8-cp312-cp312-macosx_11_0_arm64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 2.2 MB/s  0:00:00
+Downloading pyodbc-5.3.0-cp312-cp312-macosx_11_0_arm64.whl (72 kB)
+Downloading appscript-1.5.0-cp312-cp312-macosx_10_13_universal2.whl (99 kB)
+Downloading lxml-6.1.3-cp312-cp312-macosx_10_13_universal2.whl (8.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 9.7 MB/s  0:00:00
+Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Installing collected packages: pyodbc, psutil, lxml, et-xmlfile, openpyxl, appscript, xlwings
+
+Successfully installed appscript-1.5.0 et-xmlfile-2.0.0 lxml-6.1.3 openpyxl-3.1.5 psutil-7.2.2 pyodbc-5.3.0 xlwings-0.37.8
+== 4. Checks ==
+openpyxl 3.1.5 | xlwings 0.37.8 | pyodbc 5.3.0
+ODBC drivers: []
+Microsoft Excel: found
+Testing SQL Server connection (needs the office network / VPN)...
+ODBC drivers installed: []
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 69, in <module>
+    print("Using driver:", pick_driver())
+                           ^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 28, in pick_driver
+    raise RuntimeError(
+RuntimeError: No Microsoft ODBC driver for SQL Server is installed (found: none). Run setup_mac.sh in the Python folder.
+SQL connection test FAILED - see message above
+SETUP FINISHED

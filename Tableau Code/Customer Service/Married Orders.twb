@@ -1,0 +1,681 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.24.1104.1106                               -->
+<workbook original-version='18.1' source-build='2024.3.0 (20243.24.1104.1106)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/MarriedOrders?rev=1.0' id='MarriedOrders_17320301429080' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-11-01#'>
+        <calculation class='tableau' formula='#2024-11-01#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-11-18#'>
+        <calculation class='tableau' formula='#2024-11-18#' />
+      </column>
+    </datasource>
+    <datasource caption='MarriedOrders' inline='true' name='federated.03zr9py07g3vfm1b8c7i90bsev4o' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.16arrer1ilwzxc1e1vnh81lj5fpr'>
+            <connection IsolationLevel='ReadUncommitted' SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' sslmode='require' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.16arrer1ilwzxc1e1vnh81lj5fpr' name='Custom SQL Query' type='text'>select * from audit.vw_married_orders mo
+outer apply (select top 1 jobtype as ParentJobType from dbo.tagnet_appointmentspn_orders o where mo.parent_partner_id = o.PartnerID and mo.parent_pro = o.PartnerPrimaryOrderID order by CreatedDate desc) parentJob
+outer apply (select top 1 jobtype as ChildJobType from dbo.tagnet_appointmentspn_orders o where mo.child_partner_id = o.PartnerID and mo.child_pro = o.PartnerPrimaryOrderID order by CreatedDate desc) ChildJob</relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>parent_partner_id</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[parent_partner_id]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>parent_partner_id</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>parent_pro</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[parent_pro]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>parent_pro</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>child_partner_id</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[child_partner_id]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>child_partner_id</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>child_pro</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[child_pro]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>child_pro</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>scenario_id</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[scenario_id]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>scenario_id</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sub_scenario</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[sub_scenario]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>sub_scenario</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>married_date_utc</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[married_date_utc]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>married_date_utc</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>divorce_date_utc</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[divorce_date_utc]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>divorce_date_utc</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>record_date_utc</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[record_date_utc]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>record_date_utc</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>married_date_pst</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[married_date_pst]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>married_date_pst</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>divorce_date_pst</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[divorce_date_pst]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>divorce_date_pst</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>scenario_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[scenario_name]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>scenario_name</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>scenario_description</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[scenario_description]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>scenario_description</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ParentJobType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ParentJobType]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ParentJobType</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ChildJobType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ChildJobType]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ChildJobType</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Date Filter' datatype='string' name='[Calculation_247135045634891776]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [married_date_pst]&gt;= [Parameters].[Parameter 1]&#13;&#10;AND DATE([married_date_pst]) &lt;=  [Parameters].[Parameter 2] THEN &quot;YES&quot;&#13;&#10;END' />
+      </column>
+      <column caption='Child Job Type' datatype='string' name='[ChildJobType]' role='dimension' type='nominal' />
+      <column caption='Parent Job Type' datatype='string' name='[ParentJobType]' role='dimension' type='nominal' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_0A86E9AE61C74569812BDB0D7688DDFE]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption='Child PartnerID' datatype='integer' name='[child_partner_id]' role='dimension' type='ordinal' />
+      <column caption='Child PRO' datatype='string' name='[child_pro]' role='dimension' type='nominal' />
+      <column caption='Divorce Date pst' datatype='datetime' name='[divorce_date_pst]' role='dimension' type='ordinal' />
+      <column caption='Married Date pst' datatype='datetime' name='[married_date_pst]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Parent PartnerID' datatype='integer' name='[parent_partner_id]' role='dimension' type='ordinal' />
+      <column caption='Parent PRO' datatype='string' name='[parent_pro]' role='dimension' type='nominal' />
+      <column caption='Scenario Description' datatype='string' name='[scenario_description]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption='Scenario ID' datatype='integer' name='[scenario_id]' role='dimension' type='ordinal' />
+      <column caption='Scenario Name' datatype='string' name='[scenario_name]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption='Sub Scenario ID' datatype='integer' name='[sub_scenario]' role='dimension' type='ordinal' />
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='_0A86E9AE61C74569812BDB0D7688DDFE' units='records'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='9fec1c93-929c-47db-a1fe-6cd4f59df55c' default-settings='yes' extract-engine='true' schema='Extract' sslmode='' tablename='Extract' update-time='11/19/2024 03:19:35 PM' username=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='MarriedOrders' increment-value='%null%' refresh-type='create' rows-inserted='71' timestamp-start='2024-11-19 15:19:35.154' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>parent_partner_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[parent_partner_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>parent_partner_id</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>parent_pro</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[parent_pro]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>parent_pro</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>68</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>child_partner_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[child_partner_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>child_partner_id</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>child_pro</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[child_pro]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>child_pro</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>71</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>scenario_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[scenario_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>scenario_id</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sub_scenario</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[sub_scenario]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>sub_scenario</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>married_date_utc</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[married_date_utc]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>married_date_utc</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>55</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>divorce_date_utc</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[divorce_date_utc]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>divorce_date_utc</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>record_date_utc</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[record_date_utc]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>record_date_utc</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>71</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>married_date_pst</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[married_date_pst]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>married_date_pst</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>55</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>divorce_date_pst</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[divorce_date_pst]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>divorce_date_pst</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>scenario_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[scenario_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>scenario_name</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>scenario_description</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[scenario_description]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>scenario_description</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ParentJobType</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ParentJobType]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ParentJobType</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ChildJobType</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ChildJobType]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ChildJobType</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_0A86E9AE61C74569812BDB0D7688DDFE]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-11-01#'>
+          <calculation class='tableau' formula='#2024-11-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-11-18#'>
+          <calculation class='tableau' formula='#2024-11-18#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_0A86E9AE61C74569812BDB0D7688DDFE'>
+            <properties context=''>
+              <relation connection='sqlserver.16arrer1ilwzxc1e1vnh81lj5fpr' name='Custom SQL Query' type='text'>select * from audit.vw_married_orders mo
+outer apply (select top 1 jobtype as ParentJobType from dbo.tagnet_appointmentspn_orders o where mo.parent_partner_id = o.PartnerID and mo.parent_pro = o.PartnerPrimaryOrderID order by CreatedDate desc) parentJob
+outer apply (select top 1 jobtype as ChildJobType from dbo.tagnet_appointmentspn_orders o where mo.child_partner_id = o.PartnerID and mo.child_pro = o.PartnerPrimaryOrderID order by CreatedDate desc) ChildJob</relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Married Orders'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/MarriedOrders/MarriedOrders?rev=' id='MarriedOrders' path='/t/fragilepaktableau/workbooks/MarriedOrders_17320301429080' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='MarriedOrders' name='federated.03zr9py07g3vfm1b8c7i90bsev4o' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-11-01#'>
+              <calculation class='tableau' formula='#2024-11-01#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-11-18#'>
+              <calculation class='tableau' formula='#2024-11-18#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.03zr9py07g3vfm1b8c7i90bsev4o'>
+            <column caption='Date Filter' datatype='string' name='[Calculation_247135045634891776]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [married_date_pst]&gt;= [Parameters].[Parameter 1]&#13;&#10;AND DATE([married_date_pst]) &lt;=  [Parameters].[Parameter 2] THEN &quot;YES&quot;&#13;&#10;END' />
+            </column>
+            <column caption='Child Job Type' datatype='string' name='[ChildJobType]' role='dimension' type='nominal' />
+            <column caption='Parent Job Type' datatype='string' name='[ParentJobType]' role='dimension' type='nominal' />
+            <column aggregation='Sum' caption='Child PartnerID' datatype='integer' name='[child_partner_id]' role='dimension' type='ordinal' />
+            <column caption='Child PRO' datatype='string' name='[child_pro]' role='dimension' type='nominal' />
+            <column caption='Divorce Date pst' datatype='datetime' name='[divorce_date_pst]' role='dimension' type='ordinal' />
+            <column caption='Married Date pst' datatype='datetime' name='[married_date_pst]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_247135045634891776]' derivation='None' name='[none:Calculation_247135045634891776:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ChildJobType]' derivation='None' name='[none:ChildJobType:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ParentJobType]' derivation='None' name='[none:ParentJobType:nk]' pivot='key' type='nominal' />
+            <column-instance column='[child_partner_id]' derivation='None' name='[none:child_partner_id:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[child_pro]' derivation='None' name='[none:child_pro:nk]' pivot='key' type='nominal' />
+            <column-instance column='[divorce_date_pst]' derivation='None' name='[none:divorce_date_pst:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[married_date_pst]' derivation='None' name='[none:married_date_pst:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[parent_partner_id]' derivation='None' name='[none:parent_partner_id:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[parent_pro]' derivation='None' name='[none:parent_pro:nk]' pivot='key' type='nominal' />
+            <column-instance column='[scenario_description]' derivation='None' name='[none:scenario_description:nk]' pivot='key' type='nominal' />
+            <column-instance column='[scenario_id]' derivation='None' name='[none:scenario_id:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[scenario_name]' derivation='None' name='[none:scenario_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[sub_scenario]' derivation='None' name='[none:sub_scenario:ok]' pivot='key' type='ordinal' />
+            <column aggregation='Sum' caption='Parent PartnerID' datatype='integer' name='[parent_partner_id]' role='dimension' type='ordinal' />
+            <column caption='Parent PRO' datatype='string' name='[parent_pro]' role='dimension' type='nominal' />
+            <column caption='Scenario Description' datatype='string' name='[scenario_description]' role='dimension' type='nominal' />
+            <column aggregation='Sum' caption='Scenario ID' datatype='integer' name='[scenario_id]' role='dimension' type='ordinal' />
+            <column caption='Scenario Name' datatype='string' name='[scenario_name]' role='dimension' type='nominal' />
+            <column aggregation='Sum' caption='Sub Scenario ID' datatype='integer' name='[sub_scenario]' role='dimension' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:Calculation_247135045634891776:nk]'>
+            <groupfilter function='member' level='[none:Calculation_247135045634891776:nk]' member='&quot;YES&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:Calculation_247135045634891776:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:parent_partner_id:ok] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:parent_pro:nk] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:ParentJobType:nk] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:child_partner_id:ok] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:child_pro:nk] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:ChildJobType:nk] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:scenario_id:ok] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:sub_scenario:ok] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:scenario_name:nk] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:scenario_description:nk] / ([federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:married_date_pst:ok] / [federated.03zr9py07g3vfm1b8c7i90bsev4o].[none:divorce_date_pst:ok])))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{E1371A83-8778-4E4D-835E-F5B63018AE29}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Married Orders'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{59FF8DEF-0B08-4A2D-AE12-EFC19E5B8464}' />
+    </window>
+  </windows>
+</workbook>

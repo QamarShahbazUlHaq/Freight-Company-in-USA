@@ -1,0 +1,300 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.1001.1016                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/HDSReport?rev=1.0' id='HDSReport' path='/t/fragilepaktableau/workbooks' revision='1.1' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='StartDate' datatype='date' default-value-field='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[Calculation_1901645006693830657]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-10-10#'>
+        <calculation class='tableau' formula='#2025-10-10#' />
+      </column>
+      <column caption='EndDate' datatype='date' default-value-field='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[Calculation_1901645006693773312]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-10-14#'>
+        <calculation class='tableau' formula='#2025-10-14#' />
+      </column>
+    </datasource>
+    <datasource caption='Consulta SQL personalizada (tagnet)' inline='true' name='federated.10kpxx809c9t7k13zoqvi0h6i1y9' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.11txxpr1tyd0rt13os27t0rcki67'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.11txxpr1tyd0rt13os27t0rcki67' name='Consulta SQL personalizada' type='text'><![CDATA[select
+PartnerPrimaryOrderID [Pro #],
+ServiceProviderID [FCP],
+DriverUsername [HDS],
+(case when DLActualArrive is null then DLActualDepart else DLActualArrive END) [Delivery Date],
+JobType
+--,*
+
+from [dbo].[tagnet_AppointmentDispatchSPN_OrderInfo]
+
+where DLActualArrive BETWEEN <[Parameters].[Parámetro 1]> AND <[Parameters].[Parámetro 2]>
+and ServiceProviderID != ''
+and DriverUsername is not null]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Pro #</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Pro #]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Pro #</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_C51F144B66104395ABD958D6B2649D56]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_C51F144B66104395ABD958D6B2649D56]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>HDS</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[HDS]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>HDS</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_C51F144B66104395ABD958D6B2649D56]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivery Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivery Date]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Delivery Date</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_C51F144B66104395ABD958D6B2649D56]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>JobType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[JobType]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>JobType</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_C51F144B66104395ABD958D6B2649D56]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Today' datatype='date' name='[Calculation_1901645006693773312]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='7days' datatype='date' name='[Calculation_1901645006693830657]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[Calculation_1901645006693773312]-7' />
+      </column>
+      <column aggregation='CountD' caption='blank' datatype='string' default-role='measure' default-type='quantitative' name='[Calculation_1901645006696476675]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;&quot;' />
+      </column>
+      <column caption='Consulta SQL personalizada' datatype='table' name='[__tableau_internal_object_id__].[_C51F144B66104395ABD958D6B2649D56]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='StartDate' datatype='date' default-value-field='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[Calculation_1901645006693830657]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-10-10#'>
+          <calculation class='tableau' formula='#2025-10-10#' />
+        </column>
+        <column caption='EndDate' datatype='date' default-value-field='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[Calculation_1901645006693773312]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-10-14#'>
+          <calculation class='tableau' formula='#2025-10-14#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Consulta SQL personalizada' id='_C51F144B66104395ABD958D6B2649D56'>
+            <properties context=''>
+              <relation connection='sqlserver.11txxpr1tyd0rt13os27t0rcki67' name='Consulta SQL personalizada' type='text'><![CDATA[select
+PartnerPrimaryOrderID [Pro #],
+ServiceProviderID [FCP],
+DriverUsername [HDS],
+(case when DLActualArrive is null then DLActualDepart else DLActualArrive END) [Delivery Date],
+JobType
+--,*
+
+from [dbo].[tagnet_AppointmentDispatchSPN_OrderInfo]
+
+where DLActualArrive BETWEEN <[Parameters].[Parámetro 1]> AND <[Parameters].[Parámetro 2]>
+and ServiceProviderID != ''
+and DriverUsername is not null]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='HDS'>
+      <repository-location id='HDS' path='/t/fragilepaktableau/workbooks/HDSReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Consulta SQL personalizada (tagnet)' name='federated.10kpxx809c9t7k13zoqvi0h6i1y9' />
+          </datasources>
+          <datasource-dependencies datasource='federated.10kpxx809c9t7k13zoqvi0h6i1y9'>
+            <column datatype='datetime' name='[Delivery Date]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='string' name='[HDS]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Pro #]' role='dimension' type='nominal' />
+            <column-instance column='[Delivery Date]' derivation='None' name='[none:Delivery Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[HDS]' derivation='None' name='[none:HDS:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Pro #]' derivation='None' name='[none:Pro #:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:FCP:nk]'>
+            <groupfilter function='level-members' level='[none:FCP:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:HDS:nk]'>
+            <groupfilter function='level-members' level='[none:HDS:nk]' user:ui-manual-selection='true' user:ui-manual-selection-all-when-empty='true' user:ui-manual-selection-is-empty='true' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:FCP:nk]</column>
+            <column>[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:HDS:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='5' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:HDS:nk]' value='128' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-size' value='0' />
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-transparency' value='0' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:Pro #:nk] / ([federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:FCP:nk] / ([federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:HDS:nk] / [federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:Delivery Date:ok])))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{2147FBFA-3D2D-42F8-8481-E3641C62C6AF}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='HDS'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:FCP:nk]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+            <card mode='typeinlist' param='[federated.10kpxx809c9t7k13zoqvi0h6i1y9].[none:HDS:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E21E2C70-A211-4B16-8FF5-6E485B5AEBD4}' />
+    </window>
+  </windows>
+</workbook>

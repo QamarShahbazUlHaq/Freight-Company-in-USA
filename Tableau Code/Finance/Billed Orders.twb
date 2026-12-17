@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/BilledOrders?rev=1.2' id='BilledOrders' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='datetime' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-06-01 00:00:00#'>
+        <calculation class='tableau' formula='#2023-06-01 00:00:00#' />
+      </column>
+      <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Monthly&quot;'>
+        <calculation class='tableau' formula='&quot;Monthly&quot;' />
+        <members>
+          <member value='&quot;Weekly&quot;' />
+          <member value='&quot;Monthly&quot;' />
+        </members>
+      </column>
+      <column caption='Rank' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;-&quot;'>
+        <calculation class='tableau' formula='&quot;-&quot;' />
+        <members>
+          <member value='&quot;-&quot;' />
+          <member value='&quot;High-to-Low&quot;' />
+          <member value='&quot;Low-to-High&quot;' />
+        </members>
+      </column>
+      <column caption='Select N Periods' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='5'>
+        <calculation class='tableau' formula='5' />
+      </column>
+      <column caption='End Date' datatype='datetime' name='[Start Date (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-07-22 00:00:00#'>
+        <calculation class='tableau' formula='#2023-07-22 00:00:00#' />
+      </column>
+    </datasource>
+    <datasource caption='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P_ByInvoiceDate (CopsReportingDb)' inline='true' name='federated.0t8c35j0v020ra1cyc47d0b4x9fo' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0ldvpxh0f0ar6g1c80s611x6hj0v'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='CopsReportingDb' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0ldvpxh0f0ar6g1c80s611x6hj0v' name='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P' stored-proc='[dbo].[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@FromDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2023-07-01#' />
+            <column name='@ToDate' ordinal='2' parameter='[Parameters].[Start Date (copy)]' value='#2023-07-22#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.0ldvpxh0f0ar6g1c80s611x6hj0v' name='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P' stored-proc='[dbo].[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@FromDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2023-07-01#' />
+            <column name='@ToDate' ordinal='2' parameter='[Parameters].[Start Date (copy)]' value='#2023-07-22#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>BusinessUnit</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[BusinessUnit]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>BusinessUnit</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>14</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BrandName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[BrandName]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>BrandName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillToCustomerNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[BillToCustomerNumber]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>BillToCustomerNumber</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>5</precision>
+            <scale>0</scale>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_NUMERIC&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillToCustomerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[BillToCustomerName]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>BillToCustomerName</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>35</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>orders_total</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[orders_total]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>orders_total</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>orders_rated</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[orders_rated]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>orders_rated</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>revenue_total</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[revenue_total]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>revenue_total</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PickupDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[PickupDate]</local-name>
+            <parent-name>[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]</parent-name>
+            <remote-alias>PickupDate</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='CustomerName' datatype='string' name='[BillToCustomerName]' role='dimension' type='nominal' />
+      <column caption='CustomerNumber' datatype='string' datatype-customized='true' name='[BillToCustomerNumber]' role='dimension' type='nominal' />
+      <column datatype='string' name='[BrandName]' role='dimension' type='nominal' />
+      <column datatype='string' name='[BusinessUnit]' role='dimension' type='nominal' />
+      <column caption='BrandName Selected' datatype='boolean' name='[Calculation_1020628319945191424]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[BrandName Set]' />
+      </column>
+      <column caption='Customer Number Select' datatype='boolean' name='[Calculation_3973582296404271104]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[CustomerNumber Set]' />
+      </column>
+      <column caption='Business Unit Selected' datatype='boolean' name='[Calculation_3973582296404647937]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[BusinessUnit Set]' />
+      </column>
+      <column caption='Aggregation Selected' datatype='date' name='[Calculation_564075910184677376]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 2]&#13;&#10;When &apos;Day&apos; then [PickupDate]&#13;&#10;WHEN &apos;Weekly&apos; THEN DATETRUNC(&apos;week&apos;,[PickupDate] , &apos;monday&apos;)&#13;&#10;WHEN &apos;Monthly&apos; THEN DATETRUNC(&apos;month&apos;, [PickupDate])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='Calculation1' datatype='boolean' name='[Calculation_564075910185328642]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 2]&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;//WHEN &apos;Day&apos; Then [Aggregation Selected] &gt; DATEADD(&apos;day&apos;,-[Select N Periods]-1,TODAY()) AND [Aggregation Selected] &lt; DATEADD(&apos;day&apos;,0,TODAY())&#13;&#10;WHEN &apos;Weekly&apos; Then [Calculation_564075910184677376] &gt; DATEADD(&apos;week&apos;,-[Parameters].[Parameter 4]-1,TODAY()) AND [Calculation_564075910184677376] &lt;= DATEADD(&apos;week&apos;,-1,TODAY())&#13;&#10;WHEN &apos;Monthly&apos; Then [Calculation_564075910184677376] &gt; DATEADD(&apos;month&apos;,-[Parameters].[Parameter 4]-1,TODAY()) AND [Calculation_564075910184677376] &lt;= DATEADD(&apos;month&apos;,-1,TODAY())&#13;&#10;//WHEN &apos;Year&apos; Then [Aggregation Selected] &gt; DATEADD(&apos;year&apos;,-[Select N Periods]-1,TODAY()) AND [Aggregation Selected] &lt;= DATEADD(&apos;year&apos;,-1,TODAY())&#13;&#10;&#13;&#10;END' />
+      </column>
+      <_.fcp.ObjectModelTableType.true...column caption='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_D7DDD117DBE94932B97A506D778F77C5]' role='measure' type='quantitative' />
+      <column datatype='real' datatype-customized='true' name='[orders_rated]' role='measure' type='quantitative' />
+      <group caption='BrandName Set' name='[BrandName Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[BrandName]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='BusinessUnit Set' name='[BusinessUnit Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;FORCE&quot;' function='range' level='[BusinessUnit]' to='&quot;POINT TO POINT&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='CustomerNumber Set' name='[CustomerNumber Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;10&quot;' function='range' level='[BillToCustomerNumber]' to='&quot;95124&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='datetime' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-06-01 00:00:00#'>
+          <calculation class='tableau' formula='#2023-06-01 00:00:00#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Monthly&quot;'>
+          <calculation class='tableau' formula='&quot;Monthly&quot;' />
+        </column>
+        <column caption='Select N Periods' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='5'>
+          <calculation class='tableau' formula='5' />
+        </column>
+        <column caption='End Date' datatype='datetime' name='[Start Date (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-07-22 00:00:00#'>
+          <calculation class='tableau' formula='#2023-07-22 00:00:00#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P' id='StoredProcedure_D7DDD117DBE94932B97A506D778F77C5'>
+            <properties context=''>
+              <relation connection='sqlserver.0ldvpxh0f0ar6g1c80s611x6hj0v' name='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P' stored-proc='[dbo].[tagReport_RevenueAndCost_FragilePAK_Amazon_P2P]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@FromDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2023-07-01#' />
+                  <column name='@ToDate' ordinal='2' parameter='[Parameters].[Start Date (copy)]' value='#2023-07-22#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Billed Orders'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/BilledOrders/BilledOrders?rev=' id='BilledOrders' path='/t/fragilepaktableau/workbooks/BilledOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagReport_RevenueAndCost_FragilePAK_Amazon_P2P_ByInvoiceDate (CopsReportingDb)' name='federated.0t8c35j0v020ra1cyc47d0b4x9fo' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Monthly&quot;'>
+              <calculation class='tableau' formula='&quot;Monthly&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0t8c35j0v020ra1cyc47d0b4x9fo'>
+            <column caption='CustomerName' datatype='string' name='[BillToCustomerName]' role='dimension' type='nominal' />
+            <column caption='CustomerNumber' datatype='string' datatype-customized='true' name='[BillToCustomerNumber]' role='dimension' type='nominal' />
+            <column datatype='string' name='[BrandName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[BusinessUnit]' role='dimension' type='nominal' />
+            <column caption='BrandName Selected' datatype='boolean' name='[Calculation_1020628319945191424]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[BrandName Set]' />
+            </column>
+            <column caption='Customer Number Select' datatype='boolean' name='[Calculation_3973582296404271104]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[CustomerNumber Set]' />
+            </column>
+            <column caption='Business Unit Selected' datatype='boolean' name='[Calculation_3973582296404647937]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[BusinessUnit Set]' />
+            </column>
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_564075910184677376]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 2]&#13;&#10;When &apos;Day&apos; then [PickupDate]&#13;&#10;WHEN &apos;Weekly&apos; THEN DATETRUNC(&apos;week&apos;,[PickupDate] , &apos;monday&apos;)&#13;&#10;WHEN &apos;Monthly&apos; THEN DATETRUNC(&apos;month&apos;, [PickupDate])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column datatype='date' name='[PickupDate]' role='dimension' type='ordinal' />
+            <column-instance column='[BillToCustomerName]' derivation='None' name='[none:BillToCustomerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[BillToCustomerNumber]' derivation='None' name='[none:BillToCustomerNumber:nk]' pivot='key' type='nominal' />
+            <column-instance column='[BrandName]' derivation='None' name='[none:BrandName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[BusinessUnit]' derivation='None' name='[none:BusinessUnit:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1020628319945191424]' derivation='None' name='[none:Calculation_1020628319945191424:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_3973582296404271104]' derivation='None' name='[none:Calculation_3973582296404271104:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_3973582296404647937]' derivation='None' name='[none:Calculation_3973582296404647937:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_564075910184677376]' derivation='None' name='[none:Calculation_564075910184677376:ok]' pivot='key' type='ordinal' />
+            <column datatype='real' datatype-customized='true' name='[orders_rated]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[orders_total]' role='measure' type='quantitative' />
+            <column datatype='real' name='[revenue_total]' role='measure' type='quantitative' />
+            <column-instance column='[orders_rated]' derivation='Sum' name='[sum:orders_rated:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[orders_total]' derivation='Sum' name='[sum:orders_total:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[revenue_total]' derivation='Sum' name='[sum:revenue_total:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[sum:orders_rated:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[sum:orders_total:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[sum:revenue_total:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_1020628319945191424:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1020628319945191424:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_3973582296404271104:nk]'>
+            <groupfilter function='member' level='[none:Calculation_3973582296404271104:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_3973582296404647937:nk]'>
+            <groupfilter function='member' level='[none:Calculation_3973582296404647937:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_3973582296404271104:nk]</column>
+            <column>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_3973582296404647937:nk]</column>
+            <column>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_1020628319945191424:nk]</column>
+            <column>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='5' />
+            <format attr='width' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_564075910184677376:ok]' value='430' />
+            <format attr='width' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[:Measure Names]' value='167' />
+            <format attr='text-format' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[sum:revenue_total:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BillToCustomerNumber:nk]' value='180' />
+            <format attr='width' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BusinessUnit:nk]' value='140' />
+            <format attr='width' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BrandName:nk]' value='188' />
+            <format attr='width' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BillToCustomerName:nk]' value='224' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[CustomerNumber Set]' value='Customer Number Select:' />
+            <format attr='title' field='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[BusinessUnit Set]' value='Business Unit' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BusinessUnit:nk] / ([federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BillToCustomerNumber:nk] / ([federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BillToCustomerName:nk] / [federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BrandName:nk])))</rows>
+        <cols>([federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_564075910184677376:ok] / [federated.0t8c35j0v020ra1cyc47d0b4x9fo].[:Measure Names])</cols>
+        <subtotals>
+          <column>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BusinessUnit:nk]</column>
+          <column>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_564075910184677376:ok]</column>
+        </subtotals>
+      </table>
+      <simple-id uuid='{D0EEA0C6-40DA-4E17-A15A-F226D186BF61}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Billed Orders'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='180'>
+            <card mode='checkdropdown' param='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[BrandName Set]' type='setMembership' />
+            <card param='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[BusinessUnit Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[CustomerNumber Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Start Date (copy)]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[:Measure Names]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[attr:Calculation_564075910184677376:ok]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BillToCustomerName:nk]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BillToCustomerNumber:nk]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:BusinessUnit:nk]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:Calculation_564075910184677376:ok]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:orders_rated:ok]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:orders_total:ok]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[none:revenue_total:ok]</field>
+            <field>[federated.0t8c35j0v020ra1cyc47d0b4x9fo].[yr:Calculation_564075910184677376:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{BB73367E-A9FE-4D4E-ABDF-DE2919173B86}' />
+    </window>
+  </windows>
+</workbook>

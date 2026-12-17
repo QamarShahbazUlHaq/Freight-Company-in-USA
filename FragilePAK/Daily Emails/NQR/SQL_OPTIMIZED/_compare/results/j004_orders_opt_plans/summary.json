@@ -1,0 +1,42 @@
+[
+ {
+  "name": "AAFES_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/AAFES_Orders.sql",
+  "seconds": 6.92,
+  "rows": 3717,
+  "cols": 12
+ },
+ {
+  "name": "FragilePakDM_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePakDM_Orders.sql",
+  "seconds": 7.56,
+  "rows": 963,
+  "cols": 12
+ },
+ {
+  "name": "Crate_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Crate_Orders.sql",
+  "seconds": 6.47,
+  "rows": 9332,
+  "cols": 12
+ },
+ {
+  "name": "FragilePak_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_Orders.sql",
+  "seconds": 13.59,
+  "rows": 17092,
+  "cols": 12
+ },
+ {
+  "name": "Article_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Article_Orders.sql",
+  "seconds": 5.6,
+  "rows": 6403,
+  "cols": 13
+ }
+]

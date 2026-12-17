@@ -1,0 +1,79 @@
+[
+ {
+  "name": "Cornerstone_NQR",
+  "label": "orig",
+  "file": "sql/Cornerstone_NQR.sql",
+  "seconds": 18.05,
+  "rows": 388,
+  "cols": 70
+ },
+ {
+  "name": "Cornerstone_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Cornerstone_NQR.sql",
+  "seconds": 2.01,
+  "rows": 388,
+  "cols": 70
+ },
+ {
+  "name": "FragilePak_NQR",
+  "label": "orig",
+  "file": "sql/FragilePak_NQR.sql",
+  "seconds": 13.44,
+  "rows": 4868,
+  "cols": 79
+ },
+ {
+  "name": "FragilePak_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_NQR.sql",
+  "error": "ProgrammingError: ('42S22', \"[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'min_NR_183'. (207) (SQLExecDirectW)\")",
+  "trace": "Traceback (most recent call last):\n  File \"/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/sql_bench_agent.py\", line 134, in do_job\n    elapsed, cols, data, plans, msgs = run_script(sql, bool(job.get(\"plan\")))\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/sql_bench_agent.py\", line 93, in run_script\n    cur.execute(sql)\npyodbc.ProgrammingError: ('42S22', \"[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'min_NR_183'. (207) (SQLExecDirectW)\")\n"
+ },
+ {
+  "name": "Crate_NQR",
+  "label": "orig",
+  "file": "sql/Crate_NQR.sql",
+  "seconds": 14.09,
+  "rows": 461,
+  "cols": 79
+ },
+ {
+  "name": "Crate_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Crate_NQR.sql",
+  "error": "ProgrammingError: ('42S22', \"[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'min_NR_183'. (207) (SQLExecDirectW)\")",
+  "trace": "Traceback (most recent call last):\n  File \"/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/sql_bench_agent.py\", line 134, in do_job\n    elapsed, cols, data, plans, msgs = run_script(sql, bool(job.get(\"plan\")))\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/sql_bench_agent.py\", line 93, in run_script\n    cur.execute(sql)\npyodbc.ProgrammingError: ('42S22', \"[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'min_NR_183'. (207) (SQLExecDirectW)\")\n"
+ },
+ {
+  "name": "AAFES_NQR",
+  "label": "orig",
+  "file": "sql/AAFES_NQR.sql",
+  "seconds": 3.14,
+  "rows": 1156,
+  "cols": 69
+ },
+ {
+  "name": "AAFES_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/AAFES_NQR.sql",
+  "error": "ProgrammingError: ('42S22', \"[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'min_NR_183'. (207) (SQLExecDirectW)\")",
+  "trace": "Traceback (most recent call last):\n  File \"/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/sql_bench_agent.py\", line 134, in do_job\n    elapsed, cols, data, plans, msgs = run_script(sql, bool(job.get(\"plan\")))\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/sql_bench_agent.py\", line 93, in run_script\n    cur.execute(sql)\npyodbc.ProgrammingError: ('42S22', \"[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'min_NR_183'. (207) (SQLExecDirectW)\")\n"
+ },
+ {
+  "name": "Rocket_NQR",
+  "label": "orig",
+  "file": "sql/Rocket_NQR.sql",
+  "seconds": 0.95,
+  "rows": 24,
+  "cols": 70
+ },
+ {
+  "name": "Rocket_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Rocket_NQR.sql",
+  "seconds": 0.83,
+  "rows": 24,
+  "cols": 70
+ }
+]

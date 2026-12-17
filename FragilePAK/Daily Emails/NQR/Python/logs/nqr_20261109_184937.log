@@ -1,0 +1,3 @@
+usage: Excel.py [-h] [--base-dir BASE_DIR] [--sql-dir SQL_DIR] [--date DATE] [--steps STEPS] [--live-sql-dates] [--only ONLY]
+                [--log-name LOG_NAME]
+Excel.py: error: unknown step(s): prepare, populate

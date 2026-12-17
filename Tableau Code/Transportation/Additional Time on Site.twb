@@ -1,0 +1,1080 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20262.26.0715.1415                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='6aeb0e6619805390b99056673344a0cd6cc48baf839d3f5af6b66715e04c4a98' _.fcp.WorkbookFingerprinting.true...creator-author-id='6aeb0e6619805390b99056673344a0cd6cc48baf839d3f5af6b66715e04c4a98' _.fcp.WorkbookFingerprinting.true...creator-license-type='creator' _.fcp.WorkbookFingerprinting.true...creator-site-id='911ec49151b0b2c0cb159dd9fe332264feb466a601697462b5460a6ec9f7e7cc' _.fcp.WorkbookFingerprinting.true...license-type='creator' _.fcp.WorkbookFingerprinting.true...site-id='911ec49151b0b2c0cb159dd9fe332264feb466a601697462b5460a6ec9f7e7cc' locale='en_US' original-version='18.1' source-build='2026.2.3 (20262.26.0715.1415)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/AdditionalTImeonSite?rev=1.6' id='AdditionalTImeonSite' path='/t/fragilepaktableau/workbooks' revision='1.7' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Startdate' datatype='date' default-value-field='[federated.1y56oe10kgit7w170170m1uvf6x1].[Calculation_2139772781127442433]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-07-16#'>
+        <calculation class='tableau' formula='#2026-07-16#' />
+      </column>
+      <column caption='Enddate' datatype='date' default-value-field='[federated.1y56oe10kgit7w170170m1uvf6x1].[Calculation_2139772781127331840]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-07-23#'>
+        <calculation class='tableau' formula='#2026-07-23#' />
+      </column>
+    </datasource>
+    <datasource caption='t25_TimeOnSiteFullDataReport_Nico (tagnet)' inline='true' name='federated.1y56oe10kgit7w170170m1uvf6x1' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.12xshm41k4gp1m1gswoap1m8rd91'>
+            <connection IsolationLevel='ReadUncommitted' SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt'>
+              <relation connection='sqlserver.12xshm41k4gp1m1gswoap1m8rd91' name='t25_TimeOnSiteFullDataReport_Nico' stored-proc='[dbo].[t25_TimeOnSiteFullDataReport_Nico]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@Enddate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2025-04-24#' />
+                  <column name='@Starttime' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2025-04-23#' />
+                </actual-parameters>
+              </relation>
+            </connection>
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.12xshm41k4gp1m1gswoap1m8rd91' name='t25_TimeOnSiteFullDataReport_Nico' stored-proc='[dbo].[t25_TimeOnSiteFullDataReport_Nico]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@Enddate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2025-04-24#' />
+            <column name='@Starttime' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2025-04-23#' />
+          </actual-parameters>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Username</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Username]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>Username</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>servicelevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[servicelevel]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>servicelevel</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MasterSP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[MasterSP]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>MasterSP</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>JobType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[JobType]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>JobType</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ValidationStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ValidationStatus]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>ValidationStatus</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ActualTimeOnSite</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[ActualTimeOnSite]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>ActualTimeOnSite</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>billable time</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[billable time]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>billable time</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ValidationNotes</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ValidationNotes]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>ValidationNotes</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='VarcharMaxLength'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StartDateTime</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[StartDateTime]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>StartDateTime</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2'>true</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EndDateTime</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EndDateTime]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>EndDateTime</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2'>true</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Note</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Note]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>Note</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zipcode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Zipcode]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>Zipcode</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StartDistanceFromLocation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[StartDistanceFromLocation]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>StartDistanceFromLocation</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_NUMERIC&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EndDistanceFromLocation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[EndDistanceFromLocation]</local-name>
+            <parent-name>[t25_TimeOnSiteFullDataReport_Nico]</parent-name>
+            <remote-alias>EndDistanceFromLocation</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_NUMERIC&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[ctd:PartnerPrimaryOrderID:qk]&quot;' value='Orders' />
+          <alias key='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[pcto:ctd:PartnerPrimaryOrderID:qk]&quot;' value='Total %' />
+          <alias key='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:billable time:qk]&quot;' value='Billable time' />
+        </aliases>
+      </column>
+      <column caption='Id' datatype='integer' name='[Calculation_1595118695891460100]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='INDEX()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='today' datatype='date' name='[Calculation_2139772781127331840]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='today()' />
+      </column>
+      <column caption='last week' datatype='date' name='[Calculation_2139772781127442433]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[Calculation_2139772781127331840]-7' />
+      </column>
+      <column datatype='integer' name='[Cálculo1]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ZN(COUNTD([PartnerPrimaryOrderID])) - LOOKUP(ZN(COUNTD([PartnerPrimaryOrderID])), -1)'>
+          <table-calc ordering-type='Columns' />
+        </calculation>
+      </column>
+      <column datatype='integer' name='[Cálculo2]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ZN(COUNTD([PartnerPrimaryOrderID])) - LOOKUP(ZN(COUNTD([PartnerPrimaryOrderID])), -1)'>
+          <table-calc ordering-type='Columns' />
+        </calculation>
+      </column>
+      <column datatype='real' default-format='n#,##0;-#,##0' name='[EndDistanceFromLocation]' role='measure' type='quantitative' />
+      <column caption='FCP' datatype='string' name='[MasterSP]' role='dimension' type='nominal' />
+      <column caption='Pro #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='n#,##0;-#,##0' name='[StartDistanceFromLocation]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Zipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column caption='t25_TimeOnSiteFullDataReport_Nico' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[billable time]' role='measure' type='quantitative' />
+      <column caption='Servicelevel' datatype='string' name='[servicelevel]' role='dimension' type='nominal' />
+      <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[pcto:ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Columns' type='PctTotal' />
+      </column-instance>
+      <column-instance column='[billable time]' derivation='Sum' name='[sum:billable time:qk]' pivot='key' type='quantitative' />
+      <layout common-percentage='0.823661' dim-ordering='alphabetic' measure-ordering='alphabetic' parameter-percentage='0.176339' show-structure='true' user-set-layout-v2='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Startdate' datatype='date' default-value-field='[federated.1y56oe10kgit7w170170m1uvf6x1].[Calculation_2139772781127442433]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-07-16#'>
+          <calculation class='tableau' formula='#2026-07-16#' />
+        </column>
+        <column caption='Enddate' datatype='date' default-value-field='[federated.1y56oe10kgit7w170170m1uvf6x1].[Calculation_2139772781127331840]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-07-23#'>
+          <calculation class='tableau' formula='#2026-07-23#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='t25_TimeOnSiteFullDataReport_Nico' id='StoredProcedure_99A15EC4B1244180B914D6D541276CFD'>
+            <properties context=''>
+              <relation connection='sqlserver.12xshm41k4gp1m1gswoap1m8rd91' name='t25_TimeOnSiteFullDataReport_Nico' stored-proc='[dbo].[t25_TimeOnSiteFullDataReport_Nico]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@Enddate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2025-04-24#' />
+                  <column name='@Starttime' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2025-04-23#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='FCP Summary '>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/AdditionalTImeonSite/FCPSummary_1?rev=' id='FCPSummary_1' path='/t/fragilepaktableau/workbooks/AdditionalTImeonSite' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='t25_TimeOnSiteFullDataReport_Nico (tagnet)' name='federated.1y56oe10kgit7w170170m1uvf6x1' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1y56oe10kgit7w170170m1uvf6x1'>
+            <column caption='FCP' datatype='string' name='[MasterSP]' role='dimension' type='nominal' />
+            <column caption='Pro #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ValidationStatus]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[MasterSP]' derivation='None' name='[none:MasterSP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ValidationStatus]' derivation='None' name='[none:ValidationStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[region]' derivation='None' name='[none:region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[pcto:ctd:PartnerPrimaryOrderID:qk:7]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='ColumnInPane' type='PctTotal' />
+            </column-instance>
+            <column datatype='string' name='[region]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[pcto:ctd:PartnerPrimaryOrderID:qk:7]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[ctd:PartnerPrimaryOrderID:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[pcto:ctd:PartnerPrimaryOrderID:qk:7]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[ctd:PartnerPrimaryOrderID:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' filter-group='6'>
+            <groupfilter function='member' level='[none:MasterSP:nk]' member='&quot;AR010&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' filter-group='3'>
+            <groupfilter function='level-members' level='[none:ValidationStatus:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:region:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='125' />
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]' value='99' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1y56oe10kgit7w170170m1uvf6x1].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk] / [federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk])</rows>
+        <cols>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{DACDE58D-E944-4EDE-80B5-22CC3604099F}' />
+    </worksheet>
+    <worksheet name='Hoja 4'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='t25_TimeOnSiteFullDataReport_Nico (tagnet)' name='federated.1y56oe10kgit7w170170m1uvf6x1' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1y56oe10kgit7w170170m1uvf6x1'>
+            <column datatype='integer' name='[ActualTimeOnSite]' role='measure' type='quantitative' />
+            <column caption='Id' datatype='integer' name='[Calculation_1595118695891460100]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='INDEX()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column datatype='datetime' name='[EndDateTime]' role='dimension' type='ordinal' />
+            <column datatype='real' default-format='n#,##0;-#,##0' name='[EndDistanceFromLocation]' role='measure' type='quantitative' />
+            <column datatype='string' name='[JobType]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[MasterSP]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Note]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='Pro #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[StartDateTime]' role='dimension' type='ordinal' />
+            <column datatype='real' default-format='n#,##0;-#,##0' name='[StartDistanceFromLocation]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Username]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ValidationStatus]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[billable time]' role='measure' type='quantitative' />
+            <column-instance column='[EndDateTime]' derivation='None' name='[none:EndDateTime:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[JobType]' derivation='None' name='[none:JobType:nk]' pivot='key' type='nominal' />
+            <column-instance column='[MasterSP]' derivation='None' name='[none:MasterSP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Note]' derivation='None' name='[none:Note:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[StartDateTime]' derivation='None' name='[none:StartDateTime:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Username]' derivation='None' name='[none:Username:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ValidationStatus]' derivation='None' name='[none:ValidationStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[region]' derivation='None' name='[none:region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[servicelevel]' derivation='None' name='[none:servicelevel:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[region]' role='dimension' type='nominal' />
+            <column caption='Servicelevel' datatype='string' name='[servicelevel]' role='dimension' type='nominal' />
+            <column-instance column='[ActualTimeOnSite]' derivation='Sum' name='[sum:ActualTimeOnSite:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[EndDistanceFromLocation]' derivation='Sum' name='[sum:EndDistanceFromLocation:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[StartDistanceFromLocation]' derivation='Sum' name='[sum:StartDistanceFromLocation:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[billable time]' derivation='Sum' name='[sum:billable time:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1595118695891460100]' derivation='User' name='[usr:Calculation_1595118695891460100:ok]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:ActualTimeOnSite:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:StartDistanceFromLocation:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:EndDistanceFromLocation:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:billable time:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:ActualTimeOnSite:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:StartDistanceFromLocation:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:EndDistanceFromLocation:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' filter-group='6'>
+            <groupfilter function='member' level='[none:MasterSP:nk]' member='&quot;AR010&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' filter-group='3'>
+            <groupfilter function='level-members' level='[none:ValidationStatus:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:region:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]' value='108' />
+            <format attr='height' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:Note:nk]' value='21' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:Note:nk]' value='44' />
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[usr:Calculation_1595118695891460100:ok]' value='24' />
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerPrimaryOrderID:nk]' value='116' />
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerName:nk]' value='124' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1y56oe10kgit7w170170m1uvf6x1].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minheight' value='-1' />
+                <format attr='maxheight' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1y56oe10kgit7w170170m1uvf6x1].[usr:Calculation_1595118695891460100:ok] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:Username:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerPrimaryOrderID:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerName:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:JobType:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:servicelevel:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:StartDateTime:ok] / ([federated.1y56oe10kgit7w170170m1uvf6x1].[none:EndDateTime:ok] / [federated.1y56oe10kgit7w170170m1uvf6x1].[none:Note:nk]))))))))))</rows>
+        <cols>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{85550818-E408-4089-85CF-EB39FB6728CA}' />
+    </worksheet>
+    <worksheet name='Hoja 5'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='t25_TimeOnSiteFullDataReport_Nico (tagnet)' name='federated.1y56oe10kgit7w170170m1uvf6x1' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1y56oe10kgit7w170170m1uvf6x1'>
+            <column datatype='integer' name='[ActualTimeOnSite]' role='measure' type='quantitative' />
+            <column caption='Id' datatype='integer' name='[Calculation_1595118695891460100]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='INDEX()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column datatype='integer' name='[Cálculo1]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ZN(COUNTD([PartnerPrimaryOrderID])) - LOOKUP(ZN(COUNTD([PartnerPrimaryOrderID])), -1)'>
+                <table-calc ordering-type='Columns' />
+              </calculation>
+            </column>
+            <column datatype='integer' name='[Cálculo2]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ZN(COUNTD([PartnerPrimaryOrderID])) - LOOKUP(ZN(COUNTD([PartnerPrimaryOrderID])), -1)'>
+                <table-calc ordering-type='Columns' />
+              </calculation>
+            </column>
+            <column datatype='real' default-format='n#,##0;-#,##0' name='[EndDistanceFromLocation]' role='measure' type='quantitative' />
+            <column caption='FCP' datatype='string' name='[MasterSP]' role='dimension' type='nominal' />
+            <column caption='Pro #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='n#,##0;-#,##0' name='[StartDistanceFromLocation]' role='measure' type='quantitative' />
+            <column datatype='string' name='[ValidationStatus]' role='dimension' type='nominal' />
+            <column caption='t25_TimeOnSiteFullDataReport_Nico' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[StoredProcedure_99A15EC4B1244180B914D6D541276CFD]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:StoredProcedure_99A15EC4B1244180B914D6D541276CFD:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[MasterSP]' derivation='None' name='[none:MasterSP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ValidationStatus]' derivation='None' name='[none:ValidationStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[region]' derivation='None' name='[none:region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[pcto:ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' type='PctTotal' />
+            </column-instance>
+            <column datatype='string' name='[region]' role='dimension' type='nominal' />
+            <column-instance column='[ActualTimeOnSite]' derivation='Sum' name='[sum:ActualTimeOnSite:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[EndDistanceFromLocation]' derivation='Sum' name='[sum:EndDistanceFromLocation:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[StartDistanceFromLocation]' derivation='Sum' name='[sum:StartDistanceFromLocation:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1595118695891460100]' derivation='User' name='[usr:Calculation_1595118695891460100:ok:1]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Cálculo1]' derivation='User' name='[usr:Cálculo1:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+            <column-instance column='[Cálculo2]' derivation='User' name='[usr:Cálculo2:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]'>
+            <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[pcto:ctd:PartnerPrimaryOrderID:qk]&quot;' user:op='manual' />
+          </filter>
+          <manual-sort column='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:ActualTimeOnSite:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[usr:Cálculo1:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[usr:Cálculo2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:EndDistanceFromLocation:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[avg:EndLatitude:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[avg:EndLongitude:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[usr:Calculation_1595118695891460100:ok:1]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[avg:LocationLatitude:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[avg:LocationLongitude:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:PartnerID:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[__tableau_internal_object_id__].[cnt:StoredProcedure_99A15EC4B1244180B914D6D541276CFD:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[sum:StartDistanceFromLocation:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[avg:StartLatitude:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[avg:StartLongitude:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1y56oe10kgit7w170170m1uvf6x1].[ctd:PartnerPrimaryOrderID:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' filter-group='6'>
+            <groupfilter function='member' level='[none:MasterSP:nk]' member='&quot;AR010&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' filter-group='3'>
+            <groupfilter function='level-members' level='[none:ValidationStatus:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:region:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]</column>
+            <column>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]' value='62' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1y56oe10kgit7w170170m1uvf6x1].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]</rows>
+        <cols>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{EABBAEAB-ED64-4BC5-B225-FA1FD200CF84}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Detailed Report '>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/AdditionalTImeonSite/DetailedReport_1?rev=' id='DetailedReport_1' path='/t/fragilepaktableau/workbooks/AdditionalTImeonSite' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='768' maxwidth='1700' minheight='768' minwidth='1700' preset-index='0' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='t25_TimeOnSiteFullDataReport_Nico (tagnet)' name='federated.1y56oe10kgit7w170170m1uvf6x1' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Startdate' datatype='date' default-value-field='[federated.1y56oe10kgit7w170170m1uvf6x1].[Calculation_2139772781127442433]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-07-16#'>
+          <calculation class='tableau' formula='#2026-07-16#' />
+        </column>
+        <column caption='Enddate' datatype='date' default-value-field='[federated.1y56oe10kgit7w170170m1uvf6x1].[Calculation_2139772781127331840]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-07-23#'>
+          <calculation class='tableau' formula='#2026-07-23#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1y56oe10kgit7w170170m1uvf6x1'>
+        <column caption='FCP' datatype='string' name='[MasterSP]' role='dimension' type='nominal' />
+        <column datatype='string' name='[ValidationStatus]' role='dimension' type='nominal' />
+        <column-instance column='[MasterSP]' derivation='None' name='[none:MasterSP:nk]' pivot='key' type='nominal' />
+        <column-instance column='[ValidationStatus]' derivation='None' name='[none:ValidationStatus:nk]' pivot='key' type='nominal' />
+        <column-instance column='[region]' derivation='None' name='[none:region:nk]' pivot='key' type='nominal' />
+        <column datatype='string' name='[region]' role='dimension' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='97916' id='7' param='horz' type-v2='layout-flow' w='99058' x='471' y='1042'>
+            <zone h='97916' id='5' type-v2='layout-basic' w='90764' x='471' y='1042'>
+              <zone h='97916' id='3' name='Hoja 4' show-title='false' w='90764' x='471' y='1042'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='141' h='97916' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='8294' x='91235' y='1042'>
+              <zone h='7292' id='8' mode='checkdropdown' name='Hoja 4' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' type-v2='filter' w='8294' x='91235' y='1042'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7292' id='9' mode='checkdropdown' name='Hoja 4' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' type-v2='filter' w='8294' x='91235' y='8334'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7292' id='23' mode='dropdown' name='Hoja 4' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' type-v2='filter' values='database' w='8294' x='91235' y='15626'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6901' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='8294' x='91235' y='22918'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6901' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='8294' x='91235' y='29819'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='11328' id='12' name='Hoja 5' show-title='false' w='8294' x='91235' y='36720'>
+                <layout-cache fixed-size-h='79' fixed-size-w='143' type-h='fixed' type-w='fixed' />
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='35' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97916' id='34' param='vert' type-v2='layout-flow' w='99058' x='471' y='1042'>
+                <zone h='7292' id='8' mode='checkdropdown' name='Hoja 4' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' type-v2='filter' w='8294' x='91235' y='1042'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7292' id='9' mode='checkdropdown' name='Hoja 4' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' type-v2='filter' w='8294' x='91235' y='8334'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7292' id='23' mode='dropdown' name='Hoja 4' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' type-v2='filter' values='database' w='8294' x='91235' y='15626'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='97916' id='3' is-fixed='true' name='Hoja 4' show-title='false' w='90764' x='471' y='1042'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6901' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='8294' x='91235' y='22918'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6901' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='8294' x='91235' y='29819'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='79' h='11328' id='12' is-fixed='true' name='Hoja 5' show-title='false' w='8294' x='91235' y='36720'>
+                  <layout-cache fixed-size-h='79' fixed-size-w='143' type-h='fixed' type-w='fixed' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{3B7D1EC7-0085-48F6-A2E9-D75E91798567}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Hoja 4'>
+      <cards>
+        <edge name='left'>
+          <strip size='167'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' type='filter' />
+            <card param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1uhb32b02i0yjp1c6xo2b0odpxja].[none:PartnerName:nk]</field>
+            <field>[federated.1uhb32b02i0yjp1c6xo2b0odpxja].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:EndDateTime:ok]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:JobType:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:Note:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerName:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:StartDateTime:ok]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:Username:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:servicelevel:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[usr:Calculation_1595118695891460100:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{E08F5BE4-49E4-4DE0-BB70-A7DEA85D2AEB}' />
+    </window>
+    <window class='worksheet' name='Hoja 5'>
+      <cards>
+        <edge name='left'>
+          <strip size='219'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[:Measure Names]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:StartDateTime:qk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:ValidationStatus:nk]</field>
+            <field>[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{9BD17730-509B-4FC7-A962-E13F95AA9A31}' />
+    </window>
+    <window class='worksheet' name='FCP Summary '>
+      <cards>
+        <edge name='left'>
+          <strip size='187'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card mode='checkdropdown' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:region:nk]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.1y56oe10kgit7w170170m1uvf6x1].[none:MasterSP:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{BDE6E4CA-1AE9-4E7B-8FAD-8C83C6A757BA}' />
+    </window>
+    <window class='dashboard' name='Detailed Report '>
+      <viewpoints>
+        <viewpoint name='Hoja 4' />
+        <viewpoint name='Hoja 5' />
+      </viewpoints>
+      <active id='8' />
+      <simple-id uuid='{F34DB468-C9CA-4F04-87E4-C576C1C7DD56}' />
+    </window>
+  </windows>
+</workbook>

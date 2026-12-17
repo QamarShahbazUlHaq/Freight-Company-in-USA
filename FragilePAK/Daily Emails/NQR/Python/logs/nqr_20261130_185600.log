@@ -1,0 +1,25 @@
+Started    : 2026-11-30 18:56:00   (log: Python/logs/nqr_20261130_185600.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 30 Nov 2026  (source: Monday 23 Nov 2026)
+SQL 'today': Mon 30 Nov 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261123/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas   <- exists, files will be replaced
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb
+Populating Data From Database: AAFES Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 981 rows (query 5.5s, write 0.0s)
+Error processing AAFES Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: <class 'pyodbc.Error'> returned a result with an exception set
+Populating Data From Database: Article Weekdays NQR 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 71 rows (query 2.7s, write 0.0s)
+Error processing Article Weekdays NQR 11-22-26 to 11-28-26 Formulas.xlsx: <class 'pyodbc.Error'> returned a result with an exception set
+Populating Data From Database: Article Workdays NQR 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Article Workdays NQR 11-22-26 to 11-28-26 Formulas.xlsx: <built-in function connect> returned a result with an exception set
+Populating Data From Database: BTX 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 18 rows (query 1.2s, write 0.0s)
+    Orders: 1401 rows (query 3.3s, write 0.0s)
+Populating Data From Database: Cornerstone NQR 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Cornerstone NQR 11-22-26 to 11-28-26 Formulas.xlsx: <class 'pyodbc.Error'> returned a result with an exception set
+Populating Data From Database: Crate and Barrel Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Crate and Barrel Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: <built-in function connect> returned a result with an exception set
+Populating Data From Database: Design Within Reach Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 29 rows (query 0.9s, write 0.0s)

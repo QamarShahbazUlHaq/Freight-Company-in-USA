@@ -1,0 +1,718 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/FirstPODReport?rev=1.2' id='FirstPODReport' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-05-30#'>
+        <calculation class='tableau' formula='#2023-05-30#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-11-21#'>
+        <calculation class='tableau' formula='#2023-11-21#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.081qf4i1uzp9aj19jxb6n1qsltkf' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0dn9lg60rsitw316dxmx400bjn9p'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='Custom SQL Query' type='text'>SELECT&#13;
+--isnull(masp.MasterPartnerName, par.PartnerName) as [MasterPartnerName],&#13;
+par.PartnerName as [Partnername],&#13;
+par.PartnerID,&#13;
+--orders.PartnerPrimaryOrderID [ProNumber],&#13;
+--isnull(cast(sysad.AD as date),&#13;
+--cast(orders2.DLActualArrive as date)) [Delivery Date],&#13;
+min(isnull(cast(sysad.AD as date),orders2.DLActualArrive)) as [First POD Date]&#13;
+&#13;
+FROM dbo.tagnet_appointmentSPN_Orders Orders&#13;
+&#13;
+INNER JOIN  dbo.tagnet_AppointmentSPN_Partners Par&#13;
+ON Par.PartnerID = Orders.PartnerID&#13;
+&#13;
+&#13;
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp&#13;
+on masp.PartnerID = orders.PartnerID&#13;
+&#13;
+&#13;
+outer apply (SELECT  Min(AuditDate) AD &#13;
+FROM tagnet.audit.SPNOrders sysad&#13;
+join dbo.tagnet_appointmentSPN_Orders ord3&#13;
+on sysad.JobRecId = ord3.JobRecID AND sysad.NewOrderStateId = Ord3.OrderState &#13;
+where  ord3.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID&#13;
+AND ord3.Orderstate IN(&apos;5&apos;, --Delivered and Approved&#13;
+&apos;7&apos;, --Disposal Resolved&#13;
+&apos;9&apos;, --Confirmed Returned&#13;
+&apos;16&apos;, --Claims&#13;
+&apos;58&apos;, --LINEHAUL_RETURN&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;66&apos;, --Original Returned&#13;
+&apos;68&apos;, --Claim Property Damage&#13;
+&apos;69&apos;, --Claim Property Damage Resolved&#13;
+&apos;70&apos;, --Claims Resolved&#13;
+&apos;73&apos;, --To Be Disposed&#13;
+&apos;79&apos;, --Pending Claims&#13;
+&apos;115&apos;, --Claim Rec’d&#13;
+&apos;116&apos;, --Claim Allocated to Provider&#13;
+&apos;117&apos;) --Claim Denied)&#13;
+GROUP BY ord3.PartnerPrimaryOrderID) sysad&#13;
+&#13;
+&#13;
+LEFT JOIN (SELECT ord.PartnerPrimaryOrderID, min(ord.DLActualArrive) as [DLActualArrive]&#13;
+FROM dbo.tagnet_appointmentSPN_Orders Ord&#13;
+where ord.Orderstate IN(&apos;5&apos;, --Delivered and Approved&#13;
+&apos;7&apos;, --Disposal Resolved&#13;
+&apos;9&apos;, --Confirmed Returned&#13;
+&apos;16&apos;, --Claims&#13;
+&apos;58&apos;, --LINEHAUL_RETURN&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;66&apos;, --Original Returned&#13;
+&apos;68&apos;, --Claim Property Damage&#13;
+&apos;69&apos;, --Claim Property Damage Resolved&#13;
+&apos;70&apos;, --Claims Resolved&#13;
+&apos;73&apos;, --To Be Disposed&#13;
+&apos;79&apos;, --Pending Claims&#13;
+&apos;115&apos;, --Claim Rec’d&#13;
+&apos;116&apos;, --Claim Allocated to Provider&#13;
+&apos;117&apos; --Claim Denied)&#13;
+)&#13;
+GROUP BY ord.PartnerPrimaryOrderID) orders2&#13;
+ON orders.PartnerPrimaryOrderID = Orders2.PartnerPrimaryOrderID&#13;
+&#13;
+&#13;
+WHERE OrderState not IN(&apos;10&apos;, --Canceled Delivery&#13;
+&apos;26&apos;, --Completed (NO POD)&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;82&apos;) --Ignore Child) -- Delivered and Approved&#13;
+&#13;
+and orders.PartnerID not in (&apos;999&apos;, &apos;9&apos;, &apos;3&apos;, &apos;9263&apos;)&#13;
+and isnull(sysad.AD, orders2.DLActualArrive) &gt;&gt;= &apos;2016-01-01&apos;&#13;
+&#13;
+--and isnull(sysad.AD, orders2.DLActualArrive) &gt;&gt;= getdate()-1200&#13;
+&#13;
+&#13;
+GROUP BY&#13;
+Par.PartnerName,&#13;
+par.partnerid</_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='Custom SQL Query' type='text'>SELECT&#13;
+--isnull(masp.MasterPartnerName, par.PartnerName) as [MasterPartnerName],&#13;
+par.PartnerName as [Partnername],&#13;
+par.PartnerID,&#13;
+--orders.PartnerPrimaryOrderID [ProNumber],&#13;
+--isnull(cast(sysad.AD as date),&#13;
+--cast(orders2.DLActualArrive as date)) [Delivery Date],&#13;
+min(isnull(cast(sysad.AD as date),orders2.DLActualArrive)) as [First POD Date]&#13;
+&#13;
+FROM dbo.tagnet_appointmentSPN_Orders Orders&#13;
+&#13;
+INNER JOIN  dbo.tagnet_AppointmentSPN_Partners Par&#13;
+ON Par.PartnerID = Orders.PartnerID&#13;
+&#13;
+&#13;
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp&#13;
+on masp.PartnerID = orders.PartnerID&#13;
+&#13;
+&#13;
+outer apply (SELECT  Min(AuditDate) AD &#13;
+FROM tagnet.audit.SPNOrders sysad&#13;
+join dbo.tagnet_appointmentSPN_Orders ord3&#13;
+on sysad.JobRecId = ord3.JobRecID AND sysad.NewOrderStateId = Ord3.OrderState &#13;
+where  ord3.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID&#13;
+AND ord3.Orderstate IN(&apos;5&apos;, --Delivered and Approved&#13;
+&apos;7&apos;, --Disposal Resolved&#13;
+&apos;9&apos;, --Confirmed Returned&#13;
+&apos;16&apos;, --Claims&#13;
+&apos;58&apos;, --LINEHAUL_RETURN&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;66&apos;, --Original Returned&#13;
+&apos;68&apos;, --Claim Property Damage&#13;
+&apos;69&apos;, --Claim Property Damage Resolved&#13;
+&apos;70&apos;, --Claims Resolved&#13;
+&apos;73&apos;, --To Be Disposed&#13;
+&apos;79&apos;, --Pending Claims&#13;
+&apos;115&apos;, --Claim Rec’d&#13;
+&apos;116&apos;, --Claim Allocated to Provider&#13;
+&apos;117&apos;) --Claim Denied)&#13;
+GROUP BY ord3.PartnerPrimaryOrderID) sysad&#13;
+&#13;
+&#13;
+LEFT JOIN (SELECT ord.PartnerPrimaryOrderID, min(ord.DLActualArrive) as [DLActualArrive]&#13;
+FROM dbo.tagnet_appointmentSPN_Orders Ord&#13;
+where ord.Orderstate IN(&apos;5&apos;, --Delivered and Approved&#13;
+&apos;7&apos;, --Disposal Resolved&#13;
+&apos;9&apos;, --Confirmed Returned&#13;
+&apos;16&apos;, --Claims&#13;
+&apos;58&apos;, --LINEHAUL_RETURN&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;66&apos;, --Original Returned&#13;
+&apos;68&apos;, --Claim Property Damage&#13;
+&apos;69&apos;, --Claim Property Damage Resolved&#13;
+&apos;70&apos;, --Claims Resolved&#13;
+&apos;73&apos;, --To Be Disposed&#13;
+&apos;79&apos;, --Pending Claims&#13;
+&apos;115&apos;, --Claim Rec’d&#13;
+&apos;116&apos;, --Claim Allocated to Provider&#13;
+&apos;117&apos; --Claim Denied)&#13;
+)&#13;
+GROUP BY ord.PartnerPrimaryOrderID) orders2&#13;
+ON orders.PartnerPrimaryOrderID = Orders2.PartnerPrimaryOrderID&#13;
+&#13;
+&#13;
+WHERE OrderState not IN(&apos;10&apos;, --Canceled Delivery&#13;
+&apos;26&apos;, --Completed (NO POD)&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;82&apos;) --Ignore Child) -- Delivered and Approved&#13;
+&#13;
+and orders.PartnerID not in (&apos;999&apos;, &apos;9&apos;, &apos;3&apos;, &apos;9263&apos;)&#13;
+and isnull(sysad.AD, orders2.DLActualArrive) &gt;&gt;= &apos;2016-01-01&apos;&#13;
+&#13;
+--and isnull(sysad.AD, orders2.DLActualArrive) &gt;&gt;= getdate()-1200&#13;
+&#13;
+&#13;
+GROUP BY&#13;
+Par.PartnerName,&#13;
+par.partnerid</relation>
+          <relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='Custom SQL Query1' type='text'><![CDATA[SELECT
+--isnull(masp.MasterPartnerName, par.PartnerName) as [MasterPartnerName],
+par.PartnerName as [Partnername],
+par.PartnerID,
+count(orders.PartnerPrimaryOrderID) [count of PRO]
+--isnull(cast(sysad.AD as date),
+--cast(orders2.DLActualArrive as date)) [Delivery Date],
+--min(isnull(cast(sysad.AD as date),orders2.DLActualArrive)) as [First POD Date]
+
+FROM dbo.tagnet_appointmentSPN_Orders Orders
+
+INNER JOIN  dbo.tagnet_AppointmentSPN_Partners Par
+ON Par.PartnerID = Orders.PartnerID
+
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = orders.PartnerID
+
+
+outer apply (SELECT  Min(AuditDate) AD 
+FROM tagnet.audit.SPNOrders sysad
+join dbo.tagnet_appointmentSPN_Orders ord3
+on sysad.JobRecId = ord3.JobRecID AND sysad.NewOrderStateId = Ord3.OrderState 
+where  ord3.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+AND ord3.Orderstate IN('5', --Delivered and Approved
+'7', --Disposal Resolved
+'9', --Confirmed Returned
+'16', --Claims
+'58', --LINEHAUL_RETURN
+'62', --Ghost Order
+'66', --Original Returned
+'68', --Claim Property Damage
+'69', --Claim Property Damage Resolved
+'70', --Claims Resolved
+'73', --To Be Disposed
+'79', --Pending Claims
+'115', --Claim Rec’d
+'116', --Claim Allocated to Provider
+'117') --Claim Denied)
+GROUP BY ord3.PartnerPrimaryOrderID) sysad
+
+
+LEFT JOIN (SELECT ord.PartnerPrimaryOrderID, min(ord.DLActualArrive) as [DLActualArrive]
+FROM dbo.tagnet_appointmentSPN_Orders Ord
+where ord.Orderstate IN('5', --Delivered and Approved
+'7', --Disposal Resolved
+'9', --Confirmed Returned
+'16', --Claims
+'58', --LINEHAUL_RETURN
+'62', --Ghost Order
+'66', --Original Returned
+'68', --Claim Property Damage
+'69', --Claim Property Damage Resolved
+'70', --Claims Resolved
+'73', --To Be Disposed
+'79', --Pending Claims
+'115', --Claim Rec’d
+'116', --Claim Allocated to Provider
+'117' --Claim Denied)
+)
+GROUP BY ord.PartnerPrimaryOrderID) orders2
+ON orders.PartnerPrimaryOrderID = Orders2.PartnerPrimaryOrderID
+
+
+WHERE OrderState not IN('10', --Canceled Delivery
+'26', --Completed (NO POD)
+'62', --Ghost Order
+'82') --Ignore Child) -- Delivered and Approved
+
+and orders.PartnerID not in ('999', '9', '3', '9263')
+and isnull(sysad.AD, orders2.DLActualArrive) >>= <[Parameters].[Parameter 1]>
+and isnull(sysad.AD, orders2.DLActualArrive) <<= <[Parameters].[Parameter 2]>
+--and isnull(sysad.AD, orders2.DLActualArrive) >>= getdate()-1200
+
+
+GROUP BY
+Par.PartnerName,
+par.partnerid]]></relation>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <cols>
+          <map key='[First POD Date]' value='[Custom SQL Query].[First POD Date]' />
+          <map key='[PartnerID (Custom SQL Query1)]' value='[Custom SQL Query1].[PartnerID]' />
+          <map key='[PartnerID]' value='[Custom SQL Query].[PartnerID]' />
+          <map key='[Partnername (Custom SQL Query1)]' value='[Custom SQL Query1].[Partnername]' />
+          <map key='[Partnername]' value='[Custom SQL Query].[Partnername]' />
+          <map key='[count of PRO]' value='[Custom SQL Query1].[count of PRO]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Partnername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Partnername]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Partnername</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_673785E56BC5483EABC87FBF1AFE0A0B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_673785E56BC5483EABC87FBF1AFE0A0B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>First POD Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[First POD Date]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>First POD Date</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_673785E56BC5483EABC87FBF1AFE0A0B]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Partnername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Partnername (Custom SQL Query1)]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>Partnername</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_C65A80CF363C4BEF890DFC57735CEF00]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID (Custom SQL Query1)]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_C65A80CF363C4BEF890DFC57735CEF00]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>count of PRO</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[count of PRO]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>count of PRO</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_C65A80CF363C4BEF890DFC57735CEF00]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Calculation1' datatype='string' name='[Calculation_1487595275542863872]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;Count of PRO&quot;' />
+      </column>
+      <column caption='PartnerName Select' datatype='boolean' name='[Calculation_1487595275543117825]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Partnername Set]' />
+      </column>
+      <column datatype='string' name='[Partnername]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_673785E56BC5483EABC87FBF1AFE0A0B]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query1' datatype='table' name='[__tableau_internal_object_id__].[_C65A80CF363C4BEF890DFC57735CEF00]' role='measure' type='quantitative' />
+      <group caption='Partnername Set' name='[Partnername Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;1st Choice Furniture Direct&quot;' function='range' level='[Partnername]' to='&quot;YRC Cartage&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-05-30#'>
+          <calculation class='tableau' formula='#2023-05-30#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-11-21#'>
+          <calculation class='tableau' formula='#2023-11-21#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_673785E56BC5483EABC87FBF1AFE0A0B'>
+            <properties context=''>
+              <relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='Custom SQL Query' type='text'>SELECT&#13;
+--isnull(masp.MasterPartnerName, par.PartnerName) as [MasterPartnerName],&#13;
+par.PartnerName as [Partnername],&#13;
+par.PartnerID,&#13;
+--orders.PartnerPrimaryOrderID [ProNumber],&#13;
+--isnull(cast(sysad.AD as date),&#13;
+--cast(orders2.DLActualArrive as date)) [Delivery Date],&#13;
+min(isnull(cast(sysad.AD as date),orders2.DLActualArrive)) as [First POD Date]&#13;
+&#13;
+FROM dbo.tagnet_appointmentSPN_Orders Orders&#13;
+&#13;
+INNER JOIN  dbo.tagnet_AppointmentSPN_Partners Par&#13;
+ON Par.PartnerID = Orders.PartnerID&#13;
+&#13;
+&#13;
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp&#13;
+on masp.PartnerID = orders.PartnerID&#13;
+&#13;
+&#13;
+outer apply (SELECT  Min(AuditDate) AD &#13;
+FROM tagnet.audit.SPNOrders sysad&#13;
+join dbo.tagnet_appointmentSPN_Orders ord3&#13;
+on sysad.JobRecId = ord3.JobRecID AND sysad.NewOrderStateId = Ord3.OrderState &#13;
+where  ord3.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID&#13;
+AND ord3.Orderstate IN(&apos;5&apos;, --Delivered and Approved&#13;
+&apos;7&apos;, --Disposal Resolved&#13;
+&apos;9&apos;, --Confirmed Returned&#13;
+&apos;16&apos;, --Claims&#13;
+&apos;58&apos;, --LINEHAUL_RETURN&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;66&apos;, --Original Returned&#13;
+&apos;68&apos;, --Claim Property Damage&#13;
+&apos;69&apos;, --Claim Property Damage Resolved&#13;
+&apos;70&apos;, --Claims Resolved&#13;
+&apos;73&apos;, --To Be Disposed&#13;
+&apos;79&apos;, --Pending Claims&#13;
+&apos;115&apos;, --Claim Rec’d&#13;
+&apos;116&apos;, --Claim Allocated to Provider&#13;
+&apos;117&apos;) --Claim Denied)&#13;
+GROUP BY ord3.PartnerPrimaryOrderID) sysad&#13;
+&#13;
+&#13;
+LEFT JOIN (SELECT ord.PartnerPrimaryOrderID, min(ord.DLActualArrive) as [DLActualArrive]&#13;
+FROM dbo.tagnet_appointmentSPN_Orders Ord&#13;
+where ord.Orderstate IN(&apos;5&apos;, --Delivered and Approved&#13;
+&apos;7&apos;, --Disposal Resolved&#13;
+&apos;9&apos;, --Confirmed Returned&#13;
+&apos;16&apos;, --Claims&#13;
+&apos;58&apos;, --LINEHAUL_RETURN&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;66&apos;, --Original Returned&#13;
+&apos;68&apos;, --Claim Property Damage&#13;
+&apos;69&apos;, --Claim Property Damage Resolved&#13;
+&apos;70&apos;, --Claims Resolved&#13;
+&apos;73&apos;, --To Be Disposed&#13;
+&apos;79&apos;, --Pending Claims&#13;
+&apos;115&apos;, --Claim Rec’d&#13;
+&apos;116&apos;, --Claim Allocated to Provider&#13;
+&apos;117&apos; --Claim Denied)&#13;
+)&#13;
+GROUP BY ord.PartnerPrimaryOrderID) orders2&#13;
+ON orders.PartnerPrimaryOrderID = Orders2.PartnerPrimaryOrderID&#13;
+&#13;
+&#13;
+WHERE OrderState not IN(&apos;10&apos;, --Canceled Delivery&#13;
+&apos;26&apos;, --Completed (NO POD)&#13;
+&apos;62&apos;, --Ghost Order&#13;
+&apos;82&apos;) --Ignore Child) -- Delivered and Approved&#13;
+&#13;
+and orders.PartnerID not in (&apos;999&apos;, &apos;9&apos;, &apos;3&apos;, &apos;9263&apos;)&#13;
+and isnull(sysad.AD, orders2.DLActualArrive) &gt;&gt;= &apos;2016-01-01&apos;&#13;
+&#13;
+--and isnull(sysad.AD, orders2.DLActualArrive) &gt;&gt;= getdate()-1200&#13;
+&#13;
+&#13;
+GROUP BY&#13;
+Par.PartnerName,&#13;
+par.partnerid</relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query1' id='_C65A80CF363C4BEF890DFC57735CEF00'>
+            <properties context=''>
+              <relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='Custom SQL Query1' type='text'><![CDATA[SELECT
+--isnull(masp.MasterPartnerName, par.PartnerName) as [MasterPartnerName],
+par.PartnerName as [Partnername],
+par.PartnerID,
+count(orders.PartnerPrimaryOrderID) [count of PRO]
+--isnull(cast(sysad.AD as date),
+--cast(orders2.DLActualArrive as date)) [Delivery Date],
+--min(isnull(cast(sysad.AD as date),orders2.DLActualArrive)) as [First POD Date]
+
+FROM dbo.tagnet_appointmentSPN_Orders Orders
+
+INNER JOIN  dbo.tagnet_AppointmentSPN_Partners Par
+ON Par.PartnerID = Orders.PartnerID
+
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = orders.PartnerID
+
+
+outer apply (SELECT  Min(AuditDate) AD 
+FROM tagnet.audit.SPNOrders sysad
+join dbo.tagnet_appointmentSPN_Orders ord3
+on sysad.JobRecId = ord3.JobRecID AND sysad.NewOrderStateId = Ord3.OrderState 
+where  ord3.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+AND ord3.Orderstate IN('5', --Delivered and Approved
+'7', --Disposal Resolved
+'9', --Confirmed Returned
+'16', --Claims
+'58', --LINEHAUL_RETURN
+'62', --Ghost Order
+'66', --Original Returned
+'68', --Claim Property Damage
+'69', --Claim Property Damage Resolved
+'70', --Claims Resolved
+'73', --To Be Disposed
+'79', --Pending Claims
+'115', --Claim Rec’d
+'116', --Claim Allocated to Provider
+'117') --Claim Denied)
+GROUP BY ord3.PartnerPrimaryOrderID) sysad
+
+
+LEFT JOIN (SELECT ord.PartnerPrimaryOrderID, min(ord.DLActualArrive) as [DLActualArrive]
+FROM dbo.tagnet_appointmentSPN_Orders Ord
+where ord.Orderstate IN('5', --Delivered and Approved
+'7', --Disposal Resolved
+'9', --Confirmed Returned
+'16', --Claims
+'58', --LINEHAUL_RETURN
+'62', --Ghost Order
+'66', --Original Returned
+'68', --Claim Property Damage
+'69', --Claim Property Damage Resolved
+'70', --Claims Resolved
+'73', --To Be Disposed
+'79', --Pending Claims
+'115', --Claim Rec’d
+'116', --Claim Allocated to Provider
+'117' --Claim Denied)
+)
+GROUP BY ord.PartnerPrimaryOrderID) orders2
+ON orders.PartnerPrimaryOrderID = Orders2.PartnerPrimaryOrderID
+
+
+WHERE OrderState not IN('10', --Canceled Delivery
+'26', --Completed (NO POD)
+'62', --Ghost Order
+'82') --Ignore Child) -- Delivered and Approved
+
+and orders.PartnerID not in ('999', '9', '3', '9263')
+and isnull(sysad.AD, orders2.DLActualArrive) >>= <[Parameters].[Parameter 1]>
+and isnull(sysad.AD, orders2.DLActualArrive) <<= <[Parameters].[Parameter 2]>
+--and isnull(sysad.AD, orders2.DLActualArrive) >>= getdate()-1200
+
+
+GROUP BY
+Par.PartnerName,
+par.partnerid]]></relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerID]' />
+              <expression op='[PartnerID (Custom SQL Query1)]' />
+            </expression>
+            <first-end-point object-id='_673785E56BC5483EABC87FBF1AFE0A0B' />
+            <second-end-point object-id='_C65A80CF363C4BEF890DFC57735CEF00' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='First POD Report'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/FirstPODReport/FirstPODReport?rev=' id='FirstPODReport' path='/t/fragilepaktableau/workbooks/FirstPODReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.081qf4i1uzp9aj19jxb6n1qsltkf' />
+          </datasources>
+          <datasource-dependencies datasource='federated.081qf4i1uzp9aj19jxb6n1qsltkf'>
+            <column caption='Calculation1' datatype='string' name='[Calculation_1487595275542863872]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;Count of PRO&quot;' />
+            </column>
+            <column caption='PartnerName Select' datatype='boolean' name='[Calculation_1487595275543117825]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Partnername Set]' />
+            </column>
+            <column datatype='date' name='[First POD Date]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Partnername]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[count of PRO]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1487595275542863872]' derivation='None' name='[none:Calculation_1487595275542863872:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1487595275543117825]' derivation='None' name='[none:Calculation_1487595275543117825:nk]' pivot='key' type='nominal' />
+            <column-instance column='[First POD Date]' derivation='None' name='[none:First POD Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Partnername]' derivation='None' name='[none:Partnername:nk]' pivot='key' type='nominal' />
+            <column-instance column='[count of PRO]' derivation='Sum' name='[sum:count of PRO:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275543117825:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1487595275543117825:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275543117825:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275542863872:nk]' value='103' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:First POD Date:ok]' value='128' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[Partnername Set]' value='Partnername Select:'>
+              <formatted-text>
+                <run>Partnername Select:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[sum:count of PRO:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Partnername:nk] / [federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:First POD Date:ok])</rows>
+        <cols>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275542863872:nk]</cols>
+      </table>
+      <simple-id uuid='{DD73910E-A2B5-4B73-8145-6664144A7816}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='First POD Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[Partnername Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275542863872:nk]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:First POD Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{2EADC49D-FA48-44AD-BF00-BA8048FC2417}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0607.2030                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/StorageDays?rev=1.3' id='StorageDays' path='/t/fragilepaktableau/workbooks' revision='1.4' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='FCP' datatype='string' name='[Parameter 1]' param-domain-type='any' role='measure' type='nominal' value='&quot;TX099&quot;'>
+        <calculation class='tableau' formula='&quot;TX099&quot;' />
+      </column>
+      <column caption='Start Date' datatype='date' default-value-field='[federated.03f69i90y2blyq1f4kgrc08oeczw].[Calculation_1135470076509630465]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-01-01#'>
+        <calculation class='tableau' formula='#2024-01-01#' />
+      </column>
+      <column caption='End Date' datatype='date' default-value-field='[federated.03f69i90y2blyq1f4kgrc08oeczw].[Calculation_1135470076509491200]' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-13#'>
+        <calculation class='tableau' formula='#2025-06-13#' />
+      </column>
+      <column caption='PartnerID' datatype='integer' default-format='*####' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='1058'>
+        <calculation class='tableau' formula='1058' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet_StorageDaysByPartner (tagnet)' inline='true' name='federated.03f69i90y2blyq1f4kgrc08oeczw' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1inoly61r3cpvj1bxf1je1q17hov'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1inoly61r3cpvj1bxf1je1q17hov' name='tagnet_StorageDaysByPartner' stored-proc='[dbo].[tagnet_StorageDaysByPartner]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@EndDate' ordinal='3' parameter='[Parameters].[Parameter 3]' value='#2024-09-10#' />
+            <column name='@StartDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-01-01#' />
+            <column name='@partnerID' ordinal='4' value='0' />
+            <column name='@sp' ordinal='1' value='&quot;ALL&quot;' />
+          </actual-parameters>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>xyear</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[xyear]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>xyear</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>xmonth</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[xmonth]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>xmonth</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SerialNumber</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SerialNumber]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>SerialNumber</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>spdelivery</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[spdelivery]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>spdelivery</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SKU</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SKU]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>SKU</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StartDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[StartDate]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>StartDate</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShippedDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ShippedDate]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>ShippedDate</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerId</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerId]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>PartnerId</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalStorageDys</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalStorageDys]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>TotalStorageDys</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillableDys</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[BillableDys]</local-name>
+            <parent-name>[tagnet_StorageDaysByPartner]</parent-name>
+            <remote-alias>BillableDys</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:Calculation_1038924199370117120:qk]&quot;' value='Full Months' />
+        </aliases>
+      </column>
+      <column aggregation='Avg' caption='Billable Days' datatype='integer' default-format='n#,##0;-#,##0' name='[BillableDys]' role='measure' type='quantitative' />
+      <column caption='Months' datatype='integer' default-format='n#,##0;-#,##0' name='[Calculation_1038924199370117120]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF (DATEDIFF(&quot;month&quot;, &#13;&#10;DATETRUNC(&quot;month&quot;, DATEADD(&quot;month&quot;,1,[StartDate])), &#13;&#10;IFNULL([ShippedDate], TODAY()))&#13;&#10;) &lt; 0 THEN 0&#13;&#10;else &#13;&#10;DATEDIFF(&quot;month&quot;, &#13;&#10;DATETRUNC(&quot;month&quot;, DATEADD(&quot;month&quot;,1,[StartDate])), &#13;&#10;IFNULL([ShippedDate], TODAY()))&#13;&#10;END' />
+      </column>
+      <column caption='Today' datatype='date' name='[Calculation_1135470076509491200]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='2YA' datatype='date' name='[Calculation_1135470076509630465]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(STR(YEAR(TODAY()) - 1) + &quot;-01-01&quot;)' />
+      </column>
+      <column caption='Shipped' datatype='string' name='[Calculation_1135470076510781442]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF ISNULL([ShippedDate]) THEN &apos;On storage&apos; ELSE &apos;Delivered&apos; END' />
+      </column>
+      <column datatype='integer' name='[PartnerId]' role='measure' type='ordinal' />
+      <column caption='PRO' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column aggregation='Avg' caption='Total Storage Days' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalStorageDys]' role='measure' type='quantitative' />
+      <column caption='tagnet_StorageDaysByPartner' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' name='[xmonth]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' datatype='integer' name='[xyear]' role='dimension' type='ordinal' />
+      <column-instance column='[Calculation_1038924199370117120]' derivation='Avg' name='[avg:Calculation_1038924199370117120:qk]' pivot='key' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.03f69i90y2blyq1f4kgrc08oeczw].[Calculation_1135470076509630465]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-01-01#'>
+          <calculation class='tableau' formula='#2024-01-01#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.03f69i90y2blyq1f4kgrc08oeczw].[Calculation_1135470076509491200]' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-13#'>
+          <calculation class='tableau' formula='#2025-06-13#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='tagnet_StorageDaysByPartner' id='StoredProcedure_81E7EF5345AC46E1ACD1112546C4BE9C'>
+            <properties context=''>
+              <relation connection='sqlserver.1inoly61r3cpvj1bxf1je1q17hov' name='tagnet_StorageDaysByPartner' stored-proc='[dbo].[tagnet_StorageDaysByPartner]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@EndDate' ordinal='3' parameter='[Parameters].[Parameter 3]' value='#2024-09-10#' />
+                  <column name='@StartDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-01-01#' />
+                  <column name='@partnerID' ordinal='4' value='0' />
+                  <column name='@sp' ordinal='1' value='&quot;ALL&quot;' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Storage Days'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/StorageDays/StorageDays?rev=' id='StorageDays' path='/t/fragilepaktableau/workbooks/StorageDays' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_StorageDaysByPartner (tagnet)' name='federated.03f69i90y2blyq1f4kgrc08oeczw' />
+          </datasources>
+          <datasource-dependencies datasource='federated.03f69i90y2blyq1f4kgrc08oeczw'>
+            <column aggregation='Avg' caption='Billable Days' datatype='integer' default-format='n#,##0;-#,##0' name='[BillableDys]' role='measure' type='quantitative' />
+            <column caption='Months' datatype='integer' default-format='n#,##0;-#,##0' name='[Calculation_1038924199370117120]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF (DATEDIFF(&quot;month&quot;, &#13;&#10;DATETRUNC(&quot;month&quot;, DATEADD(&quot;month&quot;,1,[StartDate])), &#13;&#10;IFNULL([ShippedDate], TODAY()))&#13;&#10;) &lt; 0 THEN 0&#13;&#10;else &#13;&#10;DATEDIFF(&quot;month&quot;, &#13;&#10;DATETRUNC(&quot;month&quot;, DATEADD(&quot;month&quot;,1,[StartDate])), &#13;&#10;IFNULL([ShippedDate], TODAY()))&#13;&#10;END' />
+            </column>
+            <column caption='Shipped' datatype='string' name='[Calculation_1135470076510781442]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF ISNULL([ShippedDate]) THEN &apos;On storage&apos; ELSE &apos;Delivered&apos; END' />
+            </column>
+            <column datatype='integer' name='[PartnerId]' role='measure' type='ordinal' />
+            <column caption='PRO' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[SKU]' role='dimension' type='nominal' />
+            <column datatype='string' name='[SerialNumber]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column datatype='date' name='[ShippedDate]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[StartDate]' role='dimension' type='ordinal' />
+            <column aggregation='Avg' caption='Total Storage Days' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalStorageDys]' role='measure' type='quantitative' />
+            <column-instance column='[PartnerId]' derivation='Attribute' name='[attr:PartnerId:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[BillableDys]' derivation='Avg' name='[avg:BillableDys:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1038924199370117120]' derivation='Avg' name='[avg:Calculation_1038924199370117120:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalStorageDys]' derivation='Avg' name='[avg:TotalStorageDys:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SKU]' derivation='Count' name='[cnt:SKU:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1135470076510781442]' derivation='None' name='[none:Calculation_1135470076510781442:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SKU]' derivation='None' name='[none:SKU:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SerialNumber]' derivation='None' name='[none:SerialNumber:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ShippedDate]' derivation='None' name='[none:ShippedDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[StartDate]' derivation='None' name='[none:StartDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[spdelivery]' derivation='None' name='[none:spdelivery:nk]' pivot='key' type='nominal' />
+            <column-instance column='[xmonth]' derivation='None' name='[none:xmonth:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[xyear]' derivation='None' name='[none:xyear:ok]' pivot='key' type='ordinal' />
+            <column datatype='string' name='[spdelivery]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[xmonth]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[xyear]' role='dimension' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.03f69i90y2blyq1f4kgrc08oeczw].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:BillableDys:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:Calculation_1038924199370117120:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:TotalStorageDys:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.03f69i90y2blyq1f4kgrc08oeczw].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:BillableDys:qk]&quot;</bucket>
+              <bucket>&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:Calculation_1038924199370117120:qk]&quot;</bucket>
+              <bucket>&quot;[federated.03f69i90y2blyq1f4kgrc08oeczw].[avg:TotalStorageDys:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.03f69i90y2blyq1f4kgrc08oeczw].[attr:PartnerId:ok]'>
+            <groupfilter function='level-members' level='[attr:PartnerId:ok]' user:ui-manual-selection='true' user:ui-manual-selection-all-when-empty='true' user:ui-manual-selection-is-empty='true' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.03f69i90y2blyq1f4kgrc08oeczw].[none:Calculation_1135470076510781442:nk]'>
+            <groupfilter function='level-members' level='[none:Calculation_1135470076510781442:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.03f69i90y2blyq1f4kgrc08oeczw].[none:spdelivery:nk]'>
+            <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:spdelivery:nk]' />
+              <groupfilter function='empty-level' member='[none:spdelivery:nk]' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.03f69i90y2blyq1f4kgrc08oeczw].[:Measure Names]</column>
+            <column>[federated.03f69i90y2blyq1f4kgrc08oeczw].[none:spdelivery:nk]</column>
+            <column>[federated.03f69i90y2blyq1f4kgrc08oeczw].[none:Calculation_1135470076510781442:nk]</column>
+            <column>[federated.03f69i90y2blyq1f4kgrc08oeczw].[attr:PartnerId:ok]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.03f69i90y2blyq1f4kgrc08oeczw].[:Measure Names]' value='90' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.03f69i90y2blyq1f4kgrc08oeczw].[attr:PartnerId:ok]' value='PartnerID'>
+              <formatted-text>
+                <run>PartnerID</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.03f69i90y2blyq1f4kgrc08oeczw].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:xyear:ok] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:xmonth:ok] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:SerialNumber:nk] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:PartnerPrimaryOrderID:nk] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:ServiceLevel:nk] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:spdelivery:nk] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[cnt:SKU:ok] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:SKU:nk] / ([federated.03f69i90y2blyq1f4kgrc08oeczw].[none:StartDate:ok] / [federated.03f69i90y2blyq1f4kgrc08oeczw].[none:ShippedDate:ok])))))))))</rows>
+        <cols>[federated.03f69i90y2blyq1f4kgrc08oeczw].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{FEE1544E-7D95-47C8-9C3B-2D28710EE16D}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Storage Days'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='typeinlist' param='[federated.03f69i90y2blyq1f4kgrc08oeczw].[attr:PartnerId:ok]' show-morefewerbutton='false' type='filter' />
+            <card param='[federated.03f69i90y2blyq1f4kgrc08oeczw].[none:Calculation_1135470076510781442:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.03f69i90y2blyq1f4kgrc08oeczw].[none:spdelivery:nk]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{A17C58E6-FD24-48BD-9E00-D28B1F822246}' />
+    </window>
+  </windows>
+</workbook>

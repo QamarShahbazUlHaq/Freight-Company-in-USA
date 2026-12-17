@@ -1,0 +1,480 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/SnoozedOrders?rev=1.0' id='SnoozedOrders' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.01e7hrd04jcco01b1dhhh11huwd3' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0qzf8sx0j16a140zqh0ku1jwucwq'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0qzf8sx0j16a140zqh0ku1jwucwq' name='Custom SQL Query' type='text'>SELECT &#13;
+[PartnerPrimaryOrderID],&#13;
+ord.[PartnerID],&#13;
+ord.CreatedDate,&#13;
+ord.orderstatus,&#13;
+par.PartnerName,&#13;
+[JobType],&#13;
+[ServiceLevel],&#13;
+[ServiceProviderID],&#13;
+&#13;
+&#13;
+&#13;
+SnoozeUntil  FROM dbo.tagnet_appointmentSPN_ORders ord&#13;
+INNER JOIN dbo.tagnet_appointmentSPN_partners par on par.PartnerID = ord.PartnerID &#13;
+where SnoozeUntil &gt;&gt;= CAST(GETDATE()+1 as date)&#13;
+and ord.PartnerID NOT IN( 999, 3)</_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.0qzf8sx0j16a140zqh0ku1jwucwq' name='Custom SQL Query' type='text'>SELECT &#13;
+[PartnerPrimaryOrderID],&#13;
+ord.[PartnerID],&#13;
+ord.CreatedDate,&#13;
+ord.orderstatus,&#13;
+par.PartnerName,&#13;
+[JobType],&#13;
+[ServiceLevel],&#13;
+[ServiceProviderID],&#13;
+&#13;
+&#13;
+&#13;
+SnoozeUntil  FROM dbo.tagnet_appointmentSPN_ORders ord&#13;
+INNER JOIN dbo.tagnet_appointmentSPN_partners par on par.PartnerID = ord.PartnerID &#13;
+where SnoozeUntil &gt;&gt;= CAST(GETDATE()+1 as date)&#13;
+and ord.PartnerID NOT IN( 999, 3)</_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CreatedDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[CreatedDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CreatedDate</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>orderstatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[orderstatus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>orderstatus</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>JobType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[JobType]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>JobType</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SnoozeUntil</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[SnoozeUntil]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>SnoozeUntil</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D7944D3E8573422E86DCF57D43861E1D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='INDEX' datatype='integer' name='[Calculation_790944697143603200]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='INDEX()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_D7944D3E8573422E86DCF57D43861E1D]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_D7944D3E8573422E86DCF57D43861E1D'>
+            <properties context=''>
+              <relation connection='sqlserver.0qzf8sx0j16a140zqh0ku1jwucwq' name='Custom SQL Query' type='text'>SELECT &#13;
+[PartnerPrimaryOrderID],&#13;
+ord.[PartnerID],&#13;
+ord.CreatedDate,&#13;
+ord.orderstatus,&#13;
+par.PartnerName,&#13;
+[JobType],&#13;
+[ServiceLevel],&#13;
+[ServiceProviderID],&#13;
+&#13;
+&#13;
+&#13;
+SnoozeUntil  FROM dbo.tagnet_appointmentSPN_ORders ord&#13;
+INNER JOIN dbo.tagnet_appointmentSPN_partners par on par.PartnerID = ord.PartnerID &#13;
+where SnoozeUntil &gt;&gt;= CAST(GETDATE()+1 as date)&#13;
+and ord.PartnerID NOT IN( 999, 3)</relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Orders'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/SnoozedOrders/Orders?rev=' id='Orders' path='/t/fragilepaktableau/workbooks/SnoozedOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.01e7hrd04jcco01b1dhhh11huwd3' />
+          </datasources>
+          <datasource-dependencies datasource='federated.01e7hrd04jcco01b1dhhh11huwd3'>
+            <column caption='INDEX' datatype='integer' name='[Calculation_790944697143603200]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='INDEX()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column datatype='datetime' name='[CreatedDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[JobType]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[SnoozeUntil]' role='dimension' type='ordinal' />
+            <column-instance column='[CreatedDate]' derivation='None' name='[none:CreatedDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[JobType]' derivation='None' name='[none:JobType:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SnoozeUntil]' derivation='None' name='[none:SnoozeUntil:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[orderstatus]' derivation='None' name='[none:orderstatus:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[orderstatus]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_790944697143603200]' derivation='User' name='[usr:Calculation_790944697143603200:ok]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <natural-sort column='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk]' direction='ASC' />
+          <alphabetic-sort column='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:SnoozeUntil:ok]' direction='ASC' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='5' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:ServiceProviderID:nk]' value='108' />
+            <format attr='width' field='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:SnoozeUntil:ok]' value='164' />
+            <format attr='width' field='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:CreatedDate:ok]' value='200' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:CreatedDate:ok]' value='*mm/dd/yy' />
+            <format attr='text-format' field='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:SnoozeUntil:ok]' value='*mm/dd/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.01e7hrd04jcco01b1dhhh11huwd3].[usr:Calculation_790944697143603200:ok] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:ServiceProviderID:nk] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:SnoozeUntil:ok] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerPrimaryOrderID:nk] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerID:ok] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:orderstatus:nk] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerName:nk] / ([federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk] / [federated.01e7hrd04jcco01b1dhhh11huwd3].[none:CreatedDate:ok]))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{B1A753EA-42EF-4FED-B8D6-781285F592D2}' />
+    </worksheet>
+    <worksheet name='Summary'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/SnoozedOrders/Summary?rev=' id='Summary' path='/t/fragilepaktableau/workbooks/SnoozedOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.01e7hrd04jcco01b1dhhh11huwd3' />
+          </datasources>
+          <datasource-dependencies datasource='federated.01e7hrd04jcco01b1dhhh11huwd3'>
+            <column datatype='string' name='[JobType]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[JobType]' derivation='None' name='[none:JobType:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <natural-sort column='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk]' direction='ASC' />
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:ServiceProviderID:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.01e7hrd04jcco01b1dhhh11huwd3].[cnt:PartnerPrimaryOrderID:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk]' value='97' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.01e7hrd04jcco01b1dhhh11huwd3].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:ServiceProviderID:nk]</rows>
+        <cols total='true'>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk]</cols>
+      </table>
+      <simple-id uuid='{D97C4269-B047-450A-A0FE-AB331FC5D3C5}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Orders'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:CreatedDate:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerID:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerName:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:ServiceProviderID:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:SnoozeUntil:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:orderstatus:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[usr:Calculation_790944697143603200:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[yr:SnoozeUntil:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{E56A9D56-CD7E-4AB9-AAED-EB27C6EE712D}' />
+    </window>
+    <window class='worksheet' name='Summary'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:CreatedDate:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:JobType:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerID:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerName:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:ServiceProviderID:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:SnoozeUntil:ok]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[none:orderstatus:nk]</field>
+            <field>[federated.01e7hrd04jcco01b1dhhh11huwd3].[yr:SnoozeUntil:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{91687B11-BD11-432A-ADAF-49F835406AE7}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,758 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0607.2030                               -->
+<workbook source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/NPSReport?rev=1.0' id='NPSReport' path='/t/fragilepaktableau/workbooks' revision='1.1' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Select N Periods' datatype='integer' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='5'>
+        <calculation class='tableau' formula='5' />
+      </column>
+      <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Weekly&quot;'>
+        <calculation class='tableau' formula='&quot;Weekly&quot;' />
+        <members>
+          <member value='&quot;Weekly&quot;' />
+          <member value='&quot;Monthly&quot;' />
+          <member value='&quot;Day&quot;' />
+        </members>
+      </column>
+      <column caption='Start Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174749605888]' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-05#'>
+        <calculation class='tableau' formula='#2025-06-05#' />
+      </column>
+      <column caption='End Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174750093313]' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-12#'>
+        <calculation class='tableau' formula='#2025-06-12#' />
+      </column>
+    </datasource>
+    <datasource caption='Sheet1 (TP_Sealy Surveys for 2023)' inline='true' name='federated.02hjntp0zdm0z51c0km3e0qn9eby' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='TP_Sealy Surveys for 2023' name='cloudfile:googledrive-excel-direct.0z8vjvi135xw521gmzz840mxexfp'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1WG_gQVX5U7JzWcGUVM5SiDNBNuUqDSjoRtrWjNDvWyU' cloudFileMetadata_-_folder='root' cloudFileName='TEMP_1nfxtkl1yf8go715pu5hd1s2i3t2.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1WG_gQVX5U7JzWcGUVM5SiDNBNuUqDSjoRtrWjNDvWyU/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='TEMP_1nfxtkl1yf8go715pu5hd1s2i3t2.xlsx' google-sheets-upgraded='true' interpretationMode='1' server='' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='cloudfile:googledrive-excel-direct.0z8vjvi135xw521gmzz840mxexfp' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:J10001:no:A1:J10001:0' header='yes' outcome='2'>
+            <column datatype='date' name='Date' ordinal='0' />
+            <column datatype='string' name='Customer Name' ordinal='1' />
+            <column datatype='string' name='Region' ordinal='2' />
+            <column datatype='string' name='FCP' ordinal='3' />
+            <column datatype='string' name='Pro #' ordinal='4' />
+            <column datatype='string' name='FCP Controllable' ordinal='5' />
+            <column datatype='integer' name='NPS Answer' ordinal='6' />
+            <column datatype='string' name='HDS TEAM' ordinal='7' />
+            <column datatype='string' name='Customer Comment' ordinal='8' />
+            <column datatype='string' name='Reason for Score' ordinal='9' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:J10001:no:A1:J10001:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Date]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Date</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Customer Name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Customer Name]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Customer Name</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pro #</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Pro #]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Pro #</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP Controllable</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FCP Controllable]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>FCP Controllable</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NPS Answer</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[NPS Answer]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>NPS Answer</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>HDS TEAM</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[HDS TEAM]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>HDS TEAM</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Customer Comment</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Customer Comment]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Customer Comment</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reason for Score</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Reason for Score]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Reason for Score</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_F56CEE52F9214FBEA105DC446D23686F]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_1573445126093389824]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='if  [Parameters].[Parameter 3] &lt;= [Date] AND   [Date]&lt;= [Parameters].[Parameter 4]   then true&#13;&#10;else false&#13;&#10;end' />
+      </column>
+      <column caption='Calculation1' datatype='date' name='[Calculation_1573445126094114817]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Weekly&apos; THEN DATETRUNC(&apos;week&apos;, [Date], &apos;monday&apos;)&#13;&#10;WHEN &apos;Monthly&apos; THEN DATETRUNC(&apos;month&apos;, [Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='Calculation2' datatype='boolean' name='[Calculation_1573445126098214914]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Day&apos; Then [Date] &gt;= [Parameters].[Parameter 3] and [Date] &lt;= [Parameters].[Parameter 4]&#13;&#10;WHEN &apos;Month&apos; Then [Date] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3]) AND [Date] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 4])&#13;&#10;WHEN &apos;Year&apos; Then [Date] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3]) AND [Date] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 4])&#13;&#10;END' />
+      </column>
+      <column caption='Customer Name Select' datatype='boolean' name='[Calculation_192247469499387904]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Customer Name Set]' />
+      </column>
+      <column caption='Row' datatype='string' datatype-customized='true' name='[Calculation_192247469500203009]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='STR(index())'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='NPS Score' datatype='date' name='[Calculation_2035627037052194817]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Weekly&apos; THEN DATETRUNC(&apos;week&apos;, [Date], &apos;monday&apos;)&#13;&#10;WHEN &apos;Monthly&apos; THEN DATETRUNC(&apos;month&apos;, [Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='Region Selected' datatype='boolean' name='[Calculation_2035627037099515906]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Region Set]' />
+      </column>
+      <column caption='HDS Team Selected' datatype='boolean' name='[Calculation_2035627037100208131]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Hds Team Set]' />
+      </column>
+      <column caption='FCP Select' datatype='boolean' name='[Calculation_2035627037104939012]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP Set]' />
+      </column>
+      <column caption='Score Title' datatype='string' name='[Calculation_3322530675592404992]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;Score&quot;' />
+      </column>
+      <column caption='Avg. Score' datatype='real' name='[Calculation_3322530675594473473]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [FCP],[Calculation_1573445126093389824], [Calculation_2035627037100208131], [Calculation_192247469499387904]  : AVG([NPS Answer])}' />
+      </column>
+      <column caption='Startdate' datatype='datetime' name='[Calculation_549439174749605888]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='dateadd(&apos;day&apos;,-7,TODAY())' />
+      </column>
+      <column caption='Today' datatype='date' name='[Calculation_549439174750093313]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column datatype='string' name='[Customer Name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+      <column caption='Hds Team' datatype='string' name='[HDS TEAM]' role='dimension' type='nominal' />
+      <column caption='Score' datatype='integer' name='[NPS Answer]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_F56CEE52F9214FBEA105DC446D23686F]' role='measure' type='quantitative' />
+      <group caption='Customer Name Set' name='[Customer Name Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Customer Name]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='FCP Set' name='[FCP Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[FCP]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Hds Team Set' name='[Hds Team Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[HDS TEAM]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Region Set' name='[Region Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='level-members' level='[Region]' />
+          <groupfilter function='union'>
+            <groupfilter function='member' level='[Region]' member='&quot; MW&quot;' />
+            <groupfilter function='member' level='[Region]' member='&quot; NE&quot;' />
+            <groupfilter function='member' level='[Region]' member='&quot; NW&quot;' />
+            <groupfilter function='member' level='[Region]' member='%null%' />
+          </groupfilter>
+        </groupfilter>
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Weekly&quot;'>
+          <calculation class='tableau' formula='&quot;Weekly&quot;' />
+        </column>
+        <column caption='Start Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174749605888]' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-05#'>
+          <calculation class='tableau' formula='#2025-06-05#' />
+        </column>
+        <column caption='End Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174750093313]' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-12#'>
+          <calculation class='tableau' formula='#2025-06-12#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_F56CEE52F9214FBEA105DC446D23686F'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.0z8vjvi135xw521gmzz840mxexfp' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:J10001:no:A1:J10001:0' header='yes' outcome='2'>
+                  <column datatype='date' name='Date' ordinal='0' />
+                  <column datatype='string' name='Customer Name' ordinal='1' />
+                  <column datatype='string' name='Region' ordinal='2' />
+                  <column datatype='string' name='FCP' ordinal='3' />
+                  <column datatype='string' name='Pro #' ordinal='4' />
+                  <column datatype='string' name='FCP Controllable' ordinal='5' />
+                  <column datatype='integer' name='NPS Answer' ordinal='6' />
+                  <column datatype='string' name='HDS TEAM' ordinal='7' />
+                  <column datatype='string' name='Customer Comment' ordinal='8' />
+                  <column datatype='string' name='Reason for Score' ordinal='9' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='NPS Report'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/NPSReport/NPSReport?rev=' id='NPSReport' path='/t/fragilepaktableau/workbooks/NPSReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sheet1 (TP_Sealy Surveys for 2023)' name='federated.02hjntp0zdm0z51c0km3e0qn9eby' />
+            <datasource caption='Parámetros' name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174749605888]' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-05#'>
+              <calculation class='tableau' formula='#2025-06-05#' />
+            </column>
+            <column caption='End Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174750093313]' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-12#'>
+              <calculation class='tableau' formula='#2025-06-12#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.02hjntp0zdm0z51c0km3e0qn9eby'>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1573445126093389824]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='if  [Parameters].[Parameter 3] &lt;= [Date] AND   [Date]&lt;= [Parameters].[Parameter 4]   then true&#13;&#10;else false&#13;&#10;end' />
+            </column>
+            <column caption='Customer Name Select' datatype='boolean' name='[Calculation_192247469499387904]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Name Set]' />
+            </column>
+            <column caption='Row' datatype='string' datatype-customized='true' name='[Calculation_192247469500203009]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='STR(index())'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Region Selected' datatype='boolean' name='[Calculation_2035627037099515906]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Region Set]' />
+            </column>
+            <column caption='HDS Team Selected' datatype='boolean' name='[Calculation_2035627037100208131]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Hds Team Set]' />
+            </column>
+            <column caption='FCP Select' datatype='boolean' name='[Calculation_2035627037104939012]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP Set]' />
+            </column>
+            <column caption='Avg. Score' datatype='real' name='[Calculation_3322530675594473473]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [FCP],[Calculation_1573445126093389824], [Calculation_2035627037100208131], [Calculation_192247469499387904]  : AVG([NPS Answer])}' />
+            </column>
+            <column caption='Startdate' datatype='datetime' name='[Calculation_549439174749605888]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='dateadd(&apos;day&apos;,-7,TODAY())' />
+            </column>
+            <column caption='Today' datatype='date' name='[Calculation_549439174750093313]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()' />
+            </column>
+            <column datatype='string' name='[Customer Comment]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Customer Name]' role='dimension' type='nominal' />
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[FCP Controllable]' role='dimension' type='nominal' />
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column caption='Hds Team' datatype='string' name='[HDS TEAM]' role='dimension' type='nominal' />
+            <column caption='Score' datatype='integer' name='[NPS Answer]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Pro #]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1573445126093389824]' derivation='None' name='[none:Calculation_1573445126093389824:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_192247469499387904]' derivation='None' name='[none:Calculation_192247469499387904:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2035627037099515906]' derivation='None' name='[none:Calculation_2035627037099515906:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2035627037100208131]' derivation='None' name='[none:Calculation_2035627037100208131:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2035627037104939012]' derivation='None' name='[none:Calculation_2035627037104939012:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Customer Comment]' derivation='None' name='[none:Customer Comment:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Customer Name]' derivation='None' name='[none:Customer Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Date]' derivation='None' name='[none:Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[FCP Controllable]' derivation='None' name='[none:FCP Controllable:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[HDS TEAM]' derivation='None' name='[none:HDS TEAM:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Pro #]' derivation='None' name='[none:Pro #:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_3322530675594473473]' derivation='Sum' name='[sum:Calculation_3322530675594473473:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_3322530675594473473]' derivation='Sum' name='[sum:Calculation_3322530675594473473:vtavg:qk]' pivot='key' type='quantitative' visual-totals='Avg' />
+            <column-instance column='[NPS Answer]' derivation='Sum' name='[sum:NPS Answer:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[NPS Answer]' derivation='Sum' name='[sum:NPS Answer:vtavg:qk]' pivot='key' type='quantitative' visual-totals='Avg' />
+            <column-instance column='[Calculation_192247469500203009]' derivation='User' name='[usr:Calculation_192247469500203009:nk]' pivot='key' type='nominal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:NPS Answer:vtavg:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:Calculation_3322530675594473473:vtavg:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:NPS Answer:qk]&quot;</bucket>
+              <bucket>&quot;[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:Calculation_3322530675594473473:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_1573445126093389824:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1573445126093389824:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_192247469499387904:nk]'>
+            <groupfilter function='member' level='[none:Calculation_192247469499387904:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_2035627037099515906:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2035627037099515906:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_2035627037100208131:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2035627037100208131:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_2035627037104939012:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2035627037104939012:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <manual-sort column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Customer Name:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>%all%</bucket>
+              <bucket>&quot;TS&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_2035627037099515906:nk]</column>
+            <column>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_2035627037100208131:nk]</column>
+            <column>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_2035627037104939012:nk]</column>
+            <column>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_1573445126093389824:nk]</column>
+            <column>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[:Measure Names]</column>
+            <column>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Calculation_192247469499387904:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[:Measure Names]' value='149' />
+            <format attr='text-format' field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:NPS Answer:qk]' value='N' />
+            <format attr='text-format' field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:NPS Answer:vtavg:qk]' value='N' />
+            <format attr='text-format' field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[sum:Calculation_3322530675594473473:vtavg:qk]' value='n#,##0.00;-#,##0.00' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Region Set]' value='Region Set' />
+            <format attr='title' field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Customer Name Set]' value='Customer'>
+              <formatted-text>
+                <run fontsize='8'>Customer</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.02hjntp0zdm0z51c0km3e0qn9eby].[usr:Calculation_192247469500203009:nk] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:HDS TEAM:nk] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Date:ok] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:FCP:nk] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Region:nk] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:FCP Controllable:nk] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Customer Name:nk] / ([federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Pro #:nk] / [federated.02hjntp0zdm0z51c0km3e0qn9eby].[none:Customer Comment:nk]))))))))</rows>
+        <cols>[federated.02hjntp0zdm0z51c0km3e0qn9eby].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{066D6CD9-CBD4-42B7-AA53-713DEEB998B7}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='NPS Report '>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/NPSReport/NPSReport_1?rev=' id='NPSReport_1' path='/t/fragilepaktableau/workbooks/NPSReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='900' maxwidth='1500' minheight='900' minwidth='1500' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='Sheet1 (TP_Sealy Surveys for 2023)' name='federated.02hjntp0zdm0z51c0km3e0qn9eby' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174749605888]' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-05#'>
+          <calculation class='tableau' formula='#2025-06-05#' />
+        </column>
+        <column caption='End Date' datatype='date' default-format='*m/d/yyyy' default-value-field='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Calculation_549439174750093313]' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-12#'>
+          <calculation class='tableau' formula='#2025-06-12#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.02hjntp0zdm0z51c0km3e0qn9eby' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='79778' id='5' param='horz' type-v2='layout-flow' w='98934' x='533' y='19333'>
+            <zone h='79778' id='3' type-v2='layout-basic' w='98934' x='533' y='19333'>
+              <zone h='79778' id='1' name='NPS Report' w='98934' x='533' y='19333'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='4167' id='11' param='horz' type-v2='layout-flow' w='49467' x='50000' y='889'>
+            <zone h='4167' id='6' type-v2='empty' w='49467' x='50000' y='889'>
+              <zone h='4167' id='6' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[FCP Set]' type-v2='setMembership' w='49467' x='50000' y='889'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='7778' id='7' type-v2='empty' w='49467' x='533' y='889'>
+            <zone h='7778' id='7' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Hds Team Set]' type-v2='setMembership' w='49467' x='533' y='889'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='3611' id='8' type-v2='empty' w='49467' x='50000' y='5056'>
+            <zone h='3611' id='8' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Region Set]' type-v2='setMembership' w='49467' x='50000' y='5056'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='3555' id='10' mode='datetime' param='[Parameters].[Parameter 4]' type-v2='paramctrl' w='98934' x='533' y='15778'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone custom-title='true' h='3556' id='9' mode='datetime' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='98934' x='533' y='12222'>
+            <formatted-text>
+              <run fontsize='8'>Start Date</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='3555' id='22' type-v2='empty' w='98934' x='533' y='8667'>
+            <zone h='3555' id='22' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Customer Name Set]' type-v2='setMembership' values='database' w='98934' x='533' y='8667'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='30' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='29' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone custom-title='true' h='3556' id='9' mode='datetime' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='98934' x='533' y='12222'>
+                  <formatted-text>
+                    <run fontsize='8'>Start Date</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3555' id='10' mode='datetime' param='[Parameters].[Parameter 4]' type-v2='paramctrl' w='98934' x='533' y='15778'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4167' id='6' type-v2='empty' w='49467' x='50000' y='889'>
+                  <zone h='4167' id='6' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[FCP Set]' type-v2='setMembership' w='49467' x='50000' y='889'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='7778' id='7' type-v2='empty' w='49467' x='533' y='889'>
+                  <zone h='7778' id='7' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Hds Team Set]' type-v2='setMembership' w='49467' x='533' y='889'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='3611' id='8' type-v2='empty' w='49467' x='50000' y='5056'>
+                  <zone h='3611' id='8' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Region Set]' type-v2='setMembership' w='49467' x='50000' y='5056'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='3555' id='22' type-v2='empty' w='98934' x='533' y='8667'>
+                  <zone h='3555' id='22' mode='checkdropdown' name='NPS Report' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Customer Name Set]' type-v2='setMembership' values='database' w='98934' x='533' y='8667'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='79778' id='1' is-fixed='true' name='NPS Report' w='98934' x='533' y='19333'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{58FC34D8-7DBF-44DD-9543-D2FB9D8D9549}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='NPS Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Customer Name Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[FCP Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Hds Team Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.02hjntp0zdm0z51c0km3e0qn9eby].[Region Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 4]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{22D01C08-06C4-49DB-B73E-0554918795D4}' />
+    </window>
+    <window class='dashboard' name='NPS Report '>
+      <viewpoints>
+        <viewpoint name='NPS Report' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{40E5AACA-5A66-4D0C-8989-BBA3F7A17737}' />
+    </window>
+  </windows>
+</workbook>

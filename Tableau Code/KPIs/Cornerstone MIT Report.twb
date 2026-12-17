@@ -1,0 +1,581 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0313.2343                               -->
+<workbook locale='en_US' original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:8070/workbooks/CornerstoneMITReport?rev=1.5' id='CornerstoneMITReport' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0qf6dpd102b5kz1bm2jmu0rrwjjj' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.169qxhr0smdc9d187ace31txbubg'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.169qxhr0smdc9d187ace31txbubg' name='Custom SQL Query' type='text'><![CDATA[SELECT
+
+ord.partnerprimaryorderID,
+ord.partnerid,
+poh.reference1,
+poh.reference2,
+poh.dateadded,
+pfi.pieces,
+pfi.PiecesOnboarded,
+CASE 
+	WHEN MIN(vp.dlactualarrive) IS NULL
+	THEN MIN(lh.PUActualArrive)
+	ELSE MIN(vp.dlactualarrive)
+END [Onboard]
+
+
+FROM dbo.tagnet_appointmentSPN_Orders Ord
+
+outer apply(select count(pfi.quantity) [Pieces], max(pfi.quantityonboarded) [PiecesOnboarded]
+from tagnet_AppointmentSPN_PartnerFreightItems pfi
+where ord.PartnerPrimaryOrderID = pfi.PartnerPrimaryOrderID AND ord.partnerid = pfi.partnerid) pfi
+
+INNER JOIN  dbo.tagnet_AppointmentSPN_PartnerOrderHeaders Poh
+ON Poh.PartnerPrimaryOrderID = Ord.PartnerPrimaryOrderID
+
+LEFT JOIN(SELECT PartnerPrimaryOrderID, puzipcode, dlactualarrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE jobtype = 'vendor_pickup'
+AND OrderState NOT IN (10,50,82)) vp
+ON vp.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+LEFT JOIN(SELECT PartnerPrimaryOrderID, puzipcode, PUActualArrive, DLActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE jobtype = 'linehaul') lh
+ON lh.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+
+where ord.PartnerID = '304'
+and ord.DLActualArrive is null
+--and pfi.sku like ('Pending file')
+--and ord.PartnerPrimaryOrderID = '304u900746'
+--and lh.PUActualArrive is not null
+and pfi.PiecesOnboarded !=0
+and ord.partnerprimaryorderID not in (select partnerprimaryorderID
+from dbo.tagnet_appointmentSPN_Orders
+where orderstatus in  ('Delivered and Approved', 'Confirmed Returned', 'Confirmed Destroyed','Orginal Return','LINEHAUL_RETURN', 'Pickup Confirmed'))
+and ord.jobtype = 'Delivery'
+and ord.OrderStatus not in ('Canceled Delivery')
+and ord.Orderstate NOT IN (10,50,82)
+--and ord.DLActualArrive is null
+
+
+group by 
+ord.PartnerPrimaryOrderID,
+ord.partnerid,
+poh.reference1,
+poh.reference2,
+poh.dateadded,
+pfi.pieces,
+pfi.PiecesOnboarded
+--,vp.dlActualArrive
+
+having pfi.PiecesOnboarded << pfi.pieces]]></_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.169qxhr0smdc9d187ace31txbubg' name='Custom SQL Query' type='text'><![CDATA[SELECT
+
+ord.partnerprimaryorderID,
+ord.partnerid,
+poh.reference1,
+poh.reference2,
+poh.dateadded,
+pfi.pieces,
+pfi.PiecesOnboarded,
+CASE 
+	WHEN MIN(vp.dlactualarrive) IS NULL
+	THEN MIN(lh.PUActualArrive)
+	ELSE MIN(vp.dlactualarrive)
+END [Onboard]
+
+
+FROM dbo.tagnet_appointmentSPN_Orders Ord
+
+outer apply(select count(pfi.quantity) [Pieces], max(pfi.quantityonboarded) [PiecesOnboarded]
+from tagnet_AppointmentSPN_PartnerFreightItems pfi
+where ord.PartnerPrimaryOrderID = pfi.PartnerPrimaryOrderID AND ord.partnerid = pfi.partnerid) pfi
+
+INNER JOIN  dbo.tagnet_AppointmentSPN_PartnerOrderHeaders Poh
+ON Poh.PartnerPrimaryOrderID = Ord.PartnerPrimaryOrderID
+
+LEFT JOIN(SELECT PartnerPrimaryOrderID, puzipcode, dlactualarrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE jobtype = 'vendor_pickup'
+AND OrderState NOT IN (10,50,82)) vp
+ON vp.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+LEFT JOIN(SELECT PartnerPrimaryOrderID, puzipcode, PUActualArrive, DLActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE jobtype = 'linehaul') lh
+ON lh.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+
+where ord.PartnerID = '304'
+and ord.DLActualArrive is null
+--and pfi.sku like ('Pending file')
+--and ord.PartnerPrimaryOrderID = '304u900746'
+--and lh.PUActualArrive is not null
+and pfi.PiecesOnboarded !=0
+and ord.partnerprimaryorderID not in (select partnerprimaryorderID
+from dbo.tagnet_appointmentSPN_Orders
+where orderstatus in  ('Delivered and Approved', 'Confirmed Returned', 'Confirmed Destroyed','Orginal Return','LINEHAUL_RETURN', 'Pickup Confirmed'))
+and ord.jobtype = 'Delivery'
+and ord.OrderStatus not in ('Canceled Delivery')
+and ord.Orderstate NOT IN (10,50,82)
+--and ord.DLActualArrive is null
+
+
+group by 
+ord.PartnerPrimaryOrderID,
+ord.partnerid,
+poh.reference1,
+poh.reference2,
+poh.dateadded,
+pfi.pieces,
+pfi.PiecesOnboarded
+--,vp.dlActualArrive
+
+having pfi.PiecesOnboarded << pfi.pieces]]></_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>partnerprimaryorderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[partnerprimaryorderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerprimaryorderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnerid</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerid]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerid</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>reference1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[reference1]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>reference1</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>reference2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[reference2]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>reference2</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dateadded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[dateadded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>dateadded</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pieces</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[pieces]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>pieces</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PiecesOnboarded</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PiecesOnboarded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PiecesOnboarded</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Onboard</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Onboard]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Onboard</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_CFA60B7F215F41FFABC1A7B6FA410BED]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Onboard Date' datatype='datetime' name='[Onboard]' role='dimension' type='ordinal' />
+      <column caption='Onboarded' datatype='integer' name='[PiecesOnboarded]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_CFA60B7F215F41FFABC1A7B6FA410BED]' role='measure' type='quantitative' />
+      <column caption='Registered Date' datatype='datetime' name='[dateadded]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+      <column caption='PRO Number' datatype='string' name='[partnerprimaryorderID]' role='dimension' type='nominal' />
+      <column caption=' Pieces Registered' datatype='integer' name='[pieces]' role='measure' type='quantitative' />
+      <column caption='Reference1' datatype='string' name='[reference1]' role='dimension' type='nominal' />
+      <column caption='Reference2' datatype='string' name='[reference2]' role='dimension' type='nominal' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_CFA60B7F215F41FFABC1A7B6FA410BED'>
+            <properties context=''>
+              <relation connection='sqlserver.169qxhr0smdc9d187ace31txbubg' name='Custom SQL Query' type='text'><![CDATA[SELECT
+
+ord.partnerprimaryorderID,
+ord.partnerid,
+poh.reference1,
+poh.reference2,
+poh.dateadded,
+pfi.pieces,
+pfi.PiecesOnboarded,
+CASE 
+	WHEN MIN(vp.dlactualarrive) IS NULL
+	THEN MIN(lh.PUActualArrive)
+	ELSE MIN(vp.dlactualarrive)
+END [Onboard]
+
+
+FROM dbo.tagnet_appointmentSPN_Orders Ord
+
+outer apply(select count(pfi.quantity) [Pieces], max(pfi.quantityonboarded) [PiecesOnboarded]
+from tagnet_AppointmentSPN_PartnerFreightItems pfi
+where ord.PartnerPrimaryOrderID = pfi.PartnerPrimaryOrderID AND ord.partnerid = pfi.partnerid) pfi
+
+INNER JOIN  dbo.tagnet_AppointmentSPN_PartnerOrderHeaders Poh
+ON Poh.PartnerPrimaryOrderID = Ord.PartnerPrimaryOrderID
+
+LEFT JOIN(SELECT PartnerPrimaryOrderID, puzipcode, dlactualarrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE jobtype = 'vendor_pickup'
+AND OrderState NOT IN (10,50,82)) vp
+ON vp.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+LEFT JOIN(SELECT PartnerPrimaryOrderID, puzipcode, PUActualArrive, DLActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE jobtype = 'linehaul') lh
+ON lh.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+
+where ord.PartnerID = '304'
+and ord.DLActualArrive is null
+--and pfi.sku like ('Pending file')
+--and ord.PartnerPrimaryOrderID = '304u900746'
+--and lh.PUActualArrive is not null
+and pfi.PiecesOnboarded !=0
+and ord.partnerprimaryorderID not in (select partnerprimaryorderID
+from dbo.tagnet_appointmentSPN_Orders
+where orderstatus in  ('Delivered and Approved', 'Confirmed Returned', 'Confirmed Destroyed','Orginal Return','LINEHAUL_RETURN', 'Pickup Confirmed'))
+and ord.jobtype = 'Delivery'
+and ord.OrderStatus not in ('Canceled Delivery')
+and ord.Orderstate NOT IN (10,50,82)
+--and ord.DLActualArrive is null
+
+
+group by 
+ord.PartnerPrimaryOrderID,
+ord.partnerid,
+poh.reference1,
+poh.reference2,
+poh.dateadded,
+pfi.pieces,
+pfi.PiecesOnboarded
+--,vp.dlActualArrive
+
+having pfi.PiecesOnboarded << pfi.pieces]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Link To Tagnet' name='[Action1_4A045E4452134E0F80A92E60EB19442C]'>
+      <source dashboard='Cornerstone MIT Report ' type='sheet' worksheet='Cornerstone MIT Report' />
+      <link caption='' expression='http://www.agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[partnerid]&gt;&amp;ppoi=&lt;[partnerprimaryorderID]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='Custom SQL Query (tagnet)' name='federated.0qf6dpd102b5kz1bm2jmu0rrwjjj' />
+    </datasources>
+    <datasource-dependencies datasource='federated.0qf6dpd102b5kz1bm2jmu0rrwjjj'>
+      <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+      <column caption='PRO Number' datatype='string' name='[partnerprimaryorderID]' role='dimension' type='nominal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='Cornerstone MIT Report'>
+      <repository-location derived-from='http://localhost:8070/workbooks/CornerstoneMITReport/CornerstoneMITReport?rev=' id='CornerstoneMITReport' path='/t/fragilepaktableau/workbooks/CornerstoneMITReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0qf6dpd102b5kz1bm2jmu0rrwjjj' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0qf6dpd102b5kz1bm2jmu0rrwjjj'>
+            <column caption='Onboard Date' datatype='datetime' name='[Onboard]' role='dimension' type='ordinal' />
+            <column caption='Onboarded' datatype='integer' name='[PiecesOnboarded]' role='measure' type='quantitative' />
+            <column caption='Registered Date' datatype='datetime' name='[dateadded]' role='dimension' type='ordinal' />
+            <column-instance column='[Onboard]' derivation='None' name='[none:Onboard:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[dateadded]' derivation='None' name='[none:dateadded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[partnerid]' derivation='None' name='[none:partnerid:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[partnerprimaryorderID]' derivation='None' name='[none:partnerprimaryorderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[reference1]' derivation='None' name='[none:reference1:nk]' pivot='key' type='nominal' />
+            <column-instance column='[reference2]' derivation='None' name='[none:reference2:nk]' pivot='key' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+            <column caption='PRO Number' datatype='string' name='[partnerprimaryorderID]' role='dimension' type='nominal' />
+            <column caption=' Pieces Registered' datatype='integer' name='[pieces]' role='measure' type='quantitative' />
+            <column caption='Reference1' datatype='string' name='[reference1]' role='dimension' type='nominal' />
+            <column caption='Reference2' datatype='string' name='[reference2]' role='dimension' type='nominal' />
+            <column-instance column='[PiecesOnboarded]' derivation='Sum' name='[sum:PiecesOnboarded:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[pieces]' derivation='Sum' name='[sum:pieces:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[sum:pieces:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[sum:PiecesOnboarded:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[sum:PiecesOnboarded:qk]' value='n#,##0;-#,##0' />
+            <format attr='text-format' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[sum:pieces:qk]' value='n#,##0;-#,##0' />
+            <format attr='width' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[:Measure Names]' value='139' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:partnerprimaryorderID:nk]' value='168' />
+            <format attr='width' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:reference1:nk]' value='156' />
+            <format attr='width' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:reference2:nk]' value='156' />
+            <format attr='width' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:Onboard:ok]' value='232' />
+            <format attr='width' field='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:dateadded:ok]' value='204' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:partnerprimaryorderID:nk] / ([federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:partnerid:ok] / ([federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:reference1:nk] / ([federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:reference2:nk] / ([federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:dateadded:ok] / [federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:Onboard:ok])))))</rows>
+        <cols>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{B65E91CF-982C-4B25-B8AA-0074C3F22DCA}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Cornerstone MIT Report '>
+      <repository-location derived-from='http://localhost:8070/workbooks/CornerstoneMITReport/CornerstoneMITReport_1?rev=' id='CornerstoneMITReport_1' path='/t/fragilepaktableau/workbooks/CornerstoneMITReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1400' minheight='800' minwidth='1400' preset-index='8' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='3' name='Cornerstone MIT Report' w='98858' x='571' y='1000'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='16' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='15' param='vert' type-v2='layout-flow' w='98858' x='571' y='1000'>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Cornerstone MIT Report' w='98858' x='571' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{1F73686E-5D5A-40E0-84F0-E81AA41683F7}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Cornerstone MIT Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:Onboard:ok]</field>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:dateadded:ok]</field>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:partnerid:ok]</field>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:partnerprimaryorderID:nk]</field>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:reference1:nk]</field>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[none:reference2:nk]</field>
+            <field>[federated.0qf6dpd102b5kz1bm2jmu0rrwjjj].[yr:dateadded:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{19A63BB3-E8AF-48A5-B317-EC494C415F82}' />
+    </window>
+    <window class='dashboard' name='Cornerstone MIT Report '>
+      <viewpoints>
+        <viewpoint name='Cornerstone MIT Report' />
+      </viewpoints>
+      <active id='3' />
+      <simple-id uuid='{F940CCF9-3C49-40BE-8960-A0E263277034}' />
+    </window>
+  </windows>
+</workbook>

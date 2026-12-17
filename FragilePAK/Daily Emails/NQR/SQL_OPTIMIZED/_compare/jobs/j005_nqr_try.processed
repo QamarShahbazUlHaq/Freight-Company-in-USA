@@ -1,0 +1,42 @@
+{
+ "id": "j005_nqr_try",
+ "as_of": "2026-11-09T09:00:00",
+ "plan": false,
+ "tasks": [
+  {
+   "name": "Cornerstone_NQR",
+   "files": {
+    "orig": "sql/Cornerstone_NQR.sql",
+    "opt": "SQL_OPTIMIZED/Cornerstone_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePak_NQR",
+   "files": {
+    "orig": "sql/FragilePak_NQR.sql",
+    "opt": "SQL_OPTIMIZED/FragilePak_NQR.sql"
+   }
+  },
+  {
+   "name": "Crate_NQR",
+   "files": {
+    "orig": "sql/Crate_NQR.sql",
+    "opt": "SQL_OPTIMIZED/Crate_NQR.sql"
+   }
+  },
+  {
+   "name": "AAFES_NQR",
+   "files": {
+    "orig": "sql/AAFES_NQR.sql",
+    "opt": "SQL_OPTIMIZED/AAFES_NQR.sql"
+   }
+  },
+  {
+   "name": "Rocket_NQR",
+   "files": {
+    "orig": "sql/Rocket_NQR.sql",
+    "opt": "SQL_OPTIMIZED/Rocket_NQR.sql"
+   }
+  }
+ ]
+}

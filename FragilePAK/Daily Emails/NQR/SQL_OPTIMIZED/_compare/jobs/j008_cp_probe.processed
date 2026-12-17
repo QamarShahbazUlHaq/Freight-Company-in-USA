@@ -1,0 +1,1 @@
+{"id": "j008_cp_and_plan", "as_of": "2026-11-09T09:00:00", "plan": false, "tasks": [{"name": "cp_notes", "files": {"probe": "SQL_OPTIMIZED/_compare/probe/cp_notes.sql"}}]}

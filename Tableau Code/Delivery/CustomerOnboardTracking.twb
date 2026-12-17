@@ -1,0 +1,873 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.25.0110.1701                               -->
+<workbook original-version='18.1' source-build='2024.1.5 (20241.24.0705.0334)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SingleValuePerNestSorting />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CustomerOnboardTracking?rev=1.0' id='CustomerOnboardTracking' path='/t/fragilepaktableau/workbooks' revision='1.1' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='AccountAge' datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='100'>
+        <calculation class='tableau' formula='100' />
+        <members>
+          <member value='30' />
+          <member value='60' />
+          <member value='100' />
+          <member value='120' />
+          <member value='150' />
+        </members>
+      </column>
+      <column caption='Onboard Status' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+        <calculation class='tableau' formula='&quot;All&quot;' />
+        <members>
+          <member value='&quot;All&quot;' />
+          <member value='&quot;Onboarded&quot;' />
+          <member value='&quot;Not Onboarded&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='tagnet_Parker_CustomerOnboardingTracking (tagnet)' inline='true' name='federated.0ldj0920z299qb14qgjsh1xahm59' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.149r5411i0ge0t12r2dl8195w2u9'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.149r5411i0ge0t12r2dl8195w2u9' name='tagnet_Parker_CustomerOnboardingTracking' stored-proc='[dbo].[tagnet_Parker_CustomerOnboardingTracking]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@AcctAge' ordinal='1' parameter='[Parameters].[Parameter 1]' value='30' />
+          </actual-parameters>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FirstAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[FirstAdded]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>FirstAdded</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OriginalETA</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[OriginalETA]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>OriginalETA</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>UpdatedETA</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[UpdatedETA]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>UpdatedETA</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RecievedFM</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[RecievedFM]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>RecievedFM</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ScheduledDelivery</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ScheduledDelivery]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>ScheduledDelivery</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivery</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivery]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>Delivery</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderStatus]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>OrderStatus</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FC</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FC]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>FC</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MovementNumber</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[MovementNumber]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>MovementNumber</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>19</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIGINT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SBIGINT&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Loadid</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Loadid]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>Loadid</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>16</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Movementdate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Movementdate]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>Movementdate</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DaysFromLastScan</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[DaysFromLastScan]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>DaysFromLastScan</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MovementCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[MovementCode]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>MovementCode</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MovementFacilityId</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[MovementFacilityId]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>MovementFacilityId</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pieces</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Pieces]</local-name>
+            <parent-name>[tagnet_Parker_CustomerOnboardingTracking]</parent-name>
+            <remote-alias>Pieces</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[__tableau_internal_object_id__].[cnt:StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E:qk]&quot;' value='Open Orders' />
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[avg:Calculation_930274861705773062:qk]&quot;' value='Avg. Days Outstanding' />
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[ctd:PartnerPrimaryOrderID:qk]&quot;' value='Open' />
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[max:DaysFromLastScan:qk]&quot;' value='Longest Time Between Scans' />
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Calculation_1454662741249798145:qk]&quot;' value='Scanned/ Onboarded' />
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:DaysFromLastScan:qk]&quot;' value='Days Between Scans' />
+          <alias key='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scanned (copy)_1454662741251006466:qk]&quot;' value='Recieved FC' />
+        </aliases>
+      </column>
+      <column caption='Scanned' datatype='integer' name='[Calculation_1454662741249798145]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([MovementNumber]) &gt; 1 THEN 1 END)}' />
+      </column>
+      <column caption='Recieved?' datatype='boolean' name='[Calculation_1454662741252018179]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [RecievedFM] &lt;= DATE(&apos;1/1/1900&apos;) OR [RecievedFM] = DATE(&apos; &apos;) THEN FALSE ELSE TRUE END' />
+      </column>
+      <column caption='Scheduled?' datatype='boolean' name='[Calculation_1454662741254496260]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [ScheduledDelivery] &lt;= DATE(&apos;1/1/1900&apos;) OR [ScheduledDelivery] = DATE(&apos; &apos;) THEN FALSE ELSE TRUE END' />
+      </column>
+      <column caption='Onboarded?' datatype='string' name='[Calculation_930274861702864900]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [MovementNumber]&#13;&#10;WHEN 0 THEN &apos;Not Onboarded&apos;&#13;&#10;ELSE &apos;Onboarded&apos;&#13;&#10;END' />
+      </column>
+      <column caption='Onboard Status Filter' datatype='boolean' name='[Calculation_930274861703323653]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN TRUE&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Calculation_930274861702864900] THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='Average Days Outstanding' datatype='integer' name='[Calculation_930274861705773062]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:SUM(IF ([MovementNumber]) &gt; 1 THEN [DaysFromLastScan] END)}' />
+      </column>
+      <column datatype='integer' name='[DaysFromLastScan]' role='measure' type='quantitative' />
+      <column aggregation='Count' datatype='date' datatype-customized='true' name='[Delivery]' role='dimension' type='ordinal'>
+        <aliases>
+          <alias key='#1900-01-01#' value=' ' />
+        </aliases>
+      </column>
+      <column aggregation='Sum' datatype='integer' name='[MovementNumber]' role='dimension' type='ordinal' />
+      <column aggregation='Count' datatype='date' datatype-customized='true' name='[Movementdate]' role='dimension' type='ordinal'>
+        <aliases>
+          <alias key='#1900-01-01#' value=' ' />
+        </aliases>
+      </column>
+      <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+      <column aggregation='Count' datatype='date' datatype-customized='true' name='[OriginalETA]' role='dimension' type='ordinal'>
+        <aliases>
+          <alias key='#1900-01-01#' value=' ' />
+        </aliases>
+      </column>
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+      <column caption='PRO#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='Scheduled' datatype='integer' name='[Recieved FM (copy)_1454662741254602757]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([Calculation_1454662741254496260]) = TRUE THEN 1 END)}' />
+      </column>
+      <column caption='Delivered?' datatype='boolean' name='[Recieved? (copy)_1454662741254832134]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Delivery] &lt;= DATE(&apos;1/1/1900&apos;) OR [Delivery] = DATE(&apos; &apos;) THEN FALSE ELSE TRUE END' />
+      </column>
+      <column aggregation='Count' caption='RecievedFC' datatype='date' datatype-customized='true' name='[RecievedFM]' role='dimension' type='ordinal'>
+        <aliases>
+          <alias key='#1900-01-01#' value=' ' />
+        </aliases>
+      </column>
+      <column caption='Recieved FM' datatype='integer' name='[Scanned (copy)_1454662741251006466]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([Calculation_1454662741252018179]) = TRUE THEN 1 END)}' />
+      </column>
+      <column caption='Delivered' datatype='integer' name='[Scheduled (copy)_1454662741254938631]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([Recieved? (copy)_1454662741254832134]) = TRUE THEN 1 END)}' />
+      </column>
+      <column aggregation='Count' datatype='date' datatype-customized='true' name='[ScheduledDelivery]' role='dimension' type='ordinal'>
+        <aliases>
+          <alias key='#1900-01-01#' value=' ' />
+        </aliases>
+      </column>
+      <column aggregation='Count' datatype='date' datatype-customized='true' name='[UpdatedETA]' role='dimension' type='ordinal'>
+        <aliases>
+          <alias key='#1900-01-01#' value=' ' />
+        </aliases>
+      </column>
+      <column caption='tagnet_Parker_CustomerOnboardingTracking' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]' role='measure' type='quantitative' />
+      <column-instance column='[__tableau_internal_object_id__].[StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_930274861705773062]' derivation='Avg' name='[avg:Calculation_930274861705773062:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[DaysFromLastScan]' derivation='Max' name='[max:DaysFromLastScan:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1454662741249798145]' derivation='Sum' name='[sum:Calculation_1454662741249798145:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[DaysFromLastScan]' derivation='Sum' name='[sum:DaysFromLastScan:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Scanned (copy)_1454662741251006466]' derivation='Sum' name='[sum:Scanned (copy)_1454662741251006466:qk]' pivot='key' type='quantitative' />
+      <group caption='OrderStatus Set' name='[OrderStatus Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[OrderStatus]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='PartnerName Set' name='[PartnerName Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[PartnerName]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='AccountAge' datatype='integer' name='[Parameter 1]' param-domain-type='list' role='measure' type='quantitative' value='100'>
+          <calculation class='tableau' formula='100' />
+        </column>
+        <column caption='Onboard Status' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='tagnet_Parker_CustomerOnboardingTracking' id='StoredProcedure_5278C998BC0C472F8EB7C215F9B9DF9E'>
+            <properties context=''>
+              <relation connection='sqlserver.149r5411i0ge0t12r2dl8195w2u9' name='tagnet_Parker_CustomerOnboardingTracking' stored-proc='[dbo].[tagnet_Parker_CustomerOnboardingTracking]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@AcctAge' ordinal='1' parameter='[Parameters].[Parameter 1]' value='30' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Link to Tagnet' name='[Action1_1D88FDA9479B4878B8A0CEB365076EF0]'>
+      <source datasource='federated.0ldj0920z299qb14qgjsh1xahm59' type='datasource' />
+      <link caption='' expression='http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[PartnerID]&gt;&amp;ppoi=&lt;[PartnerPrimaryOrderID]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='tagnet_Parker_CustomerOnboardingTracking (tagnet)' name='federated.0ldj0920z299qb14qgjsh1xahm59' />
+    </datasources>
+    <datasource-dependencies datasource='federated.0ldj0920z299qb14qgjsh1xahm59'>
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='PRO#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='Customer Onboarding Tracking'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CustomerOnboardTracking/CustomerOnboardingTracking?rev=' id='CustomerOnboardingTracking' path='/t/fragilepaktableau/workbooks/CustomerOnboardTracking' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Parker_CustomerOnboardingTracking (tagnet)' name='federated.0ldj0920z299qb14qgjsh1xahm59' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Onboard Status' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0ldj0920z299qb14qgjsh1xahm59'>
+            <column caption='Onboarded?' datatype='string' name='[Calculation_930274861702864900]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [MovementNumber]&#13;&#10;WHEN 0 THEN &apos;Not Onboarded&apos;&#13;&#10;ELSE &apos;Onboarded&apos;&#13;&#10;END' />
+            </column>
+            <column caption='Onboard Status Filter' datatype='boolean' name='[Calculation_930274861703323653]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN TRUE&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Calculation_930274861702864900] THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column datatype='integer' name='[DaysFromLastScan]' role='measure' type='quantitative' />
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[Delivery]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column datatype='string' name='[FC]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[FirstAdded]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[MovementCode]' role='dimension' type='nominal' />
+            <column datatype='string' name='[MovementFacilityId]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[MovementNumber]' role='dimension' type='ordinal' />
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[Movementdate]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[OriginalETA]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='PRO#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column aggregation='Count' caption='RecievedFC' datatype='date' datatype-customized='true' name='[RecievedFM]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[ScheduledDelivery]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[UpdatedETA]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column-instance column='[Calculation_930274861703323653]' derivation='None' name='[none:Calculation_930274861703323653:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateAdded]' derivation='None' name='[none:DateAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Delivery]' derivation='None' name='[none:Delivery:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[FC]' derivation='None' name='[none:FC:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FirstAdded]' derivation='None' name='[none:FirstAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[MovementCode]' derivation='None' name='[none:MovementCode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[MovementFacilityId]' derivation='None' name='[none:MovementFacilityId:nk]' pivot='key' type='nominal' />
+            <column-instance column='[MovementNumber]' derivation='None' name='[none:MovementNumber:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Movementdate]' derivation='None' name='[none:Movementdate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[OrderStatus]' derivation='None' name='[none:OrderStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OriginalETA]' derivation='None' name='[none:OriginalETA:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[RecievedFM]' derivation='None' name='[none:RecievedFM:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ScheduledDelivery]' derivation='None' name='[none:ScheduledDelivery:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[UpdatedETA]' derivation='None' name='[none:UpdatedETA:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[DaysFromLastScan]' derivation='Sum' name='[sum:DaysFromLastScan:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]'>
+            <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:DaysFromLastScan:qk]&quot;' user:op='manual' />
+          </filter>
+          <filter class='categorical' column='[federated.0ldj0920z299qb14qgjsh1xahm59].[OrderStatus Set]' />
+          <filter class='categorical' column='[federated.0ldj0920z299qb14qgjsh1xahm59].[PartnerName Set]'>
+            <groupfilter function='level-members' level='[PartnerName]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:Calculation_930274861703323653:nk]'>
+            <groupfilter function='except' user:ui-domain='relevant' user:ui-enumeration='exclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:Calculation_930274861703323653:nk]' />
+              <groupfilter function='member' level='[none:Calculation_930274861703323653:nk]' member='false' />
+            </groupfilter>
+          </filter>
+          <single-value-per-nest-shelf-sorts>
+            <single-value-per-nest-shelf-sort dimension-to-sort='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerName:nk]' direction='DESC' measure-to-sort-by='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:FirstAdded:ok]' shelf='rows' />
+            <single-value-per-nest-shelf-sort dimension-to-sort='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerPrimaryOrderID:nk]' direction='ASC' measure-to-sort-by='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:DateAdded:ok]' shelf='rows' />
+          </single-value-per-nest-shelf-sorts>
+          <slices>
+            <column>[federated.0ldj0920z299qb14qgjsh1xahm59].[PartnerName Set]</column>
+            <column>[federated.0ldj0920z299qb14qgjsh1xahm59].[OrderStatus Set]</column>
+            <column>[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]</column>
+            <column>[federated.0ldj0920z299qb14qgjsh1xahm59].[none:Calculation_930274861703323653:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='161' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:DaysFromLastScan:qk]' value='n#,##0;-#,##0' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:OrderStatus:nk]' value='148' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerName:nk]' value='124' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerID:ok]' value='64' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:FirstAdded:ok]' value='72' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:MovementCode:nk]' value='112' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:Delivery:ok]' value='56' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerPrimaryOrderID:nk]' value='104' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:FC:nk]' value='56' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:MovementNumber:ok]' value='40' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:DateAdded:ok]' value='72' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:OriginalETA:ok]' value='76' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:RecievedFM:ok]' value='76' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:ScheduledDelivery:ok]' value='116' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:Movementdate:ok]' value='100' />
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:MovementFacilityId:nk]' value='76' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:FirstAdded:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:DateAdded:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:OriginalETA:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:RecievedFM:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:ScheduledDelivery:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:UpdatedETA:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:Delivery:ok]' value='*m/d/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0ldj0920z299qb14qgjsh1xahm59].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerID:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerName:nk] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:FirstAdded:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerPrimaryOrderID:nk] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:FC:nk] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:OrderStatus:nk] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:DateAdded:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:OriginalETA:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:UpdatedETA:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:RecievedFM:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:ScheduledDelivery:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:Delivery:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:MovementNumber:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:Movementdate:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:MovementFacilityId:nk] / [federated.0ldj0920z299qb14qgjsh1xahm59].[none:MovementCode:nk])))))))))))))))</rows>
+        <cols>[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]</cols>
+        <subtotals>
+          <column>[federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerPrimaryOrderID:nk]</column>
+        </subtotals>
+      </table>
+      <simple-id uuid='{8BB4303F-A6EB-4C8A-928D-2BD3ACB31536}' />
+    </worksheet>
+    <worksheet name='New Account Status Summary'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CustomerOnboardTracking/NewAccountStatusSummary?rev=' id='NewAccountStatusSummary' path='/t/fragilepaktableau/workbooks/CustomerOnboardTracking' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Parker_CustomerOnboardingTracking (tagnet)' name='federated.0ldj0920z299qb14qgjsh1xahm59' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0ldj0920z299qb14qgjsh1xahm59'>
+            <column caption='Scanned' datatype='integer' name='[Calculation_1454662741249798145]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([MovementNumber]) &gt; 1 THEN 1 END)}' />
+            </column>
+            <column caption='Recieved?' datatype='boolean' name='[Calculation_1454662741252018179]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [RecievedFM] &lt;= DATE(&apos;1/1/1900&apos;) OR [RecievedFM] = DATE(&apos; &apos;) THEN FALSE ELSE TRUE END' />
+            </column>
+            <column caption='Scheduled?' datatype='boolean' name='[Calculation_1454662741254496260]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [ScheduledDelivery] &lt;= DATE(&apos;1/1/1900&apos;) OR [ScheduledDelivery] = DATE(&apos; &apos;) THEN FALSE ELSE TRUE END' />
+            </column>
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[Delivery]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column datatype='datetime' name='[FirstAdded]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[MovementNumber]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='PRO#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column caption='Scheduled' datatype='integer' name='[Recieved FM (copy)_1454662741254602757]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([Calculation_1454662741254496260]) = TRUE THEN 1 END)}' />
+            </column>
+            <column caption='Delivered?' datatype='boolean' name='[Recieved? (copy)_1454662741254832134]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Delivery] &lt;= DATE(&apos;1/1/1900&apos;) OR [Delivery] = DATE(&apos; &apos;) THEN FALSE ELSE TRUE END' />
+            </column>
+            <column aggregation='Count' caption='RecievedFC' datatype='date' datatype-customized='true' name='[RecievedFM]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column caption='Recieved FM' datatype='integer' name='[Scanned (copy)_1454662741251006466]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([Calculation_1454662741252018179]) = TRUE THEN 1 END)}' />
+            </column>
+            <column caption='Delivered' datatype='integer' name='[Scheduled (copy)_1454662741254938631]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [PartnerName], [PartnerPrimaryOrderID]:COUNTD(IF ([Recieved? (copy)_1454662741254832134]) = TRUE THEN 1 END)}' />
+            </column>
+            <column aggregation='Count' datatype='date' datatype-customized='true' name='[ScheduledDelivery]' role='dimension' type='ordinal'>
+              <aliases>
+                <alias key='#1900-01-01#' value=' ' />
+              </aliases>
+            </column>
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='CountD' name='[ctd:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FirstAdded]' derivation='None' name='[none:FirstAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1454662741249798145]' derivation='Sum' name='[sum:Calculation_1454662741249798145:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Recieved FM (copy)_1454662741254602757]' derivation='Sum' name='[sum:Recieved FM (copy)_1454662741254602757:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Scanned (copy)_1454662741251006466]' derivation='Sum' name='[sum:Scanned (copy)_1454662741251006466:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Scheduled (copy)_1454662741254938631]' derivation='Sum' name='[sum:Scheduled (copy)_1454662741254938631:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[ctd:PartnerPrimaryOrderID:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Calculation_1454662741249798145:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scanned (copy)_1454662741251006466:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Recieved FM (copy)_1454662741254602757:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scheduled (copy)_1454662741254938631:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[ctd:PartnerPrimaryOrderID:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Calculation_1454662741249798145:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scanned (copy)_1454662741251006466:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Recieved FM (copy)_1454662741254602757:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scheduled (copy)_1454662741254938631:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]' value='104' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[ctd:PartnerPrimaryOrderID:qk]' value='N' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Calculation_1454662741249798145:qk]' value='N' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scanned (copy)_1454662741251006466:qk]' value='N' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Recieved FM (copy)_1454662741254602757:qk]' value='N' />
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[sum:Scheduled (copy)_1454662741254938631:qk]' value='N' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0ldj0920z299qb14qgjsh1xahm59].[none:FirstAdded:ok]' value='*mm/dd/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0ldj0920z299qb14qgjsh1xahm59].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerID:ok] / ([federated.0ldj0920z299qb14qgjsh1xahm59].[none:PartnerName:nk] / [federated.0ldj0920z299qb14qgjsh1xahm59].[none:FirstAdded:ok]))</rows>
+        <cols>[federated.0ldj0920z299qb14qgjsh1xahm59].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{9FC8A87E-9A4D-4BCE-91FD-AF41D5C14AF7}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' name='New Account Status Summary'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='200'>
+            <card mode='compact' param='[Parameters].[Parameter 1]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D08528DE-BB7A-4F89-B3BA-B8A23D1AEF50}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Customer Onboarding Tracking'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='68'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='compact' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card param='[federated.0ldj0920z299qb14qgjsh1xahm59].[PartnerName Set]' type='filter' />
+            <card param='[federated.0ldj0920z299qb14qgjsh1xahm59].[OrderStatus Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F5A120A8-E67C-415C-84C9-5F7D9BE7D6E1}' />
+    </window>
+  </windows>
+</workbook>

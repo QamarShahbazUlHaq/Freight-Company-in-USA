@@ -1,0 +1,1 @@
+{"id": "j006_pool_probe", "plan": false, "tasks": [{"name": "p1", "files": {"a": "SQL_OPTIMIZED/_compare/probe/c.sql"}}, {"name": "p2", "files": {"a": "SQL_OPTIMIZED/_compare/probe/a.sql"}}, {"name": "p3", "files": {"b": "SQL_OPTIMIZED/_compare/probe/b.sql"}}]}

@@ -1,0 +1,1016 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0806.1939                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CatamaranReport?rev=1.0' id='CatamaranReport' path='/t/fragilepaktableau/workbooks' revision='1.1' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Calculation_1435522430192996353]' caption='Start Date' datatype='date' datatype-customized='true' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-08-02#'>
+        <calculation class='tableau' formula='#2024-08-02#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Calculation_1435522430192943104]' caption='End Date' datatype='date' datatype-customized='true' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-08-09#'>
+        <calculation class='tableau' formula='#2024-08-09#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0q5d83l1x8nxm31dmlfka1wqb6hs' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1gsyayn0h6dgsj1ezzpuo1lb0pon'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+          <named-connection caption='Care_Sat Team Users' name='cloudfile:googledrive-excel-direct.1066bw713qw7yb1ge6cqc0kmbkkl'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1NQn-aoz84giYE2Cb9f3Xz_uCVW476aPQSVYBtPV878E' cloudFileMetadata_-_folder='root' cloudFileName='TEMP_1xauaf20ykqjkz17my8ns1yo5uf3.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1NQn-aoz84giYE2Cb9f3Xz_uCVW476aPQSVYBtPV878E/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='TEMP_1xauaf20ykqjkz17my8ns1yo5uf3.xlsx' google-sheets-upgraded='true' interpretationMode='1' server='' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='cloudfile:googledrive-excel-direct.1066bw713qw7yb1ge6cqc0kmbkkl' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:C72:no:A1:C72:0' header='yes' outcome='2'>
+            <column datatype='string' name='Username' ordinal='0' />
+            <column datatype='string' name='Name' ordinal='1' />
+            <column datatype='string' name='Team' ordinal='2' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='sqlserver.1gsyayn0h6dgsj1ezzpuo1lb0pon' name='Custom SQL Query' type='text'><![CDATA[SELECT  
+
+	tc.[ConversationId]
+	,tc.[CreatedBy]
+	,tc.[CreatedDate]
+	,tc.[ConversationType]
+	,tc.[IsUrgent]
+	,tc.[Status]
+	,tc.[Subject]
+	--,tc.[SideConversationOf]
+	,grp.GroupName
+	,inbox.InboxName
+	,messagedate.messagedate
+	--,grp.AddedBy
+	,c2m.c2mmessage [cnt of messages]
+	,ticket.cntofTickets
+	,mess.cntofMessages
+--	,users.EmailAddress
+	,users.UserName
+	,case when users.emailaddress is null then 'Inbound' else 'Outbound' end [I/O]
+
+
+	FROM [tagnet].[dbo].[tagnet_CatamaranTMS_TicketConversations] tc
+
+
+	outer apply( select grp.groupname, grp.GroupId
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Group] c2g
+	join [tagnet].[enum].[tagnet_CatamaranTMS_Groups] grp
+	on c2g.ConversationId = tc.ConversationId
+
+	where grp.GroupId = c2g.GroupId
+
+
+	) grp
+
+	--left join [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Group] c2g on c2g.ConversationId = tc.ConversationId
+
+	--left join [tagnet].[enum].[tagnet_CatamaranTMS_Groups] grp on grp.GroupId = c2g.GroupId
+
+	outer apply ( select count(c2m.message) c2mmessage
+	
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Message] c2m 
+	where c2m.ConversationId = tc.ConversationId
+	group by MessageBy) c2m
+
+
+	outer apply( select inbox.inboxname
+	from [tagnet].[enum].[tagnet_CatamaranTMS_Inboxes] inbox
+	join [tagnet].[dbo].[tagnet_CatamaranTMS_Inbox2Group] i2g
+	on i2g.InboxId = inbox.InboxId
+	where i2g.GroupId = grp.GroupId
+	) inbox
+
+	--left join [tagnet].[dbo].[tagnet_CatamaranTMS_Inbox2Group] i2g on i2g.GroupId = grp.GroupId
+
+	--left join [tagnet].[enum].[tagnet_CatamaranTMS_Inboxes] inbox on inbox.InboxId = i2g.InboxId
+
+	outer apply (select max(mess.dateadded) as messagedate
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Message]  mess
+	where mess.ConversationId = tc.ConversationId
+	) messagedate
+
+		outer apply (select top 1 users.username, users.EmailAddress
+	from [tagnet].[dbo].[tagnet_Users] users
+	join [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Message] c2m on c2m.ConversationId = tc.ConversationId
+	where users.EmailAddress = c2m.MessageBy
+	order by CatamaranTMSRoleId
+
+
+	) users 
+
+		outer apply (select count(type) cntofMessages
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_AuditLog] al
+	where al.conversationid = tc.conversationid
+	and type = 'Message'
+
+
+	) mess
+
+		outer apply (select count(type) cntofTickets
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_AuditLog] al
+	where al.conversationid = tc.conversationid
+	and type = 'Ticket Conversation'
+
+
+	) ticket
+
+
+		
+	
+
+
+
+	where messagedate.messagedate between <[Parameters].[Parameter 1]> and <[Parameters].[Parameter 2]>
+	--and InboxName = 'questions'
+
+	group by
+	 tc.[ConversationId]
+	,tc.[CreatedBy]
+	,tc.[CreatedDate]
+	,tc.[ConversationType]
+	,tc.[IsUrgent]
+	,tc.[Status]
+	,tc.[Subject]
+	,inbox.InboxName
+	,c2m.c2mmessage
+	,messagedate.messagedate
+	--,tc.[SideConversationOf]
+	,grp.GroupName
+	,users.UserName
+	,ticket.cntofTickets
+	,mess.cntofMessages
+	
+	,users.EmailAddress
+	--,grp.AddedBy]]></relation>
+          <relation connection='cloudfile:googledrive-excel-direct.1066bw713qw7yb1ge6cqc0kmbkkl' name='Sheet1' table='[Sheet1$]' type='table'>
+            <columns gridOrigin='A1:C72:no:A1:C72:0' header='yes' outcome='2'>
+              <column datatype='string' name='Username' ordinal='0' />
+              <column datatype='string' name='Name' ordinal='1' />
+              <column datatype='string' name='Team' ordinal='2' />
+            </columns>
+          </relation>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:C72:no:A1:C72:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ConversationId</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ConversationId]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ConversationId</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>19</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIGINT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SBIGINT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CreatedBy</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CreatedBy]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CreatedBy</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>250</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CreatedDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[CreatedDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CreatedDate</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ConversationType</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[ConversationType]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ConversationType</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsUrgent</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsUrgent]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>IsUrgent</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Status</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Status]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Status</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Subject</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Subject]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Subject</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>GroupName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[GroupName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>GroupName</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>InboxName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[InboxName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>InboxName</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>150</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>messagedate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[messagedate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>messagedate</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cnt of messages</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[cnt of messages]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>cnt of messages</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cntofTickets</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[cntofTickets]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>cntofTickets</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cntofMessages</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[cntofMessages]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>cntofMessages</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>UserName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[UserName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>UserName</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>I/O</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[I/O]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>I/O</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>8</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_7D091DE9824D41218D8E0723FC3B87E5]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Username</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Username]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Username</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_0BA7DBACD10C43DEB5CF0E064CC225D9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Name]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Name</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_0BA7DBACD10C43DEB5CF0E064CC225D9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Team</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Team]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Team</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_0BA7DBACD10C43DEB5CF0E064CC225D9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:Calculation_1716434475122982912:qk]&quot;' value='Emails' />
+          <alias key='&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofMessages:qk]&quot;' value='Total' />
+          <alias key='&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofTickets:qk]&quot;' value='Tickets Created' />
+        </aliases>
+      </column>
+      <column caption='Status Select' datatype='boolean' name='[Calculation_1089308225498497024]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Status Set]' />
+      </column>
+      <column caption='I/O Filter' datatype='boolean' name='[Calculation_1089308225506525185]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[I/O Set]' />
+      </column>
+      <column caption='Today' datatype='date' name='[Calculation_1435522430192943104]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='a week ago' datatype='date' name='[Calculation_1435522430192996353]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[Calculation_1435522430192943104]-7' />
+      </column>
+      <column caption='Net Count' datatype='integer' name='[Calculation_1716434475122982912]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[cntofMessages]-[cntofTickets]' />
+      </column>
+      <column datatype='string' name='[I/O]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Status]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_0BA7DBACD10C43DEB5CF0E064CC225D9]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_7D091DE9824D41218D8E0723FC3B87E5]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[cntofMessages]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[cntofTickets]' role='measure' type='quantitative' />
+      <column-instance column='[Calculation_1716434475122982912]' derivation='Sum' name='[sum:Calculation_1716434475122982912:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[cntofMessages]' derivation='Sum' name='[sum:cntofMessages:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[cntofTickets]' derivation='Sum' name='[sum:cntofTickets:qk]' pivot='key' type='quantitative' />
+      <group caption='I/O Set' name='[I/O Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[I/O]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Status Set' name='[Status Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='level-members' level='[Status]' />
+          <groupfilter function='member' level='[Status]' member='%null%' />
+        </groupfilter>
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Calculation_1435522430192996353]' caption='Start Date' datatype='date' datatype-customized='true' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-08-02#'>
+          <calculation class='tableau' formula='#2024-08-02#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Calculation_1435522430192943104]' caption='End Date' datatype='date' datatype-customized='true' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-08-09#'>
+          <calculation class='tableau' formula='#2024-08-09#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_0BA7DBACD10C43DEB5CF0E064CC225D9'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.1066bw713qw7yb1ge6cqc0kmbkkl' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:C72:no:A1:C72:0' header='yes' outcome='2'>
+                  <column datatype='string' name='Username' ordinal='0' />
+                  <column datatype='string' name='Name' ordinal='1' />
+                  <column datatype='string' name='Team' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query' id='_7D091DE9824D41218D8E0723FC3B87E5'>
+            <properties context=''>
+              <relation connection='sqlserver.1gsyayn0h6dgsj1ezzpuo1lb0pon' name='Custom SQL Query' type='text'><![CDATA[SELECT  
+
+	tc.[ConversationId]
+	,tc.[CreatedBy]
+	,tc.[CreatedDate]
+	,tc.[ConversationType]
+	,tc.[IsUrgent]
+	,tc.[Status]
+	,tc.[Subject]
+	--,tc.[SideConversationOf]
+	,grp.GroupName
+	,inbox.InboxName
+	,messagedate.messagedate
+	--,grp.AddedBy
+	,c2m.c2mmessage [cnt of messages]
+	,ticket.cntofTickets
+	,mess.cntofMessages
+--	,users.EmailAddress
+	,users.UserName
+	,case when users.emailaddress is null then 'Inbound' else 'Outbound' end [I/O]
+
+
+	FROM [tagnet].[dbo].[tagnet_CatamaranTMS_TicketConversations] tc
+
+
+	outer apply( select grp.groupname, grp.GroupId
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Group] c2g
+	join [tagnet].[enum].[tagnet_CatamaranTMS_Groups] grp
+	on c2g.ConversationId = tc.ConversationId
+
+	where grp.GroupId = c2g.GroupId
+
+
+	) grp
+
+	--left join [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Group] c2g on c2g.ConversationId = tc.ConversationId
+
+	--left join [tagnet].[enum].[tagnet_CatamaranTMS_Groups] grp on grp.GroupId = c2g.GroupId
+
+	outer apply ( select count(c2m.message) c2mmessage
+	
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Message] c2m 
+	where c2m.ConversationId = tc.ConversationId
+	group by MessageBy) c2m
+
+
+	outer apply( select inbox.inboxname
+	from [tagnet].[enum].[tagnet_CatamaranTMS_Inboxes] inbox
+	join [tagnet].[dbo].[tagnet_CatamaranTMS_Inbox2Group] i2g
+	on i2g.InboxId = inbox.InboxId
+	where i2g.GroupId = grp.GroupId
+	) inbox
+
+	--left join [tagnet].[dbo].[tagnet_CatamaranTMS_Inbox2Group] i2g on i2g.GroupId = grp.GroupId
+
+	--left join [tagnet].[enum].[tagnet_CatamaranTMS_Inboxes] inbox on inbox.InboxId = i2g.InboxId
+
+	outer apply (select max(mess.dateadded) as messagedate
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Message]  mess
+	where mess.ConversationId = tc.ConversationId
+	) messagedate
+
+		outer apply (select top 1 users.username, users.EmailAddress
+	from [tagnet].[dbo].[tagnet_Users] users
+	join [tagnet].[dbo].[tagnet_CatamaranTMS_Conversation2Message] c2m on c2m.ConversationId = tc.ConversationId
+	where users.EmailAddress = c2m.MessageBy
+	order by CatamaranTMSRoleId
+
+
+	) users 
+
+		outer apply (select count(type) cntofMessages
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_AuditLog] al
+	where al.conversationid = tc.conversationid
+	and type = 'Message'
+
+
+	) mess
+
+		outer apply (select count(type) cntofTickets
+	from [tagnet].[dbo].[tagnet_CatamaranTMS_AuditLog] al
+	where al.conversationid = tc.conversationid
+	and type = 'Ticket Conversation'
+
+
+	) ticket
+
+
+		
+	
+
+
+
+	where messagedate.messagedate between <[Parameters].[Parameter 1]> and <[Parameters].[Parameter 2]>
+	--and InboxName = 'questions'
+
+	group by
+	 tc.[ConversationId]
+	,tc.[CreatedBy]
+	,tc.[CreatedDate]
+	,tc.[ConversationType]
+	,tc.[IsUrgent]
+	,tc.[Status]
+	,tc.[Subject]
+	,inbox.InboxName
+	,c2m.c2mmessage
+	,messagedate.messagedate
+	--,tc.[SideConversationOf]
+	,grp.GroupName
+	,users.UserName
+	,ticket.cntofTickets
+	,mess.cntofMessages
+	
+	,users.EmailAddress
+	--,grp.AddedBy]]></relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[UserName]' />
+              <expression op='[Username]' />
+            </expression>
+            <first-end-point object-id='_7D091DE9824D41218D8E0723FC3B87E5' />
+            <second-end-point object-id='Sheet1_0BA7DBACD10C43DEB5CF0E064CC225D9' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='By Group'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CatamaranReport/ByGroup?rev=' id='ByGroup' path='/t/fragilepaktableau/workbooks/CatamaranReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0q5d83l1x8nxm31dmlfka1wqb6hs' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0q5d83l1x8nxm31dmlfka1wqb6hs'>
+            <column caption='Status Select' datatype='boolean' name='[Calculation_1089308225498497024]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Status Set]' />
+            </column>
+            <column datatype='string' name='[I/O]' role='dimension' type='nominal' />
+            <column datatype='string' name='[InboxName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Status]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[cnt of messages]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1089308225498497024]' derivation='None' name='[none:Calculation_1089308225498497024:nk]' pivot='key' type='nominal' />
+            <column-instance column='[I/O]' derivation='None' name='[none:I/O:nk]' pivot='key' type='nominal' />
+            <column-instance column='[InboxName]' derivation='None' name='[none:InboxName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[cnt of messages]' derivation='Sum' name='[sum:cnt of messages:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:Calculation_1089308225498497024:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1089308225498497024:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:Calculation_1089308225498497024:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:I/O:nk]' value='134' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cnt of messages:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:InboxName:nk]</rows>
+        <cols>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:I/O:nk]</cols>
+      </table>
+      <simple-id uuid='{89A75EC1-8A93-40A4-86DD-01D64E897BC8}' />
+    </worksheet>
+    <worksheet name='By Username'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CatamaranReport/ByUsername?rev=' id='ByUsername' path='/t/fragilepaktableau/workbooks/CatamaranReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0q5d83l1x8nxm31dmlfka1wqb6hs' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0q5d83l1x8nxm31dmlfka1wqb6hs'>
+            <column caption='Status Select' datatype='boolean' name='[Calculation_1089308225498497024]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Status Set]' />
+            </column>
+            <column caption='Net Count' datatype='integer' name='[Calculation_1716434475122982912]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[cntofMessages]-[cntofTickets]' />
+            </column>
+            <column datatype='string' name='[Status]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserName]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[cntofMessages]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[cntofTickets]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1089308225498497024]' derivation='None' name='[none:Calculation_1089308225498497024:nk]' pivot='key' type='nominal' />
+            <column-instance column='[UserName]' derivation='None' name='[none:UserName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1716434475122982912]' derivation='Sum' name='[sum:Calculation_1716434475122982912:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[cntofMessages]' derivation='Sum' name='[sum:cntofMessages:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[cntofTickets]' derivation='Sum' name='[sum:cntofTickets:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofMessages:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofTickets:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:Calculation_1716434475122982912:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofMessages:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofTickets:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:Calculation_1716434475122982912:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:Calculation_1089308225498497024:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1089308225498497024:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:UserName:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_3e592c&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_079566&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_7e3cb6&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_30b19c&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;Bbeauchamp&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_a39a3f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_6cd7d5&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_d73df5&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_d259c7&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_c4fb51&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;BuyBuy&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_25062f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_7f3364&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_d3ad7d&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_ae59b0&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_d0d0da&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_771c02&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_341ae4&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_6518e0&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_8ce673&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_85e534&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;Demo_idp&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_ca266e&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_e6f136&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f763e6&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_75db52&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_9ca493&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_44f3bc&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_4476a1&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_75c388&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_80760b&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;GlobaltranzSL&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f7ef34&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_fcf9ab&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_e21ba3&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_56bcc5&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_fc9783&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_1fb691&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_ed221b&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_b1c164&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_0f3fa3&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_b83f8e&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_ac40da&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_893532&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_0e782d&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_7e2940&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_9f775f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_a6e176&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_0eb0ac&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f4947f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_d8136e&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_9a63b6&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_95cccb&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_b82eea&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_09cd8a&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f6c221&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_eca429&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_85eebe&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_7658a1&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_1d14c3&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_edadf8&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_98ee8b&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_c41fbc&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_033f2f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_999896&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_e48de6&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_4a01a4&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_6897d3&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_9cd51d&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_4d1c9a&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_098597&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_ff854c&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f8f275&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_563449&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_1a6e9f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_6df75c&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_b1369f&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_4d51fa&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f6e956&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_948396&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_a747eb&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_3f6361&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_e714c0&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_673163&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;Wisteria&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_dbc692&quot;' />
+              <groupfilter function='member' level='[none:UserName:nk]' member='&quot;user_f0c9ad&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:Calculation_1089308225498497024:nk]</column>
+            <column>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[:Measure Names]</column>
+            <column>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:UserName:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[:Measure Names]' value='141' />
+            <format attr='text-format' field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofMessages:qk]' value='N' />
+            <format attr='text-format' field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:cntofTickets:qk]' value='N' />
+            <format attr='text-format' field='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[sum:Calculation_1716434475122982912:qk]' value='N' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[none:UserName:nk]</rows>
+        <cols>[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{E62AEE05-57CC-4D77-AB19-D22B09ED5AB1}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='By Username'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Status Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{1DE44DA3-F607-48C4-B449-5764656E54B4}' />
+    </window>
+    <window class='worksheet' name='By Group'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0q5d83l1x8nxm31dmlfka1wqb6hs].[Status Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{2CFC18D9-E9DB-419A-8C3E-22BC3F3A51FD}' />
+    </window>
+  </windows>
+</workbook>

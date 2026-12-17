@@ -1,0 +1,295 @@
+{
+ "id": "j010_nqr_variants",
+ "as_of": "2026-11-09T09:00:00",
+ "plan": false,
+ "tasks": [
+  {
+   "name": "AAFES_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/AAFES_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/AAFES_NQR.sql",
+    "orig": "sql/AAFES_NQR.sql"
+   }
+  },
+  {
+   "name": "Abbyson_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Abbyson_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Abbyson_NQR.sql",
+    "orig": "sql/Abbyson_NQR.sql"
+   }
+  },
+  {
+   "name": "Article_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Article_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Article_NQR.sql",
+    "orig": "sql/Article_NQR.sql"
+   }
+  },
+  {
+   "name": "BTX_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/BTX_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/BTX_NQR.sql",
+    "orig": "sql/BTX_NQR.sql"
+   }
+  },
+  {
+   "name": "Cornerstone_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Cornerstone_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Cornerstone_NQR.sql",
+    "orig": "sql/Cornerstone_NQR.sql"
+   }
+  },
+  {
+   "name": "Crate_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Crate_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Crate_NQR.sql",
+    "orig": "sql/Crate_NQR.sql"
+   }
+  },
+  {
+   "name": "Design_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Design_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Design_NQR.sql",
+    "orig": "sql/Design_NQR.sql"
+   }
+  },
+  {
+   "name": "Eshipping_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Eshipping_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Eshipping_NQR.sql",
+    "orig": "sql/Eshipping_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePakDM_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/FragilePakDM_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/FragilePakDM_NQR.sql",
+    "orig": "sql/FragilePakDM_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePak_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/FragilePak_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/FragilePak_NQR.sql",
+    "orig": "sql/FragilePak_NQR.sql"
+   }
+  },
+  {
+   "name": "Harbor_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Harbor_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Harbor_NQR.sql",
+    "orig": "sql/Harbor_NQR.sql"
+   }
+  },
+  {
+   "name": "Havenly_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Havenly_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Havenly_NQR.sql",
+    "orig": "sql/Havenly_NQR.sql"
+   }
+  },
+  {
+   "name": "InExpress_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/InExpress_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/InExpress_NQR.sql",
+    "orig": "sql/InExpress_NQR.sql"
+   }
+  },
+  {
+   "name": "Life_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Life_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Life_NQR.sql",
+    "orig": "sql/Life_NQR.sql"
+   }
+  },
+  {
+   "name": "LoveSac_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/LoveSac_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/LoveSac_NQR.sql",
+    "orig": "sql/LoveSac_NQR.sql"
+   }
+  },
+  {
+   "name": "Rocket_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Rocket_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Rocket_NQR.sql",
+    "orig": "sql/Rocket_NQR.sql"
+   }
+  },
+  {
+   "name": "Surya_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Surya_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Surya_NQR.sql",
+    "orig": "sql/Surya_NQR.sql"
+   }
+  },
+  {
+   "name": "TempurSealy_NQR_r1",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/TempurSealy_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/TempurSealy_NQR.sql",
+    "orig": "sql/TempurSealy_NQR.sql"
+   }
+  },
+  {
+   "name": "AAFES_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/AAFES_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/AAFES_NQR.sql",
+    "orig": "sql/AAFES_NQR.sql"
+   }
+  },
+  {
+   "name": "Abbyson_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Abbyson_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Abbyson_NQR.sql",
+    "orig": "sql/Abbyson_NQR.sql"
+   }
+  },
+  {
+   "name": "Article_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Article_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Article_NQR.sql",
+    "orig": "sql/Article_NQR.sql"
+   }
+  },
+  {
+   "name": "BTX_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/BTX_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/BTX_NQR.sql",
+    "orig": "sql/BTX_NQR.sql"
+   }
+  },
+  {
+   "name": "Cornerstone_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Cornerstone_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Cornerstone_NQR.sql",
+    "orig": "sql/Cornerstone_NQR.sql"
+   }
+  },
+  {
+   "name": "Crate_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Crate_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Crate_NQR.sql",
+    "orig": "sql/Crate_NQR.sql"
+   }
+  },
+  {
+   "name": "Design_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Design_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Design_NQR.sql",
+    "orig": "sql/Design_NQR.sql"
+   }
+  },
+  {
+   "name": "Eshipping_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Eshipping_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Eshipping_NQR.sql",
+    "orig": "sql/Eshipping_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePakDM_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/FragilePakDM_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/FragilePakDM_NQR.sql",
+    "orig": "sql/FragilePakDM_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePak_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/FragilePak_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/FragilePak_NQR.sql",
+    "orig": "sql/FragilePak_NQR.sql"
+   }
+  },
+  {
+   "name": "Harbor_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Harbor_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Harbor_NQR.sql",
+    "orig": "sql/Harbor_NQR.sql"
+   }
+  },
+  {
+   "name": "Havenly_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Havenly_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Havenly_NQR.sql",
+    "orig": "sql/Havenly_NQR.sql"
+   }
+  },
+  {
+   "name": "InExpress_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/InExpress_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/InExpress_NQR.sql",
+    "orig": "sql/InExpress_NQR.sql"
+   }
+  },
+  {
+   "name": "Life_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Life_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Life_NQR.sql",
+    "orig": "sql/Life_NQR.sql"
+   }
+  },
+  {
+   "name": "LoveSac_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/LoveSac_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/LoveSac_NQR.sql",
+    "orig": "sql/LoveSac_NQR.sql"
+   }
+  },
+  {
+   "name": "Rocket_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Rocket_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Rocket_NQR.sql",
+    "orig": "sql/Rocket_NQR.sql"
+   }
+  },
+  {
+   "name": "Surya_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/Surya_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/Surya_NQR.sql",
+    "orig": "sql/Surya_NQR.sql"
+   }
+  },
+  {
+   "name": "TempurSealy_NQR_r2",
+   "files": {
+    "A": "SQL_OPTIMIZED/_compare/variants/A/TempurSealy_NQR.sql",
+    "B": "SQL_OPTIMIZED/_compare/variants/B/TempurSealy_NQR.sql",
+    "orig": "sql/TempurSealy_NQR.sql"
+   }
+  }
+ ]
+}

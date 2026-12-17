@@ -1,0 +1,76 @@
+Started    : 2026-11-27 18:11:54   (log: Python/logs/nqr_20261127_181154.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 23 Nov 2026  (source: Monday 16 Nov 2026)
+SQL 'today': Mon 23 Nov 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261116/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261123/formulas   <- exists, files will be replaced
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261116/formulas/AAFES Network Quality Report 11-08-26 to 11-14-26 Formulas.xlsx
+    copy_last_column_to_next took 4.941 seconds
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 108, in excel_app
+    yield app
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 789, in main
+    prepare_excels(Source_folder, only=args.only, app=xl)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 660, in prepare_excels
+    replace_second_last_column_with_values_excel(target, app=xl)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 292, in replace_second_last_column_with_values_excel
+    wb.close()
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/main.py", line 1276, in close
+    self.impl.close()
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/_xlmac.py", line 517, in close
+    self.xl.close(saving=kw.no)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/appscript/reference.py", line 479, in __call__
+    return self.AS_appdata.target().event(self._code, params, atts, codecs=self.AS_appdata).send(timeout, sendflags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 74, in send
+    replyevent = self._sendproc(self.AEM_event, flags, timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 23, in sendappleevent
+    return evt.send(flags, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 808, in <module>
+    main()
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 787, in main
+    with (excel_app() if needs_excel else _null_ctx()) as xl:
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 118, in excel_app
+    app.screen_updating = old_updating
+    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/main.py", line 523, in screen_updating
+    self.impl.screen_updating = value
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/_xlmac.py", line 297, in screen_updating
+    self.xl.screen_updating.set(value)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/appscript/reference.py", line 479, in __call__
+    return self.AS_appdata.target().event(self._code, params, atts, codecs=self.AS_appdata).send(timeout, sendflags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 74, in send
+    replyevent = self._sendproc(self.AEM_event, flags, timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 23, in sendappleevent
+    return evt.send(flags, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in atexit callback: <function cleanup at 0x106cb0400>
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/_xlmac.py", line 4766, in cleanup
+    app.xl.run_VB_macro("CleanUp")
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/appscript/reference.py", line 479, in __call__
+    return self.AS_appdata.target().event(self._code, params, atts, codecs=self.AS_appdata).send(timeout, sendflags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 74, in send
+    replyevent = self._sendproc(self.AEM_event, flags, timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 23, in sendappleevent
+    return evt.send(flags, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: 

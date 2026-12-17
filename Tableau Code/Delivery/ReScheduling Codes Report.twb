@@ -1,0 +1,2048 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0722.1150                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SingleValuePerNestSorting />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport?rev=1.2' id='ReSchedulingCodesReport' path='/t/fragilepaktableau/workbooks' revision='1.3' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+        <calculation class='tableau' formula='#2025-07-30#' />
+      </column>
+      <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+        <calculation class='tableau' formula='#2025-07-30#' />
+      </column>
+      <column caption='NoteCode Select' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+        <calculation class='tableau' formula='&quot;All&quot;' />
+        <members>
+          <member value='&quot;All&quot;' />
+          <member value='&quot;ED&quot;' />
+          <member value='&quot;CC&quot;' />
+          <member value='&quot;WI&quot;' />
+          <member value='&quot;SR&quot;' />
+          <member value='&quot;NA&quot;' />
+          <member value='&quot;RI&quot;' />
+          <member value='&quot;TB&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.1l9q4qy11itupu1dslak20srcfh5' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0dr9tmc0iu6ud81b61p9q0ul1ipj'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.0dr9tmc0iu6ud81b61p9q0ul1ipj' name='Custom SQL Query' type='text'><![CDATA[SELECT CAST(ordnotes.notedate as Date) [NoteDate], 
+poh.DateAdded, 
+ordnotes.PartnerPrimaryOrderID, 
+ISNULL(mpar.masterpartnername, par.PartnerName) [Customer], 
+ordnotes.PartnerID, fc.ServiceProviderID [Fc], 
+ordnotes.notecode, 
+ordnotes.username, 
+ordnotes.note,
+
+CASE
+	when pickup.DriverUsername is null then dr.DriverUsername
+	ELSE pickup.DriverUsername
+	END as DriverUsername,
+
+
+CASE
+	when pickup.Route is null then dr.Route
+	ELSE pickup.Route
+	END as Route
+
+FROM dbo.tagnet_appointmentSPN_ordernotes ordnotes
+/*
+LEFT JOIN dbo.tagnet_appointmentSPN_orders ord
+ON ord.PartnerPrimaryOrderID = ordnotes.PartnerPrimaryOrderID*/
+
+LEFT JOIN dbo.tagnet_appointmentSPN_Partners par
+ON par.PartnerID = ordnotes.PartnerID
+
+LEFT JOIN dbo.tagnet_appointmentSPN_PartnerOrderHeaders poh
+ON poh.partnerprimaryorderID = ordnotes.PartnerPrimaryOrderID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerID2MasterPartner mpar
+ON mpar.PartnerID = ordnotes.PartnerID
+
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = ordnotes.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) fc
+
+OUTER APPLY (SELECT top 1 DriverUsername,route FROM [dbo].[tagnet_AppointmentDispatchSPN_OrderInfo] INF
+				WHERE PartnerPrimaryOrderID = ordnotes.PartnerPrimaryOrderID
+				AND JobType = 'PICKUP'  
+				AND (INF.DriverUsername is not null or inf.Route is not null)) pickup
+
+outer apply (select top 1 DriverUsername, route from [dbo].[tagnet_AppointmentDispatchSPN_OrderInfo] INF
+				WHERE INF.PartnerPrimaryOrderID = ordnotes.PartnerPrimaryOrderID
+				AND JobType = 'Delivery'
+				AND (INF.DriverUsername is not null or inf.Route is not null)) dr
+
+
+WHERE NoteCode IN('ED','CC','WI','SR','NA','RI', 'TB')
+--and poh.partnerprimaryorderid = '1000U1953680'
+--AND CAST(ordnotes.notedate as date) = CAST(getdate()-1 as date)
+--AND mpar.MasterPartnerName = 'Crate and Barrel'
+
+GROUP BY 
+ordnotes.PartnerPrimaryOrderID,
+mpar.masterpartnername, 
+par.PartnerName, 
+ordnotes.notecode, 
+CAST(ordnotes.notedate as date),
+ordnotes.note,
+fc.ServiceProviderID,
+poh.DateAdded,
+ordnotes.username, 
+ordnotes.PartnerID,
+pickup.DriverUsername,
+dr.DriverUsername,
+dr.Route,
+pickup.Route
+
+--order by notecode]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>NoteDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[NoteDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>NoteDate</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Customer</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Customer]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Customer</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Fc</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Fc]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Fc</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>notecode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[notecode]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>notecode</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>username</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[username]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>username</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>note</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[note]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>note</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DriverUsername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DriverUsername]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DriverUsername</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Route</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Route]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Route</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BE70A2E75BF74C1198A5BF82EEF199C6]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Yesterday' datatype='date' name='[Calculation_1658169121784328192]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-1' />
+      </column>
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_1658169121785180161]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_1658169121787543554]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Customer Set]' />
+      </column>
+      <column caption='NoteCode Multi-Select' datatype='boolean' name='[Calculation_1658169121787670531]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[notecode Set]' />
+      </column>
+      <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+      <column caption='FC' datatype='string' name='[Fc]' role='dimension' type='nominal' />
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='Pro' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='NoteCode Query' datatype='table' name='[__tableau_internal_object_id__].[_BE70A2E75BF74C1198A5BF82EEF199C6]' role='measure' type='quantitative' />
+      <column caption='Note' datatype='string' name='[note]' role='dimension' type='nominal' />
+      <column caption='NoteCode' datatype='string' name='[notecode]' role='dimension' type='nominal' />
+      <group caption='Customer Set' name='[Customer Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Customer]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='notecode Set' name='[notecode Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[notecode]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='NoteCode Query' id='_BE70A2E75BF74C1198A5BF82EEF199C6'>
+            <properties context=''>
+              <relation connection='sqlserver.0dr9tmc0iu6ud81b61p9q0ul1ipj' name='Custom SQL Query' type='text'><![CDATA[SELECT CAST(ordnotes.notedate as Date) [NoteDate], 
+poh.DateAdded, 
+ordnotes.PartnerPrimaryOrderID, 
+ISNULL(mpar.masterpartnername, par.PartnerName) [Customer], 
+ordnotes.PartnerID, fc.ServiceProviderID [Fc], 
+ordnotes.notecode, 
+ordnotes.username, 
+ordnotes.note,
+
+CASE
+	when pickup.DriverUsername is null then dr.DriverUsername
+	ELSE pickup.DriverUsername
+	END as DriverUsername,
+
+
+CASE
+	when pickup.Route is null then dr.Route
+	ELSE pickup.Route
+	END as Route
+
+FROM dbo.tagnet_appointmentSPN_ordernotes ordnotes
+/*
+LEFT JOIN dbo.tagnet_appointmentSPN_orders ord
+ON ord.PartnerPrimaryOrderID = ordnotes.PartnerPrimaryOrderID*/
+
+LEFT JOIN dbo.tagnet_appointmentSPN_Partners par
+ON par.PartnerID = ordnotes.PartnerID
+
+LEFT JOIN dbo.tagnet_appointmentSPN_PartnerOrderHeaders poh
+ON poh.partnerprimaryorderID = ordnotes.PartnerPrimaryOrderID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerID2MasterPartner mpar
+ON mpar.PartnerID = ordnotes.PartnerID
+
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = ordnotes.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) fc
+
+OUTER APPLY (SELECT top 1 DriverUsername,route FROM [dbo].[tagnet_AppointmentDispatchSPN_OrderInfo] INF
+				WHERE PartnerPrimaryOrderID = ordnotes.PartnerPrimaryOrderID
+				AND JobType = 'PICKUP'  
+				AND (INF.DriverUsername is not null or inf.Route is not null)) pickup
+
+outer apply (select top 1 DriverUsername, route from [dbo].[tagnet_AppointmentDispatchSPN_OrderInfo] INF
+				WHERE INF.PartnerPrimaryOrderID = ordnotes.PartnerPrimaryOrderID
+				AND JobType = 'Delivery'
+				AND (INF.DriverUsername is not null or inf.Route is not null)) dr
+
+
+WHERE NoteCode IN('ED','CC','WI','SR','NA','RI', 'TB')
+--and poh.partnerprimaryorderid = '1000U1953680'
+--AND CAST(ordnotes.notedate as date) = CAST(getdate()-1 as date)
+--AND mpar.MasterPartnerName = 'Crate and Barrel'
+
+GROUP BY 
+ordnotes.PartnerPrimaryOrderID,
+mpar.masterpartnername, 
+par.PartnerName, 
+ordnotes.notecode, 
+CAST(ordnotes.notedate as date),
+ordnotes.note,
+fc.ServiceProviderID,
+poh.DateAdded,
+ordnotes.username, 
+ordnotes.PartnerID,
+pickup.DriverUsername,
+dr.DriverUsername,
+dr.Route,
+pickup.Route
+
+--order by notecode]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='NoteCode Cnt' inline='true' name='federated.0thl7qr0i1fn2w14iqxy61acm0k1' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1ig0vn20ibnonb19982t903np8a6'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1ig0vn20ibnonb19982t903np8a6' name='Custom SQL Query' type='text'><![CDATA[SELECT
+'Deliveries' [Type],
+c.partnerID,
+isnull(masp.MasterPartnerName, partners.PartnerName) as [Customer],
+cast(a.EventDate as date) AS [Date],
+'D' NoteCode,
+orde.ServiceProviderID as [FC],
+count(c.PartnerPrimaryOrderID) [Count]
+
+FROM tagnet_AppointmentDispatchSPN_DailyResources a
+INNER JOIN tagnet_AppointmentDispatchSPN_Job2Resource b
+ON a.[ResourceID] = b.[ResourceID]
+INNER JOIN tagnet_AppointmentSPN_Orders c
+ON b.JobRecID = c.JobRecID
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = c.PartnerID
+left join dbo.tagnet_AppointmentSPN_Partners as partners
+on partners.PartnerID = c.PartnerID
+
+
+outer apply (select top 1 fc.serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = c.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+WHERE ISNULL(MasterSPCode, '' ) <<>> '')
+) orde
+
+WHERE --CAST(a.EventDate as date) = CAST(getdate()-1 as date)
+ c.JobType ='DELIVERY'
+AND c.OrderState NOT IN (10,50,82)
+AND c.PartnerID NOT IN (3,999,99,9263)
+AND CAST(a.eventdate as date) >>= <[Parameters].[Parameter 1]>
+AND CAST(a.eventdate as date) <<= <[Parameters].[Parameter 2]>
+
+
+GROUP BY
+a.EventDate,
+c.partnerID,
+orde.ServiceProviderID,
+masp.MasterPartnerName,
+partners.PartnerName
+
+UNION ALL
+
+SELECT
+'Notes' [Type],
+ordnotes.PartnerID,
+isnull(masp.MasterPartnerName, partners.PartnerName) as [Customer],
+CAST(ordnotes.notedate as Date) [Date],
+ordnotes.notecode,
+fc.ServiceProviderID [Fc],
+count(DISTINCT ordnotes.PartnerPrimaryOrderID) as [count]
+
+FROM dbo.tagnet_appointmentSPN_ordernotes ordnotes
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = ordnotes.PartnerID
+left join dbo.tagnet_AppointmentSPN_Partners as partners
+on partners.PartnerID = ordnotes.PartnerID
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = ordnotes.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) fc
+
+WHERE NoteCode IN('ED','CC','WI','SR','NA','RI')
+AND CAST(ordnotes.notedate as date) >>= <[Parameters].[Parameter 1]>
+AND CAST(ordnotes.notedate as date) <<= <[Parameters].[Parameter 2]>
+GROUP BY
+ordnotes.notecode,
+CAST(ordnotes.notedate as date),
+ordnotes.note,
+fc.ServiceProviderID,
+ordnotes.username,
+ordnotes.PartnerID,
+masp.MasterPartnerName,
+partners.PartnerName]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Type]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Type</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Customer</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Customer]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Customer</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Date]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Date</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[NoteCode]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>NoteCode</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FC</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FC]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FC</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Count</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Count]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Count</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_D03D35860287479DBC769E01AB8B42E8]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='DateFilterCnt' datatype='boolean' name='[Calculation_4090957346959945728]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Date] &gt;= [Parameters].[Parameter 1] AND [Date] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='NoteCode Filter' datatype='boolean' name='[Calculation_4090957346961477633]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='/*case [NoteCode Select]&#13;&#10;when &apos;All&apos; then [NoteCode]&#13;&#10;else &apos;ED&apos; then [NoteCode]&#13;&#10;else &apos;CC&apos; THEN [NoteCode]&#13;&#10;else &apos;WI&apos; THEN [NoteCode]&#13;&#10;else &apos;NA&apos; THEN [NoteCode]&#13;&#10;else &apos;SR&apos; THEN [NoteCode]&#13;&#10;else &apos;RI&apos; THEN [NoteCode]&#13;&#10;END*/&#13;&#10;&#13;&#10;if [Parameters].[Parameter 3] = &apos;All&apos; then true&#13;&#10;elseif [Parameters].[Parameter 3] = [NoteCode]  OR [NoteCode] = &apos;D&apos; then true&#13;&#10;else false&#13;&#10;END' />
+      </column>
+      <column caption='Customer Select' datatype='boolean' name='[Calculation_4090957346966016002]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Customer Set]' />
+      </column>
+      <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+      <column datatype='datetime' datatype-customized='true' name='[Date]' role='dimension' type='ordinal' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_D03D35860287479DBC769E01AB8B42E8]' role='measure' type='quantitative' />
+      <group caption='Customer Set' name='[Customer Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Customer]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='NoteCode Select' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_D03D35860287479DBC769E01AB8B42E8'>
+            <properties context=''>
+              <relation connection='sqlserver.1ig0vn20ibnonb19982t903np8a6' name='Custom SQL Query' type='text'><![CDATA[SELECT
+'Deliveries' [Type],
+c.partnerID,
+isnull(masp.MasterPartnerName, partners.PartnerName) as [Customer],
+cast(a.EventDate as date) AS [Date],
+'D' NoteCode,
+orde.ServiceProviderID as [FC],
+count(c.PartnerPrimaryOrderID) [Count]
+
+FROM tagnet_AppointmentDispatchSPN_DailyResources a
+INNER JOIN tagnet_AppointmentDispatchSPN_Job2Resource b
+ON a.[ResourceID] = b.[ResourceID]
+INNER JOIN tagnet_AppointmentSPN_Orders c
+ON b.JobRecID = c.JobRecID
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = c.PartnerID
+left join dbo.tagnet_AppointmentSPN_Partners as partners
+on partners.PartnerID = c.PartnerID
+
+
+outer apply (select top 1 fc.serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = c.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+WHERE ISNULL(MasterSPCode, '' ) <<>> '')
+) orde
+
+WHERE --CAST(a.EventDate as date) = CAST(getdate()-1 as date)
+ c.JobType ='DELIVERY'
+AND c.OrderState NOT IN (10,50,82)
+AND c.PartnerID NOT IN (3,999,99,9263)
+AND CAST(a.eventdate as date) >>= <[Parameters].[Parameter 1]>
+AND CAST(a.eventdate as date) <<= <[Parameters].[Parameter 2]>
+
+
+GROUP BY
+a.EventDate,
+c.partnerID,
+orde.ServiceProviderID,
+masp.MasterPartnerName,
+partners.PartnerName
+
+UNION ALL
+
+SELECT
+'Notes' [Type],
+ordnotes.PartnerID,
+isnull(masp.MasterPartnerName, partners.PartnerName) as [Customer],
+CAST(ordnotes.notedate as Date) [Date],
+ordnotes.notecode,
+fc.ServiceProviderID [Fc],
+count(DISTINCT ordnotes.PartnerPrimaryOrderID) as [count]
+
+FROM dbo.tagnet_appointmentSPN_ordernotes ordnotes
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = ordnotes.PartnerID
+left join dbo.tagnet_AppointmentSPN_Partners as partners
+on partners.PartnerID = ordnotes.PartnerID
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = ordnotes.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) fc
+
+WHERE NoteCode IN('ED','CC','WI','SR','NA','RI')
+AND CAST(ordnotes.notedate as date) >>= <[Parameters].[Parameter 1]>
+AND CAST(ordnotes.notedate as date) <<= <[Parameters].[Parameter 2]>
+GROUP BY
+ordnotes.notecode,
+CAST(ordnotes.notedate as date),
+ordnotes.note,
+fc.ServiceProviderID,
+ordnotes.username,
+ordnotes.PartnerID,
+masp.MasterPartnerName,
+partners.PartnerName]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Link to Tagnet' name='[Action1_9556A352F09C43C1BB62B3BECB0CD180]'>
+      <source datasource='federated.1l9q4qy11itupu1dslak20srcfh5' type='datasource'>
+        <exclude-sheet name='ReScheduling Count' />
+      </source>
+      <link caption='' expression='http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[PartnerID]&gt;&amp;ppoi=&lt;[PartnerPrimaryOrderID]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+    </datasources>
+    <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5'>
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='Pro' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='Deliveries By Day'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/DeliveriesByDay?rev=' id='DeliveriesByDay' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='NoteCode Cnt' name='federated.0thl7qr0i1fn2w14iqxy61acm0k1' />
+            <datasource caption='Parámetros' name='Parameters' />
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+            <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+            <column caption='NoteCode Select' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0thl7qr0i1fn2w14iqxy61acm0k1'>
+            <column caption='DateFilterCnt' datatype='boolean' name='[Calculation_4090957346959945728]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Date] &gt;= [Parameters].[Parameter 1] AND [Date] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='NoteCode Filter' datatype='boolean' name='[Calculation_4090957346961477633]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='/*case [NoteCode Select]&#13;&#10;when &apos;All&apos; then [NoteCode]&#13;&#10;else &apos;ED&apos; then [NoteCode]&#13;&#10;else &apos;CC&apos; THEN [NoteCode]&#13;&#10;else &apos;WI&apos; THEN [NoteCode]&#13;&#10;else &apos;NA&apos; THEN [NoteCode]&#13;&#10;else &apos;SR&apos; THEN [NoteCode]&#13;&#10;else &apos;RI&apos; THEN [NoteCode]&#13;&#10;END*/&#13;&#10;&#13;&#10;if [Parameters].[Parameter 3] = &apos;All&apos; then true&#13;&#10;elseif [Parameters].[Parameter 3] = [NoteCode]  OR [NoteCode] = &apos;D&apos; then true&#13;&#10;else false&#13;&#10;END' />
+            </column>
+            <column caption='Customer Select' datatype='boolean' name='[Calculation_4090957346966016002]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column datatype='integer' name='[Count]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column datatype='datetime' datatype-customized='true' name='[Date]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[FC]' role='dimension' type='nominal' />
+            <column datatype='string' name='[NoteCode]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Type]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_4090957346959945728]' derivation='None' name='[none:Calculation_4090957346959945728:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_4090957346961477633]' derivation='None' name='[none:Calculation_4090957346961477633:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_4090957346966016002]' derivation='None' name='[none:Calculation_4090957346966016002:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Date]' derivation='None' name='[none:Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[FC]' derivation='None' name='[none:FC:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Type]' derivation='None' name='[none:Type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Count]' derivation='Sum' name='[sum:Count:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5'>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1658169121784328192]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-1' />
+            </column>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Calculation_4090957346959945728:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4090957346959945728:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Calculation_4090957346961477633:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4090957346961477633:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Calculation_4090957346966016002:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4090957346966016002:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Calculation_4090957346959945728:nk]</column>
+            <column>[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Calculation_4090957346961477633:nk]</column>
+            <column>[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Calculation_4090957346966016002:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Date:ok]' value='218' />
+            <format attr='width' field='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Type:nk]' value='82' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Date:ok]' value='*m/d/yyyy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[sum:Count:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:FC:nk]</rows>
+        <cols>([federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Date:ok] / [federated.0thl7qr0i1fn2w14iqxy61acm0k1].[none:Type:nk])</cols>
+      </table>
+      <simple-id uuid='{E92EABE4-F042-4A22-937C-112EACD0DB60}' />
+    </worksheet>
+    <worksheet name='ReScheduling Codes'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/ReSchedulingCodes?rev=' id='ReSchedulingCodes' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+            <datasource caption='Parámetros' name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+            <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5'>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1658169121784328192]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-1' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1658169121785180161]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_1658169121787543554]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column caption='NoteCode Multi-Select' datatype='boolean' name='[Calculation_1658169121787670531]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[notecode Set]' />
+            </column>
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[DriverUsername]' role='dimension' type='nominal' />
+            <column caption='FC' datatype='string' name='[Fc]' role='dimension' type='nominal' />
+            <column datatype='date' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='Pro' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Route]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1658169121785180161]' derivation='None' name='[none:Calculation_1658169121785180161:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787543554]' derivation='None' name='[none:Calculation_1658169121787543554:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787670531]' derivation='None' name='[none:Calculation_1658169121787670531:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Customer]' derivation='None' name='[none:Customer:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateAdded]' derivation='None' name='[none:DateAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[DriverUsername]' derivation='None' name='[none:DriverUsername:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Fc]' derivation='None' name='[none:Fc:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteDate]' derivation='None' name='[none:NoteDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Route]' derivation='None' name='[none:Route:nk]' pivot='key' type='nominal' />
+            <column-instance column='[note]' derivation='None' name='[none:note:nk]' pivot='key' type='nominal' />
+            <column-instance column='[notecode]' derivation='None' name='[none:notecode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[username]' derivation='None' name='[none:username:nk]' pivot='key' type='nominal' />
+            <column caption='Note' datatype='string' name='[note]' role='dimension' type='nominal' />
+            <column caption='NoteCode' datatype='string' name='[notecode]' role='dimension' type='nominal' />
+            <column datatype='string' name='[username]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121785180161:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787543554:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787670531:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787670531:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <alphabetic-sort column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:notecode:nk]' direction='ASC' />
+          <single-value-per-nest-shelf-sorts>
+            <single-value-per-nest-shelf-sort dimension-to-sort='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:username:nk]' direction='ASC' measure-to-sort-by='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:username:nk]' shelf='rows' />
+          </single-value-per-nest-shelf-sorts>
+          <slices>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787670531:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:note:nk]' value='504' />
+            <format attr='width' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:PartnerID:ok]' value='68' />
+            <format attr='width' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:DriverUsername:nk]' value='120' />
+            <format attr='width' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Route:nk]' value='100' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1l9q4qy11itupu1dslak20srcfh5].[none:PartnerPrimaryOrderID:nk] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:PartnerID:ok] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:NoteDate:ok] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:DateAdded:ok] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:Customer:nk] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:Fc:nk] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:notecode:nk] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:username:nk] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:DriverUsername:nk] / ([federated.1l9q4qy11itupu1dslak20srcfh5].[none:Route:nk] / [federated.1l9q4qy11itupu1dslak20srcfh5].[none:note:nk]))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{771A65A9-22B8-4161-8088-B3C3C3D76414}' />
+    </worksheet>
+    <worksheet name='ReScheduling Count'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize='10'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/ReSchedulingCount?rev=' id='ReSchedulingCount' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+            <datasource caption='Parámetros' name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+            <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5'>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1658169121784328192]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-1' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1658169121785180161]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_1658169121787543554]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column caption='NoteCode Multi-Select' datatype='boolean' name='[Calculation_1658169121787670531]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[notecode Set]' />
+            </column>
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column datatype='date' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column caption='Pro' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1658169121785180161]' derivation='None' name='[none:Calculation_1658169121785180161:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787543554]' derivation='None' name='[none:Calculation_1658169121787543554:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787670531]' derivation='None' name='[none:Calculation_1658169121787670531:nk]' pivot='key' type='nominal' />
+            <column caption='NoteCode' datatype='string' name='[notecode]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121785180161:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787543554:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787670531:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787670531:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787670531:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-size' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' value='16' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' value='NoteCode Set' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{F46DAE30-0B78-4789-AE5C-0F51F8F4330E}' />
+    </worksheet>
+    <worksheet name='ReScheduling Count By Code'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/ReSchedulingCountByCode?rev=' id='ReSchedulingCountByCode' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+            <datasource caption='Parámetros' name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+            <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5'>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1658169121784328192]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-1' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1658169121785180161]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_1658169121787543554]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column datatype='date' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column caption='Pro' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1658169121785180161]' derivation='None' name='[none:Calculation_1658169121785180161:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787543554]' derivation='None' name='[none:Calculation_1658169121787543554:nk]' pivot='key' type='nominal' />
+            <column-instance column='[notecode]' derivation='None' name='[none:notecode:nk]' pivot='key' type='nominal' />
+            <column caption='NoteCode' datatype='string' name='[notecode]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121785180161:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787543554:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='height' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' value='78' />
+            <format attr='title' class='0' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' scope='rows' value='' />
+            <format attr='auto-subtitle' class='0' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='height' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:notecode:nk]' value='12' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]</rows>
+        <cols>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:notecode:nk]</cols>
+      </table>
+      <simple-id uuid='{4D5AF8C9-8489-4B87-932F-A59AB858E650}' />
+    </worksheet>
+    <worksheet name='ReScheduling Summary - Print PDF'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>ReScheduling Summary By FC</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/ReSchedulingSummary-PrintPDF?rev=' id='ReSchedulingSummary-PrintPDF' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+            <datasource caption='Parámetros' name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+            <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+              <calculation class='tableau' formula='#2025-07-30#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5'>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1658169121784328192]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-1' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1658169121785180161]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_1658169121787543554]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column caption='NoteCode Multi-Select' datatype='boolean' name='[Calculation_1658169121787670531]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[notecode Set]' />
+            </column>
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column caption='FC' datatype='string' name='[Fc]' role='dimension' type='nominal' />
+            <column datatype='date' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column caption='Pro' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1658169121785180161]' derivation='None' name='[none:Calculation_1658169121785180161:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787543554]' derivation='None' name='[none:Calculation_1658169121787543554:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1658169121787670531]' derivation='None' name='[none:Calculation_1658169121787670531:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Fc]' derivation='None' name='[none:Fc:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteDate]' derivation='None' name='[none:NoteDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[notecode]' derivation='None' name='[none:notecode:nk]' pivot='key' type='nominal' />
+            <column caption='NoteCode' datatype='string' name='[notecode]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121785180161:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787543554:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787670531:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1658169121787670531:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Fc:nk]' direction='DESC' measure-to-sort-by='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' shelf='rows' />
+          </shelf-sorts>
+          <slices>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121785180161:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787543554:nk]</column>
+            <column>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:Calculation_1658169121787670531:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[none:NoteDate:ok]' value='89' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' value='NoteCode Set'>
+              <formatted-text>
+                <run>NoteCode Set</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1l9q4qy11itupu1dslak20srcfh5].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.1l9q4qy11itupu1dslak20srcfh5].[none:Fc:nk] / [federated.1l9q4qy11itupu1dslak20srcfh5].[none:notecode:nk])</rows>
+        <cols total='true'>[federated.1l9q4qy11itupu1dslak20srcfh5].[none:NoteDate:ok]</cols>
+      </table>
+      <simple-id uuid='{538AC138-7675-43C0-A2A9-453FBB3A4366}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Deliveries By Day Summary'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/DeliveriesByDaySummary?rev=' id='DeliveriesByDaySummary' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='2600' maxwidth='1200' minheight='2600' minwidth='1200' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='NoteCode Cnt' name='federated.0thl7qr0i1fn2w14iqxy61acm0k1' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='NoteCode Select' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+          <members>
+            <member value='&quot;All&quot;' />
+            <member value='&quot;ED&quot;' />
+            <member value='&quot;CC&quot;' />
+            <member value='&quot;WI&quot;' />
+            <member value='&quot;SR&quot;' />
+            <member value='&quot;NA&quot;' />
+            <member value='&quot;RI&quot;' />
+            <member value='&quot;TB&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0thl7qr0i1fn2w14iqxy61acm0k1' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='99384' id='16' param='vert' type-v2='layout-flow' w='98666' x='667' y='308'>
+            <zone fixed-size='24' h='1231' id='17' is-fixed='true' type-v2='title' w='98666' x='667' y='308'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='98153' id='14' type-v2='layout-basic' w='98666' x='667' y='1539'>
+              <zone h='94221' id='7' param='horz' type-v2='layout-flow' w='82654' x='667' y='5471'>
+                <zone h='94221' id='5' type-v2='layout-basic' w='82654' x='667' y='5471'>
+                  <zone h='94221' id='3' name='Deliveries By Day' show-title='false' w='82654' x='667' y='5471'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                </zone>
+              </zone>
+              <zone h='2002' id='12' type-v2='layout-flow' w='82654' x='667' y='1539'>
+                <zone h='2002' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='82654' x='667' y='1539'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='1930' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='82654' x='667' y='3541'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='96151' id='13' type-v2='layout-flow' w='16012' x='83321' y='3541'>
+                <zone h='44731' id='8' type-v2='empty' w='16012' x='83321' y='3541'>
+                  <zone h='44731' id='8' name='Deliveries By Day' param='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[Customer Set]' type-v2='setMembership' w='16012' x='83321' y='3541'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                </zone>
+              </zone>
+              <zone fixed-size='160' h='2002' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16012' x='83321' y='1539'>
+                <zone h='2002' id='11' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='16012' x='83321' y='1539'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='51' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='50' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone fixed-size='24' h='1231' id='17' type-v2='title' w='98666' x='667' y='308'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2002' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='82654' x='667' y='1539'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2002' id='11' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='16012' x='83321' y='1539'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='1930' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='82654' x='667' y='3541'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='44731' id='8' type-v2='empty' w='16012' x='83321' y='3541'>
+                  <zone h='44731' id='8' name='Deliveries By Day' param='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[Customer Set]' type-v2='setMembership' w='16012' x='83321' y='3541'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='94221' id='3' is-fixed='true' name='Deliveries By Day' show-title='false' w='82654' x='667' y='5471'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{06B8B698-17C5-4DEE-A885-2EE377950D79}' />
+    </dashboard>
+    <dashboard name='ReScheduling Codes Report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/ReSchedulingCodesReport?rev=' id='ReSchedulingCodesReport' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1200' maxwidth='1200' minheight='1200' minwidth='1200' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='9250' id='14' param='vert' type-v2='layout-flow' w='80415' x='667' y='667'>
+            <zone h='3500' id='15' type-v2='title' w='80415' x='667' y='667'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='5750' id='7' param='horz' type-v2='layout-flow' w='80415' x='667' y='4167'>
+              <zone h='5750' id='5' type-v2='layout-basic' w='66331' x='667' y='4167'>
+                <zone h='2611' id='10' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='66331' x='667' y='4167'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='3139' id='11' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='66331' x='667' y='6778'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone fixed-size='161' h='5750' id='3' is-fixed='true' name='ReScheduling Count' w='14084' x='66998' y='4167'>
+                <layout-cache cell-count-h='1' non-cell-size-h='33' type-h='cell' type-w='cell' />
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='89416' id='12' name='ReScheduling Codes' show-title='false' w='80415' x='667' y='9917'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone fixed-size='160' h='98666' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='18251' x='81082' y='667'>
+            <zone h='15334' id='8' type-v2='empty' w='18251' x='81082' y='667'>
+              <zone h='15334' id='8' name='ReScheduling Count' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type-v2='setMembership' w='18251' x='81082' y='667'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='83332' id='9' type-v2='empty' w='18251' x='81082' y='16001'>
+              <zone h='83332' id='9' name='ReScheduling Count' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type-v2='setMembership' w='18251' x='81082' y='16001'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='55' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='54' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='3500' id='15' type-v2='title' w='80415' x='667' y='667'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2611' id='10' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='66331' x='667' y='4167'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='15334' id='8' type-v2='empty' w='18251' x='81082' y='667'>
+                  <zone h='15334' id='8' name='ReScheduling Count' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type-v2='setMembership' w='18251' x='81082' y='667'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='83332' id='9' type-v2='empty' w='18251' x='81082' y='16001'>
+                  <zone h='83332' id='9' name='ReScheduling Count' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type-v2='setMembership' w='18251' x='81082' y='16001'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='61' h='5750' id='3' is-fixed='true' name='ReScheduling Count' w='14084' x='66998' y='4167'>
+                  <layout-cache cell-count-h='1' non-cell-size-h='33' type-h='cell' type-w='cell' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3139' id='11' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='66331' x='667' y='6778'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='89416' id='12' is-fixed='true' name='ReScheduling Codes' show-title='false' w='80415' x='667' y='9917'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{832485DB-6FED-44B9-A8A1-93D902BC6FFC}' />
+    </dashboard>
+    <dashboard name='ReScheduling Summary By Day'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReSchedulingCodesReport/ReSchedulingSummaryByDay?rev=' id='ReSchedulingSummaryByDay' path='/t/fragilepaktableau/workbooks/ReSchedulingCodesReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='2400' maxwidth='1000' minheight='2400' minwidth='1000' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='Custom SQL Query (tagnet)' name='federated.1l9q4qy11itupu1dslak20srcfh5' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1l9q4qy11itupu1dslak20srcfh5].[Calculation_1658169121784328192]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-07-30#'>
+          <calculation class='tableau' formula='#2025-07-30#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1l9q4qy11itupu1dslak20srcfh5' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='3144' id='16' param='vert' type-v2='layout-flow' w='67733' x='16767' y='3564'>
+            <zone fixed-size='162' h='3144' id='18' is-fixed='true' name='ReScheduling Count By Code' show-title='false' w='67733' x='16767' y='3564'>
+              <layout-cache minheight='121' type-h='scalable' type-w='fixed' />
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='3144' id='19' param='vert' type-v2='layout-flow' w='15967' x='800' y='3564'>
+            <zone h='1572' id='10' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='15967' x='800' y='3564'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='1572' id='11' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='15967' x='800' y='5136'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='92959' id='3' name='ReScheduling Summary - Print PDF' show-title='false' w='83700' x='800' y='6708'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='96103' id='21' is-fixed='true' type-v2='layout-basic' w='14700' x='84500' y='3564'>
+            <zone h='7728' id='20' param='vert' type-v2='layout-flow' w='14700' x='84500' y='3564'>
+              <zone h='7208' id='8' type-v2='empty' w='14700' x='84500' y='3564'>
+                <zone fixed-size='165' h='7208' id='8' is-fixed='true' name='ReScheduling Summary - Print PDF' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type-v2='setMembership' w='14700' x='84500' y='3564'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+            <zone h='88375' id='22' param='vert' type-v2='layout-flow' w='14700' x='84500' y='11292'>
+              <zone h='88375' id='9' type-v2='empty' w='14700' x='84500' y='11292'>
+                <zone h='88375' id='9' name='ReScheduling Summary - Print PDF' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type-v2='setMembership' w='14700' x='84500' y='11292'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='3231' id='17' type-v2='title' w='98400' x='800' y='333'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='750' minheight='750' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='58' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='57' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='3231' id='17' type-v2='title' w='98400' x='800' y='333'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='1572' id='10' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='15967' x='800' y='3564'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='67' h='3144' id='18' is-fixed='true' name='ReScheduling Count By Code' show-title='false' w='67733' x='16767' y='3564'>
+                  <layout-cache minheight='121' type-h='scalable' type-w='fixed' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='1572' id='11' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='15967' x='800' y='5136'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7208' id='8' type-v2='empty' w='14700' x='84500' y='3564'>
+                  <zone fixed-size='165' h='7208' id='8' name='ReScheduling Summary - Print PDF' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type-v2='setMembership' w='14700' x='84500' y='3564'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='88375' id='9' type-v2='empty' w='14700' x='84500' y='11292'>
+                  <zone h='88375' id='9' name='ReScheduling Summary - Print PDF' param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type-v2='setMembership' w='14700' x='84500' y='11292'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='92959' id='3' is-fixed='true' name='ReScheduling Summary - Print PDF' show-title='false' w='83700' x='800' y='6708'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{8498671D-77D7-4513-8270-7F68A320E7AD}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='51'>
+    <window class='worksheet' maximized='true' name='ReScheduling Codes'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type='setMembership' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{460FAE54-AF70-440A-BF59-EB6049A70A16}' />
+    </window>
+    <window class='worksheet' name='ReScheduling Count By Code'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type='setMembership' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{074AE6CA-55B4-4BFA-9FB1-1DEC9DBAD9F3}' />
+    </window>
+    <window class='worksheet' name='ReScheduling Count'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type='setMembership' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{10FF9DEC-BC74-4CC1-BFBC-33AD7A2BB27A}' />
+    </window>
+    <window class='dashboard' name='ReScheduling Codes Report'>
+      <viewpoints>
+        <viewpoint name='ReScheduling Codes' />
+        <viewpoint name='ReScheduling Count'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{39D1EE8B-21B8-467E-989C-779921F02BDB}' />
+    </window>
+    <window class='dashboard' name='Deliveries By Day Summary'>
+      <viewpoints>
+        <viewpoint name='Deliveries By Day' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{88D11FD3-19A4-4292-BADF-AECB30D1ECD2}' />
+    </window>
+    <window class='dashboard' name='ReScheduling Summary By Day'>
+      <viewpoints>
+        <viewpoint name='ReScheduling Count By Code'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='ReScheduling Summary - Print PDF'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{1A4BFA7D-5A0F-48EC-9501-CF5ACA2DAF85}' />
+    </window>
+    <window class='worksheet' name='ReScheduling Summary - Print PDF'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[notecode Set]' type='setMembership' />
+            <card param='[federated.1l9q4qy11itupu1dslak20srcfh5].[Customer Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{EBFAA5FF-C499-4DE7-B43A-3C130D950B97}' />
+    </window>
+    <window class='worksheet' name='Deliveries By Day'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0thl7qr0i1fn2w14iqxy61acm0k1].[Customer Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{77A02504-0EDC-4EB4-AFDE-27831553DAAB}' />
+    </window>
+  </windows>
+</workbook>

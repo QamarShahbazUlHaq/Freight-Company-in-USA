@@ -1,0 +1,1238 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20253.25.1213.1225                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880?rev=2.0' id='TempurScheduling_17615893829880' path='/t/fragilepaktableau/workbooks' revision='2.1' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Startdate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648431968260]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-09#'>
+        <calculation class='tableau' formula='#2025-12-09#' />
+      </column>
+      <column caption='Endate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648432021509]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-16#'>
+        <calculation class='tableau' formula='#2025-12-16#' />
+      </column>
+    </datasource>
+    <datasource caption='Tempur_Scheduling (tagnet)' inline='true' name='federated.0w2nvje10wxus619n29xy0sel07g' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.121o7oi15vlsfu114vx7c1wd754t'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.121o7oi15vlsfu114vx7c1wd754t' name='Tempur_Scheduling' stored-proc='[dbo].[Tempur_Scheduling]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@endate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2025-10-24#' />
+            <column name='@startdate' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2025-10-24#' />
+          </actual-parameters>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>orderstatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[orderstatus]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>orderstatus</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Track</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Track]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>Track</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>7</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RE date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[RE date]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>RE date</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SC1</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SC1]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>SC1</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SR1</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SR1]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>SR1</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SC2</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SC2]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>SC2</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SR2</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SR2]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>SR2</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SBA</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SBA]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>SBA</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>HS</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[HS]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>HS</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CP</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[CP]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>CP</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SD2</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SD2]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>SD2</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>calls</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[calls]</local-name>
+            <parent-name>[Tempur_Scheduling]</parent-name>
+            <remote-alias>calls</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_B9C6A702E9AA417397258C0095062712]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='%SBA' datatype='real' name='[%CS2 (copia)_370984027677908993]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ifnull(sum([SBA])/sum([Calculation_1530097983550918656]),0)' />
+      </column>
+      <column caption='PreScheduling Total' datatype='integer' name='[Calculation_1530097983550918656]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Track] == &quot;Track A&quot;&#13;&#10;then&#13;&#10;[SC1]+[SR1]+[SBA]-[CP]&#13;&#10;else &#13;&#10;[SC2]+[SR2]+[SBA]-[CP]&#13;&#10;end' />
+      </column>
+      <column caption='Order Count' datatype='integer' name='[Calculation_1742611648429858816]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='count([PartnerPrimaryOrderID])' />
+      </column>
+      <column caption='%SC1' datatype='real' name='[Calculation_1742611648430075905]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ifnull(sum([SC1])/sum([Calculation_1530097983550918656]),0)' />
+      </column>
+      <column caption='%SC2' datatype='real' name='[Calculation_1742611648431177730]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ifnull(sum([SC2])/sum([Calculation_1530097983550918656]),0)' />
+      </column>
+      <column caption='%HS' datatype='real' name='[Calculation_1742611648431300611]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IFNULL(sum([HS])/sum([Calculation_1530097983550918656]),0)' />
+      </column>
+      <column caption='startdate' datatype='date' name='[Calculation_1742611648431968260]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-7' />
+      </column>
+      <column caption='endate' datatype='date' name='[Calculation_1742611648432021509]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='%SR1' datatype='real' name='[Calculation_2165668472104968192]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ifnull(sum([SR1])/sum([Calculation_1530097983550918656]),0)' />
+      </column>
+      <column caption='%SR2' datatype='real' name='[Calculation_2165668472106012673]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ifnull(sum([SR2])/sum([Calculation_1530097983550918656]),0)' />
+      </column>
+      <column caption='Tooltip_SC1' datatype='string' name='[Calculation_88101680402767875]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;SC1 - Scheduling Confirmed 1 (Confirms scheduling date)&quot;' />
+      </column>
+      <column caption='Scheduling Success Total' datatype='integer' name='[Calculation_900438466338447360]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1742611648429858816]-sum([SBA])' />
+      </column>
+      <column caption='Scheduling Success Total%' datatype='real' name='[Calculation_900438466338787329]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF ATTR([Track]) = &apos;Track A&apos; THEN&#13;&#10;    SUM([SC1]) / [Calculation_900438466338447360]&#13;&#10;ELSE&#13;&#10;    [Calculation_900438466338447360]/(SUM([SC2]) + SUM([SD2]))&#13;&#10;END' />
+      </column>
+      <column datatype='integer' name='[SC1]' role='measure' type='quantitative'>
+        <desc>
+          <formatted-text>
+            <run>Scheduling Confirmed 1 (Confirms scheduling date)</run>
+          </formatted-text>
+        </desc>
+      </column>
+      <column caption='Tempur_Scheduling' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_B9C6A702E9AA417397258C0095062712]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Startdate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648431968260]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-09#'>
+          <calculation class='tableau' formula='#2025-12-09#' />
+        </column>
+        <column caption='Endate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648432021509]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-16#'>
+          <calculation class='tableau' formula='#2025-12-16#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Tempur_Scheduling' id='StoredProcedure_B9C6A702E9AA417397258C0095062712'>
+            <properties context=''>
+              <relation connection='sqlserver.121o7oi15vlsfu114vx7c1wd754t' name='Tempur_Scheduling' stored-proc='[dbo].[Tempur_Scheduling]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@endate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2025-10-24#' />
+                  <column name='@startdate' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2025-10-24#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='TEMPUR AUTO SCHEDULING (Detailed)'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880/TEMPURAUTOSCHEDULINGDetailed?rev=' id='TEMPURAUTOSCHEDULINGDetailed' path='/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Tempur_Scheduling (tagnet)' name='federated.0w2nvje10wxus619n29xy0sel07g' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0w2nvje10wxus619n29xy0sel07g'>
+            <column datatype='integer' name='[CP]' role='measure' type='quantitative' />
+            <column caption='PreScheduling Total' datatype='integer' name='[Calculation_1530097983550918656]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Track] == &quot;Track A&quot;&#13;&#10;then&#13;&#10;[SC1]+[SR1]+[SBA]-[CP]&#13;&#10;else &#13;&#10;[SC2]+[SR2]+[SBA]-[CP]&#13;&#10;end' />
+            </column>
+            <column caption='Tooltip_SC1' datatype='string' name='[Calculation_88101680402767875]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;SC1 - Scheduling Confirmed 1 (Confirms scheduling date)&quot;' />
+            </column>
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[HS]' role='measure' type='quantitative' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='date' name='[RE date]' role='dimension' type='ordinal' />
+            <column datatype='integer' name='[SBA]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SC1]' role='measure' type='quantitative'>
+              <desc>
+                <formatted-text>
+                  <run>Scheduling Confirmed 1 (Confirms scheduling date)</run>
+                </formatted-text>
+              </desc>
+            </column>
+            <column datatype='integer' name='[SC2]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SD2]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SR1]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SR2]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Track]' role='dimension' type='nominal' />
+            <column-instance column='[CP]' derivation='Attribute' name='[attr:CP:qk]' pivot='key' type='quantitative' />
+            <column datatype='integer' name='[calls]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_88101680402767875]' derivation='None' name='[none:Calculation_88101680402767875:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[RE date]' derivation='None' name='[none:RE date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Track]' derivation='None' name='[none:Track:nk]' pivot='key' type='nominal' />
+            <column-instance column='[orderstatus]' derivation='None' name='[none:orderstatus:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[orderstatus]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1530097983550918656]' derivation='Sum' name='[sum:Calculation_1530097983550918656:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[HS]' derivation='Sum' name='[sum:HS:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SBA]' derivation='Sum' name='[sum:SBA:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SC1]' derivation='Sum' name='[sum:SC1:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SC2]' derivation='Sum' name='[sum:SC2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SD2]' derivation='Sum' name='[sum:SD2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SR1]' derivation='Sum' name='[sum:SR1:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SR2]' derivation='Sum' name='[sum:SR2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[calls]' derivation='Sum' name='[sum:calls:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC2:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR2:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SD2:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:HS:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SBA:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[attr:CP:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:Calculation_1530097983550918656:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:calls:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SD2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:HS:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SBA:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[attr:CP:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:Calculation_1530097983550918656:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:calls:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' filter-group='3'>
+            <groupfilter function='level-members' level='[none:FCP:nk]' />
+          </filter>
+          <filter class='categorical' column='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:Track:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]</column>
+            <column>[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]</column>
+            <column>[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC2:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:HS:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR2:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SBA:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:calls:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[attr:CP:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:Calculation_1530097983550918656:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SD2:qk]' value='N' />
+            <format attr='width' field='[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]' value='73' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <tooltip column='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]' />
+              <text column='[federated.0w2nvje10wxus619n29xy0sel07g].[Multiple Values]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run>FCP:&#9;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]</run>
+                <run>&gt;&#10;orderstatus:&#9;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[none:orderstatus:nk]</run>
+                <run>&gt;&#10;PartnerPrimaryOrderID:&#9;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[none:PartnerPrimaryOrderID:nk]</run>
+                <run>&gt;&#10;RE date:&#9;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[none:RE date:ok]</run>
+                <run>&gt;&#10;Track:&#9;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]</run>
+                <run>&gt;&#10;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]</run>
+                <run>&gt;:&#9;&lt;</run>
+                <run>[federated.0w2nvje10wxus619n29xy0sel07g].[Multiple Values]</run>
+                <run>&gt;&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0w2nvje10wxus619n29xy0sel07g].[none:PartnerPrimaryOrderID:nk] / ([federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk] / ([federated.0w2nvje10wxus619n29xy0sel07g].[none:orderstatus:nk] / ([federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk] / ([federated.0w2nvje10wxus619n29xy0sel07g].[none:Calculation_88101680402767875:nk] / [federated.0w2nvje10wxus619n29xy0sel07g].[none:RE date:ok])))))</rows>
+        <cols>[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{0001B160-D8C2-43D2-BCB5-FF2D968F8B32}' />
+    </worksheet>
+    <worksheet name='TEMPUR AUTO SCHEDULING SUMMARY'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880/TEMPURAUTOSCHEDULINGSUMMARY?rev=' id='TEMPURAUTOSCHEDULINGSUMMARY' path='/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Tempur_Scheduling (tagnet)' name='federated.0w2nvje10wxus619n29xy0sel07g' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0w2nvje10wxus619n29xy0sel07g'>
+            <column caption='%SBA' datatype='real' name='[%CS2 (copia)_370984027677908993]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ifnull(sum([SBA])/sum([Calculation_1530097983550918656]),0)' />
+            </column>
+            <column datatype='integer' name='[CP]' role='measure' type='quantitative' />
+            <column caption='PreScheduling Total' datatype='integer' name='[Calculation_1530097983550918656]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Track] == &quot;Track A&quot;&#13;&#10;then&#13;&#10;[SC1]+[SR1]+[SBA]-[CP]&#13;&#10;else &#13;&#10;[SC2]+[SR2]+[SBA]-[CP]&#13;&#10;end' />
+            </column>
+            <column caption='Order Count' datatype='integer' name='[Calculation_1742611648429858816]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='count([PartnerPrimaryOrderID])' />
+            </column>
+            <column caption='%SC1' datatype='real' name='[Calculation_1742611648430075905]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ifnull(sum([SC1])/sum([Calculation_1530097983550918656]),0)' />
+            </column>
+            <column caption='%SC2' datatype='real' name='[Calculation_1742611648431177730]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ifnull(sum([SC2])/sum([Calculation_1530097983550918656]),0)' />
+            </column>
+            <column caption='%HS' datatype='real' name='[Calculation_1742611648431300611]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IFNULL(sum([HS])/sum([Calculation_1530097983550918656]),0)' />
+            </column>
+            <column caption='%SR1' datatype='real' name='[Calculation_2165668472104968192]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ifnull(sum([SR1])/sum([Calculation_1530097983550918656]),0)' />
+            </column>
+            <column caption='%SR2' datatype='real' name='[Calculation_2165668472106012673]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ifnull(sum([SR2])/sum([Calculation_1530097983550918656]),0)' />
+            </column>
+            <column caption='Scheduling Success Total' datatype='integer' name='[Calculation_900438466338447360]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1742611648429858816]-sum([SBA])' />
+            </column>
+            <column caption='Scheduling Success Total%' datatype='real' name='[Calculation_900438466338787329]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF ATTR([Track]) = &apos;Track A&apos; THEN&#13;&#10;    SUM([SC1]) / [Calculation_900438466338447360]&#13;&#10;ELSE&#13;&#10;    [Calculation_900438466338447360]/(SUM([SC2]) + SUM([SD2]))&#13;&#10;END' />
+            </column>
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[HS]' role='measure' type='quantitative' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[SBA]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SC1]' role='measure' type='quantitative'>
+              <desc>
+                <formatted-text>
+                  <run>Scheduling Confirmed 1 (Confirms scheduling date)</run>
+                </formatted-text>
+              </desc>
+            </column>
+            <column datatype='integer' name='[SC2]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SD2]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SR1]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SR2]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Track]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[calls]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Track]' derivation='None' name='[none:Track:nk]' pivot='key' type='nominal' />
+            <column-instance column='[CP]' derivation='Sum' name='[sum:CP:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1530097983550918656]' derivation='Sum' name='[sum:Calculation_1530097983550918656:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[HS]' derivation='Sum' name='[sum:HS:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SBA]' derivation='Sum' name='[sum:SBA:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SC1]' derivation='Sum' name='[sum:SC1:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SC2]' derivation='Sum' name='[sum:SC2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SD2]' derivation='Sum' name='[sum:SD2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SR1]' derivation='Sum' name='[sum:SR1:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SR2]' derivation='Sum' name='[sum:SR2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[calls]' derivation='Sum' name='[sum:calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[%CS2 (copia)_370984027677908993]' derivation='User' name='[usr:%CS2 (copia)_370984027677908993:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1742611648429858816]' derivation='User' name='[usr:Calculation_1742611648429858816:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1742611648430075905]' derivation='User' name='[usr:Calculation_1742611648430075905:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1742611648431177730]' derivation='User' name='[usr:Calculation_1742611648431177730:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1742611648431300611]' derivation='User' name='[usr:Calculation_1742611648431300611:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2165668472104968192]' derivation='User' name='[usr:Calculation_2165668472104968192:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2165668472106012673]' derivation='User' name='[usr:Calculation_2165668472106012673:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_900438466338447360]' derivation='User' name='[usr:Calculation_900438466338447360:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_900438466338787329]' derivation='User' name='[usr:Calculation_900438466338787329:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648429858816:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_900438466338447360:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_900438466338787329:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:Calculation_1530097983550918656:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648430075905:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_2165668472104968192:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC2:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431177730:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR2:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_2165668472106012673:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SD2:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:HS:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431300611:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SBA:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:\%CS2 (copia)_370984027677908993:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:CP:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:calls:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648429858816:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_900438466338447360:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_900438466338787329:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:Calculation_1530097983550918656:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648430075905:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_2165668472104968192:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431177730:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_2165668472106012673:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SD2:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:HS:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431300611:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SBA:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[usr:\%CS2 (copia)_370984027677908993:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:CP:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0w2nvje10wxus619n29xy0sel07g].[sum:calls:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' filter-group='3'>
+            <groupfilter function='level-members' level='[none:FCP:nk]' />
+          </filter>
+          <filter class='categorical' column='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:Track:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]</column>
+            <column>[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]</column>
+            <column>[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]' value='90' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:HS:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC1:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SC2:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431300611:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431177730:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648430075905:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_2165668472104968192:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR2:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_2165668472106012673:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648429858816:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SBA:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:%CS2 (copia)_370984027677908993:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:calls:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:CP:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:Calculation_1530097983550918656:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SD2:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_900438466338447360:qk]' value='N' />
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_900438466338787329:qk]' value='p0.0%' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0w2nvje10wxus619n29xy0sel07g].[usr:Calculation_1742611648431300611:qk]' value='p0.00%' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='in-tooltip' field='[federated.0w2nvje10wxus619n29xy0sel07g].[sum:SR1:qk]' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0w2nvje10wxus619n29xy0sel07g].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk] / [federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk])</rows>
+        <cols>[federated.0w2nvje10wxus619n29xy0sel07g].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{8761277F-F3F5-4D94-A466-B394042935C2}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='TEMPUR AUTO SCHEDULING (Detailed) '>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880/TEMPURAUTOSCHEDULINGDetailed_1?rev=' id='TEMPURAUTOSCHEDULINGDetailed_1' path='/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1600' minheight='800' minwidth='1600' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='Tempur_Scheduling (tagnet)' name='federated.0w2nvje10wxus619n29xy0sel07g' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Startdate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648431968260]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-09#'>
+          <calculation class='tableau' formula='#2025-12-09#' />
+        </column>
+        <column caption='Endate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648432021509]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-16#'>
+          <calculation class='tableau' formula='#2025-12-16#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0w2nvje10wxus619n29xy0sel07g'>
+        <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+        <column datatype='string' name='[Track]' role='dimension' type='nominal' />
+        <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Track]' derivation='None' name='[none:Track:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='99000' x='500' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='86250' x='500' y='1000'>
+              <zone h='98000' id='3' name='TEMPUR AUTO SCHEDULING (Detailed)' w='86250' x='500' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='204' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='12750' x='86750' y='1000'>
+              <zone h='6500' id='8' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING (Detailed)' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' type-v2='filter' w='12750' x='86750' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='9' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING (Detailed)' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' type-v2='filter' w='12750' x='86750' y='7500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='12750' x='86750' y='14000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='12750' x='86750' y='20500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone forceUpdate='true' h='37750' id='12' type-v2='text' w='12750' x='86750' y='27000'>
+                <formatted-text>
+                  <run>Æ&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC1</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 1 (Confirms scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR1</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 1 (Rejects scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC2</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 2 (Confirms scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SD2</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Declined 2 (</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Decline</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>first </run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR2</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 2 (</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Rejects</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>second </run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SBA</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduled Before Autoscheing routine</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='18' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='17' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='6500' id='8' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING (Detailed)' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' type-v2='filter' w='12750' x='86750' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='9' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING (Detailed)' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' type-v2='filter' w='12750' x='86750' y='7500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='TEMPUR AUTO SCHEDULING (Detailed)' w='86250' x='500' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='12750' x='86750' y='14000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='12750' x='86750' y='20500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='37750' id='12' type-v2='text' w='12750' x='86750' y='27000'>
+                  <formatted-text>
+                    <run>Æ&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC1</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 1 (Confirms scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR1</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 1 (Rejects scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC2</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 2 (Confirms scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SD2</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Declined 2 (</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Decline</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>first </run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR2</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 2 (</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Rejects</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>second </run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SBA</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduled Before Autoscheing routine</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{0329FC27-167A-4572-99D8-7ACB83D70E42}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='TEMPUR AUTO SCHEDULING SUMMARY '>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880/TEMPURAUTOSCHEDULINGSUMMARY_1?rev=' id='TEMPURAUTOSCHEDULINGSUMMARY_1' path='/t/fragilepaktableau/workbooks/TempurScheduling_17615893829880' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1600' minheight='800' minwidth='1600' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='Tempur_Scheduling (tagnet)' name='federated.0w2nvje10wxus619n29xy0sel07g' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Startdate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648431968260]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-09#'>
+          <calculation class='tableau' formula='#2025-12-09#' />
+        </column>
+        <column caption='Endate' datatype='date' default-value-field='[federated.0w2nvje10wxus619n29xy0sel07g].[Calculation_1742611648432021509]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-12-16#'>
+          <calculation class='tableau' formula='#2025-12-16#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0w2nvje10wxus619n29xy0sel07g'>
+        <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+        <column datatype='string' name='[Track]' role='dimension' type='nominal' />
+        <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Track]' derivation='None' name='[none:Track:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='99000' x='500' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='86187' x='500' y='1000'>
+              <zone h='98000' id='3' name='TEMPUR AUTO SCHEDULING SUMMARY' w='86187' x='500' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='205' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='12813' x='86687' y='1000'>
+              <zone h='6500' id='8' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING SUMMARY' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' type-v2='filter' w='12813' x='86687' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='9' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING SUMMARY' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' type-v2='filter' w='12813' x='86687' y='7500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='12813' x='86687' y='14000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='12813' x='86687' y='20500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone forceUpdate='true' h='37750' id='12' type-v2='text' w='12813' x='86687' y='27000'>
+                <formatted-text>
+                  <run>Æ&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC1</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 1 (Confirms scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR1</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 1 (Rejects scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC2</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 2 (Confirms scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SD2</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Declined 2 (</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Decline</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>first </run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR2</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 2 (</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Rejects</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>second </run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                  <run>Æ&#10;&#10;</run>
+                  <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SBA</run>
+                  <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduled Before Autoscheing routine</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='18' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='17' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='6500' id='8' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING SUMMARY' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' type-v2='filter' w='12813' x='86687' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='9' mode='checkdropdown' name='TEMPUR AUTO SCHEDULING SUMMARY' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' type-v2='filter' w='12813' x='86687' y='7500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='TEMPUR AUTO SCHEDULING SUMMARY' w='86187' x='500' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='12813' x='86687' y='14000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='12813' x='86687' y='20500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='37750' id='12' type-v2='text' w='12813' x='86687' y='27000'>
+                  <formatted-text>
+                    <run>Æ&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC1</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 1 (Confirms scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR1</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 1 (Rejects scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SC2</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Confirmed 2 (Confirms scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SD2</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Declined 2 (</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Decline</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>first </run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SR2</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduling Rejected 2 (</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Rejects</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>second </run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'>scheduling date)</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>SBA</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book'> - Scheduled Before Autoscheing routine</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{D4AA66BB-7A09-4536-9E4E-B86942E51E4E}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='TEMPUR AUTO SCHEDULING (Detailed)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{AF8C7216-01E2-45DB-BF78-869354D4801F}' />
+    </window>
+    <window class='worksheet' maximized='true' name='TEMPUR AUTO SCHEDULING SUMMARY'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='175'>
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:FCP:nk]' type='filter' />
+            <card param='[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0w2nvje10wxus619n29xy0sel07g].[none:Track:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{DD15D104-20ED-493B-B43B-DFDA0A839AAC}' />
+    </window>
+    <window class='dashboard' name='TEMPUR AUTO SCHEDULING (Detailed) '>
+      <viewpoints>
+        <viewpoint name='TEMPUR AUTO SCHEDULING (Detailed)' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{90FE0A57-C088-4418-8C89-6398F2AAA05F}' />
+    </window>
+    <window class='dashboard' name='TEMPUR AUTO SCHEDULING SUMMARY '>
+      <viewpoints>
+        <viewpoint name='TEMPUR AUTO SCHEDULING SUMMARY' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{042FA5E6-8C54-4A6A-8F37-8B64068FC83C}' />
+    </window>
+  </windows>
+</workbook>

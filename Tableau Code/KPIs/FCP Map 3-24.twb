@@ -1,0 +1,1212 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0313.2343                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.Layers.true...Layers />
+    <MapboxVectorStylesAndLayers />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/FCPMap3-24?rev=1.0' id='FCPMap3-24' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource caption='Sheet1+ (Multiple Connections)' inline='true' name='federated.1qlpfy305308ao1e7ujiz1rwrddw' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='FC Data' name='excel-direct.113b19d0aa3lx61g2xxpf1g7hban'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='Data/map project/FC Data.xlsx' interpretationMode='0' server='' validate='no' workgroup-auth-mode='as-is' />
+          </named-connection>
+          <named-connection caption='Zip list' name='excel-direct.05s7oet172ojjr18wl5i90j8t79m'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='Data/map project/Zip list.xlsx' interpretationMode='0' server='' validate='no' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='excel-direct.113b19d0aa3lx61g2xxpf1g7hban' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:U10001:no:A1:U10001:0' header='yes' outcome='2'>
+            <column datatype='date' name='Delivery Date' ordinal='0' />
+            <column datatype='datetime' name='POD Date' ordinal='1' />
+            <column datatype='string' name='PartnerName' ordinal='2' />
+            <column datatype='string' name='JobControlNumber' ordinal='3' />
+            <column datatype='string' name='PartnerPrimaryOrderID' ordinal='4' />
+            <column datatype='string' name='ServiceLevel' ordinal='5' />
+            <column datatype='string' name='OrderStatus' ordinal='6' />
+            <column datatype='integer' name='ORIGIN ZIP' ordinal='7' />
+            <column datatype='string' name='SP City' ordinal='8' />
+            <column datatype='integer' name='FCP ZIP' ordinal='9' />
+            <column datatype='string' name='serviceproviderid' ordinal='10' />
+            <column datatype='string' name='DLCity' ordinal='11' />
+            <column datatype='integer' name='DL ZIP' ordinal='12' />
+            <column datatype='string' name='billingstatuscode' ordinal='13' />
+            <column datatype='real' name='Paid' ordinal='14' />
+            <column datatype='string' name='Zone' ordinal='15' />
+            <column datatype='real' name='CBFT' ordinal='16' />
+            <column datatype='integer' name='Weight LBS' ordinal='17' />
+            <column datatype='integer' name='Pieces Onboarded' ordinal='18' />
+            <column datatype='real' name='TOTAL MILES' ordinal='19' />
+            <column datatype='real' name='DELIVERY MILES' ordinal='20' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='excel-direct.113b19d0aa3lx61g2xxpf1g7hban' name='Sheet1' table='[Sheet1$]' type='table'>
+            <columns gridOrigin='A1:U10001:no:A1:U10001:0' header='yes' outcome='2'>
+              <column datatype='date' name='Delivery Date' ordinal='0' />
+              <column datatype='datetime' name='POD Date' ordinal='1' />
+              <column datatype='string' name='PartnerName' ordinal='2' />
+              <column datatype='string' name='JobControlNumber' ordinal='3' />
+              <column datatype='string' name='PartnerPrimaryOrderID' ordinal='4' />
+              <column datatype='string' name='ServiceLevel' ordinal='5' />
+              <column datatype='string' name='OrderStatus' ordinal='6' />
+              <column datatype='integer' name='ORIGIN ZIP' ordinal='7' />
+              <column datatype='string' name='SP City' ordinal='8' />
+              <column datatype='integer' name='FCP ZIP' ordinal='9' />
+              <column datatype='string' name='serviceproviderid' ordinal='10' />
+              <column datatype='string' name='DLCity' ordinal='11' />
+              <column datatype='integer' name='DL ZIP' ordinal='12' />
+              <column datatype='string' name='billingstatuscode' ordinal='13' />
+              <column datatype='real' name='Paid' ordinal='14' />
+              <column datatype='string' name='Zone' ordinal='15' />
+              <column datatype='real' name='CBFT' ordinal='16' />
+              <column datatype='integer' name='Weight LBS' ordinal='17' />
+              <column datatype='integer' name='Pieces Onboarded' ordinal='18' />
+              <column datatype='real' name='TOTAL MILES' ordinal='19' />
+              <column datatype='real' name='DELIVERY MILES' ordinal='20' />
+            </columns>
+          </relation>
+          <relation connection='excel-direct.05s7oet172ojjr18wl5i90j8t79m' name='zip list' table='[&apos;zip list$&apos;]' type='table'>
+            <columns gridOrigin='A1:H10001:no:A1:H10001:0' header='yes' outcome='6'>
+              <column datatype='integer' name='Zipcode' ordinal='0' />
+              <column datatype='string' name='City' ordinal='1' />
+              <column datatype='string' name='State' ordinal='2' />
+              <column datatype='string' name='ServiceProviderID' ordinal='3' />
+              <column datatype='string' name='FragilePAK Final Mile Name:' ordinal='4' />
+              <column datatype='integer' name='SP Physical Zip' ordinal='5' />
+              <column datatype='real' name='Distance, Rounded (PC Miler)' ordinal='6' />
+              <column datatype='string' name='Zone' ordinal='7' />
+            </columns>
+          </relation>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <cols>
+          <map key='[CBFT]' value='[Sheet1].[CBFT]' />
+          <map key='[City]' value='[zip list].[City]' />
+          <map key='[DELIVERY MILES]' value='[Sheet1].[DELIVERY MILES]' />
+          <map key='[DL ZIP]' value='[Sheet1].[DL ZIP]' />
+          <map key='[DLCity]' value='[Sheet1].[DLCity]' />
+          <map key='[Delivery Date]' value='[Sheet1].[Delivery Date]' />
+          <map key='[Distance, Rounded (PC Miler)]' value='[zip list].[Distance, Rounded (PC Miler)]' />
+          <map key='[FCP ZIP]' value='[Sheet1].[FCP ZIP]' />
+          <map key='[FragilePAK Final Mile Name:]' value='[zip list].[FragilePAK Final Mile Name:]' />
+          <map key='[JobControlNumber]' value='[Sheet1].[JobControlNumber]' />
+          <map key='[ORIGIN ZIP]' value='[Sheet1].[ORIGIN ZIP]' />
+          <map key='[OrderStatus]' value='[Sheet1].[OrderStatus]' />
+          <map key='[POD Date]' value='[Sheet1].[POD Date]' />
+          <map key='[Paid]' value='[Sheet1].[Paid]' />
+          <map key='[PartnerName]' value='[Sheet1].[PartnerName]' />
+          <map key='[PartnerPrimaryOrderID]' value='[Sheet1].[PartnerPrimaryOrderID]' />
+          <map key='[Pieces Onboarded]' value='[Sheet1].[Pieces Onboarded]' />
+          <map key='[SP City]' value='[Sheet1].[SP City]' />
+          <map key='[SP Physical Zip]' value='[zip list].[SP Physical Zip]' />
+          <map key='[ServiceLevel]' value='[Sheet1].[ServiceLevel]' />
+          <map key='[ServiceProviderID]' value='[zip list].[ServiceProviderID]' />
+          <map key='[State]' value='[zip list].[State]' />
+          <map key='[TOTAL MILES]' value='[Sheet1].[TOTAL MILES]' />
+          <map key='[Weight LBS]' value='[Sheet1].[Weight LBS]' />
+          <map key='[Zipcode]' value='[zip list].[Zipcode]' />
+          <map key='[Zone (zip list)]' value='[zip list].[Zone]' />
+          <map key='[Zone]' value='[Sheet1].[Zone]' />
+          <map key='[billingstatuscode]' value='[Sheet1].[billingstatuscode]' />
+          <map key='[serviceproviderid]' value='[Sheet1].[serviceproviderid]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:U10001:no:A1:U10001:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:H10001:no:A1:H10001:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivery Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivery Date]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Delivery Date</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>POD Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[POD Date]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>POD Date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>JobControlNumber</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[JobControlNumber]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>JobControlNumber</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderStatus</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[OrderStatus]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>OrderStatus</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ORIGIN ZIP</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ORIGIN ZIP]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>ORIGIN ZIP</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SP City</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SP City]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>SP City</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP ZIP</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[FCP ZIP]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>FCP ZIP</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>serviceproviderid</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[serviceproviderid]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>serviceproviderid</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLCity</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[DLCity]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>DLCity</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DL ZIP</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DL ZIP]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>DL ZIP</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>billingstatuscode</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[billingstatuscode]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>billingstatuscode</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Paid</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Paid]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Paid</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zone</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Zone]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Zone</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CBFT</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[CBFT]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>CBFT</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Weight LBS</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Weight LBS]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Weight LBS</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pieces Onboarded</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Pieces Onboarded]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Pieces Onboarded</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TOTAL MILES</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[TOTAL MILES]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>TOTAL MILES</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DELIVERY MILES</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[DELIVERY MILES]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>DELIVERY MILES</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_B197479C5299437E8E825B3BF2C27332]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zipcode</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Zipcode]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>Zipcode</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>City</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[City]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>City</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>State</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[State]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>State</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FragilePAK Final Mile Name:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FragilePAK Final Mile Name:]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>FragilePAK Final Mile Name:</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SP Physical Zip</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SP Physical Zip]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>SP Physical Zip</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Distance, Rounded (PC Miler)</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Distance, Rounded (PC Miler)]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>Distance, Rounded (PC Miler)</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zone</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Zone (zip list)]</local-name>
+            <parent-name>[zip list]</parent-name>
+            <remote-alias>Zone</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[zip list_3344EFCA74104ADAB47A0E1E112767F9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Cbft' datatype='real' name='[CBFT]' role='measure' type='quantitative' />
+      <column caption='Mileage From FC' datatype='string' name='[Calculation_690176651002273792]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [DELIVERY MILES] &lt;= 50 THEN &apos;1-50&apos;&#13;&#10;ELSEIF  [DELIVERY MILES] &lt;= 75 THEN &apos;51-75&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 100 THEN &apos;76-100&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 150 THEN &apos;101-150&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 200 THEN &apos;151-200&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 250 THEN &apos;201-250&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &gt; 250 THEN &apos;Over 250&apos;&#13;&#10;END' />
+      </column>
+      <column datatype='string' name='[City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption='Delivery Miles' datatype='real' name='[DELIVERY MILES]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption='Dl Zip' datatype='integer' default-format='*00000' name='[DL ZIP]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column caption='DL City' datatype='string' name='[DLCity]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption='Fcp Zip' datatype='integer' default-format='*00000' name='[FCP ZIP]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column caption='Job Control Number' datatype='string' name='[JobControlNumber]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption='Origin Zip' datatype='integer' default-format='*00000' name='[ORIGIN ZIP]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column caption='Order Status' datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+      <column caption='Partner Name' datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+      <column caption='Partner Primary Order ID' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column datatype='string' name='[SP City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column aggregation='Sum' datatype='integer' default-format='*00000' name='[SP Physical Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+      <column caption='Assigment' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <column datatype='string' name='[State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='Total Miles' datatype='real' name='[TOTAL MILES]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' default-format='*00000' name='[Zipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column datatype='string' name='[Zone (zip list)]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_B197479C5299437E8E825B3BF2C27332]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='zip list' datatype='table' name='[__tableau_internal_object_id__].[zip list_3344EFCA74104ADAB47A0E1E112767F9]' role='measure' type='quantitative' />
+      <column caption='Billingstatuscode' datatype='string' name='[billingstatuscode]' role='dimension' type='nominal' />
+      <column caption='Serviceproviderid' datatype='string' name='[serviceproviderid]' role='dimension' type='nominal' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_B197479C5299437E8E825B3BF2C27332'>
+            <properties context=''>
+              <relation connection='excel-direct.113b19d0aa3lx61g2xxpf1g7hban' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:U10001:no:A1:U10001:0' header='yes' outcome='2'>
+                  <column datatype='date' name='Delivery Date' ordinal='0' />
+                  <column datatype='datetime' name='POD Date' ordinal='1' />
+                  <column datatype='string' name='PartnerName' ordinal='2' />
+                  <column datatype='string' name='JobControlNumber' ordinal='3' />
+                  <column datatype='string' name='PartnerPrimaryOrderID' ordinal='4' />
+                  <column datatype='string' name='ServiceLevel' ordinal='5' />
+                  <column datatype='string' name='OrderStatus' ordinal='6' />
+                  <column datatype='integer' name='ORIGIN ZIP' ordinal='7' />
+                  <column datatype='string' name='SP City' ordinal='8' />
+                  <column datatype='integer' name='FCP ZIP' ordinal='9' />
+                  <column datatype='string' name='serviceproviderid' ordinal='10' />
+                  <column datatype='string' name='DLCity' ordinal='11' />
+                  <column datatype='integer' name='DL ZIP' ordinal='12' />
+                  <column datatype='string' name='billingstatuscode' ordinal='13' />
+                  <column datatype='real' name='Paid' ordinal='14' />
+                  <column datatype='string' name='Zone' ordinal='15' />
+                  <column datatype='real' name='CBFT' ordinal='16' />
+                  <column datatype='integer' name='Weight LBS' ordinal='17' />
+                  <column datatype='integer' name='Pieces Onboarded' ordinal='18' />
+                  <column datatype='real' name='TOTAL MILES' ordinal='19' />
+                  <column datatype='real' name='DELIVERY MILES' ordinal='20' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+          <object caption='zip list' id='zip list_3344EFCA74104ADAB47A0E1E112767F9'>
+            <properties context=''>
+              <relation connection='excel-direct.05s7oet172ojjr18wl5i90j8t79m' name='zip list' table='[&apos;zip list$&apos;]' type='table'>
+                <columns gridOrigin='A1:H10001:no:A1:H10001:0' header='yes' outcome='6'>
+                  <column datatype='integer' name='Zipcode' ordinal='0' />
+                  <column datatype='string' name='City' ordinal='1' />
+                  <column datatype='string' name='State' ordinal='2' />
+                  <column datatype='string' name='ServiceProviderID' ordinal='3' />
+                  <column datatype='string' name='FragilePAK Final Mile Name:' ordinal='4' />
+                  <column datatype='integer' name='SP Physical Zip' ordinal='5' />
+                  <column datatype='real' name='Distance, Rounded (PC Miler)' ordinal='6' />
+                  <column datatype='string' name='Zone' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[DL ZIP]' />
+              <expression op='[Zipcode]' />
+            </expression>
+            <first-end-point object-id='Sheet1_B197479C5299437E8E825B3BF2C27332' />
+            <second-end-point object-id='zip list_3344EFCA74104ADAB47A0E1E112767F9' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <mapsources>
+    <mapsource name='Tableau' />
+  </mapsources>
+  <worksheets>
+    <worksheet name='Average Paid'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/FCPMap3-24/AveragePaid?rev=' id='AveragePaid' path='/t/fragilepaktableau/workbooks/FCPMap3-24' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sheet1+ (Multiple Connections)' name='federated.1qlpfy305308ao1e7ujiz1rwrddw' />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource='federated.1qlpfy305308ao1e7ujiz1rwrddw'>
+            <column datatype='string' name='[City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column aggregation='Sum' caption='Dl Zip' datatype='integer' default-format='*00000' name='[DL ZIP]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+            <column caption='Job Control Number' datatype='string' name='[JobControlNumber]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Paid]' role='measure' type='quantitative' />
+            <column aggregation='Sum' datatype='integer' default-format='*00000' name='[SP Physical Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+            <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='Assigment' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[City]' derivation='Attribute' name='[attr:City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='Attribute' name='[attr:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[State]' derivation='Attribute' name='[attr:State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[serviceproviderid]' derivation='Attribute' name='[attr:serviceproviderid:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Paid]' derivation='Avg' name='[avg:Paid:qk]' pivot='key' type='quantitative' />
+            <column caption='Billingstatuscode' datatype='string' name='[billingstatuscode]' role='dimension' type='nominal' />
+            <column-instance column='[JobControlNumber]' derivation='Count' name='[cnt:JobControlNumber:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[DL ZIP]' derivation='None' name='[none:DL ZIP:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Paid]' derivation='None' name='[none:Paid:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SP Physical Zip]' derivation='None' name='[none:SP Physical Zip:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[billingstatuscode]' derivation='None' name='[none:billingstatuscode:nk]' pivot='key' type='nominal' />
+            <column caption='Serviceproviderid' datatype='string' name='[serviceproviderid]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]' included-values='in-range'>
+            <min>30.0</min>
+          </filter>
+          <filter class='categorical' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]'>
+            <groupfilter function='except' user:ui-domain='relevant' user:ui-enumeration='exclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:ServiceLevel:nk]' />
+              <groupfilter function='union'>
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Dock Delivery&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Handling Fee&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Swap Out&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Will Call&quot;' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:billingstatuscode:nk]' member='&quot;I&quot;' />
+              <groupfilter function='member' level='[none:billingstatuscode:nk]' member='&quot;R&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]</column>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]</column>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Longitude (generated)]' field-type='quantitative' max='-7222380.1981590334' min='-14536514.714010758' projection='EPSG:3857' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Latitude (generated)]' field-type='quantitative' max='6633086.289676277' min='2453580.665208267' projection='EPSG:3857' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' center='120.0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[avg:Paid:qk]' max='500.0' min='90.0' palette='orange_blue_diverging_10_0' reverse='true' type='interpolated' />
+          </style-rule>
+          <style-rule element='map'>
+            <format attr='washout' value='0.0' />
+          </style-rule>
+        </style>
+        <panes _.fcp.Layers.true...customization-axis='layer'>
+          <_.fcp.Layers.true...pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </_.fcp.Layers.true...pane>
+          <pane _.fcp.Layers.true...generated-title='Sheet1.Dl Zip' id='0' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]' />
+              <color column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[avg:Paid:qk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:serviceproviderid:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:ServiceProviderID:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:City:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:State:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]' />
+              <geometry column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Geometry (generated)]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Dl Zip:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>City:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:City:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>State:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:State:nk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run fontcolor='#787878'>Assigment:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:ServiceProviderID:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Paid FCP:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:serviceproviderid:nk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run fontcolor='#787878'>Avg. Paid:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[avg:Paid:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Deliveries:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-transparency' value='185' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+          <_.fcp.Layers.true...pane generated-title='zip list.SP Physical Zip' id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:SP Physical Zip:ok]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.2853591442108154' />
+                <format attr='mark-color' value='#000000' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </_.fcp.Layers.true...pane>
+        </panes>
+        <rows>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Latitude (generated)]</rows>
+        <cols>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid='{A90DF17F-07D5-446B-8ADE-B33B738F1191}' />
+    </worksheet>
+    <worksheet name='Average Paid (2)'>
+      <repository-location id='AveragePaid2' path='/t/fragilepaktableau/workbooks/FCPMap3-24' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sheet1+ (Multiple Connections)' name='federated.1qlpfy305308ao1e7ujiz1rwrddw' />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource='federated.1qlpfy305308ao1e7ujiz1rwrddw'>
+            <column caption='Mileage From FC' datatype='string' name='[Calculation_690176651002273792]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [DELIVERY MILES] &lt;= 50 THEN &apos;1-50&apos;&#13;&#10;ELSEIF  [DELIVERY MILES] &lt;= 75 THEN &apos;51-75&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 100 THEN &apos;76-100&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 150 THEN &apos;101-150&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 200 THEN &apos;151-200&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &lt;= 250 THEN &apos;201-250&apos;&#13;&#10;ELSEIF [DELIVERY MILES] &gt; 250 THEN &apos;Over 250&apos;&#13;&#10;END' />
+            </column>
+            <column caption='Delivery Miles' datatype='real' name='[DELIVERY MILES]' role='measure' type='quantitative' />
+            <column aggregation='Sum' caption='Dl Zip' datatype='integer' default-format='*00000' name='[DL ZIP]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+            <column datatype='real' name='[Paid]' role='measure' type='quantitative' />
+            <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='Assigment' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='Attribute' name='[attr:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[serviceproviderid]' derivation='Attribute' name='[attr:serviceproviderid:nk]' pivot='key' type='nominal' />
+            <column caption='Billingstatuscode' datatype='string' name='[billingstatuscode]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_690176651002273792]' derivation='None' name='[none:Calculation_690176651002273792:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DL ZIP]' derivation='None' name='[none:DL ZIP:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Paid]' derivation='None' name='[none:Paid:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[billingstatuscode]' derivation='None' name='[none:billingstatuscode:nk]' pivot='key' type='nominal' />
+            <column caption='Serviceproviderid' datatype='string' name='[serviceproviderid]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]' included-values='in-range'>
+            <min>30.0</min>
+          </filter>
+          <filter class='categorical' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]'>
+            <groupfilter function='except' user:ui-domain='relevant' user:ui-enumeration='exclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:ServiceLevel:nk]' />
+              <groupfilter function='union'>
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Dock Delivery&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Handling Fee&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Swap Out&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Will Call&quot;' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:billingstatuscode:nk]' member='&quot;I&quot;' />
+              <groupfilter function='member' level='[none:billingstatuscode:nk]' member='&quot;R&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]</column>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]</column>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Longitude (generated)]' field-type='quantitative' max='-10054460.399435788' min='-13775027.794090049' projection='EPSG:3857' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Latitude (generated)]' field-type='quantitative' max='5726156.4414634611' min='3600117.8351911316' projection='EPSG:3857' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+          <style-rule element='map'>
+            <format attr='washout' value='0.0' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Multipolygon' />
+            <encodings>
+              <color column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Calculation_690176651002273792:nk]' />
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]' />
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:ServiceProviderID:nk]' />
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:serviceproviderid:nk]' />
+              <geometry column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Geometry (generated)]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Latitude (generated)]</rows>
+        <cols>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid='{7EB8C8CB-9042-4DA4-A5DA-FFDA243EFEA6}' />
+    </worksheet>
+    <worksheet name='Density'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/FCPMap3-24/Density?rev=' id='Density' path='/t/fragilepaktableau/workbooks/FCPMap3-24' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sheet1+ (Multiple Connections)' name='federated.1qlpfy305308ao1e7ujiz1rwrddw' />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource='federated.1qlpfy305308ao1e7ujiz1rwrddw'>
+            <column datatype='string' name='[City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column aggregation='Sum' caption='Dl Zip' datatype='integer' default-format='*00000' name='[DL ZIP]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+            <column caption='Job Control Number' datatype='string' name='[JobControlNumber]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' default-format='*00000' name='[SP Physical Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+            <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='Assigment' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[City]' derivation='Attribute' name='[attr:City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='Attribute' name='[attr:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[State]' derivation='Attribute' name='[attr:State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[serviceproviderid]' derivation='Attribute' name='[attr:serviceproviderid:nk]' pivot='key' type='nominal' />
+            <column-instance column='[JobControlNumber]' derivation='Count' name='[cnt:JobControlNumber:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[DL ZIP]' derivation='None' name='[none:DL ZIP:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[SP Physical Zip]' derivation='None' name='[none:SP Physical Zip:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column caption='Serviceproviderid' datatype='string' name='[serviceproviderid]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]'>
+            <groupfilter function='except' user:ui-domain='relevant' user:ui-enumeration='exclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:ServiceLevel:nk]' />
+              <groupfilter function='union'>
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Dock Delivery&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Handling Fee&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Swap Out&quot;' />
+                <groupfilter function='member' level='[none:ServiceLevel:nk]' member='&quot;Will Call&quot;' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Longitude (generated)]' field-type='quantitative' max='-7325972.8445989117' min='-14395171.565423792' projection='EPSG:3857' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Latitude (generated)]' field-type='quantitative' max='6647846.6421954948' min='2608304.335428251' projection='EPSG:3857' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' center='5' field='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]' max='50' min='5' palette='red_green_diverging_10_0' type='interpolated' />
+          </style-rule>
+          <style-rule element='map'>
+            <format attr='washout' value='0.0' />
+          </style-rule>
+        </style>
+        <panes _.fcp.Layers.true...customization-axis='layer'>
+          <_.fcp.Layers.true...pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </_.fcp.Layers.true...pane>
+          <pane _.fcp.Layers.true...generated-title='Sheet1.Dl Zip' id='0' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]' />
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:serviceproviderid:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:ServiceProviderID:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:City:nk]' />
+              <tooltip column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:State:nk]' />
+              <color column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]' />
+              <geometry column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Geometry (generated)]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Dl Zip:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>City:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:City:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>State:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:State:nk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run fontcolor='#787878'>Assigment:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:ServiceProviderID:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Paid FCP:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1qlpfy305308ao1e7ujiz1rwrddw].[attr:serviceproviderid:nk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-transparency' value='185' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+          <_.fcp.Layers.true...pane generated-title='zip list.SP Physical Zip' id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <lod column='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:SP Physical Zip:ok]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.2853591442108154' />
+                <format attr='mark-color' value='#000000' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </_.fcp.Layers.true...pane>
+        </panes>
+        <rows>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Latitude (generated)]</rows>
+        <cols>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid='{F43A87BD-350E-469B-AFF1-E5BF2F34BAD6}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Average Paid'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[avg:Paid:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:City:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:JobControlNumber:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:State:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:serviceproviderid:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='1' />
+      </viewpoint>
+      <simple-id uuid='{96A89F2F-B1F7-4598-8FAA-ED66CE4DD451}' />
+    </window>
+    <window class='worksheet' name='Density'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[cnt:JobControlNumber:qk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:City:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:JobControlNumber:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:State:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:serviceproviderid:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='1' />
+      </viewpoint>
+      <simple-id uuid='{255EA7A6-C109-4DAC-BEFE-B64CB662DEE3}' />
+    </window>
+    <window class='worksheet' name='Average Paid (2)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Calculation_690176651002273792:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Calculation_690176651002273792:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:DL ZIP:ok]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:Paid:qk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceLevel:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:billingstatuscode:nk]</field>
+            <field>[federated.1qlpfy305308ao1e7ujiz1rwrddw].[none:serviceproviderid:nk]</field>
+          </color-one-way>
+        </highlight>
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{6E2C20DF-E90C-4639-8365-CE3D5A5A0E84}' />
+    </window>
+  </windows>
+</workbook>

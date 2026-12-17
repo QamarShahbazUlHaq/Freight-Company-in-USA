@@ -1,0 +1,1911 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0313.2343                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/OpenOrders14DayInternal?rev=1.5' id='OpenOrders14DayInternal' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+        <calculation class='tableau' formula='14' />
+        <range min='0' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...source-field='[federated.07q31i11istm9012vblfa10wluob].[MasterPartner]' caption='Customer Select' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;1st Choice Furniture Direct&quot;'>
+        <calculation class='tableau' formula='&quot;1st Choice Furniture Direct&quot;' />
+      </column>
+      <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+        <calculation class='tableau' formula='&quot;All&quot;' />
+        <members>
+          <member value='&quot;All&quot;' />
+          <member value='&quot;Scheduled&quot;' />
+          <member value='&quot;Not Scheduled&quot;' />
+        </members>
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...source-field='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus]' caption='Order Status Select' datatype='string' name='[Parameter 4]' param-domain-type='list' role='measure' type='nominal' value='&quot;Additional Labor Needed&quot;'>
+        <calculation class='tableau' formula='&quot;Additional Labor Needed&quot;' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet_Parker_OpenOrders (tagnet)' inline='true' name='federated.07q31i11istm9012vblfa10wluob' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1cvwyxv05sbvly13vfj6i1w77206'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1cvwyxv05sbvly13vfj6i1w77206' name='Custom SQL Query' type='text'><![CDATA[SELECT
+	--ord.JobControlNumber,
+	ord.PartnerPrimaryOrderID,
+	par.PartnerName,
+	ISNULL(mpar.MasterPartnerName, par.PartnerName) MasterPartner,
+	poh.dateadded,
+	onbscan.onb [FirstScan],
+	sch.sch [ScheduledDeliveryDate],
+	lsc.lsc LastScan,
+	lsc.lscl LastLocation,
+	os.os [OrderStatus],
+	fcp.fcp,
+	
+	poh.ShipperName [Origin Name],
+	ld.city [Origin City],
+	ld.state [Origin State],
+	ld.zipcode [Origin Zip],
+	ul.city [Dest City],
+	ul.state [Dest State],
+	ul.zipcode [Dest Zip]--,
+	--dbo.Parker_GetWeekDayDiff(onbscan.onb, CAST(GETDATE() as date)) [DaysSinceFirstScan]
+
+FROM dbo.tagnet_appointmentSPN_orders ord
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	ON poh.partnerprimaryorderid = ord.PartnerPrimaryOrderID
+	AND poh.PartnerID = ord.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_Partners par
+	ON par.partnerid = ord.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerID2MasterPartner mpar
+	ON mpar.partnerid = ord.PartnerID
+
+CROSS APPLY (SELECT TOP 1 a.MovementDate onb
+	FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+	INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+	WHERE b.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	AND MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	GROUP BY a.MovementDate
+	ORDER BY a.MovementDate
+	) onbscan
+
+OUTER APPLY (SELECT TOP 1 a.MovementDate lsc, a.MovementFacilityId lscl
+	FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+	INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+	WHERE b.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	--AND MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	ORDER BY a.MovementDate DESC
+	) lsc
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND sp.PartnerID = ord.PartnerID
+	AND sp.JobType = 'Delivery'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+OUTER APPLY( SELECT TOP 1 os.orderstatus os
+	FROM dbo.tagnet_appointmentSPN_Orders os
+	WHERE os.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND os.PartnerID = ord.PartnerID
+	AND os.OrderState NOT IN(
+							10,  --'Canceled Delivery'
+							26,  --'Completed (NO POD)'
+							82,  --'Ignore Child'
+							50,  --'Stop Automation / Ignore'
+							116,  --'Claim Allocated to Provider'
+							117,  --'Claim Denied'
+							68,  --'Claim Property Damage'
+							69,  --'Claim Property Damage Resolved'
+							115,  --'Claim Rec’d'
+							16,  --'Claims'
+							70,  --'Claims Resolved'
+							79,  --'Pending Claims'
+							73,  --'To Be Disposed'
+							62 --Ghost Order
+						)
+	ORDER BY (CASE 
+				WHEN os.JobType = 'Delivery' THEN 1
+				WHEN os.JobType = 'line_haul' THEN 2
+				ELSE 3 END
+			)
+	) os
+
+OUTER APPLY (SELECT TOP 1 AddressType, Name, City, State, Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints ld
+				WHERE Addresstype = 'LD'
+				and ord.PartnerPrimaryOrderID = ld.PartnerPrimaryOrderID
+				and ord.PartnerID = ld.PartnerID
+			) ld
+
+OUTER APPLY (SELECT TOP 1 AddressType, Name, City, State, Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints ul
+				WHERE Addresstype = 'UL'
+				and ord.PartnerPrimaryOrderID = ul.PartnerPrimaryOrderID
+				and ord.PartnerID = ul.PartnerID
+			) ul
+
+OUTER APPLY (SELECT TOP 1 dr.EventDate sch
+	FROM dbo.tagnet_AppointmentDispatchSPN_DailyResources dr, 
+	dbo.tagnet_AppointmentDispatchSPN_Job2Resource jr,
+	dbo.tagnet_appointmentSPN_Orders ord2
+	WHERE dr.ResourceID = jr.ResourceID
+	AND ord2.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND ord2.JobRecID =jr.JobRecID
+	ORDER BY dr.EventDate DESC
+	) sch
+
+WHERE (ord.BillingStatusCode != 'I' or ord.BillingStatusCode IS NULL)
+	AND ord.DLActualArrive is null
+	AND ord.PartnerID NOT IN(999,9,3,9263)
+	AND ord.OrderState NOT IN(
+							10,  --'Canceled Delivery'
+							26,  --'Completed (NO POD)'
+							82,  --'Ignore Child'
+							50,  --'Stop Automation / Ignore'
+							116,  --'Claim Allocated to Provider'
+							117,  --'Claim Denied'
+							68,  --'Claim Property Damage'
+							69,  --'Claim Property Damage Resolved'
+							115,  --'Claim Rec’d'
+							16,  --'Claims'
+							70,  --'Claims Resolved'
+							79,  --'Pending Claims'
+							73,  --'To Be Disposed'
+							62 --Ghost Order
+						)
+
+	--AND onbscan.onb <<=  CAST(GETDATE() -   ---CAST(dbo.AddBusinessDays(CAST(GETDATE() as date), (14 * -1) + 1) as date)
+	AND ord.PartnerPrimaryOrderID NOT IN (
+				SELECT c.PartnerPrimaryOrderID FROM dbo.tagnet_appointmentSPN_orders c
+				WHERE c.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+				AND c.PartnerID = ord.PartnerID
+				AND c.Jobtype IN('Delivery', 'Return')
+				AND c.DLActualArrive is not null
+				AND OrderState IN(
+							5,  --'Delivered and Approved'
+							7,  --'Disposal Resolved'
+							66,  --'Original Returned'
+							9 --Confirmed Returned
+						)
+					)
+	--AND ord.PartnerPrimaryOrderID = '171U432175'
+GROUP BY ord.PartnerPrimaryOrderID,
+	par.PartnerName,
+	mpar.MasterPartnerName,
+	poh.dateadded,
+	onbscan.onb,
+	os.os,
+	fcp.fcp,
+	lsc.lsc,
+	lsc.lscl,
+	poh.ShipperName,
+	ld.city,
+	ld.state,
+	ld.zipcode,
+	ul.city,
+	ul.state,
+	ul.zipcode,
+	sch.sch
+
+--UNION ALL SELECT NULL,'  ALL','  ALL',NULL,NULL,NULL,NULL,NULL,'  All',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL--,NULL]]></_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.1cvwyxv05sbvly13vfj6i1w77206' name='Custom SQL Query' type='text'><![CDATA[SELECT
+	--ord.JobControlNumber,
+	ord.PartnerPrimaryOrderID,
+	par.PartnerName,
+	ISNULL(mpar.MasterPartnerName, par.PartnerName) MasterPartner,
+	poh.dateadded,
+	onbscan.onb [FirstScan],
+	sch.sch [ScheduledDeliveryDate],
+	lsc.lsc LastScan,
+	lsc.lscl LastLocation,
+	os.os [OrderStatus],
+	fcp.fcp,
+	
+	poh.ShipperName [Origin Name],
+	ld.city [Origin City],
+	ld.state [Origin State],
+	ld.zipcode [Origin Zip],
+	ul.city [Dest City],
+	ul.state [Dest State],
+	ul.zipcode [Dest Zip]--,
+	--dbo.Parker_GetWeekDayDiff(onbscan.onb, CAST(GETDATE() as date)) [DaysSinceFirstScan]
+
+FROM dbo.tagnet_appointmentSPN_orders ord
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	ON poh.partnerprimaryorderid = ord.PartnerPrimaryOrderID
+	AND poh.PartnerID = ord.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_Partners par
+	ON par.partnerid = ord.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerID2MasterPartner mpar
+	ON mpar.partnerid = ord.PartnerID
+
+CROSS APPLY (SELECT TOP 1 a.MovementDate onb
+	FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+	INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+	WHERE b.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	AND MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	GROUP BY a.MovementDate
+	ORDER BY a.MovementDate
+	) onbscan
+
+OUTER APPLY (SELECT TOP 1 a.MovementDate lsc, a.MovementFacilityId lscl
+	FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+	INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+	WHERE b.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	--AND MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	ORDER BY a.MovementDate DESC
+	) lsc
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND sp.PartnerID = ord.PartnerID
+	AND sp.JobType = 'Delivery'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+OUTER APPLY( SELECT TOP 1 os.orderstatus os
+	FROM dbo.tagnet_appointmentSPN_Orders os
+	WHERE os.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND os.PartnerID = ord.PartnerID
+	AND os.OrderState NOT IN(
+							10,  --'Canceled Delivery'
+							26,  --'Completed (NO POD)'
+							82,  --'Ignore Child'
+							50,  --'Stop Automation / Ignore'
+							116,  --'Claim Allocated to Provider'
+							117,  --'Claim Denied'
+							68,  --'Claim Property Damage'
+							69,  --'Claim Property Damage Resolved'
+							115,  --'Claim Rec’d'
+							16,  --'Claims'
+							70,  --'Claims Resolved'
+							79,  --'Pending Claims'
+							73,  --'To Be Disposed'
+							62 --Ghost Order
+						)
+	ORDER BY (CASE 
+				WHEN os.JobType = 'Delivery' THEN 1
+				WHEN os.JobType = 'line_haul' THEN 2
+				ELSE 3 END
+			)
+	) os
+
+OUTER APPLY (SELECT TOP 1 AddressType, Name, City, State, Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints ld
+				WHERE Addresstype = 'LD'
+				and ord.PartnerPrimaryOrderID = ld.PartnerPrimaryOrderID
+				and ord.PartnerID = ld.PartnerID
+			) ld
+
+OUTER APPLY (SELECT TOP 1 AddressType, Name, City, State, Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints ul
+				WHERE Addresstype = 'UL'
+				and ord.PartnerPrimaryOrderID = ul.PartnerPrimaryOrderID
+				and ord.PartnerID = ul.PartnerID
+			) ul
+
+OUTER APPLY (SELECT TOP 1 dr.EventDate sch
+	FROM dbo.tagnet_AppointmentDispatchSPN_DailyResources dr, 
+	dbo.tagnet_AppointmentDispatchSPN_Job2Resource jr,
+	dbo.tagnet_appointmentSPN_Orders ord2
+	WHERE dr.ResourceID = jr.ResourceID
+	AND ord2.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND ord2.JobRecID =jr.JobRecID
+	ORDER BY dr.EventDate DESC
+	) sch
+
+WHERE (ord.BillingStatusCode != 'I' or ord.BillingStatusCode IS NULL)
+	AND ord.DLActualArrive is null
+	AND ord.PartnerID NOT IN(999,9,3,9263)
+	AND ord.OrderState NOT IN(
+							10,  --'Canceled Delivery'
+							26,  --'Completed (NO POD)'
+							82,  --'Ignore Child'
+							50,  --'Stop Automation / Ignore'
+							116,  --'Claim Allocated to Provider'
+							117,  --'Claim Denied'
+							68,  --'Claim Property Damage'
+							69,  --'Claim Property Damage Resolved'
+							115,  --'Claim Rec’d'
+							16,  --'Claims'
+							70,  --'Claims Resolved'
+							79,  --'Pending Claims'
+							73,  --'To Be Disposed'
+							62 --Ghost Order
+						)
+
+	--AND onbscan.onb <<=  CAST(GETDATE() -   ---CAST(dbo.AddBusinessDays(CAST(GETDATE() as date), (14 * -1) + 1) as date)
+	AND ord.PartnerPrimaryOrderID NOT IN (
+				SELECT c.PartnerPrimaryOrderID FROM dbo.tagnet_appointmentSPN_orders c
+				WHERE c.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+				AND c.PartnerID = ord.PartnerID
+				AND c.Jobtype IN('Delivery', 'Return')
+				AND c.DLActualArrive is not null
+				AND OrderState IN(
+							5,  --'Delivered and Approved'
+							7,  --'Disposal Resolved'
+							66,  --'Original Returned'
+							9 --Confirmed Returned
+						)
+					)
+	--AND ord.PartnerPrimaryOrderID = '171U432175'
+GROUP BY ord.PartnerPrimaryOrderID,
+	par.PartnerName,
+	mpar.MasterPartnerName,
+	poh.dateadded,
+	onbscan.onb,
+	os.os,
+	fcp.fcp,
+	lsc.lsc,
+	lsc.lscl,
+	poh.ShipperName,
+	ld.city,
+	ld.state,
+	ld.zipcode,
+	ul.city,
+	ul.state,
+	ul.zipcode,
+	sch.sch
+
+--UNION ALL SELECT NULL,'  ALL','  ALL',NULL,NULL,NULL,NULL,NULL,'  All',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL--,NULL]]></_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MasterPartner</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[MasterPartner]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>MasterPartner</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dateadded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[dateadded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>dateadded</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FirstScan</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[FirstScan]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FirstScan</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ScheduledDeliveryDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ScheduledDeliveryDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ScheduledDeliveryDate</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastScan</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[LastScan]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LastScan</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastLocation</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[LastLocation]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LastLocation</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderStatus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OrderStatus</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fcp</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fcp]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>fcp</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Origin Name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Origin Name]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Origin Name</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>60</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Origin City</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Origin City]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Origin City</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Origin State</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Origin State]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Origin State</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Origin Zip</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Origin Zip]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Origin Zip</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Dest City</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Dest City]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Dest City</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Dest State</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Dest State]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Dest State</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Dest Zip</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Dest Zip]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Dest Zip</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_54ABCAA74E774E439C9E2BD19847A067]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Filter MCustomer' datatype='boolean' name='[Calculation_1036672349598257152]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;  All&apos; THEN  TRUE&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [MasterPartner] THEN  TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='Scheduled' datatype='boolean' name='[Calculation_1036672349600362497]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF ISNULL([ScheduledDeliveryDate]) THEN FALSE ELSE TRUE END' />
+      </column>
+      <column caption='Scheduling' datatype='boolean' name='[Calculation_1036672349601357826]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Not Scheduled&apos; THEN [Calculation_1036672349600362497] = FALSE&#13;&#10;WHEN &apos;Scheduled&apos; THEN [Calculation_1036672349600362497] = TRUE&#13;&#10;END' />
+      </column>
+      <column caption='Order Status Filter' datatype='boolean' name='[Calculation_1036672349604421636]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='if [Parameters].[Parameter 4] = &apos;  All&apos; then true&#13;&#10;elseif [Parameters].[Parameter 4] = [OrderStatus] then true&#13;&#10;else false&#13;&#10;END' />
+      </column>
+      <column caption='Category (Days)' datatype='string' name='[Calculation_1036672349609771014]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_746471648892739584] &lt;= 20 THEN &apos;0-20&apos;&#13;&#10;ELSEIF [Calculation_746471648892739584] &lt;= 40 THEN &apos;21-40&apos;&#13;&#10;ELSEIF [Calculation_746471648892739584] &lt;= 60 THEN &apos;41-60&apos;&#13;&#10;ELSEIF [Calculation_746471648892739584] &lt;= 100 THEN &apos;61-100&apos;&#13;&#10;ELSEIF [Calculation_746471648892739584] &gt; 100 Then &apos;101+&apos;&#13;&#10;END' />
+      </column>
+      <column caption='master customer select' datatype='boolean' name='[Calculation_2083477804168937472]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[MasterCustomer Set]' />
+      </column>
+      <column caption='Order Status Selected' datatype='boolean' name='[Calculation_2083477804177076225]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[OrderStatus Set]' />
+      </column>
+      <column caption='DaysSinceFirstScan' datatype='real' name='[Calculation_746471648892739584]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(DATEDIFF(&apos;day&apos;,[FirstScan],TODAY()) -&#13;&#10;(7-DATEPART(&apos;weekday&apos;,[FirstScan])) -&#13;&#10;DATEPART(&apos;weekday&apos;,TODAY())&#13;&#10;) / 7*5&#13;&#10;+ MIN(5,(7-(DATEPART(&apos;weekday&apos;,[FirstScan]))))&#13;&#10;+ MIN(5,(DATEPART(&apos;weekday&apos;,TODAY())-1))&#13;&#10;-1' />
+      </column>
+      <column caption='Day Filter' datatype='boolean' name='[Calculation_746471648893657089]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_746471648892739584] &gt;= [Parameters].[Parameter 1] THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column datatype='string' name='[Dest City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[Dest Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column caption='MasterCustomer' datatype='string' name='[MasterPartner]' role='dimension' type='nominal' />
+      <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Origin City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[Origin Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column caption='Customer' datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_54ABCAA74E774E439C9E2BD19847A067]' role='measure' type='quantitative' />
+      <column caption='DateAdded' datatype='datetime' name='[dateadded]' role='dimension' type='ordinal' />
+      <column caption='FCP' datatype='string' name='[fcp]' role='dimension' type='nominal' />
+      <group caption='Customer Set' name='[Customer Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='member' level='[PartnerName]' member='&quot;AAFES&quot;' />
+          <groupfilter function='member' level='[PartnerName]' member='&quot;AAFES-RETURNS&quot;' />
+        </groupfilter>
+      </group>
+      <group caption='MasterCustomer Set' name='[MasterCustomer Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[MasterPartner]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='OrderStatus Set' name='[OrderStatus Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;Additional Labor Needed&quot;' function='range' level='[OrderStatus]' to='&quot;YRC with Return Pro&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+          <calculation class='tableau' formula='14' />
+          <range min='0' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...source-field='[federated.07q31i11istm9012vblfa10wluob].[MasterPartner]' caption='Customer Select' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;1st Choice Furniture Direct&quot;'>
+          <calculation class='tableau' formula='&quot;1st Choice Furniture Direct&quot;' />
+        </column>
+        <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...source-field='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus]' caption='Order Status Select' datatype='string' name='[Parameter 4]' param-domain-type='list' role='measure' type='nominal' value='&quot;Additional Labor Needed&quot;'>
+          <calculation class='tableau' formula='&quot;Additional Labor Needed&quot;' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_54ABCAA74E774E439C9E2BD19847A067'>
+            <properties context=''>
+              <relation connection='sqlserver.1cvwyxv05sbvly13vfj6i1w77206' name='Custom SQL Query' type='text'><![CDATA[SELECT
+	--ord.JobControlNumber,
+	ord.PartnerPrimaryOrderID,
+	par.PartnerName,
+	ISNULL(mpar.MasterPartnerName, par.PartnerName) MasterPartner,
+	poh.dateadded,
+	onbscan.onb [FirstScan],
+	sch.sch [ScheduledDeliveryDate],
+	lsc.lsc LastScan,
+	lsc.lscl LastLocation,
+	os.os [OrderStatus],
+	fcp.fcp,
+	
+	poh.ShipperName [Origin Name],
+	ld.city [Origin City],
+	ld.state [Origin State],
+	ld.zipcode [Origin Zip],
+	ul.city [Dest City],
+	ul.state [Dest State],
+	ul.zipcode [Dest Zip]--,
+	--dbo.Parker_GetWeekDayDiff(onbscan.onb, CAST(GETDATE() as date)) [DaysSinceFirstScan]
+
+FROM dbo.tagnet_appointmentSPN_orders ord
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	ON poh.partnerprimaryorderid = ord.PartnerPrimaryOrderID
+	AND poh.PartnerID = ord.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_Partners par
+	ON par.partnerid = ord.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerID2MasterPartner mpar
+	ON mpar.partnerid = ord.PartnerID
+
+CROSS APPLY (SELECT TOP 1 a.MovementDate onb
+	FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+	INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+	WHERE b.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	AND MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	GROUP BY a.MovementDate
+	ORDER BY a.MovementDate
+	) onbscan
+
+OUTER APPLY (SELECT TOP 1 a.MovementDate lsc, a.MovementFacilityId lscl
+	FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+	INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+	WHERE b.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	--AND MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	ORDER BY a.MovementDate DESC
+	) lsc
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND sp.PartnerID = ord.PartnerID
+	AND sp.JobType = 'Delivery'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+OUTER APPLY( SELECT TOP 1 os.orderstatus os
+	FROM dbo.tagnet_appointmentSPN_Orders os
+	WHERE os.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND os.PartnerID = ord.PartnerID
+	AND os.OrderState NOT IN(
+							10,  --'Canceled Delivery'
+							26,  --'Completed (NO POD)'
+							82,  --'Ignore Child'
+							50,  --'Stop Automation / Ignore'
+							116,  --'Claim Allocated to Provider'
+							117,  --'Claim Denied'
+							68,  --'Claim Property Damage'
+							69,  --'Claim Property Damage Resolved'
+							115,  --'Claim Rec’d'
+							16,  --'Claims'
+							70,  --'Claims Resolved'
+							79,  --'Pending Claims'
+							73,  --'To Be Disposed'
+							62 --Ghost Order
+						)
+	ORDER BY (CASE 
+				WHEN os.JobType = 'Delivery' THEN 1
+				WHEN os.JobType = 'line_haul' THEN 2
+				ELSE 3 END
+			)
+	) os
+
+OUTER APPLY (SELECT TOP 1 AddressType, Name, City, State, Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints ld
+				WHERE Addresstype = 'LD'
+				and ord.PartnerPrimaryOrderID = ld.PartnerPrimaryOrderID
+				and ord.PartnerID = ld.PartnerID
+			) ld
+
+OUTER APPLY (SELECT TOP 1 AddressType, Name, City, State, Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints ul
+				WHERE Addresstype = 'UL'
+				and ord.PartnerPrimaryOrderID = ul.PartnerPrimaryOrderID
+				and ord.PartnerID = ul.PartnerID
+			) ul
+
+OUTER APPLY (SELECT TOP 1 dr.EventDate sch
+	FROM dbo.tagnet_AppointmentDispatchSPN_DailyResources dr, 
+	dbo.tagnet_AppointmentDispatchSPN_Job2Resource jr,
+	dbo.tagnet_appointmentSPN_Orders ord2
+	WHERE dr.ResourceID = jr.ResourceID
+	AND ord2.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+	AND ord2.JobRecID =jr.JobRecID
+	ORDER BY dr.EventDate DESC
+	) sch
+
+WHERE (ord.BillingStatusCode != 'I' or ord.BillingStatusCode IS NULL)
+	AND ord.DLActualArrive is null
+	AND ord.PartnerID NOT IN(999,9,3,9263)
+	AND ord.OrderState NOT IN(
+							10,  --'Canceled Delivery'
+							26,  --'Completed (NO POD)'
+							82,  --'Ignore Child'
+							50,  --'Stop Automation / Ignore'
+							116,  --'Claim Allocated to Provider'
+							117,  --'Claim Denied'
+							68,  --'Claim Property Damage'
+							69,  --'Claim Property Damage Resolved'
+							115,  --'Claim Rec’d'
+							16,  --'Claims'
+							70,  --'Claims Resolved'
+							79,  --'Pending Claims'
+							73,  --'To Be Disposed'
+							62 --Ghost Order
+						)
+
+	--AND onbscan.onb <<=  CAST(GETDATE() -   ---CAST(dbo.AddBusinessDays(CAST(GETDATE() as date), (14 * -1) + 1) as date)
+	AND ord.PartnerPrimaryOrderID NOT IN (
+				SELECT c.PartnerPrimaryOrderID FROM dbo.tagnet_appointmentSPN_orders c
+				WHERE c.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+				AND c.PartnerID = ord.PartnerID
+				AND c.Jobtype IN('Delivery', 'Return')
+				AND c.DLActualArrive is not null
+				AND OrderState IN(
+							5,  --'Delivered and Approved'
+							7,  --'Disposal Resolved'
+							66,  --'Original Returned'
+							9 --Confirmed Returned
+						)
+					)
+	--AND ord.PartnerPrimaryOrderID = '171U432175'
+GROUP BY ord.PartnerPrimaryOrderID,
+	par.PartnerName,
+	mpar.MasterPartnerName,
+	poh.dateadded,
+	onbscan.onb,
+	os.os,
+	fcp.fcp,
+	lsc.lsc,
+	lsc.lscl,
+	poh.ShipperName,
+	ld.city,
+	ld.state,
+	ld.zipcode,
+	ul.city,
+	ul.state,
+	ul.zipcode,
+	sch.sch
+
+--UNION ALL SELECT NULL,'  ALL','  ALL',NULL,NULL,NULL,NULL,NULL,'  All',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL--,NULL]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Open Orders'>
+      <repository-location id='OpenOrders' path='/t/fragilepaktableau/workbooks/OpenOrders14DayInternal' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Parker_OpenOrders (tagnet)' name='federated.07q31i11istm9012vblfa10wluob' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+              <calculation class='tableau' formula='14' />
+              <range min='0' />
+            </column>
+            <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.07q31i11istm9012vblfa10wluob'>
+            <column caption='Scheduled' datatype='boolean' name='[Calculation_1036672349600362497]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF ISNULL([ScheduledDeliveryDate]) THEN FALSE ELSE TRUE END' />
+            </column>
+            <column caption='Scheduling' datatype='boolean' name='[Calculation_1036672349601357826]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Not Scheduled&apos; THEN [Calculation_1036672349600362497] = FALSE&#13;&#10;WHEN &apos;Scheduled&apos; THEN [Calculation_1036672349600362497] = TRUE&#13;&#10;END' />
+            </column>
+            <column caption='master customer select' datatype='boolean' name='[Calculation_2083477804168937472]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[MasterCustomer Set]' />
+            </column>
+            <column caption='Order Status Selected' datatype='boolean' name='[Calculation_2083477804177076225]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[OrderStatus Set]' />
+            </column>
+            <column caption='DaysSinceFirstScan' datatype='real' name='[Calculation_746471648892739584]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(DATEDIFF(&apos;day&apos;,[FirstScan],TODAY()) -&#13;&#10;(7-DATEPART(&apos;weekday&apos;,[FirstScan])) -&#13;&#10;DATEPART(&apos;weekday&apos;,TODAY())&#13;&#10;) / 7*5&#13;&#10;+ MIN(5,(7-(DATEPART(&apos;weekday&apos;,[FirstScan]))))&#13;&#10;+ MIN(5,(DATEPART(&apos;weekday&apos;,TODAY())-1))&#13;&#10;-1' />
+            </column>
+            <column caption='Day Filter' datatype='boolean' name='[Calculation_746471648893657089]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_746471648892739584] &gt;= [Parameters].[Parameter 1] THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column datatype='string' name='[Dest City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column datatype='string' name='[Dest State]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Dest Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column datatype='datetime' name='[FirstScan]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[LastLocation]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[LastScan]' role='dimension' type='ordinal' />
+            <column caption='MasterCustomer' datatype='string' name='[MasterPartner]' role='dimension' type='nominal' />
+            <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Origin City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column datatype='string' name='[Origin Name]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Origin State]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Origin Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column caption='Customer' datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[ScheduledDeliveryDate]' role='dimension' type='ordinal' />
+            <column caption='DateAdded' datatype='datetime' name='[dateadded]' role='dimension' type='ordinal' />
+            <column caption='FCP' datatype='string' name='[fcp]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1036672349601357826]' derivation='None' name='[none:Calculation_1036672349601357826:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2083477804168937472]' derivation='None' name='[none:Calculation_2083477804168937472:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2083477804177076225]' derivation='None' name='[none:Calculation_2083477804177076225:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_746471648893657089]' derivation='None' name='[none:Calculation_746471648893657089:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Dest City]' derivation='None' name='[none:Dest City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Dest State]' derivation='None' name='[none:Dest State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Dest Zip]' derivation='None' name='[none:Dest Zip:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FirstScan]' derivation='None' name='[none:FirstScan:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[LastLocation]' derivation='None' name='[none:LastLocation:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LastScan]' derivation='None' name='[none:LastScan:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[MasterPartner]' derivation='None' name='[none:MasterPartner:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OrderStatus]' derivation='None' name='[none:OrderStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Origin City]' derivation='None' name='[none:Origin City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Origin Name]' derivation='None' name='[none:Origin Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Origin State]' derivation='None' name='[none:Origin State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Origin Zip]' derivation='None' name='[none:Origin Zip:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ScheduledDeliveryDate]' derivation='None' name='[none:ScheduledDeliveryDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[dateadded]' derivation='None' name='[none:dateadded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[fcp]' derivation='None' name='[none:fcp:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_746471648892739584]' derivation='Sum' name='[sum:Calculation_746471648892739584:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:Calculation_1036672349601357826:nk]' member='%null%' />
+              <groupfilter function='member' level='[none:Calculation_1036672349601357826:nk]' member='true' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2083477804168937472:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2083477804177076225:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]'>
+            <groupfilter function='member' level='[none:Calculation_746471648893657089:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.07q31i11istm9012vblfa10wluob].[sum:Calculation_746471648892739584:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.07q31i11istm9012vblfa10wluob].[none:PartnerPrimaryOrderID:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:PartnerName:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:MasterPartner:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:OrderStatus:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:fcp:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:dateadded:ok] / ([federated.07q31i11istm9012vblfa10wluob].[none:FirstScan:ok] / ([federated.07q31i11istm9012vblfa10wluob].[none:ScheduledDeliveryDate:ok] / ([federated.07q31i11istm9012vblfa10wluob].[none:LastScan:ok] / ([federated.07q31i11istm9012vblfa10wluob].[none:LastLocation:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:Origin Name:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:Origin City:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:Origin State:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:Origin Zip:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:Dest City:nk] / ([federated.07q31i11istm9012vblfa10wluob].[none:Dest State:nk] / [federated.07q31i11istm9012vblfa10wluob].[none:Dest Zip:nk]))))))))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{506DA7A3-39C9-4E7F-9E29-6645A07C63D8}' />
+    </worksheet>
+    <worksheet name='Order Count'>
+      <repository-location id='OrderCount' path='/t/fragilepaktableau/workbooks/OpenOrders14DayInternal' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontalignment='2' fontsize='11'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Parker_OpenOrders (tagnet)' name='federated.07q31i11istm9012vblfa10wluob' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+              <calculation class='tableau' formula='14' />
+              <range min='0' />
+            </column>
+            <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.07q31i11istm9012vblfa10wluob'>
+            <column caption='Scheduled' datatype='boolean' name='[Calculation_1036672349600362497]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF ISNULL([ScheduledDeliveryDate]) THEN FALSE ELSE TRUE END' />
+            </column>
+            <column caption='Scheduling' datatype='boolean' name='[Calculation_1036672349601357826]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Not Scheduled&apos; THEN [Calculation_1036672349600362497] = FALSE&#13;&#10;WHEN &apos;Scheduled&apos; THEN [Calculation_1036672349600362497] = TRUE&#13;&#10;END' />
+            </column>
+            <column caption='master customer select' datatype='boolean' name='[Calculation_2083477804168937472]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[MasterCustomer Set]' />
+            </column>
+            <column caption='Order Status Selected' datatype='boolean' name='[Calculation_2083477804177076225]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[OrderStatus Set]' />
+            </column>
+            <column caption='DaysSinceFirstScan' datatype='real' name='[Calculation_746471648892739584]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(DATEDIFF(&apos;day&apos;,[FirstScan],TODAY()) -&#13;&#10;(7-DATEPART(&apos;weekday&apos;,[FirstScan])) -&#13;&#10;DATEPART(&apos;weekday&apos;,TODAY())&#13;&#10;) / 7*5&#13;&#10;+ MIN(5,(7-(DATEPART(&apos;weekday&apos;,[FirstScan]))))&#13;&#10;+ MIN(5,(DATEPART(&apos;weekday&apos;,TODAY())-1))&#13;&#10;-1' />
+            </column>
+            <column caption='Day Filter' datatype='boolean' name='[Calculation_746471648893657089]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_746471648892739584] &gt;= [Parameters].[Parameter 1] THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column datatype='datetime' name='[FirstScan]' role='dimension' type='ordinal' />
+            <column caption='MasterCustomer' datatype='string' name='[MasterPartner]' role='dimension' type='nominal' />
+            <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[ScheduledDeliveryDate]' role='dimension' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1036672349601357826]' derivation='None' name='[none:Calculation_1036672349601357826:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2083477804168937472]' derivation='None' name='[none:Calculation_2083477804168937472:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2083477804177076225]' derivation='None' name='[none:Calculation_2083477804177076225:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_746471648893657089]' derivation='None' name='[none:Calculation_746471648893657089:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:Calculation_1036672349601357826:nk]' member='%null%' />
+              <groupfilter function='member' level='[none:Calculation_1036672349601357826:nk]' member='true' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2083477804168937472:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2083477804177076225:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]'>
+            <groupfilter function='member' level='[none:Calculation_746471648893657089:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.07q31i11istm9012vblfa10wluob].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{71D7D82A-590E-4737-AF73-64D1595F8FE7}' />
+    </worksheet>
+    <worksheet name='Orders Outstanding 1'>
+      <repository-location id='OrdersOutstanding1' path='/t/fragilepaktableau/workbooks/OpenOrders14DayInternal' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontalignment='2' fontsize='11'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Parker_OpenOrders (tagnet)' name='federated.07q31i11istm9012vblfa10wluob' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+              <calculation class='tableau' formula='14' />
+              <range min='0' />
+            </column>
+            <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.07q31i11istm9012vblfa10wluob'>
+            <column caption='Scheduled' datatype='boolean' name='[Calculation_1036672349600362497]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF ISNULL([ScheduledDeliveryDate]) THEN FALSE ELSE TRUE END' />
+            </column>
+            <column caption='Scheduling' datatype='boolean' name='[Calculation_1036672349601357826]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Not Scheduled&apos; THEN [Calculation_1036672349600362497] = FALSE&#13;&#10;WHEN &apos;Scheduled&apos; THEN [Calculation_1036672349600362497] = TRUE&#13;&#10;END' />
+            </column>
+            <column caption='master customer select' datatype='boolean' name='[Calculation_2083477804168937472]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[MasterCustomer Set]' />
+            </column>
+            <column caption='Order Status Selected' datatype='boolean' name='[Calculation_2083477804177076225]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[OrderStatus Set]' />
+            </column>
+            <column caption='DaysSinceFirstScan' datatype='real' name='[Calculation_746471648892739584]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(DATEDIFF(&apos;day&apos;,[FirstScan],TODAY()) -&#13;&#10;(7-DATEPART(&apos;weekday&apos;,[FirstScan])) -&#13;&#10;DATEPART(&apos;weekday&apos;,TODAY())&#13;&#10;) / 7*5&#13;&#10;+ MIN(5,(7-(DATEPART(&apos;weekday&apos;,[FirstScan]))))&#13;&#10;+ MIN(5,(DATEPART(&apos;weekday&apos;,TODAY())-1))&#13;&#10;-1' />
+            </column>
+            <column caption='Day Filter' datatype='boolean' name='[Calculation_746471648893657089]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_746471648892739584] &gt;= [Parameters].[Parameter 1] THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column datatype='datetime' name='[FirstScan]' role='dimension' type='ordinal' />
+            <column caption='MasterCustomer' datatype='string' name='[MasterPartner]' role='dimension' type='nominal' />
+            <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[ScheduledDeliveryDate]' role='dimension' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1036672349601357826]' derivation='None' name='[none:Calculation_1036672349601357826:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2083477804168937472]' derivation='None' name='[none:Calculation_2083477804168937472:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2083477804177076225]' derivation='None' name='[none:Calculation_2083477804177076225:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_746471648892739584]' derivation='None' name='[none:Calculation_746471648892739584:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_746471648893657089]' derivation='None' name='[none:Calculation_746471648893657089:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:Calculation_1036672349601357826:nk]' member='%null%' />
+              <groupfilter function='member' level='[none:Calculation_1036672349601357826:nk]' member='true' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2083477804168937472:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2083477804177076225:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]'>
+            <groupfilter function='member' level='[none:Calculation_746471648893657089:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]</column>
+            <column>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.07q31i11istm9012vblfa10wluob].[cnt:PartnerPrimaryOrderID:qk]' scope='rows' value='' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-color' value='#ffbe7d' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.07q31i11istm9012vblfa10wluob].[cnt:PartnerPrimaryOrderID:qk]</rows>
+        <cols>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648892739584:ok]</cols>
+      </table>
+      <simple-id uuid='{9C5118E6-EDCD-43A1-95B5-4DB5CF61AABD}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Open Orders     (14 Day Internal)'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Open Orders </run>
+            <run fontsize='14'>(14 Day Internal)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://tableau.example.com/workbooks/OpenOrders14DayInternal/OpenOrders14DayInternal_1?rev=' id='OpenOrders14DayInternal' path='/t/fragilepaktableau/workbooks/OpenOrders14DayInternal' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1100' maxwidth='1400' minheight='1100' minwidth='1400' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='tagnet_Parker_OpenOrders (tagnet)' name='federated.07q31i11istm9012vblfa10wluob' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+          <calculation class='tableau' formula='14' />
+          <range min='0' />
+        </column>
+        <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+          <members>
+            <member value='&quot;All&quot;' />
+            <member value='&quot;Scheduled&quot;' />
+            <member value='&quot;Not Scheduled&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.07q31i11istm9012vblfa10wluob' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98546' id='40' param='horz' type-v2='layout-flow' w='87447' x='571' y='727'>
+            <zone h='98546' id='38' type-v2='layout-basic' w='87447' x='571' y='727'>
+              <zone h='92136' id='17' param='vert' type-v2='layout-flow' w='87447' x='571' y='7137'>
+                <zone h='92136' id='34' name='Open Orders' show-title='false' w='87447' x='571' y='7137'>
+                  <layout-cache fixed-size-h='161511' type-h='fixed' type-w='fixed' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='6410' id='14' type-v2='title' w='29149' x='571' y='727'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6410' id='37' name='Order Count' w='44494' x='29720' y='727'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6410' id='42' type-v2='empty' w='13804' x='74214' y='727'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='98546' id='41' param='vert' type-v2='layout-flow' w='11411' x='88018' y='727'>
+            <zone h='2909' id='8' mode='type_in' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='11411' x='88018' y='727'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='2909' id='10' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='11411' x='88018' y='3636'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='46364' id='36' type-v2='empty' w='11411' x='88018' y='6545'>
+              <zone fixed-size='794' h='46364' id='36' is-fixed='true' name='Open Orders' param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type-v2='setMembership' w='11411' x='88018' y='6545'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='46364' id='35' type-v2='empty' w='11411' x='88018' y='52909'>
+              <zone fixed-size='531' h='46364' id='35' is-fixed='true' name='Open Orders' param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type-v2='setMembership' w='11411' x='88018' y='52909'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run>Open Orders </run>
+                <run fontsize='14'>(14 Day Internal)</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='50' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='49' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='6410' id='14' type-v2='title' w='29149' x='571' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='63' h='6410' id='37' is-fixed='true' name='Order Count' w='44494' x='29720' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2909' id='8' mode='type_in' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='11411' x='88018' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2909' id='10' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='11411' x='88018' y='3636'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='46364' id='36' type-v2='empty' w='11411' x='88018' y='6545'>
+                  <zone fixed-size='794' h='46364' id='36' name='Open Orders' param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type-v2='setMembership' w='11411' x='88018' y='6545'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='46364' id='35' type-v2='empty' w='11411' x='88018' y='52909'>
+                  <zone fixed-size='531' h='46364' id='35' name='Open Orders' param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type-v2='setMembership' w='11411' x='88018' y='52909'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='92136' id='34' is-fixed='true' name='Open Orders' show-title='false' w='87447' x='571' y='7137'>
+                  <layout-cache fixed-size-h='161511' type-h='fixed' type-w='fixed' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{4364204F-9669-4993-B246-2DA484F90AD4}' />
+    </dashboard>
+    <dashboard name='Orders Outstanding '>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Orders Outstanding</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://tableau.example.com/workbooks/OpenOrders14DayInternal/OrdersOutstanding?rev=' id='OrdersOutstanding' path='/t/fragilepaktableau/workbooks/OpenOrders14DayInternal' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='tagnet_Parker_OpenOrders (tagnet)' name='federated.07q31i11istm9012vblfa10wluob' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Days Since First Scan' datatype='integer' name='[Parameter 1]' param-domain-type='range' role='measure' type='quantitative' value='14'>
+          <calculation class='tableau' formula='14' />
+          <range min='0' />
+        </column>
+        <column caption='Scheduling' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+          <members>
+            <member value='&quot;All&quot;' />
+            <member value='&quot;Scheduled&quot;' />
+            <member value='&quot;Not Scheduled&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.07q31i11istm9012vblfa10wluob' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='33' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='13' param='vert' type-v2='layout-flow' w='82400' x='800' y='1000'>
+              <zone h='6250' id='14' type-v2='title' w='82400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='91750' id='31' name='Orders Outstanding 1' show-title='false' w='82400' x='800' y='7250'>
+                <layout-cache minheight='160' type-h='scalable' type-w='cell' />
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='32' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='1000'>
+              <zone h='42000' id='35' type-v2='empty' w='16000' x='83200' y='1000'>
+                <zone h='42000' id='35' name='Orders Outstanding 1' param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type-v2='setMembership' w='16000' x='83200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='42000' id='34' type-v2='empty' w='16000' x='83200' y='43000'>
+                <zone h='42000' id='34' name='Orders Outstanding 1' param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type-v2='setMembership' w='16000' x='83200' y='43000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='7000' id='36' mode='type_in' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='85000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='38' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='16000' x='83200' y='92000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run>Orders Outstanding</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='44' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='43' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='6250' id='14' type-v2='title' w='82400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='42000' id='35' type-v2='empty' w='16000' x='83200' y='1000'>
+                  <zone h='42000' id='35' name='Orders Outstanding 1' param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type-v2='setMembership' w='16000' x='83200' y='1000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='42000' id='34' type-v2='empty' w='16000' x='83200' y='43000'>
+                  <zone h='42000' id='34' name='Orders Outstanding 1' param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type-v2='setMembership' w='16000' x='83200' y='43000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='91750' id='31' is-fixed='true' name='Orders Outstanding 1' show-title='false' w='82400' x='800' y='7250'>
+                  <layout-cache minheight='160' type-h='scalable' type-w='cell' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='36' mode='type_in' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='85000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='38' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='16000' x='83200' y='92000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{2CA59C5D-C8A3-4CFA-8712-F8013A06A719}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Open Orders'>
+      <cards>
+        <edge name='left'>
+          <strip size='128'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='240'>
+            <card type='rows' />
+          </strip>
+          <strip size='24'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='208'>
+            <card param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type='setMembership' />
+            <card param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type='setMembership' />
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349598257152:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349600362497:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349604421636:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest City:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest State:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest Zip:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:FirstScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:LastLocation:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:LastScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:MasterPartner:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:OrderStatus:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin City:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin Name:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin State:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin Zip:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:PartnerName:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:ScheduledDeliveryDate:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:dateadded:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:fcp:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[yr:FirstScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[yr:ScheduledDeliveryDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{D5D9BFDB-E355-4600-9EAB-08B8274FC8E4}' />
+    </window>
+    <window class='worksheet' name='Order Count'>
+      <cards>
+        <edge name='left'>
+          <strip size='249'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='24'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='208'>
+            <card param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type='setMembership' />
+            <card param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type='setMembership' />
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349598257152:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349600362497:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349604421636:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest City:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest State:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest Zip:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:FirstScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:LastLocation:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:LastScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:MasterPartner:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:OrderStatus:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin City:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin Name:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin State:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin Zip:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:PartnerName:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:ScheduledDeliveryDate:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:dateadded:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:fcp:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[yr:FirstScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[yr:ScheduledDeliveryDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{169641C6-641F-4822-A1E5-AEB45B8403B2}' />
+    </window>
+    <window class='worksheet' name='Orders Outstanding 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='248'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='24'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='208'>
+            <card param='[federated.07q31i11istm9012vblfa10wluob].[OrderStatus Set]' type='setMembership' />
+            <card param='[federated.07q31i11istm9012vblfa10wluob].[MasterCustomer Set]' type='setMembership' />
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349598257152:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349600362497:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349601357826:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349604421636:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_1036672349609771014:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804168937472:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_2083477804177076225:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648892739584:qk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Calculation_746471648893657089:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest City:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest State:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Dest Zip:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:FirstScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:LastLocation:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:LastScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:MasterPartner:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:OrderStatus:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin City:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin Name:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin State:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:Origin Zip:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:PartnerName:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:ScheduledDeliveryDate:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:dateadded:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[none:fcp:nk]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[yr:FirstScan:ok]</field>
+            <field>[federated.07q31i11istm9012vblfa10wluob].[yr:ScheduledDeliveryDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{C986FE75-E983-4655-B015-36C089AF4B15}' />
+    </window>
+    <window class='dashboard' name='Open Orders     (14 Day Internal)'>
+      <viewpoints>
+        <viewpoint name='Open Orders' />
+        <viewpoint name='Order Count'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{10F3B240-8461-4440-8C96-008643B9D485}' />
+    </window>
+    <window class='dashboard' name='Orders Outstanding '>
+      <viewpoints>
+        <viewpoint name='Orders Outstanding 1'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{39CC0455-9CEE-43B9-94E5-D199EA81949F}' />
+    </window>
+  </windows>
+</workbook>

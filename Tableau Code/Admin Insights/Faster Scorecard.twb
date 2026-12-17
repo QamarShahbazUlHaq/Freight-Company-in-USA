@@ -1,0 +1,2528 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.24.1011.1935                               -->
+<workbook original-version='18.1' source-build='2024.1.5 (20241.24.0705.0334)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FasterScorecard?rev=1.4' id='FasterScorecard' path='/t/fragilepaktableau/workbooks' revision='1.5' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+        <calculation class='tableau' formula='#2024-09-01#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+        <calculation class='tableau' formula='#2024-09-30#' />
+      </column>
+    </datasource>
+    <datasource caption='Reschedules' inline='true' name='federated.0k9u6720nalfnx18i56nk0dmec2x' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.0mv1arh00vgl1117r2q5a1bwi32t'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.0mv1arh00vgl1117r2q5a1bwi32t' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+isnull(count(re.serviceproviderID),0) as CountofReschedules,
+deliveries.deliveries,
+1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) as ReschedulesPercentage,
+CASE WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) << 0.9750 THEN 1 
+    WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) BETWEEN 0.9750 AND 0.979 THEN 2
+    WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) BETWEEN 0.98 AND  0.9849 THEN 3
+    WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) BETWEEN 0.9850 AND 0.989 THEN 4
+    ELSE 5 END AS ReschedulesScore
+ from cache.fc12regions fcp
+ left join (select * from cache.Scorecard_Reschedules where [NoteDate] >>= <[Parameters].[Parameter 1]>
+AND [NoteDate] <<= <[Parameters].[Parameter 2]>)  re on fcp.FC1 = re.ServiceProviderID
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+group by FC1, Region, deliveries]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_F79FAB9CB17242F88BE579C8171C9851]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_F79FAB9CB17242F88BE579C8171C9851]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CountofReschedules</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[CountofReschedules]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CountofReschedules</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_F79FAB9CB17242F88BE579C8171C9851]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>deliveries</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[deliveries]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>deliveries</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_F79FAB9CB17242F88BE579C8171C9851]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReschedulesPercentage</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ReschedulesPercentage]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ReschedulesPercentage</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_F79FAB9CB17242F88BE579C8171C9851]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReschedulesScore</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[ReschedulesScore]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ReschedulesScore</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_F79FAB9CB17242F88BE579C8171C9851]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Test Overall' datatype='real' default-format='n#,##0.0;-#,##0.0' name='[Calculation_2810809122220249090]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(sum([ReschedulesScore])+&#13;&#10;SUM([federated.16bqy510calh0p1eagzk001ezetx].[LFScore])+&#13;&#10;SUM([federated.06so1nc1j4rfbl1dg190q09m56bt].[SFScore])+&#13;&#10;SUM([federated.0u4txj70s3bwnk1a2idlp056e2it].[TPSScore])+&#13;&#10;SUM([federated.1j57f75193u96p171y5dq000ed6q].[EdemandScore])+&#13;&#10;SUM([federated.0dbe4vv0d421zh192edtp1iy3k1m].[Calculation_2810809122199683072])+&#13;&#10;SUM([federated.0hw6zk00u6vbvc1digkfp1v8gxca].[TimelyScore])&#13;&#10;)/7' />
+      </column>
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[CountofReschedules]' role='measure' type='quantitative' />
+      <column caption='Reschedules%' datatype='real' default-format='p0.00%' name='[ReschedulesPercentage]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[ReschedulesScore]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_F79FAB9CB17242F88BE579C8171C9851]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[deliveries]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.06so1nc1j4rfbl1dg190q09m56bt'>
+        <column datatype='integer' default-format='N' name='[SFScore]' role='measure' type='quantitative' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0dbe4vv0d421zh192edtp1iy3k1m'>
+        <column caption='FA Score' datatype='real' default-format='n#,##0;-#,##0' name='[Calculation_2810809122199683072]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula='ROUND([FAScore])' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0hw6zk00u6vbvc1digkfp1v8gxca'>
+        <column datatype='integer' default-format='n#,##0;-#,##0' name='[TimelyScore]' role='measure' type='quantitative' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0u4txj70s3bwnk1a2idlp056e2it'>
+        <column datatype='integer' default-format='N' name='[TPSScore]' role='measure' type='quantitative' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.16bqy510calh0p1eagzk001ezetx'>
+        <column datatype='integer' default-format='n#,##0;-#,##0' name='[LFScore]' role='measure' type='quantitative' />
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1j57f75193u96p171y5dq000ed6q'>
+        <column datatype='integer' default-format='N' name='[EdemandScore]' role='measure' type='quantitative' />
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_F79FAB9CB17242F88BE579C8171C9851'>
+            <properties context=''>
+              <relation connection='sqlserver.0mv1arh00vgl1117r2q5a1bwi32t' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+isnull(count(re.serviceproviderID),0) as CountofReschedules,
+deliveries.deliveries,
+1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) as ReschedulesPercentage,
+CASE WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) << 0.9750 THEN 1 
+    WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) BETWEEN 0.9750 AND 0.979 THEN 2
+    WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) BETWEEN 0.98 AND  0.9849 THEN 3
+    WHEN  1 - (cast(count(re.serviceproviderID) as float)/(deliveries.deliveries)) BETWEEN 0.9850 AND 0.989 THEN 4
+    ELSE 5 END AS ReschedulesScore
+ from cache.fc12regions fcp
+ left join (select * from cache.Scorecard_Reschedules where [NoteDate] >>= <[Parameters].[Parameter 1]>
+AND [NoteDate] <<= <[Parameters].[Parameter 2]>)  re on fcp.FC1 = re.ServiceProviderID
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+group by FC1, Region, deliveries]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='LF' inline='true' name='federated.16bqy510calh0p1eagzk001ezetx' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.066u4fy0o53viv1eo553p0tk8xmx'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.066u4fy0o53viv1eo553p0tk8xmx' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+isnull(count(lf.notecode),0) as LFCode,
+deliveries.deliveries,
+1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) as ReschedulesPercentage,
+CASE WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) << 0.98 THEN 1 
+    WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) BETWEEN 0.98 AND 0.989 THEN 2
+    WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) BETWEEN 0.99 AND  0.9949 THEN 3
+    WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) BETWEEN 0.9950 AND 0.999 THEN 4
+    ELSE 5 END AS LFScore
+ from cache.fc12regions fcp
+ left join (select * from cache.Scorecard_LostFreight where [NoteDate] >>= <[Parameters].[Parameter 1]>
+AND [NoteDate] <<= <[Parameters].[Parameter 2]>)  lf on fcp.FC1 = lf.[Location]
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+group by FC1, Region, deliveries]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A7002BC242064BB0A1CBD67DC28ECADF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A7002BC242064BB0A1CBD67DC28ECADF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LFCode</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[LFCode]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LFCode</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_A7002BC242064BB0A1CBD67DC28ECADF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>deliveries</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[deliveries]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>deliveries</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_A7002BC242064BB0A1CBD67DC28ECADF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReschedulesPercentage</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ReschedulesPercentage]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ReschedulesPercentage</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_A7002BC242064BB0A1CBD67DC28ECADF]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LFScore</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[LFScore]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LFScore</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_A7002BC242064BB0A1CBD67DC28ECADF]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[LFCode]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[LFScore]' role='measure' type='quantitative' />
+      <column caption='%Lost Freight' datatype='real' default-format='p0.00%' name='[ReschedulesPercentage]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_A7002BC242064BB0A1CBD67DC28ECADF]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[deliveries]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_A7002BC242064BB0A1CBD67DC28ECADF'>
+            <properties context=''>
+              <relation connection='sqlserver.066u4fy0o53viv1eo553p0tk8xmx' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+isnull(count(lf.notecode),0) as LFCode,
+deliveries.deliveries,
+1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) as ReschedulesPercentage,
+CASE WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) << 0.98 THEN 1 
+    WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) BETWEEN 0.98 AND 0.989 THEN 2
+    WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) BETWEEN 0.99 AND  0.9949 THEN 3
+    WHEN  1 - (cast(count(lf.notecode) as float)/(deliveries.deliveries)) BETWEEN 0.9950 AND 0.999 THEN 4
+    ELSE 5 END AS LFScore
+ from cache.fc12regions fcp
+ left join (select * from cache.Scorecard_LostFreight where [NoteDate] >>= <[Parameters].[Parameter 1]>
+AND [NoteDate] <<= <[Parameters].[Parameter 2]>)  lf on fcp.FC1 = lf.[Location]
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+group by FC1, Region, deliveries]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='SF' inline='true' name='federated.06so1nc1j4rfbl1dg190q09m56bt' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.00uuwas0z5t4571b9q1ar19agyrd'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.00uuwas0z5t4571b9q1ar19agyrd' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+deliveries.deliveries,
+COUNT(CASE WHEN SF.AccessorialCode = 'NC' THEN 1 END) AS NC,
+COUNT(CASE WHEN SF.AccessorialCode = 'DS' then 1 end) as DS,
+COUNT(case when sf.AccessorialCode = 'SF' then 1 end) as SF,
+count(sf.accessorialcode) as TotalSF,
+1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) as ReschedulesPercentage,
+CASE WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) << 0.9850 THEN 1 
+    WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) BETWEEN 0.9850 AND 0.9874 THEN 2
+    WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) BETWEEN 0.9875 AND  0.989 THEN 3
+    WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) BETWEEN 0.99 AND 0.9949 THEN 4
+    ELSE 5 END AS SFScore
+ from cache.fc12regions fcp
+ left join (select * from cache.Scorecard_ServiceFailures where [CreatedDate] >>= <[Parameters].[Parameter 1]>
+AND [CreatedDate] <<= <[Parameters].[Parameter 2]>)  sf on fcp.FC1 = sf.[ServiceProviderID]
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+group by FC1, Region, deliveries]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>deliveries</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[deliveries]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>deliveries</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NC</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[NC]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>NC</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DS</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[DS]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DS</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SF</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SF]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>SF</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalSF</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalSF]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>TotalSF</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReschedulesPercentage</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ReschedulesPercentage]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ReschedulesPercentage</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SFScore</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SFScore]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>SFScore</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_97EF0BD189AB4119A731578931298BC9]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Test Medal' datatype='string' name='[Calculation_2810809122221051907]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='if &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 4.2 then &apos;Platinum&apos;&#13;&#10;ELSEIF &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 3.4 then &apos;Gold&apos;&#13;&#10;ELSEIF &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 2.6 then &apos;Silver&apos;&#13;&#10;ELSEIF &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 1.8 THEN &quot;Bronze&quot;&#13;&#10;ELSE&#13;&#10;&quot;No medal&quot;&#13;&#10;END' />
+      </column>
+      <column datatype='integer' default-format='N' name='[DS]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[NC]' role='measure' type='quantitative' />
+      <column caption='% SF' datatype='real' default-format='p0.00%' name='[ReschedulesPercentage]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[SFScore]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[SF]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[TotalSF]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_97EF0BD189AB4119A731578931298BC9]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[deliveries]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0k9u6720nalfnx18i56nk0dmec2x'>
+        <column caption='Test Overall' datatype='real' default-format='n#,##0.0;-#,##0.0' name='[Calculation_2810809122220249090]' role='measure' type='quantitative'>
+          <calculation class='tableau' formula='(sum([ReschedulesScore])+&#13;&#10;SUM([federated.16bqy510calh0p1eagzk001ezetx].[LFScore])+&#13;&#10;SUM([federated.06so1nc1j4rfbl1dg190q09m56bt].[SFScore])+&#13;&#10;SUM([federated.0u4txj70s3bwnk1a2idlp056e2it].[TPSScore])+&#13;&#10;SUM([federated.1j57f75193u96p171y5dq000ed6q].[EdemandScore])+&#13;&#10;SUM([federated.0dbe4vv0d421zh192edtp1iy3k1m].[Calculation_2810809122199683072])+&#13;&#10;SUM([federated.0hw6zk00u6vbvc1digkfp1v8gxca].[TimelyScore])&#13;&#10;)/7' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_97EF0BD189AB4119A731578931298BC9'>
+            <properties context=''>
+              <relation connection='sqlserver.00uuwas0z5t4571b9q1ar19agyrd' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+deliveries.deliveries,
+COUNT(CASE WHEN SF.AccessorialCode = 'NC' THEN 1 END) AS NC,
+COUNT(CASE WHEN SF.AccessorialCode = 'DS' then 1 end) as DS,
+COUNT(case when sf.AccessorialCode = 'SF' then 1 end) as SF,
+count(sf.accessorialcode) as TotalSF,
+1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) as ReschedulesPercentage,
+CASE WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) << 0.9850 THEN 1 
+    WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) BETWEEN 0.9850 AND 0.9874 THEN 2
+    WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) BETWEEN 0.9875 AND  0.989 THEN 3
+    WHEN  1 - (cast(count(sf.accessorialcode) as float)/(deliveries.deliveries)) BETWEEN 0.99 AND 0.9949 THEN 4
+    ELSE 5 END AS SFScore
+ from cache.fc12regions fcp
+ left join (select * from cache.Scorecard_ServiceFailures where [CreatedDate] >>= <[Parameters].[Parameter 1]>
+AND [CreatedDate] <<= <[Parameters].[Parameter 2]>)  sf on fcp.FC1 = sf.[ServiceProviderID]
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+group by FC1, Region, deliveries]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='TPS' inline='true' name='federated.0u4txj70s3bwnk1a2idlp056e2it' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.1fufnak05d44bl191635v0cqua5r'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1fufnak05d44bl191635v0cqua5r' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+deliveries.deliveries,
+tps.pprdays,
+CASE WHEN PPRDays >> 3.1 THEN 1 
+    WHEN  PPRDays BETWEEN 2.1 AND 3.1 THEN 2
+    WHEN  PPRDays BETWEEN 1.1 AND  2.1 THEN 3
+    WHEN  PPRDays BETWEEN 1 AND 1.1 THEN 4
+    ELSE 5 END AS TPSScore
+ from cache.fc12regions fcp
+ left join (SELECT 
+		[ServiceProviderID] [FC],
+		--CAST([AddedToTable] as date) [ddate],
+		AVG(CAST(Numberofdays as decimal(10,2))) [PPRDays]
+		FROM [dbo].[tagnet_reporting_PerfectPartner]
+
+		WHERE CAST([AddedToTable] as date)>>= <[Parameters].[Parameter 1]>
+                AND CAST([AddedToTable] as date)<<= <[Parameters].[Parameter 2]>
+		AND (Orderstatus IN ('Dock Search', 'Onboard Required', 'Onboard Required w BOL', 'Photos Needed', 
+        'Photos Needed - Packaged Return', 'PODS Needed', 'Returns Needing Onboard')
+			OR LEFT(Orderstatus, 16) = 'Resources Needed')
+		GROUP BY [ServiceProviderID]--, CAST([AddedToTable] as date)
+        ) tps on fcp.fc1 = tps.fc
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+--group by FC1, Region, deliveries]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0F81CDF998B6453F9038F3933CA4F93A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_0F81CDF998B6453F9038F3933CA4F93A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>deliveries</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[deliveries]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>deliveries</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_0F81CDF998B6453F9038F3933CA4F93A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pprdays</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[pprdays]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>pprdays</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>6</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[_0F81CDF998B6453F9038F3933CA4F93A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TPSScore</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TPSScore]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>TPSScore</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_0F81CDF998B6453F9038F3933CA4F93A]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Average PPR Days' datatype='real' default-format='n#,##0.00;-#,##0.00' name='[Calculation_2452491472102940672]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [pprdays]&lt;0 THEN 0 ELSE [pprdays] END' />
+      </column>
+      <column datatype='integer' default-format='N' name='[TPSScore]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_0F81CDF998B6453F9038F3933CA4F93A]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[deliveries]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='FCP' />
+        <field-sort-custom-order field='Region' />
+        <field-sort-custom-order field='deliveries' />
+        <field-sort-custom-order field='pprdays' />
+        <field-sort-custom-order field='Calculation_2452491472102940672' />
+        <field-sort-custom-order field='TPSScore' />
+        <field-sort-custom-order field='Geometry (generated)' />
+        <field-sort-custom-order field='Latitude (generated)' />
+        <field-sort-custom-order field='Longitude (generated)' />
+        <field-sort-custom-order field=':Measure Names' />
+        <field-sort-custom-order field='Multiple Values' />
+      </field-sort-info>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_0F81CDF998B6453F9038F3933CA4F93A'>
+            <properties context=''>
+              <relation connection='sqlserver.1fufnak05d44bl191635v0cqua5r' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+deliveries.deliveries,
+tps.pprdays,
+CASE WHEN PPRDays >> 3.1 THEN 1 
+    WHEN  PPRDays BETWEEN 2.1 AND 3.1 THEN 2
+    WHEN  PPRDays BETWEEN 1.1 AND  2.1 THEN 3
+    WHEN  PPRDays BETWEEN 1 AND 1.1 THEN 4
+    ELSE 5 END AS TPSScore
+ from cache.fc12regions fcp
+ left join (SELECT 
+		[ServiceProviderID] [FC],
+		--CAST([AddedToTable] as date) [ddate],
+		AVG(CAST(Numberofdays as decimal(10,2))) [PPRDays]
+		FROM [dbo].[tagnet_reporting_PerfectPartner]
+
+		WHERE CAST([AddedToTable] as date)>>= <[Parameters].[Parameter 1]>
+                AND CAST([AddedToTable] as date)<<= <[Parameters].[Parameter 2]>
+		AND (Orderstatus IN ('Dock Search', 'Onboard Required', 'Onboard Required w BOL', 'Photos Needed', 
+        'Photos Needed - Packaged Return', 'PODS Needed', 'Returns Needing Onboard')
+			OR LEFT(Orderstatus, 16) = 'Resources Needed')
+		GROUP BY [ServiceProviderID]--, CAST([AddedToTable] as date)
+        ) tps on fcp.fc1 = tps.fc
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where deliveries is not null
+--group by FC1, Region, deliveries]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='FirstAvailable' inline='true' name='federated.0dbe4vv0d421zh192edtp1iy3k1m' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.1phjc4d02t3vu819u8fju0sum9g7'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1phjc4d02t3vu819u8fju0sum9g7' name='FirstAvailableTest' stored-proc='[cache].[FirstAvailableTest]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-09-15#' />
+            <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2024-09-01#' />
+          </actual-parameters>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalDeliveriesFA</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalDeliveriesFA]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>TotalDeliveriesFA</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AverageDistance0-50</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[AverageDistance0-50]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>AverageDistance0-50</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AverageDistance51-150+</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[AverageDistance51-150+]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>AverageDistance51-150+</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AverageFADays0-50</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[AverageFADays0-50]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>AverageFADays0-50</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AverageFADays51-150+</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[AverageFADays51-150+]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>AverageFADays51-150+</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>%ofloads0-50</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[%ofloads0-50]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>%ofloads0-50</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>%ofloads51-150+</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[%ofloads51-150+]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>%ofloads51-150+</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FAScore050</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[FAScore050]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>FAScore050</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FAScore51150</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[FAScore51150]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>FAScore51150</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FAScore</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[FAScore]</local-name>
+            <parent-name>[FirstAvailableTest]</parent-name>
+            <remote-alias>FAScore</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column aggregation='Avg' datatype='real' default-format='p0.00%' name='[%ofloads0-50]' role='measure' type='quantitative' />
+      <column aggregation='Avg' datatype='real' default-format='p0.00%' name='[%ofloads51-150+]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[AverageDistance0-50]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[AverageDistance51-150+]' role='measure' type='quantitative' />
+      <column aggregation='Avg' datatype='real' name='[AverageFADays0-50]' role='measure' type='quantitative' />
+      <column aggregation='Avg' datatype='real' name='[AverageFADays51-150+]' role='measure' type='quantitative' />
+      <column caption='FA Score' datatype='real' default-format='n#,##0;-#,##0' name='[Calculation_2810809122199683072]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ROUND([FAScore])' />
+      </column>
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[FAScore050]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[FAScore51150]' role='measure' type='quantitative' />
+      <column caption='FirstAvailableTest' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_C50E47A18C524E1CA204452F17C30A39]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='FCP' />
+        <field-sort-custom-order field='Region' />
+        <field-sort-custom-order field='TotalDeliveriesFA' />
+        <field-sort-custom-order field='AverageDistance0-50' />
+        <field-sort-custom-order field='AverageDistance51-150+' />
+        <field-sort-custom-order field='AverageFADays0-50' />
+        <field-sort-custom-order field='AverageFADays51-150+' />
+        <field-sort-custom-order field='%ofloads0-50' />
+        <field-sort-custom-order field='%ofloads51-150+' />
+        <field-sort-custom-order field='FAScore050' />
+        <field-sort-custom-order field='FAScore51150' />
+        <field-sort-custom-order field='FAScore' />
+        <field-sort-custom-order field='Calculation_2810809122199683072' />
+        <field-sort-custom-order field='Geometry (generated)' />
+        <field-sort-custom-order field='Latitude (generated)' />
+        <field-sort-custom-order field='Longitude (generated)' />
+        <field-sort-custom-order field=':Measure Names' />
+        <field-sort-custom-order field='Multiple Values' />
+      </field-sort-info>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='FirstAvailableTest' id='StoredProcedure_C50E47A18C524E1CA204452F17C30A39'>
+            <properties context=''>
+              <relation connection='sqlserver.1phjc4d02t3vu819u8fju0sum9g7' name='FirstAvailableTest' stored-proc='[cache].[FirstAvailableTest]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-09-15#' />
+                  <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2024-09-01#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='eDemand' inline='true' name='federated.1j57f75193u96p171y5dq000ed6q' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.1vvs9hw1k62aun14ozold1616fh2'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1vvs9hw1k62aun14ozold1616fh2' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+deliveries.deliveries,
+SUM(eDemand.Edemand) as TotalEdemand,
+cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) as '%eDemand',
+cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans) as '%OFD',
+cast(sum(edemand.precall) as float) /SUM(edemand.deliveries) as 'Precall %',
+(
+cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + 
+cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans)
+)/2 as 'Summary%',
+
+CASE WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 << 0.90 THEN 1 
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.90 AND 0.92 THEN 2
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.92 AND  0.96 THEN 3
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.96 AND 0.98 THEN 4
+    ELSE 5 END AS EdemandScore
+ from cache.fc12regions fcp
+ left join (select edemand.*, fa.[FA Days] from cache.Scorecard_EDemand edemand
+            left join [cache].[Scorecard_FirstAvailable] fa on fa.[partnerprimaryorderid] = edemand.[partnerprimaryorderid]
+             where [ddate] >>= <[Parameters].[Parameter 1]>
+AND [ddate] <<= <[Parameters].[Parameter 2]>)  edemand on fcp.FC1 = edemand.[FC]
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where edemand.deliveries is not null
+group by FC1, Region, deliveries.deliveries]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>deliveries</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[deliveries]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>deliveries</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalEdemand</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalEdemand]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>TotalEdemand</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>%eDemand</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[%eDemand]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>%eDemand</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>%OFD</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[%OFD]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>%OFD</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Precall %</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Precall %]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Precall %</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Summary%</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Summary%]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Summary%</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EdemandScore</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[EdemandScore]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EdemandScore</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_BBCBDFE73AC44C7595D3A877B25029E3]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='real' default-format='p0.00%' name='[%OFD]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0.00%' name='[%eDemand]' role='measure' type='quantitative' />
+      <column caption='Precall  %' datatype='real' default-format='p0.00%' name='[Calculation_2452491472105082881]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IFNULL([Precall %],0)' />
+      </column>
+      <column datatype='integer' default-format='N' name='[EdemandScore]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0.00%' name='[Precall %]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0.00%' name='[Summary%]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[TotalEdemand]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_BBCBDFE73AC44C7595D3A877B25029E3]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='N' name='[deliveries]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='FCP' />
+        <field-sort-custom-order field='Region' />
+        <field-sort-custom-order field='deliveries' />
+        <field-sort-custom-order field='TotalEdemand' />
+        <field-sort-custom-order field='%eDemand' />
+        <field-sort-custom-order field='%OFD' />
+        <field-sort-custom-order field='Precall %' />
+        <field-sort-custom-order field='Calculation_2452491472105082881' />
+        <field-sort-custom-order field='Summary%' />
+        <field-sort-custom-order field='EdemandScore' />
+        <field-sort-custom-order field='Geometry (generated)' />
+        <field-sort-custom-order field='Latitude (generated)' />
+        <field-sort-custom-order field='Longitude (generated)' />
+        <field-sort-custom-order field=':Measure Names' />
+        <field-sort-custom-order field='Multiple Values' />
+      </field-sort-info>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_BBCBDFE73AC44C7595D3A877B25029E3'>
+            <properties context=''>
+              <relation connection='sqlserver.1vvs9hw1k62aun14ozold1616fh2' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+deliveries.deliveries,
+SUM(eDemand.Edemand) as TotalEdemand,
+cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) as '%eDemand',
+cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans) as '%OFD',
+cast(sum(edemand.precall) as float) /SUM(edemand.deliveries) as 'Precall %',
+(
+cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + 
+cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans)
+)/2 as 'Summary%',
+
+CASE WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 << 0.90 THEN 1 
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.90 AND 0.92 THEN 2
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.92 AND  0.96 THEN 3
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.96 AND 0.98 THEN 4
+    ELSE 5 END AS EdemandScore
+ from cache.fc12regions fcp
+ left join (select edemand.*, fa.[FA Days] from cache.Scorecard_EDemand edemand
+            left join [cache].[Scorecard_FirstAvailable] fa on fa.[partnerprimaryorderid] = edemand.[partnerprimaryorderid]
+             where [ddate] >>= <[Parameters].[Parameter 1]>
+AND [ddate] <<= <[Parameters].[Parameter 2]>)  edemand on fcp.FC1 = edemand.[FC]
+    left join (select serviceproviderID, sum(numberofdeliveries) as deliveries 
+    from cache.Scorecard_DeliveryCounts where DeliveryDate >>= <[Parameters].[Parameter 1]>
+    AND [DeliveryDate] <<= <[Parameters].[Parameter 2]> group by ServiceProviderID) deliveries on fcp.FC1 = deliveries.ServiceProviderID
+where edemand.deliveries is not null
+group by FC1, Region, deliveries.deliveries]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet_reporting)' inline='true' name='federated.0hw6zk00u6vbvc1digkfp1v8gxca' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.02fct0e0daar2y15y5ncu0svq6hn'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.02fct0e0daar2y15y5ncu0svq6hn' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+COUNT(tr.partner_primary_order_id) as OrdersScheduledOn,
+SUM(tr.timely) as Hastimely,
+cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) as percentageoforders,
+CASE WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.95 THEN 5
+WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.90 THEN 4
+WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.85 THEN 3
+WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.80 THEN 2
+else 1 end as TimelyScore
+/* CASE WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 << 0.90 THEN 1 
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.90 AND 0.92 THEN 2
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.92 AND  0.96 THEN 3
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.96 AND 0.98 THEN 4
+    ELSE 5 END AS EdemandScore */
+ from cache.fc12regions fcp
+ left join (SELECT *,
+ case when zone = 'A' and offered_date_1 is not null and offered_date_2 is not null and offered_date_3 is not null and offered_date_4 is not null then 1 
+when zone = 'B' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'C' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'D' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'E' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'F' and offered_date_1 is not null and offered_date_3 is not null then 1
+when zone = 'G' and offered_date_1 is not null and offered_date_3 is not null then 1
+else 0 END as Timely FROM [cache].[Timely_Resorces]
+WHERE [scheduled_on] >>= <[Parameters].[Parameter 1]>
+AND CAST([scheduled_on] as date) <<= <[Parameters].[Parameter 2]>)  TR on fcp.FC1 = TR.[FCP]
+
+group by FC1, Region]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_88F81403D65247BC88C3A29ECB7A83F9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_88F81403D65247BC88C3A29ECB7A83F9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrdersScheduledOn</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[OrdersScheduledOn]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OrdersScheduledOn</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_88F81403D65247BC88C3A29ECB7A83F9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hastimely</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Hastimely]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Hastimely</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_88F81403D65247BC88C3A29ECB7A83F9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>percentageoforders</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[percentageoforders]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>percentageoforders</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_FLOAT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_DOUBLE&quot;</attribute>
+            </attributes>
+            <object-id>[_88F81403D65247BC88C3A29ECB7A83F9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TimelyScore</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TimelyScore]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>TimelyScore</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_88F81403D65247BC88C3A29ECB7A83F9]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[Hastimely]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[OrdersScheduledOn]' role='measure' type='quantitative' />
+      <column datatype='integer' default-format='n#,##0;-#,##0' name='[TimelyScore]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_88F81403D65247BC88C3A29ECB7A83F9]' role='measure' type='quantitative' />
+      <column aggregation='Avg' datatype='real' default-format='p0.00%' name='[percentageoforders]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-01#'>
+          <calculation class='tableau' formula='#2024-09-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-30#'>
+          <calculation class='tableau' formula='#2024-09-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_88F81403D65247BC88C3A29ECB7A83F9'>
+            <properties context=''>
+              <relation connection='sqlserver.02fct0e0daar2y15y5ncu0svq6hn' name='Custom SQL Query' type='text'><![CDATA[select [FC1] as FCP,
+[Region],
+COUNT(tr.partner_primary_order_id) as OrdersScheduledOn,
+SUM(tr.timely) as Hastimely,
+cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) as percentageoforders,
+CASE WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.95 THEN 5
+WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.90 THEN 4
+WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.85 THEN 3
+WHEN cast (SUM(tr.timely) as float) / COUNT(tr.partner_primary_order_id) >>= 0.80 THEN 2
+else 1 end as TimelyScore
+/* CASE WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 << 0.90 THEN 1 
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.90 AND 0.92 THEN 2
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.92 AND  0.96 THEN 3
+    WHEN  (cast(SUM(eDemand.Edemand) as float)/SUM(edemand.deliveries) + cast(sum(eDemand.ofdscans) as float)  / sum(edemand.ExpectedScans))/2 BETWEEN 0.96 AND 0.98 THEN 4
+    ELSE 5 END AS EdemandScore */
+ from cache.fc12regions fcp
+ left join (SELECT *,
+ case when zone = 'A' and offered_date_1 is not null and offered_date_2 is not null and offered_date_3 is not null and offered_date_4 is not null then 1 
+when zone = 'B' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'C' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'D' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'E' and offered_date_1 is not null and offered_date_3 is not null and offered_date_5 is not null then 1
+when zone = 'F' and offered_date_1 is not null and offered_date_3 is not null then 1
+when zone = 'G' and offered_date_1 is not null and offered_date_3 is not null then 1
+else 0 END as Timely FROM [cache].[Timely_Resorces]
+WHERE [scheduled_on] >>= <[Parameters].[Parameter 1]>
+AND CAST([scheduled_on] as date) <<= <[Parameters].[Parameter 2]>)  TR on fcp.FC1 = TR.[FCP]
+
+group by FC1, Region]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='FA (WIP)'>
+      <repository-location id='FAWIP' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FirstAvailable' name='federated.0dbe4vv0d421zh192edtp1iy3k1m' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dbe4vv0d421zh192edtp1iy3k1m'>
+            <column aggregation='Avg' datatype='real' default-format='p0.00%' name='[%ofloads0-50]' role='measure' type='quantitative' />
+            <column aggregation='Avg' datatype='real' default-format='p0.00%' name='[%ofloads51-150+]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[AverageDistance0-50]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[AverageDistance51-150+]' role='measure' type='quantitative' />
+            <column aggregation='Avg' datatype='real' name='[AverageFADays0-50]' role='measure' type='quantitative' />
+            <column aggregation='Avg' datatype='real' name='[AverageFADays51-150+]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[FAScore050]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[FAScore51150]' role='measure' type='quantitative' />
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[TotalDeliveriesFA]' role='measure' type='quantitative' />
+            <column-instance column='[%ofloads0-50]' derivation='Avg' name='[avg:%ofloads0-50:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[%ofloads51-150+]' derivation='Avg' name='[avg:%ofloads51-150+:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[AverageFADays0-50]' derivation='Avg' name='[avg:AverageFADays0-50:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[AverageFADays51-150+]' derivation='Avg' name='[avg:AverageFADays51-150+:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[TotalDeliveriesFA]' derivation='None' name='[none:TotalDeliveriesFA:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[AverageDistance0-50]' derivation='Sum' name='[sum:AverageDistance0-50:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[AverageDistance51-150+]' derivation='Sum' name='[sum:AverageDistance51-150+:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FAScore050]' derivation='Sum' name='[sum:FAScore050:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FAScore51150]' derivation='Sum' name='[sum:FAScore51150:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0dbe4vv0d421zh192edtp1iy3k1m].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:AverageDistance0-50:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:AverageDistance51-150+:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:AverageFADays0-50:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:AverageFADays51-150+:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:\%ofloads0-50:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:\%ofloads51-150+:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:FAScore050:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:FAScore51150:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0dbe4vv0d421zh192edtp1iy3k1m].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:AverageDistance0-50:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:AverageDistance51-150+:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:AverageFADays0-50:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:AverageFADays51-150+:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:\%ofloads0-50:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[avg:\%ofloads51-150+:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:FAScore050:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:FAScore51150:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0dbe4vv0d421zh192edtp1iy3k1m].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0dbe4vv0d421zh192edtp1iy3k1m].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0dbe4vv0d421zh192edtp1iy3k1m].[none:FCP:nk] / ([federated.0dbe4vv0d421zh192edtp1iy3k1m].[none:Region:nk] / [federated.0dbe4vv0d421zh192edtp1iy3k1m].[none:TotalDeliveriesFA:ok]))</rows>
+        <cols>[federated.0dbe4vv0d421zh192edtp1iy3k1m].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{0FF41DE9-792C-4741-996B-173F0182FFBB}' />
+    </worksheet>
+    <worksheet name='LF'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FasterScorecard/LF?rev=' id='LF' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='LF' name='federated.16bqy510calh0p1eagzk001ezetx' />
+          </datasources>
+          <datasource-dependencies datasource='federated.16bqy510calh0p1eagzk001ezetx'>
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[LFCode]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[LFScore]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column caption='%Lost Freight' datatype='real' default-format='p0.00%' name='[ReschedulesPercentage]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[deliveries]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LFCode]' derivation='Sum' name='[sum:LFCode:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[LFScore]' derivation='Sum' name='[sum:LFScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ReschedulesPercentage]' derivation='Sum' name='[sum:ReschedulesPercentage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[deliveries]' derivation='Sum' name='[sum:deliveries:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.16bqy510calh0p1eagzk001ezetx].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:deliveries:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:LFCode:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:ReschedulesPercentage:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:LFScore:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.16bqy510calh0p1eagzk001ezetx].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:deliveries:qk]&quot;</bucket>
+              <bucket>&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:LFCode:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.16bqy510calh0p1eagzk001ezetx].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.16bqy510calh0p1eagzk001ezetx].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.16bqy510calh0p1eagzk001ezetx].[none:FCP:nk] / [federated.16bqy510calh0p1eagzk001ezetx].[none:Region:nk])</rows>
+        <cols>[federated.16bqy510calh0p1eagzk001ezetx].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{ADA491BE-C61D-4690-840A-325F7B8A7A0C}' />
+    </worksheet>
+    <worksheet name='Leaderboard'>
+      <repository-location id='Leaderboard' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Reschedules' name='federated.0k9u6720nalfnx18i56nk0dmec2x' />
+            <datasource caption='FirstAvailable' name='federated.0dbe4vv0d421zh192edtp1iy3k1m' />
+            <datasource caption='SF' name='federated.06so1nc1j4rfbl1dg190q09m56bt' />
+            <datasource caption='Custom SQL Query (tagnet_reporting)' name='federated.0hw6zk00u6vbvc1digkfp1v8gxca' />
+            <datasource caption='eDemand' name='federated.1j57f75193u96p171y5dq000ed6q' />
+            <datasource caption='TPS' name='federated.0u4txj70s3bwnk1a2idlp056e2it' />
+            <datasource caption='LF' name='federated.16bqy510calh0p1eagzk001ezetx' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06so1nc1j4rfbl1dg190q09m56bt'>
+            <column caption='Test Medal' datatype='string' name='[Calculation_2810809122221051907]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='if &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 4.2 then &apos;Platinum&apos;&#13;&#10;ELSEIF &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 3.4 then &apos;Gold&apos;&#13;&#10;ELSEIF &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 2.6 then &apos;Silver&apos;&#13;&#10;ELSEIF &#13;&#10;Round(([federated.0k9u6720nalfnx18i56nk0dmec2x].[Calculation_2810809122220249090]),1) &gt;= 1.8 THEN &quot;Bronze&quot;&#13;&#10;ELSE&#13;&#10;&quot;No medal&quot;&#13;&#10;END' />
+            </column>
+            <column datatype='integer' default-format='N' name='[SFScore]' role='measure' type='quantitative' />
+            <column-instance column='[SFScore]' derivation='Sum' name='[sum:SFScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2810809122221051907]' derivation='User' name='[usr:Calculation_2810809122221051907:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0dbe4vv0d421zh192edtp1iy3k1m'>
+            <column caption='FA Score' datatype='real' default-format='n#,##0;-#,##0' name='[Calculation_2810809122199683072]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ROUND([FAScore])' />
+            </column>
+            <column datatype='real' name='[FAScore]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_2810809122199683072]' derivation='Sum' name='[sum:Calculation_2810809122199683072:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hw6zk00u6vbvc1digkfp1v8gxca'>
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[TimelyScore]' role='measure' type='quantitative' />
+            <column-instance column='[TimelyScore]' derivation='Sum' name='[sum:TimelyScore:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0k9u6720nalfnx18i56nk0dmec2x'>
+            <column caption='Test Overall' datatype='real' default-format='n#,##0.0;-#,##0.0' name='[Calculation_2810809122220249090]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(sum([ReschedulesScore])+&#13;&#10;SUM([federated.16bqy510calh0p1eagzk001ezetx].[LFScore])+&#13;&#10;SUM([federated.06so1nc1j4rfbl1dg190q09m56bt].[SFScore])+&#13;&#10;SUM([federated.0u4txj70s3bwnk1a2idlp056e2it].[TPSScore])+&#13;&#10;SUM([federated.1j57f75193u96p171y5dq000ed6q].[EdemandScore])+&#13;&#10;SUM([federated.0dbe4vv0d421zh192edtp1iy3k1m].[Calculation_2810809122199683072])+&#13;&#10;SUM([federated.0hw6zk00u6vbvc1digkfp1v8gxca].[TimelyScore])&#13;&#10;)/7' />
+            </column>
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[ReschedulesScore]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ReschedulesScore]' derivation='Sum' name='[sum:ReschedulesScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2810809122220249090]' derivation='User' name='[usr:Calculation_2810809122220249090:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0u4txj70s3bwnk1a2idlp056e2it'>
+            <column datatype='integer' default-format='N' name='[TPSScore]' role='measure' type='quantitative' />
+            <column-instance column='[TPSScore]' derivation='Sum' name='[sum:TPSScore:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.16bqy510calh0p1eagzk001ezetx'>
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[LFScore]' role='measure' type='quantitative' />
+            <column-instance column='[LFScore]' derivation='Sum' name='[sum:LFScore:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1j57f75193u96p171y5dq000ed6q'>
+            <column datatype='integer' default-format='N' name='[EdemandScore]' role='measure' type='quantitative' />
+            <column-instance column='[EdemandScore]' derivation='Sum' name='[sum:EdemandScore:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:ReschedulesScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:LFScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:SFScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:TPSScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:EdemandScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:Calculation_2810809122199683072:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:TimelyScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[usr:Calculation_2810809122220249090:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:ReschedulesScore:qk]&quot;</bucket>
+              <bucket>&quot;[federated.16bqy510calh0p1eagzk001ezetx].[sum:LFScore:qk]&quot;</bucket>
+              <bucket>&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:SFScore:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:TPSScore:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:EdemandScore:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:Calculation_2810809122199683072:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:TimelyScore:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[usr:Calculation_2810809122220249090:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0k9u6720nalfnx18i56nk0dmec2x].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0k9u6720nalfnx18i56nk0dmec2x].[none:FCP:nk] / ([federated.0k9u6720nalfnx18i56nk0dmec2x].[none:Region:nk] / [federated.06so1nc1j4rfbl1dg190q09m56bt].[usr:Calculation_2810809122221051907:nk]))</rows>
+        <cols>[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{60739704-26EB-413D-A521-DFAA8850E783}' />
+    </worksheet>
+    <worksheet name='Reschedules'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FasterScorecard/Reschedules?rev=' id='Reschedules' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Reschedules' name='federated.0k9u6720nalfnx18i56nk0dmec2x' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0k9u6720nalfnx18i56nk0dmec2x'>
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[CountofReschedules]' role='measure' type='quantitative' />
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column caption='Reschedules%' datatype='real' default-format='p0.00%' name='[ReschedulesPercentage]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[ReschedulesScore]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[deliveries]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[CountofReschedules]' derivation='Sum' name='[sum:CountofReschedules:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ReschedulesPercentage]' derivation='Sum' name='[sum:ReschedulesPercentage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ReschedulesScore]' derivation='Sum' name='[sum:ReschedulesScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[deliveries]' derivation='Sum' name='[sum:deliveries:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:CountofReschedules:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:deliveries:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:ReschedulesPercentage:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:ReschedulesScore:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:CountofReschedules:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:deliveries:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:ReschedulesPercentage:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0k9u6720nalfnx18i56nk0dmec2x].[sum:ReschedulesScore:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]' value='144' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0k9u6720nalfnx18i56nk0dmec2x].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0k9u6720nalfnx18i56nk0dmec2x].[none:FCP:nk] / [federated.0k9u6720nalfnx18i56nk0dmec2x].[none:Region:nk])</rows>
+        <cols>[federated.0k9u6720nalfnx18i56nk0dmec2x].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{3C041348-C541-4910-BED7-73E914088943}' />
+    </worksheet>
+    <worksheet name='Service Failures'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FasterScorecard/ServiceFailures?rev=' id='ServiceFailures' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='SF' name='federated.06so1nc1j4rfbl1dg190q09m56bt' />
+          </datasources>
+          <datasource-dependencies datasource='federated.06so1nc1j4rfbl1dg190q09m56bt'>
+            <column datatype='integer' default-format='N' name='[DS]' role='measure' type='quantitative' />
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='N' name='[NC]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column caption='% SF' datatype='real' default-format='p0.00%' name='[ReschedulesPercentage]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[SFScore]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[SF]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[TotalSF]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[deliveries]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DS]' derivation='Sum' name='[sum:DS:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[NC]' derivation='Sum' name='[sum:NC:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ReschedulesPercentage]' derivation='Sum' name='[sum:ReschedulesPercentage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SF]' derivation='Sum' name='[sum:SF:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SFScore]' derivation='Sum' name='[sum:SFScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalSF]' derivation='Sum' name='[sum:TotalSF:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[deliveries]' derivation='Sum' name='[sum:deliveries:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.06so1nc1j4rfbl1dg190q09m56bt].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:ReschedulesPercentage:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:DS:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:NC:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:SF:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:SFScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:TotalSF:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:deliveries:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.06so1nc1j4rfbl1dg190q09m56bt].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:deliveries:qk]&quot;</bucket>
+              <bucket>&quot;[federated.06so1nc1j4rfbl1dg190q09m56bt].[sum:NC:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.06so1nc1j4rfbl1dg190q09m56bt].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.06so1nc1j4rfbl1dg190q09m56bt].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.06so1nc1j4rfbl1dg190q09m56bt].[none:FCP:nk] / [federated.06so1nc1j4rfbl1dg190q09m56bt].[none:Region:nk])</rows>
+        <cols>[federated.06so1nc1j4rfbl1dg190q09m56bt].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{E78573EC-B6D6-4CF4-8EAC-A25E64DFED32}' />
+    </worksheet>
+    <worksheet name='Sheet 9'>
+      <table>
+        <view>
+          <datasources />
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{3B3E3C2C-E9A3-4860-B400-65B736CBAEDF}' />
+    </worksheet>
+    <worksheet name='TPS(WIP)'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FasterScorecard/TPSWIP?rev=' id='TPSWIP' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='TPS' name='federated.0u4txj70s3bwnk1a2idlp056e2it' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0u4txj70s3bwnk1a2idlp056e2it'>
+            <column caption='Average PPR Days' datatype='real' default-format='n#,##0.00;-#,##0.00' name='[Calculation_2452491472102940672]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [pprdays]&lt;0 THEN 0 ELSE [pprdays] END' />
+            </column>
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='N' name='[TPSScore]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[deliveries]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column datatype='real' name='[pprdays]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_2452491472102940672]' derivation='Sum' name='[sum:Calculation_2452491472102940672:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TPSScore]' derivation='Sum' name='[sum:TPSScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[deliveries]' derivation='Sum' name='[sum:deliveries:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0u4txj70s3bwnk1a2idlp056e2it].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:deliveries:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:Calculation_2452491472102940672:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:TPSScore:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0u4txj70s3bwnk1a2idlp056e2it].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:deliveries:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:Calculation_2452491472102940672:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0u4txj70s3bwnk1a2idlp056e2it].[sum:TPSScore:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0u4txj70s3bwnk1a2idlp056e2it].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0u4txj70s3bwnk1a2idlp056e2it].[:Measure Names]' value='125' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0u4txj70s3bwnk1a2idlp056e2it].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0u4txj70s3bwnk1a2idlp056e2it].[none:FCP:nk] / [federated.0u4txj70s3bwnk1a2idlp056e2it].[none:Region:nk])</rows>
+        <cols>[federated.0u4txj70s3bwnk1a2idlp056e2it].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{D9625B3D-C08C-4CBE-BC66-CE1CC548CD13}' />
+    </worksheet>
+    <worksheet name='TimelyResource (WIP)'>
+      <repository-location id='TimelyResourceWIP' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet_reporting)' name='federated.0hw6zk00u6vbvc1digkfp1v8gxca' />
+            <datasource caption='FirstAvailable' name='federated.0dbe4vv0d421zh192edtp1iy3k1m' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dbe4vv0d421zh192edtp1iy3k1m'>
+            <column caption='FA Score' datatype='real' default-format='n#,##0;-#,##0' name='[Calculation_2810809122199683072]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='ROUND([FAScore])' />
+            </column>
+            <column datatype='real' name='[FAScore]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_2810809122199683072]' derivation='Sum' name='[sum:Calculation_2810809122199683072:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hw6zk00u6vbvc1digkfp1v8gxca'>
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[Hastimely]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[OrdersScheduledOn]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='integer' default-format='n#,##0;-#,##0' name='[TimelyScore]' role='measure' type='quantitative' />
+            <column-instance column='[percentageoforders]' derivation='Avg' name='[avg:percentageoforders:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column aggregation='Avg' datatype='real' default-format='p0.00%' name='[percentageoforders]' role='measure' type='quantitative' />
+            <column-instance column='[Hastimely]' derivation='Sum' name='[sum:Hastimely:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[OrdersScheduledOn]' derivation='Sum' name='[sum:OrdersScheduledOn:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TimelyScore]' derivation='Sum' name='[sum:TimelyScore:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:OrdersScheduledOn:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:Hastimely:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[avg:percentageoforders:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:TimelyScore:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dbe4vv0d421zh192edtp1iy3k1m].[sum:Calculation_2810809122199683072:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:OrdersScheduledOn:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[sum:Hastimely:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0hw6zk00u6vbvc1digkfp1v8gxca].[none:FCP:nk] / [federated.0hw6zk00u6vbvc1digkfp1v8gxca].[none:Region:nk])</rows>
+        <cols>[federated.0hw6zk00u6vbvc1digkfp1v8gxca].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{27103C1C-3F5C-4305-AE07-D2CF5F9F3D95}' />
+    </worksheet>
+    <worksheet name='eDemand(WIP)'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FasterScorecard/eDemandWIP?rev=' id='eDemandWIP' path='/t/fragilepaktableau/workbooks/FasterScorecard' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='eDemand' name='federated.1j57f75193u96p171y5dq000ed6q' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1j57f75193u96p171y5dq000ed6q'>
+            <column datatype='real' default-format='p0.00%' name='[%OFD]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='p0.00%' name='[%eDemand]' role='measure' type='quantitative' />
+            <column caption='Precall  %' datatype='real' default-format='p0.00%' name='[Calculation_2452491472105082881]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IFNULL([Precall %],0)' />
+            </column>
+            <column datatype='integer' default-format='N' name='[EdemandScore]' role='measure' type='quantitative' />
+            <column datatype='string' name='[FCP]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='p0.00%' name='[Precall %]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='p0.00%' name='[Summary%]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[TotalEdemand]' role='measure' type='quantitative' />
+            <column datatype='integer' default-format='N' name='[deliveries]' role='measure' type='quantitative' />
+            <column-instance column='[FCP]' derivation='None' name='[none:FCP:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[%OFD]' derivation='Sum' name='[sum:%OFD:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[%eDemand]' derivation='Sum' name='[sum:%eDemand:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2452491472105082881]' derivation='Sum' name='[sum:Calculation_2452491472105082881:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[EdemandScore]' derivation='Sum' name='[sum:EdemandScore:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Precall %]' derivation='Sum' name='[sum:Precall %:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Summary%]' derivation='Sum' name='[sum:Summary%:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalEdemand]' derivation='Sum' name='[sum:TotalEdemand:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[deliveries]' derivation='Sum' name='[sum:deliveries:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1j57f75193u96p171y5dq000ed6q].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:deliveries:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:TotalEdemand:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:\%eDemand:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:\%OFD:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:Calculation_2452491472105082881:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:Summary\%:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:EdemandScore:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1j57f75193u96p171y5dq000ed6q].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:deliveries:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:TotalEdemand:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:\%eDemand:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:\%OFD:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:Precall \%:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:Calculation_2452491472105082881:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:Summary\%:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1j57f75193u96p171y5dq000ed6q].[sum:EdemandScore:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.1j57f75193u96p171y5dq000ed6q].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1j57f75193u96p171y5dq000ed6q].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1j57f75193u96p171y5dq000ed6q].[none:FCP:nk] / [federated.1j57f75193u96p171y5dq000ed6q].[none:Region:nk])</rows>
+        <cols>[federated.1j57f75193u96p171y5dq000ed6q].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{454409E9-238E-4426-85C3-C3A0EE6D7944}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='156'>
+    <window class='worksheet' name='Reschedules'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B127A234-935E-46D8-B2C3-AB00364151AC}' />
+    </window>
+    <window class='worksheet' name='LF'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='200'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4A7463E7-34AB-4751-A83F-3FCC416B3294}' />
+    </window>
+    <window class='worksheet' name='Service Failures'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='200'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{208F3EFF-841E-4747-9BD6-74A11878AAF4}' />
+    </window>
+    <window class='worksheet' name='TPS(WIP)'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='200'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{862C43E7-94A7-455F-8844-99B0DE2F86D6}' />
+    </window>
+    <window class='worksheet' name='eDemand(WIP)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3233E5D3-AFBD-49E0-A42C-4D1A512852CA}' />
+    </window>
+    <window class='worksheet' name='FA (WIP)'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{A946F3DB-7488-4BDA-9E24-B6AF0FFF931A}' />
+    </window>
+    <window class='worksheet' name='TimelyResource (WIP)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D13AE613-30B5-4878-AE44-010634C52E10}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Leaderboard'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{7EFEDB14-C9B4-47D5-B267-FC0BE6EAB05F}' />
+    </window>
+    <window class='worksheet' name='Sheet 9'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{FEBB5371-CB81-48F9-B4A4-000076ED0193}' />
+    </window>
+  </windows>
+</workbook>

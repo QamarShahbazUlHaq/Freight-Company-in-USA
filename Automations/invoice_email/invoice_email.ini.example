@@ -1,0 +1,39 @@
+; Copy to invoice_email.ini (same folder as send_invoices.py) and fill in.
+; Keep invoice_email.ini out of source control: it holds passwords.
+
+[database]
+driver = ODBC Driver 17 for SQL Server
+server = masked-server.example.local
+database = tagnet
+; either trusted_connection = yes, or username + password
+trusted_connection = no
+username = CHANGE_ME
+password = CHANGE_ME
+login_timeout = 30
+; seconds per report query
+query_timeout = 900
+
+; SmtpProfile = relay  (all partners except RST)
+[smtp_relay]
+host = smtp-relay.example.com
+port = 25
+
+; SmtpProfile = auth  (RST: port 587, login, From = the login account, no STARTTLS - as RSTInvoice.py)
+[smtp_auth]
+host = smtp-relay.example.com
+port = 587
+username = masked_user
+password = CHANGE_ME
+from_override = user_d01ec9@example.com
+
+; Optional: SmtpProfile = relay_tls reproduces ArtesanosInvoice.py (relay + STARTTLS)
+[smtp_relay_tls]
+host = smtp-relay.example.com
+port = 25
+starttls = yes
+
+[paths]
+; a dated subfolder is created per run; every attachment sent is kept there
+output_dir = E:\Python code\files\invoice_email\output
+log_dir = E:\Python code\files\invoice_email\logs
+arhaus_logo = E:\Python code\files\Capturelogo.png

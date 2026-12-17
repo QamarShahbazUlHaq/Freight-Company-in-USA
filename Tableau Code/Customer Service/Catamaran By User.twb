@@ -1,0 +1,1617 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20261.26.0211.1127                               -->
+<workbook original-version='18.1' source-build='2026.1.0 (20261.26.0211.1127)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser?rev=2.4' id='CatamaranByUser' path='/t/fragilepaktableau/workbooks' revision='2.5' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244208129]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+        <calculation class='tableau' formula='#2026-02-25#' />
+      </column>
+      <column caption='End Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244142592]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+        <calculation class='tableau' formula='#2026-02-25#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.1y01iss0fy389616uhr0c0f1utco' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1ld71sn0pwjvkf1dypnc210zvf40'>
+            <connection SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1ld71sn0pwjvkf1dypnc210zvf40' name='Custom SQL Query' type='text'><![CDATA[SELECT 
+
+aa.UserEmail,
+aa.ConversationID,
+aa.Source,
+aa.Action,
+aa.Type,
+us.userFirstName + ' ' + us.userlastname as UserName,
+COUNT(aa.Action) as Counts
+
+FROM tagnet_CatamaranTMS_AuditLog aa
+left join tagnet_users us on aa.UserEmail = us.EmailAddress and us.UserFirstName not like '%admin%'
+WHERE 
+CONVERT(datetime, CONVERT(datetimeoffset, (aa.dateadded at time zone 'UTC') AT TIME ZONE 'Pacific Standard Time')) >>= <[Parameters].[Parameter 1]>
+AND cast((CONVERT(datetime, CONVERT(datetimeoffset, (aa.dateadded at time zone 'UTC') AT TIME ZONE 'Pacific Standard Time'))) as date) <<= <[Parameters].[Parameter 2]>
+AND aa.Source IS NOT NULL
+AND ISNULL(aa.UserEmail, '') != ''
+AND aa.UserEmail NOT LIKE 'catamaran.messages%@fragilepak.com'
+--AND (aa.UserEmail like '%@agentgrid.net' OR aa.UserEmail like '%@fragilepak.com')
+AND aa.UserEmail NOT IN (SELECT GroupEmail FROM tagnet_CatamaranTMS_Group2Email)
+AND ((aa.Action = 'Create' AND aa.Type = 'Ticket Conversation')
+OR (aa.Action = 'Create' AND aa.Type = 'Ticket Side Conversation')
+OR (aa.Action = 'Insert' AND aa.Type = 'Message' AND aa.Source != 'tagnet'))
+AND Source != 'emailBot'
+AND aa.UserEmail IN (
+SELECT EmailAddress FROM tagnet_Users
+WHERE EmailAddress like '%@agentgrid.net'
+OR EmailAddress like '%@fragilepak.com'
+OR EmailAddress like '%progisticsdistribution.com'
+)
+
+Group by  aa.UserEmail, aa.Source, aa.Action, aa.Type, us.userFirstName + ' ' + us.userlastname,aa.ConversationID]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>UserEmail</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[UserEmail]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>UserEmail</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>250</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ConversationID</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ConversationID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ConversationID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>19</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIGINT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SBIGINT&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Source]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Source</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Action</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Action]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Action</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Type]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Type</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>UserName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[UserName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>UserName</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>71</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Counts</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Counts]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Counts</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_A71699BF0AFA4142809D9A4E5C8F7DEC]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[Action]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;Create&quot;' value='Created CIDs' />
+          <alias key='&quot;Insert&quot;' value='Emails' />
+        </aliases>
+      </column>
+      <column caption='Action Filter' datatype='boolean' name='[Calculation_1147292007024873472]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Action Set]' />
+      </column>
+      <column caption='Source Filter' datatype='boolean' name='[Calculation_1147292007025025025]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Source Set]' />
+      </column>
+      <column caption='Type Filter' datatype='boolean' name='[Calculation_1147292007025111042]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Type Set]' />
+      </column>
+      <column caption='Row #' datatype='integer' name='[Calculation_1147292007025709059]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='INDEX()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Today' datatype='date' name='[Calculation_4471230035244142592]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='Yesterday' datatype='date' name='[Calculation_4471230035244208129]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[Calculation_4471230035244142592]-1' />
+      </column>
+      <column aggregation='Sum' caption='CID' datatype='integer' name='[ConversationID]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Source]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Type]' role='dimension' type='nominal' />
+      <column datatype='string' name='[UserEmail]' role='dimension' type='nominal' />
+      <column datatype='string' name='[UserName]' role='dimension' type='nominal' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_A71699BF0AFA4142809D9A4E5C8F7DEC]' role='measure' type='quantitative' />
+      <group caption='Acción (Action,Source,UserEmail,UserName)' hidden='true' name='[Action (Action,Source,UserEmail,UserName)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[Action]' />
+          <groupfilter function='level-members' level='[Source]' />
+          <groupfilter function='level-members' level='[UserEmail]' />
+          <groupfilter function='level-members' level='[UserName]' />
+        </groupfilter>
+      </group>
+      <group caption='Action Set' name='[Action Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Action]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Source Set' name='[Source Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='member' level='[Source]' member='&quot;CatamaranApp&quot;' />
+          <groupfilter function='member' level='[Source]' member='&quot;Tagnet&quot;' />
+        </groupfilter>
+      </group>
+      <group caption='Type Set' name='[Type Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;Message&quot;' function='range' level='[Type]' to='&quot;Ticket Side Conversation&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244208129]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+          <calculation class='tableau' formula='#2026-02-25#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244142592]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+          <calculation class='tableau' formula='#2026-02-25#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_A71699BF0AFA4142809D9A4E5C8F7DEC'>
+            <properties context=''>
+              <relation connection='sqlserver.1ld71sn0pwjvkf1dypnc210zvf40' name='Custom SQL Query' type='text'><![CDATA[SELECT 
+
+aa.UserEmail,
+aa.ConversationID,
+aa.Source,
+aa.Action,
+aa.Type,
+us.userFirstName + ' ' + us.userlastname as UserName,
+COUNT(aa.Action) as Counts
+
+FROM tagnet_CatamaranTMS_AuditLog aa
+left join tagnet_users us on aa.UserEmail = us.EmailAddress and us.UserFirstName not like '%admin%'
+WHERE 
+CONVERT(datetime, CONVERT(datetimeoffset, (aa.dateadded at time zone 'UTC') AT TIME ZONE 'Pacific Standard Time')) >>= <[Parameters].[Parameter 1]>
+AND cast((CONVERT(datetime, CONVERT(datetimeoffset, (aa.dateadded at time zone 'UTC') AT TIME ZONE 'Pacific Standard Time'))) as date) <<= <[Parameters].[Parameter 2]>
+AND aa.Source IS NOT NULL
+AND ISNULL(aa.UserEmail, '') != ''
+AND aa.UserEmail NOT LIKE 'catamaran.messages%@fragilepak.com'
+--AND (aa.UserEmail like '%@agentgrid.net' OR aa.UserEmail like '%@fragilepak.com')
+AND aa.UserEmail NOT IN (SELECT GroupEmail FROM tagnet_CatamaranTMS_Group2Email)
+AND ((aa.Action = 'Create' AND aa.Type = 'Ticket Conversation')
+OR (aa.Action = 'Create' AND aa.Type = 'Ticket Side Conversation')
+OR (aa.Action = 'Insert' AND aa.Type = 'Message' AND aa.Source != 'tagnet'))
+AND Source != 'emailBot'
+AND aa.UserEmail IN (
+SELECT EmailAddress FROM tagnet_Users
+WHERE EmailAddress like '%@agentgrid.net'
+OR EmailAddress like '%@fragilepak.com'
+OR EmailAddress like '%progisticsdistribution.com'
+)
+
+Group by  aa.UserEmail, aa.Source, aa.Action, aa.Type, us.userFirstName + ' ' + us.userlastname,aa.ConversationID]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption='inbounds and outbounds' inline='true' name='federated.0a2cw7a0sz61l519azmzu0c2tmcp' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.090jops1kfl22w11dj9hf1bxs3kp'>
+            <connection IsolationLevel='ReadUncommitted' SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.090jops1kfl22w11dj9hf1bxs3kp' name='Consulta SQL personalizada' type='text'><![CDATA[SELECT 
+--*,
+--i.InboxId,
+i.InboxName,
+--g.GroupId,
+g.GroupName,
+ticketsOnInbox.tcount as TotalTicketsByInbox,
+ticketsOnGroup.tcount as TotalTicketsByGroup,
+outBoundCreated.tcount as TotalOutboundTicketsByGroup,
+-- Would it be worth another query for inbound i dont think there should be edge case...
+(ticketsOnGroup.tcount - outBoundCreated.tcount) as TotalInboundTicketsByGroup,
+outBoundMessages.tcount as TotalOutBoundMessagesByGroup,
+inBoundMessages.tcount as TotalInboundMessagesByGroup
+FROM enum.tagnet_CatamaranTMS_Inboxes i
+
+JOIN tagnet_CatamaranTMS_Inbox2Group ig
+ON i.InboxId = ig.InboxId
+JOIN enum.tagnet_CatamaranTMS_Groups g
+ON g.GroupId = ig.GroupId
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND (tc.CreatedDate >>= <[Parameters].[Parameter 1]>)
+	AND (Cast(tc.CreatedDate as date) <<= <[Parameters].[Parameter 2]>)
+) ticketsOnGroup
+
+CROSS APPLY (
+	SELECT COUNT(tc.ConversationId) tcount
+FROM tagnet_CatamaranTMS_TicketConversations tc
+JOIN tagnet_CatamaranTMS_Conversation2Group cg
+ON tc.ConversationId = cg.ConversationId
+JOIN tagnet_CatamaranTMS_Inbox2Group ig
+ON cg.GroupId = ig.GroupId
+WHERE ig.InboxId = i.InboxId
+AND (tc.CreatedDate >>= <[Parameters].[Parameter 1]>)
+AND (Cast(tc.CreatedDate as date) <<= <[Parameters].[Parameter 2]>)
+) ticketsOnInbox
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND CreatedBy IN (
+			SELECT EmailAddress FROM tagnet_Users
+			WHERE EmailAddress like '%@fragilepak%'
+			OR EmailAddress like '%@agentgrid%'
+			OR EmailAddress like '%@progisticsdistribution%'
+		)
+		AND (tc.CreatedDate >>= <[Parameters].[Parameter 1]>)
+		AND (Cast(tc.CreatedDate as date) <<= <[Parameters].[Parameter 2]>)
+) outboundCreated
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	JOIN tagnet_CatamaranTMS_Conversation2Message cm
+	ON tc.ConversationId = cm.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND MessageBy IN (
+			SELECT EmailAddress FROM tagnet_Users
+			WHERE EmailAddress like '%@fragilepak%'
+			OR EmailAddress like '%@agentgrid%'
+			OR EmailAddress like '%@progisticsdistribution%'
+		)
+		AND (cm.DateAdded >>= <[Parameters].[Parameter 1]>)
+		AND (Cast(cm.DateAdded as date) <<= <[Parameters].[Parameter 2]>)
+) outBoundMessages
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	JOIN tagnet_CatamaranTMS_Conversation2Message cm
+	ON tc.ConversationId = cm.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND MessageBy NOT IN (
+			SELECT EmailAddress FROM tagnet_Users
+			WHERE EmailAddress like '%@fragilepak%'
+			OR EmailAddress like '%@agentgrid%'
+			OR EmailAddress like '%@progisticsdistribution%'
+		)
+	AND MessageBy NOT LIKE 'catamaran.messages+%'
+	AND (cm.DateAdded >>= <[Parameters].[Parameter 1]>)
+	AND (Cast(cm.DateAdded as date) <<= <[Parameters].[Parameter 2]>)
+) inBoundMessages]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>InboxName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[InboxName]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>InboxName</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>150</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>GroupName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[GroupName]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>GroupName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalTicketsByInbox</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalTicketsByInbox]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>TotalTicketsByInbox</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalTicketsByGroup</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalTicketsByGroup]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>TotalTicketsByGroup</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalOutboundTicketsByGroup</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalOutboundTicketsByGroup]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>TotalOutboundTicketsByGroup</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalInboundTicketsByGroup</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalInboundTicketsByGroup]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>TotalInboundTicketsByGroup</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalOutBoundMessagesByGroup</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalOutBoundMessagesByGroup]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>TotalOutBoundMessagesByGroup</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalInboundMessagesByGroup</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[TotalInboundMessagesByGroup]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>TotalInboundMessagesByGroup</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E1B2421B2BB84140978207B9FC705AB5]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Inbound Emails By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalInboundMessagesByGroup]' role='measure' type='quantitative' />
+      <column caption='Inbound CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalInboundTicketsByGroup]' role='measure' type='quantitative' />
+      <column caption='OutBound Emails By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalOutBoundMessagesByGroup]' role='measure' type='quantitative' />
+      <column caption='Outbound CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalOutboundTicketsByGroup]' role='measure' type='quantitative' />
+      <column caption='CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalTicketsByGroup]' role='measure' type='quantitative' />
+      <column caption='CID By Inbox' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalTicketsByInbox]' role='measure' type='quantitative' />
+      <column caption='Consulta SQL personalizada' datatype='table' name='[__tableau_internal_object_id__].[_E1B2421B2BB84140978207B9FC705AB5]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244208129]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+          <calculation class='tableau' formula='#2026-02-25#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244142592]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+          <calculation class='tableau' formula='#2026-02-25#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Consulta SQL personalizada' id='_E1B2421B2BB84140978207B9FC705AB5'>
+            <properties context=''>
+              <relation connection='sqlserver.090jops1kfl22w11dj9hf1bxs3kp' name='Consulta SQL personalizada' type='text'><![CDATA[SELECT 
+--*,
+--i.InboxId,
+i.InboxName,
+--g.GroupId,
+g.GroupName,
+ticketsOnInbox.tcount as TotalTicketsByInbox,
+ticketsOnGroup.tcount as TotalTicketsByGroup,
+outBoundCreated.tcount as TotalOutboundTicketsByGroup,
+-- Would it be worth another query for inbound i dont think there should be edge case...
+(ticketsOnGroup.tcount - outBoundCreated.tcount) as TotalInboundTicketsByGroup,
+outBoundMessages.tcount as TotalOutBoundMessagesByGroup,
+inBoundMessages.tcount as TotalInboundMessagesByGroup
+FROM enum.tagnet_CatamaranTMS_Inboxes i
+
+JOIN tagnet_CatamaranTMS_Inbox2Group ig
+ON i.InboxId = ig.InboxId
+JOIN enum.tagnet_CatamaranTMS_Groups g
+ON g.GroupId = ig.GroupId
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND (tc.CreatedDate >>= <[Parameters].[Parameter 1]>)
+	AND (Cast(tc.CreatedDate as date) <<= <[Parameters].[Parameter 2]>)
+) ticketsOnGroup
+
+CROSS APPLY (
+	SELECT COUNT(tc.ConversationId) tcount
+FROM tagnet_CatamaranTMS_TicketConversations tc
+JOIN tagnet_CatamaranTMS_Conversation2Group cg
+ON tc.ConversationId = cg.ConversationId
+JOIN tagnet_CatamaranTMS_Inbox2Group ig
+ON cg.GroupId = ig.GroupId
+WHERE ig.InboxId = i.InboxId
+AND (tc.CreatedDate >>= <[Parameters].[Parameter 1]>)
+AND (Cast(tc.CreatedDate as date) <<= <[Parameters].[Parameter 2]>)
+) ticketsOnInbox
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND CreatedBy IN (
+			SELECT EmailAddress FROM tagnet_Users
+			WHERE EmailAddress like '%@fragilepak%'
+			OR EmailAddress like '%@agentgrid%'
+			OR EmailAddress like '%@progisticsdistribution%'
+		)
+		AND (tc.CreatedDate >>= <[Parameters].[Parameter 1]>)
+		AND (Cast(tc.CreatedDate as date) <<= <[Parameters].[Parameter 2]>)
+) outboundCreated
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	JOIN tagnet_CatamaranTMS_Conversation2Message cm
+	ON tc.ConversationId = cm.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND MessageBy IN (
+			SELECT EmailAddress FROM tagnet_Users
+			WHERE EmailAddress like '%@fragilepak%'
+			OR EmailAddress like '%@agentgrid%'
+			OR EmailAddress like '%@progisticsdistribution%'
+		)
+		AND (cm.DateAdded >>= <[Parameters].[Parameter 1]>)
+		AND (Cast(cm.DateAdded as date) <<= <[Parameters].[Parameter 2]>)
+) outBoundMessages
+
+CROSS APPLY (
+	SELECT 
+		COUNT(gr.ConversationId) tcount 
+	FROM tagnet_CatamaranTMS_Conversation2Group gr
+	JOIN tagnet_CatamaranTMS_TicketConversations tc
+	ON tc.ConversationId = gr.ConversationId
+	JOIN tagnet_CatamaranTMS_Conversation2Message cm
+	ON tc.ConversationId = cm.ConversationId
+	WHERE gr.GroupId = g.GroupId
+	AND MessageBy NOT IN (
+			SELECT EmailAddress FROM tagnet_Users
+			WHERE EmailAddress like '%@fragilepak%'
+			OR EmailAddress like '%@agentgrid%'
+			OR EmailAddress like '%@progisticsdistribution%'
+		)
+	AND MessageBy NOT LIKE 'catamaran.messages+%'
+	AND (cm.DateAdded >>= <[Parameters].[Parameter 1]>)
+	AND (Cast(cm.DateAdded as date) <<= <[Parameters].[Parameter 2]>)
+) inBoundMessages]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Filtrar1' name='[Action1_E5684736CB4D4F51A5D0EC9436E3FDCC]'>
+      <activation auto-clear='true' type='on-select' />
+      <source datasource='federated.1y01iss0fy389616uhr0c0f1utco' type='datasource'>
+        <exclude-sheet name='CID&apos;s Details' />
+      </source>
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value='CID&apos;s Details' />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name='AllData'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser/AllData?rev=' id='AllData' path='/t/fragilepaktableau/workbooks/CatamaranByUser' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='inbounds and outbounds' name='federated.0a2cw7a0sz61l519azmzu0c2tmcp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0a2cw7a0sz61l519azmzu0c2tmcp'>
+            <column datatype='string' name='[GroupName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[InboxName]' role='dimension' type='nominal' />
+            <column caption='Inbound Emails By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalInboundMessagesByGroup]' role='measure' type='quantitative' />
+            <column caption='Inbound CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalInboundTicketsByGroup]' role='measure' type='quantitative' />
+            <column caption='OutBound Emails By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalOutBoundMessagesByGroup]' role='measure' type='quantitative' />
+            <column caption='Outbound CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalOutboundTicketsByGroup]' role='measure' type='quantitative' />
+            <column caption='CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalTicketsByGroup]' role='measure' type='quantitative' />
+            <column caption='CID By Inbox' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalTicketsByInbox]' role='measure' type='quantitative' />
+            <column-instance column='[GroupName]' derivation='None' name='[none:GroupName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[InboxName]' derivation='None' name='[none:InboxName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[TotalInboundMessagesByGroup]' derivation='Sum' name='[sum:TotalInboundMessagesByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalInboundTicketsByGroup]' derivation='Sum' name='[sum:TotalInboundTicketsByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalOutBoundMessagesByGroup]' derivation='Sum' name='[sum:TotalOutBoundMessagesByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalOutboundTicketsByGroup]' derivation='Sum' name='[sum:TotalOutboundTicketsByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalTicketsByGroup]' derivation='Sum' name='[sum:TotalTicketsByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalTicketsByInbox]' derivation='Sum' name='[sum:TotalTicketsByInbox:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalTicketsByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalTicketsByInbox:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutboundTicketsByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundTicketsByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutBoundMessagesByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundMessagesByGroup:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalTicketsByGroup:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalTicketsByInbox:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutboundTicketsByGroup:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundTicketsByGroup:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutBoundMessagesByGroup:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundMessagesByGroup:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]' value='129' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:InboxName:nk] / [federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:GroupName:nk])</rows>
+        <cols>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{73B504AD-99C8-4EC7-9D54-6E50E8AEC591}' />
+    </worksheet>
+    <worksheet name='CID&apos;s Details'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser/CIDsDetails?rev=' id='CIDsDetails' path='/t/fragilepaktableau/workbooks/CatamaranByUser' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1y01iss0fy389616uhr0c0f1utco' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1y01iss0fy389616uhr0c0f1utco'>
+            <column datatype='string' name='[Action]' role='dimension' type='nominal'>
+              <aliases>
+                <alias key='&quot;Create&quot;' value='Created CIDs' />
+                <alias key='&quot;Insert&quot;' value='Emails' />
+              </aliases>
+            </column>
+            <column aggregation='Sum' caption='CID' datatype='integer' name='[ConversationID]' role='dimension' type='ordinal' />
+            <column datatype='integer' name='[Counts]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Source]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserEmail]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserName]' role='dimension' type='nominal' />
+            <column-instance column='[ConversationID]' derivation='None' name='[none:ConversationID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[UserName]' derivation='None' name='[none:UserName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Counts]' derivation='Sum' name='[sum:Counts:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[Action (Action,Source,UserEmail,UserName)]'>
+            <groupfilter function='crossjoin' user:ui-action-filter='[Action1_E5684736CB4D4F51A5D0EC9436E3FDCC]' user:ui-enumeration='all' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[Action]' />
+              <groupfilter function='level-members' level='[Source]' />
+              <groupfilter function='level-members' level='[UserEmail]' />
+              <groupfilter function='level-members' level='[UserName]' />
+            </groupfilter>
+          </filter>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.1y01iss0fy389616uhr0c0f1utco].[none:ConversationID:ok]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.1y01iss0fy389616uhr0c0f1utco].[sum:Counts:qk]' shelf='rows' />
+          </shelf-sorts>
+          <slices>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[Action (Action,Source,UserEmail,UserName)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1y01iss0fy389616uhr0c0f1utco].[sum:Counts:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk] / [federated.1y01iss0fy389616uhr0c0f1utco].[none:ConversationID:ok])</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{DCA3C8A2-7AF0-45FE-8013-79E4B4818D58}' />
+    </worksheet>
+    <worksheet name='Catamaran Data '>
+      <repository-location id='CatamaranData' path='/workbooks/CatamaranByUser' revision='' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1y01iss0fy389616uhr0c0f1utco' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1y01iss0fy389616uhr0c0f1utco'>
+            <column datatype='string' name='[Action]' role='dimension' type='nominal'>
+              <aliases>
+                <alias key='&quot;Create&quot;' value='Created CIDs' />
+                <alias key='&quot;Insert&quot;' value='Emails' />
+              </aliases>
+            </column>
+            <column caption='Action Filter' datatype='boolean' name='[Calculation_1147292007024873472]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Action Set]' />
+            </column>
+            <column caption='Source Filter' datatype='boolean' name='[Calculation_1147292007025025025]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Source Set]' />
+            </column>
+            <column caption='Type Filter' datatype='boolean' name='[Calculation_1147292007025111042]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Type Set]' />
+            </column>
+            <column datatype='integer' name='[Counts]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Source]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Type]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserEmail]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserName]' role='dimension' type='nominal' />
+            <column-instance column='[Action]' derivation='None' name='[none:Action:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1147292007024873472]' derivation='None' name='[none:Calculation_1147292007024873472:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1147292007025025025]' derivation='None' name='[none:Calculation_1147292007025025025:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1147292007025111042]' derivation='None' name='[none:Calculation_1147292007025111042:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Source]' derivation='None' name='[none:Source:nk]' pivot='key' type='nominal' />
+            <column-instance column='[UserEmail]' derivation='None' name='[none:UserEmail:nk]' pivot='key' type='nominal' />
+            <column-instance column='[UserName]' derivation='None' name='[none:UserName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Counts]' derivation='Sum' name='[sum:Counts:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007024873472:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1147292007024873472:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025025025:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1147292007025025025:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025111042:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1147292007025111042:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]'>
+            <groupfilter function='level-members' level='[none:UserName:nk]' />
+          </filter>
+          <slices>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007024873472:nk]</column>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025025025:nk]</column>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025111042:nk]</column>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Source:nk]' value='110' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserEmail:nk]' value='216' />
+            <format attr='width' field='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]' value='140' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1y01iss0fy389616uhr0c0f1utco].[Action Set]' value='Action:'>
+              <formatted-text>
+                <run>Action:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1y01iss0fy389616uhr0c0f1utco].[Source Set]' value='Source:'>
+              <formatted-text>
+                <run>Source:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1y01iss0fy389616uhr0c0f1utco].[Type Set]' value='Type:'>
+              <formatted-text>
+                <run>Type:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1y01iss0fy389616uhr0c0f1utco].[sum:Counts:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk] / [federated.1y01iss0fy389616uhr0c0f1utco].[none:UserEmail:nk])</rows>
+        <cols total='true'>([federated.1y01iss0fy389616uhr0c0f1utco].[none:Action:nk] / [federated.1y01iss0fy389616uhr0c0f1utco].[none:Source:nk])</cols>
+      </table>
+      <simple-id uuid='{62F37469-B8C9-449F-8315-34D0A7558726}' />
+    </worksheet>
+    <worksheet name='Catamaran Email Report'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>&lt;Sheet Name&gt; &lt;</run>
+            <run>[Parameters].[Parameter 1]</run>
+            <run>&gt; - &lt;</run>
+            <run>[Parameters].[Parameter 2]</run>
+            <run>&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser/CatamaranEmailReport?rev=' id='CatamaranEmailReport' path='/t/fragilepaktableau/workbooks/CatamaranByUser' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1y01iss0fy389616uhr0c0f1utco' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244208129]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+              <calculation class='tableau' formula='#2026-02-25#' />
+            </column>
+            <column caption='End Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244142592]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+              <calculation class='tableau' formula='#2026-02-25#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1y01iss0fy389616uhr0c0f1utco'>
+            <column datatype='string' name='[Action]' role='dimension' type='nominal'>
+              <aliases>
+                <alias key='&quot;Create&quot;' value='Created CIDs' />
+                <alias key='&quot;Insert&quot;' value='Emails' />
+              </aliases>
+            </column>
+            <column caption='Action Filter' datatype='boolean' name='[Calculation_1147292007024873472]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Action Set]' />
+            </column>
+            <column caption='Source Filter' datatype='boolean' name='[Calculation_1147292007025025025]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Source Set]' />
+            </column>
+            <column caption='Type Filter' datatype='boolean' name='[Calculation_1147292007025111042]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Type Set]' />
+            </column>
+            <column datatype='integer' name='[Counts]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Source]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Type]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserEmail]' role='dimension' type='nominal' />
+            <column datatype='string' name='[UserName]' role='dimension' type='nominal' />
+            <column-instance column='[Action]' derivation='None' name='[none:Action:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1147292007024873472]' derivation='None' name='[none:Calculation_1147292007024873472:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1147292007025025025]' derivation='None' name='[none:Calculation_1147292007025025025:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1147292007025111042]' derivation='None' name='[none:Calculation_1147292007025111042:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Source]' derivation='None' name='[none:Source:nk]' pivot='key' type='nominal' />
+            <column-instance column='[UserEmail]' derivation='None' name='[none:UserEmail:nk]' pivot='key' type='nominal' />
+            <column-instance column='[UserName]' derivation='None' name='[none:UserName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Counts]' derivation='Sum' name='[sum:Counts:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007024873472:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1147292007024873472:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025025025:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1147292007025025025:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025111042:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1147292007025111042:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]'>
+            <groupfilter function='level-members' level='[none:UserName:nk]' />
+          </filter>
+          <slices>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007024873472:nk]</column>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025025025:nk]</column>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025111042:nk]</column>
+            <column>[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1y01iss0fy389616uhr0c0f1utco].[none:Source:nk]' value='110' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserEmail:nk]' value='216' />
+            <format attr='width' field='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]' value='140' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1y01iss0fy389616uhr0c0f1utco].[Action Set]' value='Action:'>
+              <formatted-text>
+                <run>Action:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1y01iss0fy389616uhr0c0f1utco].[Source Set]' value='Source:'>
+              <formatted-text>
+                <run>Source:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1y01iss0fy389616uhr0c0f1utco].[Type Set]' value='Type:'>
+              <formatted-text>
+                <run>Type:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1y01iss0fy389616uhr0c0f1utco].[sum:Counts:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk] / [federated.1y01iss0fy389616uhr0c0f1utco].[none:UserEmail:nk])</rows>
+        <cols total='true'>([federated.1y01iss0fy389616uhr0c0f1utco].[none:Action:nk] / [federated.1y01iss0fy389616uhr0c0f1utco].[none:Source:nk])</cols>
+      </table>
+      <simple-id uuid='{22B0F04E-9F1F-476D-BD88-71DB4662CD01}' />
+    </worksheet>
+    <worksheet name='Inbounds and Outbounds CIDs by groups and view'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser/InboundsandOutboundsCIDsbygroupsandview?rev=' id='InboundsandOutboundsCIDsbygroupsandview' path='/t/fragilepaktableau/workbooks/CatamaranByUser' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='inbounds and outbounds' name='federated.0a2cw7a0sz61l519azmzu0c2tmcp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0a2cw7a0sz61l519azmzu0c2tmcp'>
+            <column datatype='string' name='[GroupName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[InboxName]' role='dimension' type='nominal' />
+            <column caption='Inbound CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalInboundTicketsByGroup]' role='measure' type='quantitative' />
+            <column caption='Outbound CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalOutboundTicketsByGroup]' role='measure' type='quantitative' />
+            <column caption='CID By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalTicketsByGroup]' role='measure' type='quantitative' />
+            <column-instance column='[GroupName]' derivation='None' name='[none:GroupName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[InboxName]' derivation='None' name='[none:InboxName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[TotalInboundTicketsByGroup]' derivation='Sum' name='[sum:TotalInboundTicketsByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalOutboundTicketsByGroup]' derivation='Sum' name='[sum:TotalOutboundTicketsByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalTicketsByGroup]' derivation='Sum' name='[sum:TotalTicketsByGroup:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalTicketsByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundTicketsByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutboundTicketsByGroup:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalTicketsByGroup:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundTicketsByGroup:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutboundTicketsByGroup:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]' value='184' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows onTop='true' total='true'>([federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:InboxName:nk] / [federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:GroupName:nk])</rows>
+        <cols>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]</cols>
+        <subtotals>
+          <column>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:InboxName:nk]</column>
+        </subtotals>
+      </table>
+      <simple-id uuid='{8D822F08-659E-4628-9540-978D19872831}' />
+    </worksheet>
+    <worksheet name='Inbounds and Outbounds Emails by groups and view'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser/InboundsandOutboundsEmailsbygroupsandview?rev=' id='InboundsandOutboundsEmailsbygroupsandview' path='/t/fragilepaktableau/workbooks/CatamaranByUser' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='inbounds and outbounds' name='federated.0a2cw7a0sz61l519azmzu0c2tmcp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0a2cw7a0sz61l519azmzu0c2tmcp'>
+            <column datatype='string' name='[GroupName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[InboxName]' role='dimension' type='nominal' />
+            <column caption='Inbound Emails By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalInboundMessagesByGroup]' role='measure' type='quantitative' />
+            <column caption='OutBound Emails By Group' datatype='integer' default-format='n#,##0;-#,##0' name='[TotalOutBoundMessagesByGroup]' role='measure' type='quantitative' />
+            <column-instance column='[GroupName]' derivation='None' name='[none:GroupName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[InboxName]' derivation='None' name='[none:InboxName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[TotalInboundMessagesByGroup]' derivation='Sum' name='[sum:TotalInboundMessagesByGroup:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalOutBoundMessagesByGroup]' derivation='Sum' name='[sum:TotalOutBoundMessagesByGroup:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalInboundMessagesByGroup:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[sum:TotalOutBoundMessagesByGroup:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]' value='162' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows onTop='true' total='true'>([federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:InboxName:nk] / [federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:GroupName:nk])</rows>
+        <cols>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[:Measure Names]</cols>
+        <subtotals>
+          <column>[federated.0a2cw7a0sz61l519azmzu0c2tmcp].[none:InboxName:nk]</column>
+        </subtotals>
+      </table>
+      <simple-id uuid='{F6BCFDE4-4253-4C97-A5AF-AFE6EC68886D}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Catamaran by User'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CatamaranByUser/CatamaranbyUser?rev=' id='CatamaranbyUser' path='/t/fragilepaktableau/workbooks/CatamaranByUser' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Custom SQL Query (tagnet)' name='federated.1y01iss0fy389616uhr0c0f1utco' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244208129]' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+          <calculation class='tableau' formula='#2026-02-25#' />
+        </column>
+        <column caption='End Date' datatype='date' default-value-field='[federated.1y01iss0fy389616uhr0c0f1utco].[Calculation_4471230035244142592]' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2026-02-25#'>
+          <calculation class='tableau' formula='#2026-02-25#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1y01iss0fy389616uhr0c0f1utco'>
+        <column datatype='string' name='[UserName]' role='dimension' type='nominal' />
+        <column-instance column='[UserName]' derivation='None' name='[none:UserName:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='82400' x='800' y='1000'>
+              <zone h='98000' id='3' name='Catamaran Data ' w='82400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='1000'>
+              <zone h='7000' id='8' type-v2='empty' w='16000' x='83200' y='1000'>
+                <zone h='7000' id='8' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Action Set]' type-v2='setMembership' w='16000' x='83200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='7000' id='9' type-v2='empty' w='16000' x='83200' y='8000'>
+                <zone h='7000' id='9' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Source Set]' type-v2='setMembership' w='16000' x='83200' y='8000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='7000' id='10' type-v2='empty' w='16000' x='83200' y='15000'>
+                <zone h='7000' id='10' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Type Set]' type-v2='setMembership' w='16000' x='83200' y='15000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='7000' id='14' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]' type-v2='filter' values='database' w='16000' x='83200' y='22000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6625' id='11' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='29000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6625' id='12' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='16000' x='83200' y='35625'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='54' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='53' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='7000' id='8' type-v2='empty' w='16000' x='83200' y='1000'>
+                  <zone h='7000' id='8' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Action Set]' type-v2='setMembership' w='16000' x='83200' y='1000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='7000' id='9' type-v2='empty' w='16000' x='83200' y='8000'>
+                  <zone h='7000' id='9' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Source Set]' type-v2='setMembership' w='16000' x='83200' y='8000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='7000' id='10' type-v2='empty' w='16000' x='83200' y='15000'>
+                  <zone h='7000' id='10' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Type Set]' type-v2='setMembership' w='16000' x='83200' y='15000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='7000' id='14' mode='checkdropdown' name='Catamaran Data ' param='[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]' type-v2='filter' values='database' w='16000' x='83200' y='22000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Catamaran Data ' w='82400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6625' id='11' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='29000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6625' id='12' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='16000' x='83200' y='35625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{3C517B9E-35F5-4D76-8D20-F5E27CC2D0E6}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='51'>
+    <window class='worksheet' name='Catamaran Data '>
+      <cards>
+        <edge name='left'>
+          <strip size='128'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='28'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='128'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Action Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Source Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Type Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Action:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007024873472:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025025025:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Calculation_1147292007025111042:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:ConversationID:ok]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Source:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:Type:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserEmail:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[none:UserName:nk]</field>
+            <field>[federated.1y01iss0fy389616uhr0c0f1utco].[usr:Calculation_1147292007025709059:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{9952E6B9-0B18-4377-BDD6-3E561ADC370B}' />
+    </window>
+    <window class='worksheet' name='Catamaran Email Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='35'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Action Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Source Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1y01iss0fy389616uhr0c0f1utco].[Type Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{BE0EB22F-D845-4322-A6AB-115F5B27896F}' />
+    </window>
+    <window class='worksheet' name='CID&apos;s Details'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{55929047-8807-4AD8-8332-BD17E19A893B}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Inbounds and Outbounds CIDs by groups and view'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{CDA3FF56-D720-431F-BBBD-E2025122862D}' />
+    </window>
+    <window class='worksheet' name='Inbounds and Outbounds Emails by groups and view'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{36BBE703-B4EC-42C9-B66A-5A92AEAD65EB}' />
+    </window>
+    <window class='worksheet' name='AllData'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4FDA53A0-68D9-4C82-8D90-A91858B3B6B9}' />
+    </window>
+    <window class='dashboard' name='Catamaran by User'>
+      <viewpoints>
+        <viewpoint name='Catamaran Data '>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{D619CA12-7AB8-4AAB-98A5-BBD9184275F0}' />
+    </window>
+  </windows>
+</workbook>

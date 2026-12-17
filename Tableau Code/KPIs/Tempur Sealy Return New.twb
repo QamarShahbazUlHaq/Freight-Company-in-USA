@@ -1,0 +1,853 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0620.1802                               -->
+<workbook original-version='18.1' source-build='2025.2.0 (20252.25.0620.1802)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TempurSealyReturnNew?rev=1.3' id='TempurSealyReturnNew' path='/t/fragilepaktableau/workbooks' revision='1.5' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Insert Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-09-24#'>
+        <calculation class='tableau' formula='#2023-09-24#' />
+      </column>
+      <column caption='Insert End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-11-06#'>
+        <calculation class='tableau' formula='#2023-11-06#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0sueeoz18rfkoc19v87w40k0rxd1' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0aihjab0sgo8jd18szw1r16atdks'>
+            <connection SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+          <named-connection caption='hub and codes' name='cloudfile:googledrive-excel-direct.05zaxvh0vx557e1cp7auv1syxb9q'>
+            <connection authentication='oauth' class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1tolN5pmBFFDi9qxzhPGuaHMsclAbq4Zp' cloudFileMetadata_-_folder='root' cloudFileName='hub and codes.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1tolN5pmBFFDi9qxzhPGuaHMsclAbq4Zp?alt=media' compat='no' connection-type='googledrive' dataRefreshTime='' filename='hub and codes.xlsx' interpretationMode='0' server='' server-oauth='server-custom' username='masked_user' validate='no' />
+          </named-connection>
+          <named-connection caption='hub and codes (2)' name='excel-direct.01ubx9c0rvpzd11gvxbv5091uv90'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='Data/18qsb4f1dthqcd178g2wt1q154ph/hub and codes.xlsx' interpretationMode='0' validate='no' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='sqlserver.0aihjab0sgo8jd18szw1r16atdks' name='Custom SQL Query' type='text'><![CDATA[Select
+Orders.PartnerPrimaryOrderID,
+Headers.Reference1,
+headers.reference2,
+paor.reference,
+sl.ServiceLevel,
+fcp.fcp,
+pfi.Quantity [Pieces],
+pfi.weight,
+pfi.description,
+
+Headers.DateAdded,
+ISNULL(onbscan.onb, MAX(VP.puActualArrive)) as [Onboard],
+
+
+MAX(ConfirmedDL.lastdl) as [Delivered]
+
+FROM dbo.tagnet_appointmentSPN_Orders as Orders
+
+INNER JOIN dbo.tagnet_AppointmentSPN_Partners as Partners
+ON Partners.PartnerID = Orders.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders as Headers
+ON Headers.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'vendor_pickup'
+AND OrderStatus !='Canceled/Ignore') as VP
+ON VP.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) lastdl
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'delivery'
+AND Orderstatus !='Canceled/Ignore'
+AND Orderstatus not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+GROUP BY PartnerPrimaryOrderID) as ConfirmedDL
+ON ConfirmedDL.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT b.PartnerPrimaryOrderID, MIN(a.MovementDate) onb 
+FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+WHERE a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+and MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+GROUP BY b.PartnerPrimaryOrderID) onbscan ON
+onbscan.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT
+partnerprimaryorderid,
+SUM(QuantityOnboarded) QuantityOnboarded,
+sum(Quantity) Quantity,
+[description],
+[weight]
+FROM tagnet_AppointmentSPN_PartnerFreightItems
+GROUP BY partnerprimaryorderid, [description], [weight]
+) pfi on
+pfi.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, OrderStatus, servicelevel
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE ServiceLevel = 'return'
+AND Orderstate NOT IN (10,50,82)
+) as returnservice
+ON returnservice.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+	AND sp.PartnerID = orders.PartnerID
+	AND sp.JobType IN ('PICKUP', 'LINEHAUL')
+	--and sp.ServiceLevel = 'return'
+	and sp.ServiceProviderID != 'TPLCE'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+outer apply (select ord.servicelevel
+from dbo.tagnet_appointmentSPN_Orders ord
+where ord.partnerprimaryorderid = orders.partnerprimaryorderid
+
+--and ord.ServiceLevel = 'Return'
+and ord.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and ord.ServiceLevel != 'VENDOR_PICKUP'
+and ord.JobType = 'Delivery'
+
+) sl
+
+join dbo.tagnet_AppointmentSPN_PartnerOrderAdditionalReferences paor ON paor.PartnerPrimaryOrderID = orders.partnerprimaryorderID and paor.PartnerID = orders.PartnerID
+and referencetype = 'CR' 
+
+
+
+--Pickup, linehaul return
+
+WHERE OrderState NOT IN (10,50,82)
+ and Dateadded >>=  '2021-08-01 00:00:00.000'
+--and dateadded << '2021-06-09 00:00:00.000'
+AND Orders.PartnerID IN('737', '735', '739')
+and ConfirmedDL.lastdl is null
+AND orders.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+)
+
+and orders.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and sl.ServiceLevel not in ('VENDOR_PICKUP')
+and orders.JobType = 'Delivery'
+and onbscan.onb is not null
+and sl.ServiceLevel is not null
+and fcp.fcp is not null
+and fcp.fcp != '0'
+
+/*and fcp.fcp in (SELECT ServiceProviderID FROM tagnet_AppointmentSPN_Orders
+    WHERE serviceproviderid = 'TP001'
+
+)*/
+
+--and 
+--and paor.ReferenceType = 'CR'
+--and sl.ServiceLevel = 'Return'
+
+--RA, RT, R
+--reference to their HuB, BUMT = MT057
+
+--partnerorderheaders
+--and orders.PartnerPrimaryOrderID = '735U1560945'
+
+GROUP BY
+Orders.PartnerPrimaryOrderID,
+Orders.PartnerID,
+Headers.DateAdded,
+paor.reference,
+onbscan.onb,
+ConfirmedDL.lastdl,
+pfi.Quantity,
+headers.Reference1,
+headers.Reference2,
+pfi.weight,
+pfi.description,
+fcp.fcp,
+sl.ServiceLevel]]></relation>
+          <relation connection='excel-direct.01ubx9c0rvpzd11gvxbv5091uv90' name='FCPToHub' table='[FCPToHub$]' type='table'>
+            <columns gridOrigin='A1:C82:no:A1:C82:0' header='yes' outcome='6'>
+              <column datatype='string' name='Hub' ordinal='0' />
+              <column datatype='string' name='FPK Hub' ordinal='1' />
+              <column datatype='string' name='Hub Name' ordinal='2' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[DateAdded]' value='[Custom SQL Query].[DateAdded]' />
+          <map key='[Delivered]' value='[Custom SQL Query].[Delivered]' />
+          <map key='[FPK Hub (FCPToHub)]' value='[FCPToHub].[FPK Hub]' />
+          <map key='[Hub Name (FCPToHub)]' value='[FCPToHub].[Hub Name]' />
+          <map key='[Hub]' value='[FCPToHub].[Hub]' />
+          <map key='[Onboard]' value='[Custom SQL Query].[Onboard]' />
+          <map key='[PartnerPrimaryOrderID]' value='[Custom SQL Query].[PartnerPrimaryOrderID]' />
+          <map key='[Pieces]' value='[Custom SQL Query].[Pieces]' />
+          <map key='[Reference1]' value='[Custom SQL Query].[Reference1]' />
+          <map key='[ServiceLevel]' value='[Custom SQL Query].[ServiceLevel]' />
+          <map key='[description]' value='[Custom SQL Query].[description]' />
+          <map key='[fcp]' value='[Custom SQL Query].[fcp]' />
+          <map key='[reference2]' value='[Custom SQL Query].[reference2]' />
+          <map key='[reference]' value='[Custom SQL Query].[reference]' />
+          <map key='[weight]' value='[Custom SQL Query].[weight]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[FCPToHub]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:C82:no:A1:C82:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference1]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Reference1</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>reference2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[reference2]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>reference2</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>reference</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[reference]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>reference</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fcp</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fcp]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>fcp</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pieces</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Pieces]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Pieces</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>weight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[weight]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>weight</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>description</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[description]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>description</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Onboard</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Onboard]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Onboard</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivered</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivered]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Delivered</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_E61448EBAD9047C893AE14A2016C85E1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Hub]</local-name>
+            <parent-name>[FCPToHub]</parent-name>
+            <remote-alias>Hub</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[FCPToHub_0CD301F0FCEB407E899900244962971F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FPK Hub</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FPK Hub (FCPToHub)]</local-name>
+            <parent-name>[FCPToHub]</parent-name>
+            <remote-alias>FPK Hub</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[FCPToHub_0CD301F0FCEB407E899900244962971F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub Name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Hub Name (FCPToHub)]</local-name>
+            <parent-name>[FCPToHub]</parent-name>
+            <remote-alias>Hub Name</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[FCPToHub_0CD301F0FCEB407E899900244962971F]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='DATE( [DateAdded])' datatype='date' name='[Calculation_1125926829379593]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE( [DateAdded])' />
+      </column>
+      <column caption='Date([Onboard])' datatype='date' name='[Calculation_1125926829969419]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='Date([Onboard])' />
+      </column>
+      <column caption='Hub' datatype='string' name='[Calculation_1125926830772238]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[SCAC]' />
+      </column>
+      <column caption='OnboardDate' datatype='date' name='[Calculation_1125926830927887]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='Date([Onboard])' />
+      </column>
+      <column caption='DateAddedD' datatype='date' name='[Calculation_1125926831345680]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='Date([DateAdded])' />
+      </column>
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_2820097809905598464]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='if [Parameters].[Parameter 1] &lt;= [Insert_Date] and [Insert_Date] &lt;= [Parameters].[Parameter 2] then true&#13;&#10;else false&#13;&#10;END' />
+      </column>
+      <column caption='Hub1' datatype='string' name='[Hub]' role='dimension' type='nominal' />
+      <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column aggregation='Sum' datatype='integer' name='[Pieces]' role='dimension' type='ordinal' />
+      <column caption='FCPToHub' datatype='table' name='[__tableau_internal_object_id__].[FCPToHub_0CD301F0FCEB407E899900244962971F]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_E61448EBAD9047C893AE14A2016C85E1]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' name='[weight]' role='dimension' type='ordinal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-aliased-fields='true' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='PartnerPrimaryOrderID' />
+        <field-sort-custom-order field='Reference1' />
+        <field-sort-custom-order field='reference2' />
+        <field-sort-custom-order field='reference' />
+        <field-sort-custom-order field='ServiceLevel' />
+        <field-sort-custom-order field='fcp' />
+        <field-sort-custom-order field='Pieces' />
+        <field-sort-custom-order field='weight' />
+        <field-sort-custom-order field='description' />
+        <field-sort-custom-order field='DateAdded' />
+        <field-sort-custom-order field='Calculation_1125926831345680' />
+        <field-sort-custom-order field='Onboard' />
+        <field-sort-custom-order field='Calculation_1125926830927887' />
+        <field-sort-custom-order field='Delivered' />
+      </field-sort-info>
+      <object-graph>
+        <objects>
+          <object caption='FCPToHub' id='FCPToHub_0CD301F0FCEB407E899900244962971F'>
+            <properties context=''>
+              <relation connection='excel-direct.01ubx9c0rvpzd11gvxbv5091uv90' name='FCPToHub' table='[FCPToHub$]' type='table'>
+                <columns gridOrigin='A1:C82:no:A1:C82:0' header='yes' outcome='6'>
+                  <column datatype='string' name='Hub' ordinal='0' />
+                  <column datatype='string' name='FPK Hub' ordinal='1' />
+                  <column datatype='string' name='Hub Name' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query' id='_E61448EBAD9047C893AE14A2016C85E1'>
+            <properties context=''>
+              <relation connection='sqlserver.0aihjab0sgo8jd18szw1r16atdks' name='Custom SQL Query' type='text'><![CDATA[Select
+Orders.PartnerPrimaryOrderID,
+Headers.Reference1,
+headers.reference2,
+paor.reference,
+sl.ServiceLevel,
+fcp.fcp,
+pfi.Quantity [Pieces],
+pfi.weight,
+pfi.description,
+
+Headers.DateAdded,
+ISNULL(onbscan.onb, MAX(VP.puActualArrive)) as [Onboard],
+
+
+MAX(ConfirmedDL.lastdl) as [Delivered]
+
+FROM dbo.tagnet_appointmentSPN_Orders as Orders
+
+INNER JOIN dbo.tagnet_AppointmentSPN_Partners as Partners
+ON Partners.PartnerID = Orders.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders as Headers
+ON Headers.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'vendor_pickup'
+AND OrderStatus !='Canceled/Ignore') as VP
+ON VP.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) lastdl
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'delivery'
+AND Orderstatus !='Canceled/Ignore'
+AND Orderstatus not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+GROUP BY PartnerPrimaryOrderID) as ConfirmedDL
+ON ConfirmedDL.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT b.PartnerPrimaryOrderID, MIN(a.MovementDate) onb 
+FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+WHERE a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+and MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+GROUP BY b.PartnerPrimaryOrderID) onbscan ON
+onbscan.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT
+partnerprimaryorderid,
+SUM(QuantityOnboarded) QuantityOnboarded,
+sum(Quantity) Quantity,
+[description],
+[weight]
+FROM tagnet_AppointmentSPN_PartnerFreightItems
+GROUP BY partnerprimaryorderid, [description], [weight]
+) pfi on
+pfi.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, OrderStatus, servicelevel
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE ServiceLevel = 'return'
+AND Orderstate NOT IN (10,50,82)
+) as returnservice
+ON returnservice.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+	AND sp.PartnerID = orders.PartnerID
+	AND sp.JobType IN ('PICKUP', 'LINEHAUL')
+	--and sp.ServiceLevel = 'return'
+	and sp.ServiceProviderID != 'TPLCE'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+outer apply (select ord.servicelevel
+from dbo.tagnet_appointmentSPN_Orders ord
+where ord.partnerprimaryorderid = orders.partnerprimaryorderid
+
+--and ord.ServiceLevel = 'Return'
+and ord.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and ord.ServiceLevel != 'VENDOR_PICKUP'
+and ord.JobType = 'Delivery'
+
+) sl
+
+join dbo.tagnet_AppointmentSPN_PartnerOrderAdditionalReferences paor ON paor.PartnerPrimaryOrderID = orders.partnerprimaryorderID and paor.PartnerID = orders.PartnerID
+and referencetype = 'CR' 
+
+
+
+--Pickup, linehaul return
+
+WHERE OrderState NOT IN (10,50,82)
+ and Dateadded >>=  '2021-08-01 00:00:00.000'
+--and dateadded << '2021-06-09 00:00:00.000'
+AND Orders.PartnerID IN('737', '735', '739')
+and ConfirmedDL.lastdl is null
+AND orders.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+)
+
+and orders.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and sl.ServiceLevel not in ('VENDOR_PICKUP')
+and orders.JobType = 'Delivery'
+and onbscan.onb is not null
+and sl.ServiceLevel is not null
+and fcp.fcp is not null
+and fcp.fcp != '0'
+
+/*and fcp.fcp in (SELECT ServiceProviderID FROM tagnet_AppointmentSPN_Orders
+    WHERE serviceproviderid = 'TP001'
+
+)*/
+
+--and 
+--and paor.ReferenceType = 'CR'
+--and sl.ServiceLevel = 'Return'
+
+--RA, RT, R
+--reference to their HuB, BUMT = MT057
+
+--partnerorderheaders
+--and orders.PartnerPrimaryOrderID = '735U1560945'
+
+GROUP BY
+Orders.PartnerPrimaryOrderID,
+Orders.PartnerID,
+Headers.DateAdded,
+paor.reference,
+onbscan.onb,
+ConfirmedDL.lastdl,
+pfi.Quantity,
+headers.Reference1,
+headers.Reference2,
+pfi.weight,
+pfi.description,
+fcp.fcp,
+sl.ServiceLevel]]></relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[fcp]' />
+              <expression op='[FPK Hub (FCPToHub)]' />
+            </expression>
+            <first-end-point object-id='_E61448EBAD9047C893AE14A2016C85E1' />
+            <second-end-point object-id='FCPToHub_0CD301F0FCEB407E899900244962971F' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Tempur Sealy Return'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TempurSealyReturnNew/Sheet2?rev=' id='Sheet2' path='/t/fragilepaktableau/workbooks/TempurSealyReturnNew' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0sueeoz18rfkoc19v87w40k0rxd1' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0sueeoz18rfkoc19v87w40k0rxd1'>
+            <column caption='OnboardDate' datatype='date' name='[Calculation_1125926830927887]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='Date([Onboard])' />
+            </column>
+            <column caption='DateAddedD' datatype='date' name='[Calculation_1125926831345680]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='Date([DateAdded])' />
+            </column>
+            <column datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Hub Name (FCPToHub)]' role='dimension' type='nominal' />
+            <column caption='Hub1' datatype='string' name='[Hub]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Onboard]' role='dimension' type='ordinal' />
+            <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[Pieces]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column datatype='string' name='[description]' role='dimension' type='nominal' />
+            <column datatype='string' name='[fcp]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1125926830927887]' derivation='None' name='[none:Calculation_1125926830927887:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1125926831345680]' derivation='None' name='[none:Calculation_1125926831345680:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Hub Name (FCPToHub)]' derivation='None' name='[none:Hub Name (FCPToHub):nk]' pivot='key' type='nominal' />
+            <column-instance column='[Hub]' derivation='None' name='[none:Hub:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Pieces]' derivation='None' name='[none:Pieces:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[description]' derivation='None' name='[none:description:nk]' pivot='key' type='nominal' />
+            <column-instance column='[fcp]' derivation='None' name='[none:fcp:nk]' pivot='key' type='nominal' />
+            <column-instance column='[reference2]' derivation='None' name='[none:reference2:nk]' pivot='key' type='nominal' />
+            <column-instance column='[reference]' derivation='None' name='[none:reference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[weight]' derivation='None' name='[none:weight:ok]' pivot='key' type='ordinal' />
+            <column datatype='string' name='[reference2]' role='dimension' type='nominal' />
+            <column datatype='string' name='[reference]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[weight]' role='dimension' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:PartnerPrimaryOrderID:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:ServiceLevel:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:fcp:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Hub:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Hub Name (FCPToHub):nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926831345680:ok] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926830927887:ok] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:description:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:reference2:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:reference:nk] / ([federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Pieces:ok] / [federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:weight:ok])))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{4731AE91-A697-41EA-A78D-CF089023E8CE}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Tempur Sealy Return'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='31'>
+            <card type='columns' />
+          </strip>
+          <strip size='31'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <selection-collection>
+          <node-selection select-tuples='false'>
+            <oriented-node-reference orientation='vertical'>
+              <node-reference>
+                <fields>
+                  <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:PartnerPrimaryOrderID:nk]</field>
+                </fields>
+                <multibucket>
+                  <bucket>&quot;735U2373340&quot;</bucket>
+                </multibucket>
+              </node-reference>
+              <page-reference />
+            </oriented-node-reference>
+          </node-selection>
+        </selection-collection>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926827896837:qk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926827945990:qk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926829146119:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926829355016:qk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926829379593:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926829928458:qk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926829969419:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926830772238:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926830927887:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Calculation_1125926831345680:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Hub Name (FCPToHub):nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Hub Name:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Hub:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Onboard:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:Pieces:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:SCAC:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:ServiceLevel:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:description:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:fcp:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:reference2:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:reference:nk]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[none:weight:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[yr:Calculation_1125926830927887:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[yr:Calculation_1125926831345680:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[yr:DateAdded:ok]</field>
+            <field>[federated.0sueeoz18rfkoc19v87w40k0rxd1].[yr:Onboard:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{2271A122-2F32-42B8-8E6F-D0A2628AE039}' />
+    </window>
+  </windows>
+</workbook>

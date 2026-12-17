@@ -1,0 +1,17 @@
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/_mac_test
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/_mac_test/20261026/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/_mac_test/20261102/formulas
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb   (only: AAFES)
+Processing File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/_mac_test/20261026/formulas/AAFES Network Quality Report 10-18-26 to 10-24-26 Formulas.xlsx
+    copy_last_column_to_next took 2.482 seconds
+    replace_second_last_column_with_values took 2.569 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.677 seconds
+    delete_rows_from_3_to_end Orders took 0.984 seconds
+Processing: AAFES Network Quality Report 10-25-26 to 10-31-26 Formulas.xlsx
+    Delivered and Approved: 1088 rows (query 28.7s, write 2.2s)
+    Orders: 4159 rows (query 15.7s, write 2.0s)
+Finalizing: AAFES Network Quality Report 10-25-26 to 10-31-26 Formulas.xlsx
+Converted: AAFES Network Quality Report 10-25-26 to 10-31-26 Formulas.xlsx -> AAFES Network Quality Report 10-25-26 to 10-31-26 Formulas.xlsb
+Done in 73.4 seconds
+TEST FINISHED

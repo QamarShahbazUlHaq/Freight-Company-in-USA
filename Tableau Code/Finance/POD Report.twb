@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/PODReport?rev=1.0' id='PODReport' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-05-30#'>
+        <calculation class='tableau' formula='#2023-05-30#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-11-21#'>
+        <calculation class='tableau' formula='#2023-11-21#' />
+      </column>
+      <column caption='StartDate' datatype='date' datatype-customized='true' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2022-08-02#'>
+        <calculation class='tableau' formula='#2022-08-02#' />
+      </column>
+      <column caption='EndDate' datatype='date' datatype-customized='true' name='[StartDate (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-11-29#'>
+        <calculation class='tableau' formula='#2023-11-29#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.081qf4i1uzp9aj19jxb6n1qsltkf' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0dn9lg60rsitw316dxmx400bjn9p'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='sp_pod_counts' stored-proc='[tableau].[sp_pod_counts]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@end_date' ordinal='2' parameter='[Parameters].[StartDate (copy)]' value='#2023-11-29#' />
+            <column name='@start_date' ordinal='1' parameter='[Parameters].[Parameter 3]' value='#2017-01-01#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='sp_pod_counts' stored-proc='[tableau].[sp_pod_counts]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@end_date' ordinal='2' parameter='[Parameters].[StartDate (copy)]' value='#2023-11-29#' />
+            <column name='@start_date' ordinal='1' parameter='[Parameters].[Parameter 3]' value='#2017-01-01#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>partnerid</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerid]</local-name>
+            <parent-name>[sp_pod_counts]</parent-name>
+            <remote-alias>partnerid</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_9FBBC774BB8D41C78716FB2B8B1EB78D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[partnername]</local-name>
+            <parent-name>[sp_pod_counts]</parent-name>
+            <remote-alias>partnername</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_9FBBC774BB8D41C78716FB2B8B1EB78D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>first_pod</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[first_pod]</local-name>
+            <parent-name>[sp_pod_counts]</parent-name>
+            <remote-alias>first_pod</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_9FBBC774BB8D41C78716FB2B8B1EB78D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Total</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Total]</local-name>
+            <parent-name>[sp_pod_counts]</parent-name>
+            <remote-alias>Total</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_9FBBC774BB8D41C78716FB2B8B1EB78D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Calculation1' datatype='string' name='[Calculation_1487595275542863872]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;Count of PRO&quot;' />
+      </column>
+      <column caption='PartnerName Select' datatype='boolean' name='[Calculation_1487595275543117825]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Partnername Set]' />
+      </column>
+      <column caption='Partner Name Select' datatype='boolean' name='[Calculation_954763148888887297]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[partnername Set]' />
+      </column>
+      <_.fcp.ObjectModelTableType.true...column caption='sp_pod_counts' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_9FBBC774BB8D41C78716FB2B8B1EB78D]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[partnername]' role='dimension' type='nominal' />
+      <group caption='Partnername Set' name='[Partnername Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='%null%' function='range' level='[Partnername]' to='%null%' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='partnername Set' name='[partnername Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[partnername]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='StartDate' datatype='date' datatype-customized='true' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2022-08-02#'>
+          <calculation class='tableau' formula='#2022-08-02#' />
+        </column>
+        <column caption='EndDate' datatype='date' datatype-customized='true' name='[StartDate (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-11-29#'>
+          <calculation class='tableau' formula='#2023-11-29#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='sp_pod_counts' id='StoredProcedure_9FBBC774BB8D41C78716FB2B8B1EB78D'>
+            <properties context=''>
+              <relation connection='sqlserver.0dn9lg60rsitw316dxmx400bjn9p' name='sp_pod_counts' stored-proc='[tableau].[sp_pod_counts]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@end_date' ordinal='2' parameter='[Parameters].[StartDate (copy)]' value='#2023-11-29#' />
+                  <column name='@start_date' ordinal='1' parameter='[Parameters].[Parameter 3]' value='#2017-01-01#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='First POD Report'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/PODReport/FirstPODReport?rev=' id='FirstPODReport' path='/t/fragilepaktableau/workbooks/PODReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.081qf4i1uzp9aj19jxb6n1qsltkf' />
+          </datasources>
+          <datasource-dependencies datasource='federated.081qf4i1uzp9aj19jxb6n1qsltkf'>
+            <column caption='Calculation1' datatype='string' name='[Calculation_1487595275542863872]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;Count of PRO&quot;' />
+            </column>
+            <column caption='Partner Name Select' datatype='boolean' name='[Calculation_954763148888887297]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[partnername Set]' />
+            </column>
+            <column datatype='integer' name='[Total]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1487595275542863872]' derivation='None' name='[none:Calculation_1487595275542863872:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_954763148888887297]' derivation='None' name='[none:Calculation_954763148888887297:nk]' pivot='key' type='nominal' />
+            <column-instance column='[partnerid]' derivation='None' name='[none:partnerid:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[partnername]' derivation='None' name='[none:partnername:nk]' pivot='key' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[partnername]' role='dimension' type='nominal' />
+            <column-instance column='[Total]' derivation='Sum' name='[sum:Total:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_954763148888887297:nk]'>
+            <groupfilter function='member' level='[none:Calculation_954763148888887297:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_954763148888887297:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275542863872:nk]' value='161' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:partnername:nk]' value='272' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[sum:Total:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:partnerid:ok] / [federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:partnername:nk])</rows>
+        <cols>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275542863872:nk]</cols>
+      </table>
+      <simple-id uuid='{DD73910E-A2B5-4B73-8145-6664144A7816}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='First POD Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='36'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[partnername Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[StartDate (copy)]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_1487595275542863872:nk]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:Calculation_954763148888887297:nk]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:First POD Date:ok]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:first_pod:ok]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:partnerid:ok]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[none:partnername:nk]</field>
+            <field>[federated.081qf4i1uzp9aj19jxb6n1qsltkf].[yr:first_pod:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{2EADC49D-FA48-44AD-BF00-BA8048FC2417}' />
+    </window>
+  </windows>
+</workbook>

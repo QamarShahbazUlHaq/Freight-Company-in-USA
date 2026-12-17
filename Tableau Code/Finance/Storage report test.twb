@@ -1,0 +1,641 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.24.1104.1106                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/Storagereporttest?rev=1.5' id='Storagereporttest' path='/t/fragilepaktableau/workbooks' revision='1.6' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='StartDate' datatype='date' datatype-customized='true' default-value-field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[Calculation_1597651982762643456]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-10-01#'>
+        <calculation class='tableau' formula='#2024-10-01#' />
+      </column>
+      <column caption='EndDate' datatype='date' datatype-customized='true' default-value-field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[Calculation_1597651982762770433]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-10-31#'>
+        <calculation class='tableau' formula='#2024-10-31#' />
+      </column>
+    </datasource>
+    <datasource caption='Consulta SQL personalizada (tagnet_reporting)' inline='true' name='federated.13b8ojq0v1150u1g0rt5s0b19zqf' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver02.example.local' name='sqlserver.13t715c1ibdrdu19q08fo1wp4xhz'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet_reporting' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver02.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.13t715c1ibdrdu19q08fo1wp4xhz' name='Consulta SQL personalizada' type='text'><![CDATA[select distinct 
+resources.partner_primary_order_id,
+resources.Partner_name,
+resources.fcp,
+resources.order_state,
+resources.Zone,
+resources.qty_onboarded,
+resources.dl_zip_code,
+resources.re_date,
+resources.first_available_date_fa,
+resources.scheduled_on,
+resources.delivery_date_scheduled,
+DL.ddate [Delivery Date],
+datediff(DAY,resources.re_date,DL.ddate) [RE to Del],
+tim.Hastimely,
+offered_date_1,
+offered_date_2,
+offered_date_3,
+offered_date_4,
+offered_date_5,
+offered_date_6
+
+
+--,resources.*
+
+from cache.timely2 tim
+
+inner join [cache].[Timely_Resorces_Test] resources on resources.[partner_primary_order_id] = tim.[Partnerprimaryorderid] 
+                                              and tim.delivery_date_scheduled = resources.delivery_date_scheduled
+
+cross apply (select ede.partnerprimaryorderid, max (ede.ddate) ddate from cache.Scorecard_EDemand ede 
+			where ede.partnerprimaryorderid = tim.[Partnerprimaryorderid]
+			group by EDE.partnerprimaryorderid) DL
+
+where 1 = 1
+and dl.ddate >>= <[Parameters].[Parámetro 1]>
+and dl.ddate <<= <[Parameters].[Parámetro 2]>]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>partner_primary_order_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[partner_primary_order_id]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>partner_primary_order_id</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Partner_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Partner_name]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Partner_name</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fcp</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fcp]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>fcp</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>order_state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[order_state]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>order_state</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Zone]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Zone</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>qty_onboarded</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[qty_onboarded]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>qty_onboarded</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dl_zip_code</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[dl_zip_code]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>dl_zip_code</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>re_date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[re_date]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>re_date</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>first_available_date_fa</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[first_available_date_fa]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>first_available_date_fa</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>scheduled_on</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[scheduled_on]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>scheduled_on</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>delivery_date_scheduled</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[delivery_date_scheduled]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>delivery_date_scheduled</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivery Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivery Date]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Delivery Date</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RE to Del</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[RE to Del]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>RE to Del</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hastimely</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[Hastimely]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Hastimely</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>offered_date_1</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[offered_date_1]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>offered_date_1</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>offered_date_2</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[offered_date_2]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>offered_date_2</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>offered_date_3</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[offered_date_3]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>offered_date_3</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>offered_date_4</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[offered_date_4]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>offered_date_4</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>offered_date_5</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[offered_date_5]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>offered_date_5</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>offered_date_6</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[offered_date_6]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>offered_date_6</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <object-id>[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='startdate' datatype='date' name='[Calculation_1597651982762643456]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-7' />
+      </column>
+      <column caption='enddate' datatype='date' name='[Calculation_1597651982762770433]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='Timely' datatype='boolean' name='[Hastimely]' role='dimension' type='nominal' />
+      <column caption='Partner Name' datatype='string' name='[Partner_name]' role='dimension' type='nominal' />
+      <column aggregation='Avg' datatype='integer' name='[RE to Del]' role='measure' type='quantitative' />
+      <column caption='Consulta SQL personalizada' datatype='table' name='[__tableau_internal_object_id__].[_BA9C8FE2DE884C60AA9C4E2DF396CBE8]' role='measure' type='quantitative' />
+      <column caption='Delivery Date Scheduled' datatype='date' name='[delivery_date_scheduled]' role='dimension' type='ordinal' />
+      <column caption='DL Zip Code' datatype='string' name='[dl_zip_code]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column caption='FCP' datatype='string' name='[fcp]' role='dimension' type='nominal' />
+      <column caption='FA Date' datatype='date' name='[first_available_date_fa]' role='dimension' type='ordinal' />
+      <column caption='Order State' datatype='string' name='[order_state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='Pro #' datatype='string' name='[partner_primary_order_id]' role='dimension' type='nominal' />
+      <column caption='Pieces Onboarded' datatype='integer' name='[qty_onboarded]' role='measure' type='ordinal' />
+      <column caption='RE Date' datatype='date' name='[re_date]' role='dimension' type='ordinal' />
+      <column caption='Scheduled On' datatype='date' name='[scheduled_on]' role='dimension' type='ordinal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='StartDate' datatype='date' datatype-customized='true' default-value-field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[Calculation_1597651982762643456]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-10-01#'>
+          <calculation class='tableau' formula='#2024-10-01#' />
+        </column>
+        <column caption='EndDate' datatype='date' datatype-customized='true' default-value-field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[Calculation_1597651982762770433]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-10-31#'>
+          <calculation class='tableau' formula='#2024-10-31#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Consulta SQL personalizada' id='_BA9C8FE2DE884C60AA9C4E2DF396CBE8'>
+            <properties context=''>
+              <relation connection='sqlserver.13t715c1ibdrdu19q08fo1wp4xhz' name='Consulta SQL personalizada' type='text'><![CDATA[select distinct 
+resources.partner_primary_order_id,
+resources.Partner_name,
+resources.fcp,
+resources.order_state,
+resources.Zone,
+resources.qty_onboarded,
+resources.dl_zip_code,
+resources.re_date,
+resources.first_available_date_fa,
+resources.scheduled_on,
+resources.delivery_date_scheduled,
+DL.ddate [Delivery Date],
+datediff(DAY,resources.re_date,DL.ddate) [RE to Del],
+tim.Hastimely,
+offered_date_1,
+offered_date_2,
+offered_date_3,
+offered_date_4,
+offered_date_5,
+offered_date_6
+
+
+--,resources.*
+
+from cache.timely2 tim
+
+inner join [cache].[Timely_Resorces_Test] resources on resources.[partner_primary_order_id] = tim.[Partnerprimaryorderid] 
+                                              and tim.delivery_date_scheduled = resources.delivery_date_scheduled
+
+cross apply (select ede.partnerprimaryorderid, max (ede.ddate) ddate from cache.Scorecard_EDemand ede 
+			where ede.partnerprimaryorderid = tim.[Partnerprimaryorderid]
+			group by EDE.partnerprimaryorderid) DL
+
+where 1 = 1
+and dl.ddate >>= <[Parameters].[Parámetro 1]>
+and dl.ddate <<= <[Parameters].[Parámetro 2]>]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Storage report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/Storagereporttest/Storagereport?rev=' id='Storagereport' path='/t/fragilepaktableau/workbooks/Storagereporttest' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Consulta SQL personalizada (tagnet_reporting)' name='federated.13b8ojq0v1150u1g0rt5s0b19zqf' />
+          </datasources>
+          <datasource-dependencies datasource='federated.13b8ojq0v1150u1g0rt5s0b19zqf'>
+            <column datatype='date' name='[Delivery Date]' role='dimension' type='ordinal' />
+            <column caption='Timely' datatype='boolean' name='[Hastimely]' role='dimension' type='nominal' />
+            <column caption='Partner Name' datatype='string' name='[Partner_name]' role='dimension' type='nominal' />
+            <column aggregation='Avg' datatype='integer' name='[RE to Del]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Zone]' role='dimension' type='nominal' />
+            <column-instance column='[offered_date_2]' derivation='Attribute' name='[attr:offered_date_2:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[RE to Del]' derivation='Avg' name='[avg:RE to Del:ok]' pivot='key' type='ordinal' />
+            <column caption='Delivery Date Scheduled' datatype='date' name='[delivery_date_scheduled]' role='dimension' type='ordinal' />
+            <column caption='DL Zip Code' datatype='string' name='[dl_zip_code]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column caption='FCP' datatype='string' name='[fcp]' role='dimension' type='nominal' />
+            <column caption='FA Date' datatype='date' name='[first_available_date_fa]' role='dimension' type='ordinal' />
+            <column-instance column='[Delivery Date]' derivation='None' name='[none:Delivery Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Hastimely]' derivation='None' name='[none:Hastimely:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Partner_name]' derivation='None' name='[none:Partner_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Zone]' derivation='None' name='[none:Zone:nk]' pivot='key' type='nominal' />
+            <column-instance column='[delivery_date_scheduled]' derivation='None' name='[none:delivery_date_scheduled:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[dl_zip_code]' derivation='None' name='[none:dl_zip_code:nk]' pivot='key' type='nominal' />
+            <column-instance column='[fcp]' derivation='None' name='[none:fcp:nk]' pivot='key' type='nominal' />
+            <column-instance column='[first_available_date_fa]' derivation='None' name='[none:first_available_date_fa:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[offered_date_1]' derivation='None' name='[none:offered_date_1:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[offered_date_3]' derivation='None' name='[none:offered_date_3:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[offered_date_4]' derivation='None' name='[none:offered_date_4:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[offered_date_5]' derivation='None' name='[none:offered_date_5:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[offered_date_6]' derivation='None' name='[none:offered_date_6:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[order_state]' derivation='None' name='[none:order_state:nk]' pivot='key' type='nominal' />
+            <column-instance column='[partner_primary_order_id]' derivation='None' name='[none:partner_primary_order_id:nk]' pivot='key' type='nominal' />
+            <column-instance column='[re_date]' derivation='None' name='[none:re_date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[scheduled_on]' derivation='None' name='[none:scheduled_on:ok]' pivot='key' type='ordinal' />
+            <column datatype='date' name='[offered_date_1]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[offered_date_2]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[offered_date_3]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[offered_date_4]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[offered_date_5]' role='dimension' type='ordinal' />
+            <column datatype='date' name='[offered_date_6]' role='dimension' type='ordinal' />
+            <column caption='Order State' datatype='string' name='[order_state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column caption='Pro #' datatype='string' name='[partner_primary_order_id]' role='dimension' type='nominal' />
+            <column caption='Pieces Onboarded' datatype='integer' name='[qty_onboarded]' role='measure' type='ordinal' />
+            <column caption='RE Date' datatype='date' name='[re_date]' role='dimension' type='ordinal' />
+            <column caption='Scheduled On' datatype='date' name='[scheduled_on]' role='dimension' type='ordinal' />
+            <column-instance column='[qty_onboarded]' derivation='Sum' name='[sum:qty_onboarded:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Hastimely:nk]'>
+            <groupfilter function='level-members' level='[none:Hastimely:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Partner_name:nk]'>
+            <groupfilter function='level-members' level='[none:Partner_name:nk]' />
+          </filter>
+          <filter class='categorical' column='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:fcp:nk]'>
+            <groupfilter function='level-members' level='[none:fcp:nk]' />
+          </filter>
+          <slices>
+            <column>[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:fcp:nk]</column>
+            <column>[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Partner_name:nk]</column>
+            <column>[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Hastimely:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:delivery_date_scheduled:ok]' value='148' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:partner_primary_order_id:nk]' value='104' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:order_state:nk]' value='144' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_4:ok]' value='132' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_3:ok]' value='128' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_1:ok]' value='108' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[attr:offered_date_2:ok]' value='112' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Partner_name:nk]' value='184' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Delivery Date:ok]' value='104' />
+            <format attr='width' field='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:scheduled_on:ok]' value='96' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:partner_primary_order_id:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Partner_name:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:fcp:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:order_state:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Zone:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[sum:qty_onboarded:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:dl_zip_code:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:re_date:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:first_available_date_fa:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:scheduled_on:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:delivery_date_scheduled:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Delivery Date:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Hastimely:nk] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[avg:RE to Del:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_1:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[attr:offered_date_2:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_3:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_4:ok] / ([federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_5:ok] / [federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:offered_date_6:ok])))))))))))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{1C5E7919-D666-4A9C-A113-6DF8E6F11FAE}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Storage report'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='218'>
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Partner_name:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:fcp:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.13b8ojq0v1150u1g0rt5s0b19zqf].[none:Hastimely:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{82F60DA7-29FD-4304-B5E6-519ADD01F8DC}' />
+    </window>
+  </windows>
+</workbook>

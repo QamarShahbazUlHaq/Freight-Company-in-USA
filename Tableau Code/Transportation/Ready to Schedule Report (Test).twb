@@ -1,0 +1,617 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.25.0110.1701                               -->
+<workbook original-version='18.1' source-build='2024.3.0 (20243.25.0110.1701)' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReadytoScheduleReportTest?rev=1.0' id='ReadytoScheduleReportTest' path='/t/fragilepaktableau/workbooks' revision='1.1' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.1tit2w606iz8wq1fracgf19wdkm3' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1ej8ud911pt9lu1dsexoy0rs6efo'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.1ej8ud911pt9lu1dsexoy0rs6efo' name='Custom SQL Query' type='text'><![CDATA[select
+orders.PartnerPrimaryOrderID as pro#,
+partners.PartnerName as CustomerName,
+aud2.AuditDate as EnterDate,
+notes.NoteDate as lastcallcodedate,
+notes.NoteCode as lastcallcode,
+recentnote.NoteDate as lastnotedate,
+recentnote.Note as LastNote,
+isnull(re.NoteDate, isnote.NoteDate) as 'REDate or IS Date'
+, LogText.LogDate
+,Logtext.LogText
+from tagnet_AppointmentSPN_Orders orders
+
+
+left join tagnet_AppointmentSPN_Partners partners on orders.PartnerID = partners.PartnerID
+
+cross apply (select top 1 JobRecId, auditdate from audit.SPNOrders 
+where NewOrderStateId = 15 and orders.JobRecID = JobRecId
+order by AuditDate desc) aud2
+cross apply (select top 1 PartnerPrimaryOrderID, notedate, notecode, note from tagnet_AppointmentSPN_OrderNotes 
+where NoteCode in ('1C', '2C', '3C', 'MC', '1T', '2T', '3T', 'MT', '1Q', '2Q', '3Q', 'MQ')
+and orders.PartnerPrimaryOrderID = PartnerPrimaryOrderID 
+order by notedate desc) notes
+outer apply (select top 1 notedate, note from tagnet_AppointmentSPN_OrderNotes 
+where orders.partnerprimaryorderid = PartnerPrimaryOrderID
+order by NoteDate desc) recentnote
+outer apply (select top 1 notedate from tagnet_AppointmentSPN_OrderNotes
+where notecode='RE' and orders.partnerprimaryorderid = PartnerPrimaryOrderID
+order by NoteDate desc) re
+outer apply (select top 1 notedate from tagnet_AppointmentSPN_OrderNotes
+where notecode='IS' and orders.partnerprimaryorderid = PartnerPrimaryOrderID
+order by NoteDate desc) isnote
+outer apply (select auditlog.LogDate, auditlog.logtext from tagnet_AppointmentSPN_auditlog auditlog where auditlog.LogText like '%snooze%' and orders.JobRecID = auditlog.JobRecID) Logtext
+
+
+/* cross apply (select top 1 
+			case when isnull(LastStateChange, LastUpdate) <<= LastUpdate then lastupdate ELSE LastStateChange END as MaxDate,
+			OrderStatus as CurrentState, DLname as ConsigneeName
+			from tagnet_AppointmentSPN_Orders orders2
+			where orders2.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+			order by MaxDate desc) Details
+ */
+
+/* outer apply (select aud2.AuditDate from audit.SPNOrders aud2 where orders.JobRecId = aud2.JobRecId
+and aud2.NewOrderStateId = 15
+) aud2 */
+
+
+where orders.OrderState = 15
+AND JobType = 'DELIVERY'
+and DATEDIFF(hour, aud2.AuditDate, GETDATE()) >>= 24
+and DATEDIFF(hour, notes.NoteDate, GETDATE()) >>= 24]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>pro#</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[pro#]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>pro#</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CustomerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CustomerName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CustomerName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EnterDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EnterDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EnterDate</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lastcallcodedate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[lastcallcodedate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>lastcallcodedate</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lastcallcode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[lastcallcode]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>lastcallcode</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lastnotedate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[lastnotedate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>lastnotedate</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastNote</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LastNote]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LastNote</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>REDate or IS Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[REDate or IS Date]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>REDate or IS Date</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LogDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[LogDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LogDate</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LogText</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LogText]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LogText</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='SnoozeUser' datatype='string' name='[Calculation_2283043552399560705]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='TRIM(MID([LogText], FIND([LogText], &apos;:User  &apos;) + LEN(&apos;:User  &apos;), FIND([LogText], &apos;record&apos;) - (FIND([LogText], &apos;:User  &apos;) + LEN(&apos;:User  &apos;))))' />
+      </column>
+      <column caption='SnoozeTime' datatype='string' name='[Calculation_2283043552400863234]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='TRIM(MID([LogText], FIND([LogText], &apos;snoozeuntil&apos;) + LEN(&apos;snoozeuntil&apos;), LEN([LogText])))' />
+      </column>
+      <column caption='Customer Name' datatype='string' name='[CustomerName]' role='dimension' type='nominal' />
+      <column caption='Date Ready to Schedule' datatype='datetime' name='[EnterDate]' role='dimension' type='ordinal' />
+      <column caption='Last call code date (copy)' datatype='datetime' name='[Last call code date (copy)_2283043552409006084]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[lastcallcodedate]' />
+      </column>
+      <column caption='Last Note' datatype='string' name='[LastNote]' role='dimension' type='nominal' />
+      <column caption='RE Date or IS Date' datatype='datetime' name='[REDate or IS Date]' role='dimension' type='ordinal' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_4B5C09B415F546B7AF8550E8B73707D8]' role='measure' type='quantitative' />
+      <column caption='Last call code' datatype='string' name='[lastcallcode]' role='dimension' type='nominal' />
+      <column caption='Last call code date' datatype='datetime' name='[lastcallcodedate]' role='dimension' type='ordinal' />
+      <column caption='Last Note Date' datatype='datetime' name='[lastnotedate]' role='dimension' type='ordinal' />
+      <column caption='PRO #' datatype='string' name='[pro#]' role='dimension' type='nominal' />
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='76c1dd6c-7d21-45ae-bd74-e295d0bd0625' extract-engine='true' schema='Extract' sslmode='' tablename='Extract' update-time='02/08/2025 01:01:30 PM'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>pro#</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[pro#]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>pro#</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>79</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CustomerName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[CustomerName]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>CustomerName</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>31</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>EnterDate</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[EnterDate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>EnterDate</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>72</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>lastcallcodedate</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[lastcallcodedate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>lastcallcodedate</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>79</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>lastcallcode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[lastcallcode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>lastcallcode</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>lastnotedate</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[lastnotedate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>lastnotedate</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>78</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LastNote</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[LastNote]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>LastNote</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>63</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>REDate or IS Date</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[REDate or IS Date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>REDate or IS Date</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>68</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LogDate</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[LogDate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>LogDate</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>756</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LogText</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[LogText]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>LogText</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Custom SQL Query</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>756</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_4B5C09B415F546B7AF8550E8B73707D8]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='pro#' />
+        <field-sort-custom-order field='CustomerName' />
+        <field-sort-custom-order field='EnterDate' />
+        <field-sort-custom-order field='lastcallcodedate' />
+        <field-sort-custom-order field='Last call code date (copy)_2283043552409006084' />
+        <field-sort-custom-order field='lastcallcode' />
+        <field-sort-custom-order field='lastnotedate' />
+        <field-sort-custom-order field='LastNote' />
+        <field-sort-custom-order field='REDate or IS Date' />
+        <field-sort-custom-order field='LogDate' />
+        <field-sort-custom-order field='LogText' />
+        <field-sort-custom-order field='Calculation_2283043552401879043' />
+        <field-sort-custom-order field='Geometry (generated)' />
+        <field-sort-custom-order field='Latitude (generated)' />
+        <field-sort-custom-order field='Longitude (generated)' />
+        <field-sort-custom-order field='Calculation_2283043552399560705' />
+        <field-sort-custom-order field='Calculation_2283043552400863234' />
+        <field-sort-custom-order field=':Measure Names' />
+        <field-sort-custom-order field='Multiple Values' />
+      </field-sort-info>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_4B5C09B415F546B7AF8550E8B73707D8'>
+            <properties context=''>
+              <relation connection='sqlserver.1ej8ud911pt9lu1dsexoy0rs6efo' name='Custom SQL Query' type='text'><![CDATA[select
+orders.PartnerPrimaryOrderID as pro#,
+partners.PartnerName as CustomerName,
+aud2.AuditDate as EnterDate,
+notes.NoteDate as lastcallcodedate,
+notes.NoteCode as lastcallcode,
+recentnote.NoteDate as lastnotedate,
+recentnote.Note as LastNote,
+isnull(re.NoteDate, isnote.NoteDate) as 'REDate or IS Date'
+, LogText.LogDate
+,Logtext.LogText
+from tagnet_AppointmentSPN_Orders orders
+
+
+left join tagnet_AppointmentSPN_Partners partners on orders.PartnerID = partners.PartnerID
+
+cross apply (select top 1 JobRecId, auditdate from audit.SPNOrders 
+where NewOrderStateId = 15 and orders.JobRecID = JobRecId
+order by AuditDate desc) aud2
+cross apply (select top 1 PartnerPrimaryOrderID, notedate, notecode, note from tagnet_AppointmentSPN_OrderNotes 
+where NoteCode in ('1C', '2C', '3C', 'MC', '1T', '2T', '3T', 'MT', '1Q', '2Q', '3Q', 'MQ')
+and orders.PartnerPrimaryOrderID = PartnerPrimaryOrderID 
+order by notedate desc) notes
+outer apply (select top 1 notedate, note from tagnet_AppointmentSPN_OrderNotes 
+where orders.partnerprimaryorderid = PartnerPrimaryOrderID
+order by NoteDate desc) recentnote
+outer apply (select top 1 notedate from tagnet_AppointmentSPN_OrderNotes
+where notecode='RE' and orders.partnerprimaryorderid = PartnerPrimaryOrderID
+order by NoteDate desc) re
+outer apply (select top 1 notedate from tagnet_AppointmentSPN_OrderNotes
+where notecode='IS' and orders.partnerprimaryorderid = PartnerPrimaryOrderID
+order by NoteDate desc) isnote
+outer apply (select auditlog.LogDate, auditlog.logtext from tagnet_AppointmentSPN_auditlog auditlog where auditlog.LogText like '%snooze%' and orders.JobRecID = auditlog.JobRecID) Logtext
+
+
+/* cross apply (select top 1 
+			case when isnull(LastStateChange, LastUpdate) <<= LastUpdate then lastupdate ELSE LastStateChange END as MaxDate,
+			OrderStatus as CurrentState, DLname as ConsigneeName
+			from tagnet_AppointmentSPN_Orders orders2
+			where orders2.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+			order by MaxDate desc) Details
+ */
+
+/* outer apply (select aud2.AuditDate from audit.SPNOrders aud2 where orders.JobRecId = aud2.JobRecId
+and aud2.NewOrderStateId = 15
+) aud2 */
+
+
+where orders.OrderState = 15
+AND JobType = 'DELIVERY'
+and DATEDIFF(hour, aud2.AuditDate, GETDATE()) >>= 24
+and DATEDIFF(hour, notes.NoteDate, GETDATE()) >>= 24]]></relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Ready to Schedule Report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ReadytoScheduleReportTest/ReadytoScheduleReport?rev=' id='ReadytoScheduleReport' path='/t/fragilepaktableau/workbooks/ReadytoScheduleReportTest' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1tit2w606iz8wq1fracgf19wdkm3' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1tit2w606iz8wq1fracgf19wdkm3'>
+            <column caption='SnoozeUser' datatype='string' name='[Calculation_2283043552399560705]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='TRIM(MID([LogText], FIND([LogText], &apos;:User  &apos;) + LEN(&apos;:User  &apos;), FIND([LogText], &apos;record&apos;) - (FIND([LogText], &apos;:User  &apos;) + LEN(&apos;:User  &apos;))))' />
+            </column>
+            <column caption='SnoozeTime' datatype='string' name='[Calculation_2283043552400863234]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='TRIM(MID([LogText], FIND([LogText], &apos;snoozeuntil&apos;) + LEN(&apos;snoozeuntil&apos;), LEN([LogText])))' />
+            </column>
+            <column caption='Customer Name' datatype='string' name='[CustomerName]' role='dimension' type='nominal' />
+            <column caption='Date Ready to Schedule' datatype='datetime' name='[EnterDate]' role='dimension' type='ordinal' />
+            <column caption='Last call code date (copy)' datatype='datetime' name='[Last call code date (copy)_2283043552409006084]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='[lastcallcodedate]' />
+            </column>
+            <column caption='Last Note' datatype='string' name='[LastNote]' role='dimension' type='nominal' />
+            <column datatype='string' name='[LogText]' role='dimension' type='nominal' />
+            <column caption='RE Date or IS Date' datatype='datetime' name='[REDate or IS Date]' role='dimension' type='ordinal' />
+            <column caption='Last call code' datatype='string' name='[lastcallcode]' role='dimension' type='nominal' />
+            <column caption='Last call code date' datatype='datetime' name='[lastcallcodedate]' role='dimension' type='ordinal' />
+            <column caption='Last Note Date' datatype='datetime' name='[lastnotedate]' role='dimension' type='ordinal' />
+            <column-instance column='[lastcallcodedate]' derivation='Min' name='[min:lastcallcodedate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2283043552399560705]' derivation='None' name='[none:Calculation_2283043552399560705:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2283043552400863234]' derivation='None' name='[none:Calculation_2283043552400863234:nk]' pivot='key' type='nominal' />
+            <column-instance column='[CustomerName]' derivation='None' name='[none:CustomerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[EnterDate]' derivation='None' name='[none:EnterDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Last call code date (copy)_2283043552409006084]' derivation='None' name='[none:Last call code date (copy)_2283043552409006084:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[LastNote]' derivation='None' name='[none:LastNote:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LogText]' derivation='None' name='[none:LogText:nk]' pivot='key' type='nominal' />
+            <column-instance column='[REDate or IS Date]' derivation='None' name='[none:REDate or IS Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[lastcallcode]' derivation='None' name='[none:lastcallcode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[lastcallcodedate]' derivation='None' name='[none:lastcallcodedate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[lastnotedate]' derivation='None' name='[none:lastnotedate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[pro#]' derivation='None' name='[none:pro#:nk]' pivot='key' type='nominal' />
+            <column caption='PRO #' datatype='string' name='[pro#]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.1tit2w606iz8wq1fracgf19wdkm3].[none:lastcallcodedate:ok]' direction='ASC' measure-to-sort-by='[federated.1tit2w606iz8wq1fracgf19wdkm3].[min:lastcallcodedate:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1tit2w606iz8wq1fracgf19wdkm3].[none:pro#:nk]' value='120' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.1tit2w606iz8wq1fracgf19wdkm3].[none:Last call code date (copy)_2283043552409006084:ok]' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:Last call code date (copy)_2283043552409006084:ok] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:pro#:nk] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:CustomerName:nk] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:EnterDate:ok] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:lastnotedate:ok] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:lastcallcodedate:ok] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:lastcallcode:nk] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:LastNote:nk] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:REDate or IS Date:ok] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:LogText:nk] / ([federated.1tit2w606iz8wq1fracgf19wdkm3].[none:Calculation_2283043552400863234:nk] / [federated.1tit2w606iz8wq1fracgf19wdkm3].[none:Calculation_2283043552399560705:nk])))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{FAF59418-F08A-45BB-B7F1-B1164C7721F9}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Ready to Schedule Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{CDBD99AF-B596-4255-B729-77F9E021425B}' />
+    </window>
+  </windows>
+</workbook>

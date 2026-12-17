@@ -1,0 +1,766 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0904.1456                               -->
+<workbook original-version='18.1' source-build='2024.1.5 (20241.24.0705.0334)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AccessibleZoneTabOrder.true...AccessibleZoneTabOrder />
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/RegistrationByCustomer?rev=1.2' id='RegistrationByCustomer' path='/t/fragilepaktableau/workbooks' revision='1.3' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702160897]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+        <calculation class='tableau' formula='#2024-09-09#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702115840]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+        <calculation class='tableau' formula='#2024-09-09#' />
+      </column>
+    </datasource>
+    <datasource caption='Consulta SQL personalizada (tagnet)' inline='true' name='federated.0wih6gw0ua2h1m14076eq1krgwal' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1jqeybm0kh9jo116rsc6x1txci0j'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1jqeybm0kh9jo116rsc6x1txci0j' name='Delivered_And_Created_Orders' stored-proc='[dbo].[Delivered_And_Created_Orders]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2024-09-10#' />
+            <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2024-09-02#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.1jqeybm0kh9jo116rsc6x1txci0j' name='Delivered_And_Created_Orders' stored-proc='[dbo].[Delivered_And_Created_Orders]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2024-09-10#' />
+            <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2024-09-02#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[Delivered_And_Created_Orders]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Delivered_And_Created_Orders]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Delivered_And_Created_Orders]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>dateadded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[dateadded]</local-name>
+            <parent-name>[Delivered_And_Created_Orders]</parent-name>
+            <remote-alias>dateadded</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Registered/delivered</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Registered/delivered]</local-name>
+            <parent-name>[Delivered_And_Created_Orders]</parent-name>
+            <remote-alias>Registered/delivered</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Delivered' datatype='integer' name='[Calculation_585186537203953665]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Registered/delivered] = &apos;Delivered&apos; then 1&#13;&#10;end' />
+      </column>
+      <column caption='Number of orders' datatype='integer' name='[Calculation_711287326458298368]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([PartnerPrimaryOrderID])' />
+      </column>
+      <column caption='Today' datatype='date' name='[Calculation_963770360702115840]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='AWeekAgo' datatype='date' name='[Calculation_963770360702160897]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[Calculation_963770360702115840]-8' />
+      </column>
+      <column caption='Registered' datatype='integer' name='[Delivered (copia)_585186537204862978]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Registered/delivered] = &apos;Registered&apos; then 1&#13;&#10;end' />
+      </column>
+      <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Delivered_And_Created_Orders' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702160897]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+          <calculation class='tableau' formula='#2024-09-09#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702115840]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+          <calculation class='tableau' formula='#2024-09-09#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Delivered_And_Created_Orders' id='StoredProcedure_B930EE4B4F8F4AE88C07FBE4A69C5A36'>
+            <properties context=''>
+              <relation connection='sqlserver.1jqeybm0kh9jo116rsc6x1txci0j' name='Delivered_And_Created_Orders' stored-proc='[dbo].[Delivered_And_Created_Orders]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parámetro 2]' value='#2024-09-10#' />
+                  <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parámetro 1]' value='#2024-09-02#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Delivered/Registered orders'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Consulta SQL personalizada (tagnet)' name='federated.0wih6gw0ua2h1m14076eq1krgwal' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0wih6gw0ua2h1m14076eq1krgwal'>
+            <column caption='Delivered' datatype='integer' name='[Calculation_585186537203953665]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Registered/delivered] = &apos;Delivered&apos; then 1&#13;&#10;end' />
+            </column>
+            <column caption='Number of orders' datatype='integer' name='[Calculation_711287326458298368]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT([PartnerPrimaryOrderID])' />
+            </column>
+            <column caption='Registered' datatype='integer' name='[Delivered (copia)_585186537204862978]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Registered/delivered] = &apos;Registered&apos; then 1&#13;&#10;end' />
+            </column>
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Registered/delivered]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Registered/delivered]' derivation='None' name='[none:Registered/delivered:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_585186537203953665]' derivation='Sum' name='[sum:Calculation_585186537203953665:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Delivered (copia)_585186537204862978]' derivation='Sum' name='[sum:Delivered (copia)_585186537204862978:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_711287326458298368]' derivation='User' name='[usr:Calculation_711287326458298368:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]'>
+            <groupfilter function='level-members' level='[none:PartnerName:nk]' />
+          </filter>
+          <filter class='categorical' column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]'>
+            <groupfilter function='level-members' level='[none:Registered/delivered:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]'>
+            <groupfilter function='level-members' level='[none:ServiceProviderID:nk]' user:ui-enumeration='all' user:ui-exclude='true' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]</column>
+            <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]</column>
+            <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='82' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]' value='124' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <tooltip column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[sum:Delivered (copia)_585186537204862978:qk]' />
+              <tooltip column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[sum:Calculation_585186537203953665:qk]' />
+              <text column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[usr:Calculation_711287326458298368:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]</rows>
+        <cols />
+        <subtotals>
+          <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:partnerName:nk]</column>
+        </subtotals>
+      </table>
+      <simple-id uuid='{9427AC9E-782A-43DB-8863-8F7F487812B5}' />
+    </worksheet>
+    <worksheet name='Delivered/Registered orders Detailed'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Consulta SQL personalizada (tagnet)' name='federated.0wih6gw0ua2h1m14076eq1krgwal' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0wih6gw0ua2h1m14076eq1krgwal'>
+            <column caption='Delivered' datatype='integer' name='[Calculation_585186537203953665]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Registered/delivered] = &apos;Delivered&apos; then 1&#13;&#10;end' />
+            </column>
+            <column caption='Number of orders' datatype='integer' name='[Calculation_711287326458298368]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT([PartnerPrimaryOrderID])' />
+            </column>
+            <column caption='Registered' datatype='integer' name='[Delivered (copia)_585186537204862978]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Registered/delivered] = &apos;Registered&apos; then 1&#13;&#10;end' />
+            </column>
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Registered/delivered]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Registered/delivered]' derivation='None' name='[none:Registered/delivered:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_585186537203953665]' derivation='Sum' name='[sum:Calculation_585186537203953665:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Delivered (copia)_585186537204862978]' derivation='Sum' name='[sum:Delivered (copia)_585186537204862978:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_711287326458298368]' derivation='User' name='[usr:Calculation_711287326458298368:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]'>
+            <groupfilter function='level-members' level='[none:PartnerName:nk]' />
+          </filter>
+          <filter class='categorical' column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]'>
+            <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:Registered/delivered:nk]' />
+              <groupfilter function='member' level='[none:Registered/delivered:nk]' member='%null%' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]'>
+            <groupfilter function='level-members' level='[none:ServiceProviderID:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]</column>
+            <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]</column>
+            <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]' value='116' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <tooltip column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[sum:Calculation_585186537203953665:qk]' />
+              <tooltip column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[sum:Delivered (copia)_585186537204862978:qk]' />
+              <text column='[federated.0wih6gw0ua2h1m14076eq1krgwal].[usr:Calculation_711287326458298368:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk] / [federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk])</rows>
+        <cols />
+        <subtotals>
+          <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]</column>
+          <column>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:partnerName:nk]</column>
+        </subtotals>
+      </table>
+      <simple-id uuid='{C9B34677-E109-4F1E-9317-B129BC1D064B}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='Delivered/Registered orders '>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/RegistrationByCustomer/DeliveredRegisteredorders?rev=' id='DeliveredRegisteredorders' path='/t/fragilepaktableau/workbooks/RegistrationByCustomer' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Consulta SQL personalizada (tagnet)' name='federated.0wih6gw0ua2h1m14076eq1krgwal' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702160897]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+          <calculation class='tableau' formula='#2024-09-09#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702115840]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+          <calculation class='tableau' formula='#2024-09-09#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0wih6gw0ua2h1m14076eq1krgwal'>
+        <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+        <column datatype='string' name='[Registered/delivered]' role='dimension' type='nominal' />
+        <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Registered/delivered]' derivation='None' name='[none:Registered/delivered:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='79400' x='800' y='1000'>
+              <zone h='98000' id='3' name='Delivered/Registered orders' w='79400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='190' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='19000' x='80200' y='1000'>
+              <zone h='7000' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='19000' x='80200' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='19000' x='80200' y='8000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='23' mode='checkdropdown' name='Delivered/Registered orders' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]' type-v2='filter' values='database' w='19000' x='80200' y='15000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='13125' id='24' name='Delivered/Registered orders' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]' type-v2='filter' values='database' w='19000' x='80200' y='22000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='26' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='25' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='7000' id='23' mode='checkdropdown' name='Delivered/Registered orders' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]' type-v2='filter' values='database' w='19000' x='80200' y='15000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='13125' id='24' mode='checkdropdown' name='Delivered/Registered orders' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]' type-v2='filter' values='database' w='19000' x='80200' y='22000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Delivered/Registered orders' w='79400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='19000' x='80200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='19000' x='80200' y='8000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{82B1D2C7-77A9-4BAE-98B6-6AE8A7BDF877}' />
+    </dashboard>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='Delivered/Registered orders Detailed '>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/RegistrationByCustomer/DeliveredRegisteredordersDetailed?rev=' id='DeliveredRegisteredordersDetailed' path='/t/fragilepaktableau/workbooks/RegistrationByCustomer' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Consulta SQL personalizada (tagnet)' name='federated.0wih6gw0ua2h1m14076eq1krgwal' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702160897]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+          <calculation class='tableau' formula='#2024-09-09#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0wih6gw0ua2h1m14076eq1krgwal].[Calculation_963770360702115840]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-09#'>
+          <calculation class='tableau' formula='#2024-09-09#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0wih6gw0ua2h1m14076eq1krgwal'>
+        <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+        <column datatype='string' name='[Registered/delivered]' role='dimension' type='nominal' />
+        <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+        <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Registered/delivered]' derivation='None' name='[none:Registered/delivered:nk]' pivot='key' type='nominal' />
+        <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='82400' x='800' y='1000'>
+              <zone h='98000' id='3' name='Delivered/Registered orders Detailed' w='82400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='1000'>
+              <zone h='7000' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='16000' x='83200' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='16000' x='83200' y='8000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='8' mode='checkdropdown' name='Delivered/Registered orders Detailed' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]' type-v2='filter' w='16000' x='83200' y='15000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='17' mode='checkdropdown' name='Delivered/Registered orders Detailed' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]' type-v2='filter' values='database' w='16000' x='83200' y='22000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='13125' id='18' name='Delivered/Registered orders Detailed' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]' type-v2='filter' values='database' w='16000' x='83200' y='29000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='20' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='19' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='7000' id='8' mode='checkdropdown' name='Delivered/Registered orders Detailed' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]' type-v2='filter' w='16000' x='83200' y='15000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='17' mode='checkdropdown' name='Delivered/Registered orders Detailed' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]' type-v2='filter' values='database' w='16000' x='83200' y='22000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='13125' id='18' mode='checkdropdown' name='Delivered/Registered orders Detailed' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]' type-v2='filter' values='database' w='16000' x='83200' y='29000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Delivered/Registered orders Detailed' w='82400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='16000' x='83200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='16000' x='83200' y='8000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{0962E018-E383-4CBC-9722-096F4AEFE827}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Delivered/Registered orders'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='218'>
+            <card param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Calculation_711287326458830849:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:OrderStatus:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerprimaryorderID:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:partnerName:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{A7BAD432-4A1A-4A3A-8152-05D55F0E2F72}' />
+    </window>
+    <window class='worksheet' name='Delivered/Registered orders Detailed'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='200'>
+            <card mode='checkdropdown' param='[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Calculation_711287326458830849:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:PartnerName:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:Registered/delivered:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:ServiceProviderID:nk]</field>
+            <field>[federated.0wih6gw0ua2h1m14076eq1krgwal].[none:partnerName:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{FB744E1F-4FE4-4146-B798-C11572F0EF24}' />
+    </window>
+    <window class='dashboard' name='Delivered/Registered orders '>
+      <viewpoints>
+        <viewpoint name='Delivered/Registered orders' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{299DB653-BFB9-4F92-BF47-CB1B4AED7033}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Delivered/Registered orders Detailed '>
+      <viewpoints>
+        <viewpoint name='Delivered/Registered orders Detailed' />
+      </viewpoints>
+      <active id='8' />
+      <simple-id uuid='{6F7F72CB-827E-4E30-BFE3-1F24E7D42C92}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,873 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0620.1802                               -->
+<workbook locale='en_US' original-version='18.1' source-build='2025.2.0 (20252.25.0620.1802)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/FinanceInsuranceLog?rev=1.3' id='FinanceInsuranceLog' path='/t/fragilepaktableau/workbooks' revision='1.4' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='StartDate' datatype='date' default-value-field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Calculation_809522069552373761]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-01#'>
+        <calculation class='tableau' formula='#2025-01-01#' />
+      </column>
+      <column caption='EndDate' datatype='date' default-value-field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Calculation_809522069552312320]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-05#'>
+        <calculation class='tableau' formula='#2025-01-05#' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet_AppointmentSPN_ShipmentInsuranceDetails (tagnet)' inline='true' name='federated.0hxgybk0do2ml614yn47u1nwtbny' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.19hr2tq1wx9s5e1872pj904crtom'>
+            <connection SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.19hr2tq1wx9s5e1872pj904crtom' name='Consulta SQL personalizada' type='text'><![CDATA[SELECT
+[tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CertificateNumber] AS [CertificateNumber],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CreatedDateUTC] AS [CreatedDateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[FragilePAKOverheadAmount] AS [FragilePAKOverheadAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[InsuranceQuotedAmount] AS [InsuranceQuotedAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[LastUpdateUTC] AS [LastUpdateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerID] AS [PartnerID],
+  p.PartnerName,
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerPrimaryOrderID] AS [PartnerPrimaryOrderID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyLink] AS [PolicyLink],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyNumber] AS [PolicyNumber],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyQRCode] AS [PolicyQRCode],
+  ([FragilePAKOverheadAmount]+[InsuranceQuotedAmount])AS [ProviderFee],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentID] AS [ShipmentID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentValuation] AS [ShipmentValuation],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[Status] AS [Status],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[WaybillAdditional] AS [WaybillAdditional],
+  max(cof.HIInvoiceNo) AS [InvoiceNumber],
+  max(oa.AccessorialRevenueAmount) AS [Rate],
+  max(o.ServiceLevel) as [ServiceLevel]
+FROM [dbo].[tagnet_AppointmentSPN_ShipmentInsuranceDetails] [tagnet_AppointmentSPN_ShipmentInsuranceDetails]
+left join [dbo].tagnet_AppointmentSPN_Partners p
+on [tagnet_AppointmentSPN_ShipmentInsuranceDetails].PartnerID=p.PartnerID
+left join tagnet_AppointmentSPN_Orders O
+    on [tagnet_AppointmentSPN_ShipmentInsuranceDetails].PartnerPrimaryOrderID=o.PartnerPrimaryOrderID
+    and [tagnet_AppointmentSPN_ShipmentInsuranceDetails].PartnerID=o.PartnerID
+    and o.JobType='DELIVERY'
+left join tagnet_AppointmentSPN_OrderAccessorials oa
+	on o.JobRecID=oa.JobRecID
+	and lower(oa.AccessorialCode) like '%insurance%'
+left JOIN tagnet_AppointmentSPN_JobRecID2COPSControlNumber j2c
+    on j2c.JobRecID = O.JobRecID
+left JOIN tagnet_COPS_OrderFile cof
+    on cof.CompanyNumber = j2c.COPSCompanyNumber
+    AND cof.ControlNumber = j2c.COPSControlNumber
+where CreateddateUTC >> <[Parameters].[Parámetro 1]> and 
+cast (CreateddateUTC as date) <<= <[Parameters].[Parámetro 2]>
+Group By [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CertificateNumber], 
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CreatedDateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[FragilePAKOverheadAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[InsuranceQuotedAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[LastUpdateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerID],
+  p.PartnerName,
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerPrimaryOrderID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyLink],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyNumber],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyQRCode],
+  ([FragilePAKOverheadAmount]+[InsuranceQuotedAmount]),
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentValuation],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[Status],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[WaybillAdditional]]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>CertificateNumber</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CertificateNumber]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>CertificateNumber</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CreatedDateUTC</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[CreatedDateUTC]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>CreatedDateUTC</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FragilePAKOverheadAmount</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FragilePAKOverheadAmount]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>FragilePAKOverheadAmount</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>InsuranceQuotedAmount</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[InsuranceQuotedAmount]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>InsuranceQuotedAmount</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastUpdateUTC</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[LastUpdateUTC]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>LastUpdateUTC</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PolicyLink</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PolicyLink]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PolicyLink</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>150</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PolicyNumber</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PolicyNumber]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PolicyNumber</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PolicyQRCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PolicyQRCode]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PolicyQRCode</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3000</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProviderFee</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ProviderFee]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>ProviderFee</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>11</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShipmentID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ShipmentID]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>ShipmentID</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShipmentValuation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ShipmentValuation]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>ShipmentValuation</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Status</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Status]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Status</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WaybillAdditional</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[WaybillAdditional]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>WaybillAdditional</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>InvoiceNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[InvoiceNumber]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>InvoiceNumber</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_NUMERIC&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Rate</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Rate]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Rate</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Today' datatype='date' name='[Calculation_809522069552312320]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='WeekAgo' datatype='date' name='[Calculation_809522069552373761]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[Calculation_809522069552312320]-7' />
+      </column>
+      <column caption='Policy Number T/F' datatype='boolean' name='[Calculation_809522069553025026]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF ISNULL([PolicyNumber]) then FALSE&#13;&#10;else TRUE&#13;&#10;END' />
+      </column>
+      <column caption='Certificate Number' datatype='string' name='[CertificateNumber]' role='dimension' type='nominal' />
+      <column caption='Created Date UTC' datatype='datetime' name='[CreatedDateUTC]' role='dimension' type='ordinal' />
+      <column caption='Fragile PAK Overhead Amount' datatype='real' name='[FragilePAKOverheadAmount]' role='measure' type='ordinal' />
+      <column caption='Insurance Quoted Amount' datatype='real' name='[InsuranceQuotedAmount]' role='measure' type='ordinal' />
+      <column caption='Invoice Number' datatype='integer' name='[InvoiceNumber]' role='dimension' type='ordinal' />
+      <column caption='Last Update UTC' datatype='datetime' name='[LastUpdateUTC]' role='dimension' type='ordinal' />
+      <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='Partner Primary Order ID' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='Policy Link' datatype='string' name='[PolicyLink]' role='dimension' type='nominal' />
+      <column caption='Policy Number' datatype='string' name='[PolicyNumber]' role='dimension' type='nominal' />
+      <column caption='Policy QR Code' datatype='string' name='[PolicyQRCode]' role='dimension' type='nominal' />
+      <column caption='Provider Fee' datatype='real' name='[ProviderFee]' role='measure' type='quantitative' />
+      <column caption='Shipment ID' datatype='string' name='[ShipmentID]' role='dimension' type='nominal' />
+      <column caption='Shipment Valuation' datatype='real' name='[ShipmentValuation]' role='measure' type='ordinal' />
+      <column caption='Waybill Additional' datatype='string' name='[WaybillAdditional]' role='dimension' type='nominal' />
+      <column caption='tagnet_AppointmentSPN_ShipmentInsuranceDetails' datatype='table' name='[__tableau_internal_object_id__].[tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='StartDate' datatype='date' default-value-field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Calculation_809522069552373761]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-01#'>
+          <calculation class='tableau' formula='#2025-01-01#' />
+        </column>
+        <column caption='EndDate' datatype='date' default-value-field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Calculation_809522069552312320]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-05#'>
+          <calculation class='tableau' formula='#2025-01-05#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='tagnet_AppointmentSPN_ShipmentInsuranceDetails' id='tagnet_AppointmentSPN_ShipmentInsuranceDetails_7165BD26E8DF40C2BF84D215743F95EA'>
+            <properties context=''>
+              <relation connection='sqlserver.19hr2tq1wx9s5e1872pj904crtom' name='Consulta SQL personalizada' type='text'><![CDATA[SELECT
+[tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CertificateNumber] AS [CertificateNumber],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CreatedDateUTC] AS [CreatedDateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[FragilePAKOverheadAmount] AS [FragilePAKOverheadAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[InsuranceQuotedAmount] AS [InsuranceQuotedAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[LastUpdateUTC] AS [LastUpdateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerID] AS [PartnerID],
+  p.PartnerName,
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerPrimaryOrderID] AS [PartnerPrimaryOrderID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyLink] AS [PolicyLink],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyNumber] AS [PolicyNumber],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyQRCode] AS [PolicyQRCode],
+  ([FragilePAKOverheadAmount]+[InsuranceQuotedAmount])AS [ProviderFee],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentID] AS [ShipmentID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentValuation] AS [ShipmentValuation],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[Status] AS [Status],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[WaybillAdditional] AS [WaybillAdditional],
+  max(cof.HIInvoiceNo) AS [InvoiceNumber],
+  max(oa.AccessorialRevenueAmount) AS [Rate],
+  max(o.ServiceLevel) as [ServiceLevel]
+FROM [dbo].[tagnet_AppointmentSPN_ShipmentInsuranceDetails] [tagnet_AppointmentSPN_ShipmentInsuranceDetails]
+left join [dbo].tagnet_AppointmentSPN_Partners p
+on [tagnet_AppointmentSPN_ShipmentInsuranceDetails].PartnerID=p.PartnerID
+left join tagnet_AppointmentSPN_Orders O
+    on [tagnet_AppointmentSPN_ShipmentInsuranceDetails].PartnerPrimaryOrderID=o.PartnerPrimaryOrderID
+    and [tagnet_AppointmentSPN_ShipmentInsuranceDetails].PartnerID=o.PartnerID
+    and o.JobType='DELIVERY'
+left join tagnet_AppointmentSPN_OrderAccessorials oa
+	on o.JobRecID=oa.JobRecID
+	and lower(oa.AccessorialCode) like '%insurance%'
+left JOIN tagnet_AppointmentSPN_JobRecID2COPSControlNumber j2c
+    on j2c.JobRecID = O.JobRecID
+left JOIN tagnet_COPS_OrderFile cof
+    on cof.CompanyNumber = j2c.COPSCompanyNumber
+    AND cof.ControlNumber = j2c.COPSControlNumber
+where CreateddateUTC >> <[Parameters].[Parámetro 1]> and 
+cast (CreateddateUTC as date) <<= <[Parameters].[Parámetro 2]>
+Group By [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CertificateNumber], 
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[CreatedDateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[FragilePAKOverheadAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[InsuranceQuotedAmount],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[LastUpdateUTC],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerID],
+  p.PartnerName,
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PartnerPrimaryOrderID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyLink],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyNumber],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[PolicyQRCode],
+  ([FragilePAKOverheadAmount]+[InsuranceQuotedAmount]),
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentID],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[ShipmentValuation],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[Status],
+  [tagnet_AppointmentSPN_ShipmentInsuranceDetails].[WaybillAdditional]]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Finance Insurance Log'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_AppointmentSPN_ShipmentInsuranceDetails (tagnet)' name='federated.0hxgybk0do2ml614yn47u1nwtbny' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0hxgybk0do2ml614yn47u1nwtbny'>
+            <column caption='Policy Number T/F' datatype='boolean' name='[Calculation_809522069553025026]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF ISNULL([PolicyNumber]) then FALSE&#13;&#10;else TRUE&#13;&#10;END' />
+            </column>
+            <column caption='Certificate Number' datatype='string' name='[CertificateNumber]' role='dimension' type='nominal' />
+            <column caption='Created Date UTC' datatype='datetime' name='[CreatedDateUTC]' role='dimension' type='ordinal' />
+            <column caption='Fragile PAK Overhead Amount' datatype='real' name='[FragilePAKOverheadAmount]' role='measure' type='ordinal' />
+            <column caption='Insurance Quoted Amount' datatype='real' name='[InsuranceQuotedAmount]' role='measure' type='ordinal' />
+            <column caption='Invoice Number' datatype='integer' name='[InvoiceNumber]' role='dimension' type='ordinal' />
+            <column caption='Last Update UTC' datatype='datetime' name='[LastUpdateUTC]' role='dimension' type='ordinal' />
+            <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='Partner Primary Order ID' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column caption='Policy Link' datatype='string' name='[PolicyLink]' role='dimension' type='nominal' />
+            <column caption='Policy Number' datatype='string' name='[PolicyNumber]' role='dimension' type='nominal' />
+            <column caption='Provider Fee' datatype='real' name='[ProviderFee]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Rate]' role='measure' type='quantitative' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='Shipment Valuation' datatype='real' name='[ShipmentValuation]' role='measure' type='ordinal' />
+            <column caption='Waybill Additional' datatype='string' name='[WaybillAdditional]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_809522069553025026]' derivation='None' name='[none:Calculation_809522069553025026:nk]' pivot='key' type='nominal' />
+            <column-instance column='[CertificateNumber]' derivation='None' name='[none:CertificateNumber:nk]' pivot='key' type='nominal' />
+            <column-instance column='[CreatedDateUTC]' derivation='None' name='[none:CreatedDateUTC:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[InvoiceNumber]' derivation='None' name='[none:InvoiceNumber:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[LastUpdateUTC]' derivation='None' name='[none:LastUpdateUTC:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PolicyLink]' derivation='None' name='[none:PolicyLink:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PolicyNumber]' derivation='None' name='[none:PolicyNumber:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[WaybillAdditional]' derivation='None' name='[none:WaybillAdditional:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FragilePAKOverheadAmount]' derivation='Sum' name='[sum:FragilePAKOverheadAmount:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[InsuranceQuotedAmount]' derivation='Sum' name='[sum:InsuranceQuotedAmount:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ProviderFee]' derivation='Sum' name='[sum:ProviderFee:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Rate]' derivation='Sum' name='[sum:Rate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ShipmentValuation]' derivation='Sum' name='[sum:ShipmentValuation:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hxgybk0do2ml614yn47u1nwtbny].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:ProviderFee:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:Rate:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:Calculation_809522069553025026:nk]'>
+            <groupfilter function='member' level='[none:Calculation_809522069553025026:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok]'>
+            <groupfilter function='level-members' level='[none:PartnerID:ok]' />
+          </filter>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerPrimaryOrderID:nk]' direction='DESC' measure-to-sort-by='[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:ProviderFee:qk]' shelf='rows' />
+          </shelf-sorts>
+          <slices>
+            <column>[federated.0hxgybk0do2ml614yn47u1nwtbny].[:Measure Names]</column>
+            <column>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok]</column>
+            <column>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:Calculation_809522069553025026:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[:Measure Names]' value='106' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:ShipmentValuation:ok]' value='128' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:InsuranceQuotedAmount:ok]' value='160' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:FragilePAKOverheadAmount:ok]' value='184' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PolicyNumber:nk]' value='100' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:CertificateNumber:nk]' value='124' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PolicyLink:nk]' value='76' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:LastUpdateUTC:ok]' value='148' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:CreatedDateUTC:ok]' value='136' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:InvoiceNumber:ok]' value='112' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerPrimaryOrderID:nk]' value='156' />
+            <format attr='width' field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:WaybillAdditional:nk]' value='120' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerName:nk] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerPrimaryOrderID:nk] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:ShipmentValuation:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:InsuranceQuotedAmount:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:FragilePAKOverheadAmount:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PolicyNumber:nk] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:CertificateNumber:nk] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PolicyLink:nk] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:InvoiceNumber:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:ServiceLevel:nk] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:CreatedDateUTC:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:LastUpdateUTC:ok] / ([federated.0hxgybk0do2ml614yn47u1nwtbny].[none:WaybillAdditional:nk] / [federated.0hxgybk0do2ml614yn47u1nwtbny].[none:ServiceLevel:nk]))))))))))))))</rows>
+        <cols>[federated.0hxgybk0do2ml614yn47u1nwtbny].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{CAE7B881-A7D8-4DB2-8AAE-1D4AF1E001CB}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Finance Insurance Log Dashboard'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/FinanceInsuranceLog/FinanceInsuranceLogDashboard?rev=' id='FinanceInsuranceLogDashboard' path='/t/fragilepaktableau/workbooks/FinanceInsuranceLog' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='tagnet_AppointmentSPN_ShipmentInsuranceDetails (tagnet)' name='federated.0hxgybk0do2ml614yn47u1nwtbny' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='StartDate' datatype='date' default-value-field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Calculation_809522069552373761]' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-01#'>
+          <calculation class='tableau' formula='#2025-01-01#' />
+        </column>
+        <column caption='EndDate' datatype='date' default-value-field='[federated.0hxgybk0do2ml614yn47u1nwtbny].[Calculation_809522069552312320]' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-05#'>
+          <calculation class='tableau' formula='#2025-01-05#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0hxgybk0do2ml614yn47u1nwtbny'>
+        <column caption='Policy Number T/F' datatype='boolean' name='[Calculation_809522069553025026]' role='dimension' type='nominal'>
+          <calculation class='tableau' formula='IF ISNULL([PolicyNumber]) then FALSE&#13;&#10;else TRUE&#13;&#10;END' />
+        </column>
+        <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+        <column-instance column='[Calculation_809522069553025026]' derivation='None' name='[none:Calculation_809522069553025026:nk]' pivot='key' type='nominal' />
+        <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='82400' x='800' y='1000'>
+              <zone h='98000' id='3' name='Finance Insurance Log' w='82400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='1000'>
+              <zone h='11625' id='8' name='Finance Insurance Log' param='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:Calculation_809522069553025026:nk]' type-v2='filter' w='16000' x='83200' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='9' mode='checkdropdown' name='Finance Insurance Log' param='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok]' type-v2='filter' w='16000' x='83200' y='12625'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6625' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='16000' x='83200' y='19625'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6625' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='16000' x='83200' y='26250'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='29' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='28' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='11625' id='8' mode='checkdropdown' name='Finance Insurance Log' param='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:Calculation_809522069553025026:nk]' type-v2='filter' w='16000' x='83200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='9' mode='checkdropdown' name='Finance Insurance Log' param='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok]' type-v2='filter' w='16000' x='83200' y='12625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Finance Insurance Log' w='82400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6625' id='10' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='16000' x='83200' y='19625'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6625' id='11' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='16000' x='83200' y='26250'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{1F04DC23-E2CE-4012-A699-67835D3133A4}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Finance Insurance Log'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:Calculation_809522069553025026:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:Calculation_809522069553025026:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:CertificateNumber:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:CreatedDateUTC:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:InvoiceNumber:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:InvoiceNumber:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:LastUpdateUTC:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerID:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerName:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PolicyLink:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:PolicyNumber:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:ServiceLevel:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:ShipmentID:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[none:WaybillAdditional:nk]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:FragilePAKOverheadAmount:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:InsuranceQuotedAmount:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[sum:ShipmentValuation:ok]</field>
+            <field>[federated.0hxgybk0do2ml614yn47u1nwtbny].[yr:CreatedDateUTC:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{84C1219B-5EFC-4D8F-8C82-10AB13C09ECB}' />
+    </window>
+    <window class='dashboard' name='Finance Insurance Log Dashboard'>
+      <viewpoints>
+        <viewpoint name='Finance Insurance Log' />
+      </viewpoints>
+      <active id='3' />
+      <simple-id uuid='{9F6C8F39-D472-4C66-A42C-35D4AF7C1F46}' />
+    </window>
+  </windows>
+</workbook>

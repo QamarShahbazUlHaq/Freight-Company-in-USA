@@ -1,0 +1,58 @@
+Started    : 2026-11-02 12:03:34   (log: Python/logs/nqr_20261102_120334.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 02 Nov 2026  (source: Monday 26 Oct 2026)
+SQL 'today': Mon 02 Nov 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261026/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261102/formulas   <- exists, files will be replaced
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb
+Processing File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261026/formulas/AAFES Network Quality Report 10-18-26 to 10-24-26 Formulas.xlsx
+    copy_last_column_to_next took 3.884 seconds
+    replace_second_last_column_with_values took 3.319 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.590 seconds
+    delete_rows_from_3_to_end Orders took 0.967 seconds
+    Calendar extended by 421 days to 31 Dec 2028
+Processing File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261026/formulas/Article Weekdays NQR 10-18-26 to 10-24-26 Formulas.xlsx
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 74, in send
+    replyevent = self._sendproc(self.AEM_event, flags, timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 23, in sendappleevent
+    return evt.send(flags, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+aem.ae.MacOSError: -600
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/appscript/reference.py", line 479, in __call__
+    return self.AS_appdata.target().event(self._code, params, atts, codecs=self.AS_appdata).send(timeout, sendflags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/aem/aemsend.py", line 77, in send
+    raise EventError(err.args[0]) from err
+aem.aemsend.EventError: Command failed: Application isn't running. (-600)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 804, in <module>
+    main()
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 785, in main
+    prepare_excels(Source_folder, only=args.only, app=xl)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 655, in prepare_excels
+    copy_last_column_to_next(target, app=xl)
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/Excel.py", line 251, in copy_last_column_to_next
+    wb = xl.books.open(str(work))
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/main.py", line 10169, in open
+    impl = self.impl(name)
+           ^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/xlwings/_xlmac.py", line 413, in __call__
+    if not b.xl.exists():
+           ^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/.venv/lib/python3.12/site-packages/aeosa/appscript/reference.py", line 515, in __call__
+    raise CommandError(self, (args, kargs), e, self.AS_appdata) from e
+appscript.reference.CommandError: Command failed:
+		OSERROR: -600
+		MESSAGE: Application isn't running.
+		COMMAND: app(pid=24647).workbooks['Article Weekdays NQR 10-25-26 to 10-31-26 Formulas.xlsx'].exists()

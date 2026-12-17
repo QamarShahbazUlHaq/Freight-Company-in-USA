@@ -1,0 +1,37 @@
+{
+ "id": "j004_orders_opt_plans",
+ "as_of": "2026-11-09T09:00:00",
+ "plan": true,
+ "tasks": [
+  {
+   "name": "AAFES_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/AAFES_Orders.sql"
+   }
+  },
+  {
+   "name": "FragilePakDM_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/FragilePakDM_Orders.sql"
+   }
+  },
+  {
+   "name": "Crate_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Crate_Orders.sql"
+   }
+  },
+  {
+   "name": "FragilePak_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/FragilePak_Orders.sql"
+   }
+  },
+  {
+   "name": "Article_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Article_Orders.sql"
+   }
+  }
+ ]
+}

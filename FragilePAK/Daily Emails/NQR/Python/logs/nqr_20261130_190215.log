@@ -1,0 +1,61 @@
+Started    : 2026-11-30 19:02:15   (log: Python/logs/nqr_20261130_190215.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 30 Nov 2026  (source: Monday 23 Nov 2026)
+SQL 'today': Mon 30 Nov 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261123/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas   <- exists, files will be replaced
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261123/formulas/Poly And Bark 11-15-26 to 11-21-26 Formulas.xlsx
+    copy_last_column_to_next took 3.004 seconds
+    replace_second_last_column_with_values took 1.478 seconds
+    delete_rows_from_3_to_end Delivered and approved took 0.334 seconds
+    delete_rows_from_3_to_end Orders took 0.265 seconds
+Populating Data From Database: AAFES Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 981 rows (query 6.6s, write 3.3s)
+    Orders: 7147 rows (query 16.5s, write 2.6s)
+Populating Data From Database: Article Weekdays NQR 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 71 rows (query 2.7s, write 2.5s)
+    Orders: 6606 rows (query 8.3s, write 2.7s)
+Populating Data From Database: Article Workdays NQR 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 71 rows (query 3.0s, write 2.5s)
+    Orders: 6606 rows (query 12.5s, write 2.7s)
+Populating Data From Database: BTX 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing BTX 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/BTX 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: Cornerstone NQR 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Cornerstone NQR 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Cornerstone NQR 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: Crate and Barrel Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Crate and Barrel Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Crate and Barrel Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: Design Within Reach Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Design Within Reach Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Design Within Reach Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: Eshipping 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Eshipping 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Eshipping 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: FragilePAK Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing FragilePAK Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: <class 'pyodbc.Error'> returned a result with an exception set
+Populating Data From Database: FragilePakDM Network Quality Report DM 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing FragilePakDM Network Quality Report DM 11-22-26 to 11-28-26 Formulas.xlsx: <class 'pyodbc.Error'> returned a result with an exception set
+Populating Data From Database: Harbor Freight Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Harbor Freight Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: <built-in function connect> returned a result with an exception set
+Populating Data From Database: Havenly 11-22-26 to 11-28-26 Formulas copy.xlsx
+Error processing Havenly 11-22-26 to 11-28-26 Formulas copy.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Havenly 11-22-26 to 11-28-26 Formulas copy.xlsx'
+Populating Data From Database: Havenly 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Havenly 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Havenly 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: InExpress 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing InExpress 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/InExpress 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: Life Fitness_BTX 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Life Fitness_BTX 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Life Fitness_BTX 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: LoveSac 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing LoveSac 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/LoveSac 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 0 rows (query 1.4s, write 0.0s)
+    Orders: 33 rows (query 8.9s, write 0.3s)
+Populating Data From Database: Rocket NQR 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing Rocket NQR 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/Rocket NQR 11-22-26 to 11-28-26 Formulas.xlsx'
+Populating Data From Database: TempurSealy Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx
+Error processing TempurSealy Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx: [Errno 2] No such file or directory: '/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas/TempurSealy Network Quality Report 11-22-26 to 11-28-26 Formulas.xlsx'
+Finalizing Excel file: Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsx
+Converting to xlsB: Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsx -> Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsb
+Done in 170.3 seconds
+Output     : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/final
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas_xlsb

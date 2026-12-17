@@ -1,0 +1,149 @@
+-- SQL_OPTIMIZED version of sql/FragilePakDM_Orders.sql: same query, but it first copies only this report's orders
+-- (and their headers, addresses, references and scan events) into small indexed temp tables,
+-- instead of scanning the whole database. Output verified identical to the original.
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+-- ===== OPTIMIZED: copy only the rows this report needs into indexed temp tables =====
+-- (main query below is unchanged, it just reads these small tables instead of the full ones)
+SET NOCOUNT ON;
+DROP TABLE IF EXISTS #opt_Orders_FragilePakDM_Orders;
+DROP TABLE IF EXISTS #opt_Headers_FragilePakDM_Orders;
+DROP TABLE IF EXISTS #opt_AddressPoints_FragilePakDM_Orders;
+DROP TABLE IF EXISTS #opt_AddRefs_FragilePakDM_Orders;
+DROP TABLE IF EXISTS #opt_MoveEvents_FragilePakDM_Orders;
+DROP TABLE IF EXISTS #opt_Keys_FragilePakDM_Orders;
+SELECT DISTINCT Orders.PartnerPrimaryOrderID INTO #opt_Keys_FragilePakDM_Orders
+FROM dbo.tagnet_appointmentSPN_Orders as Orders
+
+	INNER JOIN dbo.tagnet_AppointmentSPN_Partners as Partners
+	ON Partners.PartnerID = Orders.PartnerID
+
+	LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders as Headers
+	ON Headers.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+WHERE OrderState NOT IN (10,50,82)
+	AND Dateadded >= DATEADD(DAY, -365, GETDATE())
+	and orders.ServiceLevel not in ('3Person Curbside','3Person Outside','3Person ROC','3Person ROC Deb Rem','3Person Threshold','3Person Unattended','3Person WG Assembly','3Person WG')
+
+	 
+	-- DM
+	and orders.PartnerID  in (779, 823, 825, 861, 863, 941, 1000, 1048, 1030, 1050, 1056);
+CREATE UNIQUE CLUSTERED INDEX cx ON #opt_Keys_FragilePakDM_Orders (PartnerPrimaryOrderID);
+SELECT JobRecID, PartnerID, PartnerPrimaryOrderID, OrderState, OrderStatus, JobType, ServiceProviderID, PUActualArrive, DLState, DLZipcode, DLActualArrive, ServiceLevel INTO #opt_Orders_FragilePakDM_Orders FROM dbo.tagnet_AppointmentSPN_Orders WHERE PartnerPrimaryOrderID IN (SELECT PartnerPrimaryOrderID FROM #opt_Keys_FragilePakDM_Orders);
+CREATE CLUSTERED INDEX cx ON #opt_Orders_FragilePakDM_Orders (PartnerPrimaryOrderID, JobType);
+CREATE INDEX ix_jr ON #opt_Orders_FragilePakDM_Orders (JobRecID);
+SELECT PartnerID, PartnerPrimaryOrderID, DateAdded, ShipperName, ServiceLevel INTO #opt_Headers_FragilePakDM_Orders FROM dbo.tagnet_AppointmentSPN_PartnerOrderHeaders WHERE PartnerPrimaryOrderID IN (SELECT PartnerPrimaryOrderID FROM #opt_Keys_FragilePakDM_Orders);
+CREATE CLUSTERED INDEX cx ON #opt_Headers_FragilePakDM_Orders (PartnerPrimaryOrderID);
+SELECT PartnerID, PartnerPrimaryOrderID, AddressType, Name, Address1, City, State, Zipcode INTO #opt_AddressPoints_FragilePakDM_Orders FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints WHERE PartnerPrimaryOrderID IN (SELECT PartnerPrimaryOrderID FROM #opt_Keys_FragilePakDM_Orders);
+CREATE CLUSTERED INDEX cx ON #opt_AddressPoints_FragilePakDM_Orders (PartnerPrimaryOrderID, AddressType);
+SELECT PartnerID, PartnerPrimaryOrderID, ReferenceType, Reference INTO #opt_AddRefs_FragilePakDM_Orders FROM dbo.tagnet_AppointmentSPN_PartnerOrderAdditionalReferences WHERE PartnerPrimaryOrderID IN (SELECT PartnerPrimaryOrderID FROM #opt_Keys_FragilePakDM_Orders);
+CREATE CLUSTERED INDEX cx ON #opt_AddRefs_FragilePakDM_Orders (PartnerPrimaryOrderID, ReferenceType);
+SELECT JobRecID, MovementDate, MovementCode, MovementFacilityId INTO #opt_MoveEvents_FragilePakDM_Orders FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents WHERE JobRecID IN (SELECT JobRecID FROM #opt_Orders_FragilePakDM_Orders);
+CREATE CLUSTERED INDEX cx ON #opt_MoveEvents_FragilePakDM_Orders (JobRecID, MovementCode);
+-- ===== original main query (only the table names changed) =====
+select *
+from 
+(
+
+	Select
+	Partners.PartnerName,
+	Headers.ShipperName,
+	CASE WHEN Ref.Reference Is NULL THEN Headers.ShipperName
+	ELSE Ref.Reference END [Customer],
+	Orders.PartnerPrimaryOrderID,
+	ld.Zipcode,
+	ul.zipcode as UL_ZIPCODE,
+	UL.state,
+	Headers.DateAdded,
+	ISNULL(onbscan.onb, MAX(VP.puActualArrive)) as [Onboard],
+	MAX(ConfirmedDL.lastdl) as [Delivered],
+	CASE WHEN COUNT(DISTINCT returnservice.partnerprimaryorderid) > 0 THEN 'TRUE' ELSE 'FALSE' END AS [Return],
+	CASE WHEN COUNT(ld.ServiceProviderID) > 0 THEN 'TRUE' ELSE 'FALSE' END AS [Final Mile?]
+	FROM #opt_Orders_FragilePakDM_Orders as Orders
+
+	INNER JOIN dbo.tagnet_AppointmentSPN_Partners as Partners
+	ON Partners.PartnerID = Orders.PartnerID
+
+	LEFT JOIN #opt_Headers_FragilePakDM_Orders as Headers
+	ON Headers.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, PUActualArrive
+	FROM #opt_Orders_FragilePakDM_Orders
+	WHERE Jobtype = 'vendor_pickup'
+	AND OrderStatus !='Canceled/Ignore') as VP
+	ON VP.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+	LEFT JOIN ( SELECT PartnerPrimaryOrderID, ReferenceType, Reference
+	FROM #opt_AddRefs_FragilePakDM_Orders
+	WHERE ReferenceType = 'TG') as Ref
+	ON Orders.PartnerPrimaryOrderID = Ref.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) lastdl
+	FROM #opt_Orders_FragilePakDM_Orders
+	WHERE Jobtype = 'delivery'
+	AND Orderstatus !='Canceled/Ignore'
+	AND Orderstatus IN('Delivered and Approved', 'Confirmed Returned', 'Confirmed Destroyed','Orginal Return','LINEHAUL_RETURN')
+	GROUP BY PartnerPrimaryOrderID) as ConfirmedDL
+	ON ConfirmedDL.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, DLZipcode, OrderStatus
+	FROM #opt_Orders_FragilePakDM_Orders
+	WHERE Jobtype = 'delivery'
+	AND Orderstatus !='Canceled/Ignore') as DLstate
+	ON DLstate.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT b.PartnerPrimaryOrderID, MIN(a.MovementDate) onb 
+	FROM #opt_MoveEvents_FragilePakDM_Orders a
+	INNER JOIN #opt_Orders_FragilePakDM_Orders b ON b.jobrecid = a.JobRecID
+	WHERE a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+	and MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+	GROUP BY b.PartnerPrimaryOrderID) onbscan ON
+	onbscan.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT origin.partnerprimaryorderid, origin.AddressType, origin.Name, origin.City, origin.State, origin.Zipcode, spn.ServiceProviderID, origin.Address1
+	FROM #opt_AddressPoints_FragilePakDM_Orders origin
+	LEFT JOIN tagnet_AppointmentSPN_ServiceProviders spn on spn.ServiceProviderID = LEFT(origin.Name, 5)
+	WHERE Addresstype = 'LD') as LD
+	ON headers.PartnerPrimaryOrderID = LD.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT partnerprimaryorderid,AddressType, Name, City, State, Zipcode
+	FROM #opt_AddressPoints_FragilePakDM_Orders
+	WHERE Addresstype = 'UL') as UL
+	ON headers.PartnerPrimaryOrderID = UL.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, OrderStatus, servicelevel
+	FROM #opt_Orders_FragilePakDM_Orders
+	WHERE ServiceLevel = 'return'
+	AND Orderstate NOT IN (10,50,82)
+	) as returnservice
+	ON returnservice.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+	WHERE OrderState NOT IN (10,50,82)
+	AND Dateadded >= DATEADD(DAY, -365, GETDATE())
+	and orders.ServiceLevel not in ('3Person Curbside','3Person Outside','3Person ROC','3Person ROC Deb Rem','3Person Threshold','3Person Unattended','3Person WG Assembly','3Person WG')
+
+	 
+	-- DM
+	and orders.PartnerID  in (779, 823, 825, 861, 863, 941, 1000, 1048, 1030, 1050, 1056)
+ 
+
+	GROUP BY
+	Partners.PartnerName,
+	Headers.ShipperName,
+	ld.Zipcode,
+	ul.zipcode,
+	UL.state,
+	Ref.Reference,
+	Orders.PartnerPrimaryOrderID,
+	Orders.PartnerID,
+	Headers.DateAdded,
+	onbscan.onb,
+	ConfirmedDL.lastdl
+) X
+where   [Onboard] BETWEEN CONVERT(DATETIME2(3), DATEADD(DAY, - 10, CAST(GETDATE() AS DATE)))
+			AND DATEADD(MILLISECOND, - 1, DATEADD(DAY, - 1, CAST(CAST(GETDATE() AS DATE) AS DATETIME2(3)))) 
+OR     [Delivered] BETWEEN CONVERT(DATETIME2(3), DATEADD(DAY, - 10, CAST(GETDATE() AS DATE)))
+			AND DATEADD(MILLISECOND, - 1, DATEADD(DAY, - 1, CAST(CAST(GETDATE() AS DATE) AS DATETIME2(3))))
+OR     DateAdded BETWEEN CONVERT(DATETIME2(3), DATEADD(DAY, - 10, CAST(GETDATE() AS DATE)))
+			AND DATEADD(MILLISECOND, - 1, DATEADD(DAY, - 1, CAST(CAST(GETDATE() AS DATE) AS DATETIME2(3))))
+ORDER BY DateAdded DESC
+

@@ -1,0 +1,2712 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0321.1622                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelExtractV2.true...ObjectModelExtractV2 />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare?rev=1.7' id='CustomerCare' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Productivity Per Person Goal' datatype='integer' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='125'>
+        <calculation class='tableau' formula='125' />
+      </column>
+      <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+        <calculation class='tableau' formula='&quot;All&quot;' />
+        <members>
+          <member value='&quot;All&quot;' />
+          <member value='&quot;AAFES Team - AAFES&quot;' />
+          <member value='&quot;ABBYSON Team&quot;' />
+          <member value='&quot;Blue Team - FPCC2&quot;' />
+          <member value='&quot;Burgundy Team - FPCC4&quot;' />
+          <member value='&quot;CCTEAM1&quot;' />
+          <member value='&quot;CRATE &amp; BARREL&quot;' />
+          <member value='&quot;Creative Solutions&quot;' />
+          <member value='&quot;FragilePAK Customer Care&quot;' />
+          <member value='&quot;Green Team - FPCC3&quot;' />
+          <member value='&quot;Purple Team - FPCC5&quot;' />
+          <member value='&quot;QUARATE/CORNERSTONE&quot;' />
+          <member value='&quot;Red Team - FPCC1&quot;' />
+          <member value='&quot;RESDIRECT_CC&quot;' />
+          <member value='&quot;Unassigned&quot;' />
+        </members>
+      </column>
+      <column caption='Catamaran Response Goal' datatype='integer' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+        <calculation class='tableau' formula='24' />
+      </column>
+      <column caption='Email Response Goal' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+        <calculation class='tableau' formula='24' />
+      </column>
+      <column caption='Planned Onboards' datatype='integer' default-format='N' name='[Parameter 5]' param-domain-type='any' role='measure' type='quantitative' value='10000'>
+        <calculation class='tableau' formula='10000' />
+      </column>
+      <column caption='Planned Productivity / Onboards' datatype='real' name='[Parameter 6]' param-domain-type='any' role='measure' type='quantitative' value='1.39'>
+        <calculation class='tableau' formula='1.39' />
+      </column>
+      <column caption='Productivity Per Person Per Day' datatype='real' name='[Parameter 7]' param-domain-type='any' role='measure' type='quantitative' value='91.26'>
+        <calculation class='tableau' formula='91.26' />
+      </column>
+      <column caption='Planned Work Days' datatype='integer' datatype-customized='true' name='[Parameter 8]' param-domain-type='any' role='measure' type='quantitative' value='5'>
+        <calculation class='tableau' formula='5' />
+      </column>
+      <column caption='Phone Respnose Goal' datatype='real' default-format='p0.00%' name='[Parameter 9]' param-domain-type='any' role='measure' type='quantitative' value='0.8'>
+        <calculation class='tableau' formula='0.8' />
+      </column>
+    </datasource>
+    <datasource caption='Customer Care Export (Customer Service Performance Data)' inline='true' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Customer Service Performance Data' name='cloudfile:googledrive-excel-direct.18tsy8y167i9921dwsslq06fgq41'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1HpgIElOV3dZdnMeAPdodQdIG6ihlMKulrnDWFLvYWvU' cloudFileMetadata_-_folder='root' cloudFileName='TEMP_1rgcui619r4ud71c2j8b71by03vv.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1HpgIElOV3dZdnMeAPdodQdIG6ihlMKulrnDWFLvYWvU/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='TEMP_1rgcui619r4ud71c2j8b71by03vv.xlsx' google-sheets-upgraded='true' interpretationMode='1' server='' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='cloudfile:googledrive-excel-direct.18tsy8y167i9921dwsslq06fgq41' name='Customer Care Export' table='[&apos;Customer Care Export$&apos;]' type='table'>
+          <columns gridOrigin='A1:O673:no:A1:O673:0' header='yes' outcome='2'>
+            <column datatype='datetime' name='Week Ending' ordinal='0' />
+            <column datatype='string' name='Team' ordinal='1' />
+            <column datatype='integer' name='WorkDays' ordinal='2' />
+            <column datatype='real' name='Scorecard Score' ordinal='3' />
+            <column datatype='integer' name='Onboards' ordinal='4' />
+            <column datatype='integer' name='Catamaran Outbound' ordinal='5' />
+            <column datatype='integer' name='Catamaran Inbound' ordinal='6' />
+            <column datatype='integer' name='Catamaran Avg Response Time - Hours' ordinal='7' />
+            <column datatype='integer' name='Outgoing Emails' ordinal='8' />
+            <column datatype='real' name='Phone Calls - Percent answered In Goal - SLA' ordinal='9' />
+            <column datatype='real' name='Emails - AVG response time: hours (ASA)' ordinal='10' />
+            <column datatype='real' name='Inbound Calls' ordinal='11' />
+            <column datatype='real' name='Outbound Calls' ordinal='12' />
+            <column datatype='integer' name='Agent Touches' ordinal='13' />
+            <column datatype='integer' name='Number of People' ordinal='14' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='cloudfile:googledrive-excel-direct.18tsy8y167i9921dwsslq06fgq41' name='Customer Care Export' table='[&apos;Customer Care Export$&apos;]' type='table'>
+          <columns gridOrigin='A1:O673:no:A1:O673:0' header='yes' outcome='2'>
+            <column datatype='datetime' name='Week Ending' ordinal='0' />
+            <column datatype='string' name='Team' ordinal='1' />
+            <column datatype='integer' name='WorkDays' ordinal='2' />
+            <column datatype='real' name='Scorecard Score' ordinal='3' />
+            <column datatype='integer' name='Onboards' ordinal='4' />
+            <column datatype='integer' name='Catamaran Outbound' ordinal='5' />
+            <column datatype='integer' name='Catamaran Inbound' ordinal='6' />
+            <column datatype='integer' name='Catamaran Avg Response Time - Hours' ordinal='7' />
+            <column datatype='integer' name='Outgoing Emails' ordinal='8' />
+            <column datatype='real' name='Phone Calls - Percent answered In Goal - SLA' ordinal='9' />
+            <column datatype='real' name='Emails - AVG response time: hours (ASA)' ordinal='10' />
+            <column datatype='real' name='Inbound Calls' ordinal='11' />
+            <column datatype='real' name='Outbound Calls' ordinal='12' />
+            <column datatype='integer' name='Agent Touches' ordinal='13' />
+            <column datatype='integer' name='Number of People' ordinal='14' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>1</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:O673:no:A1:O673:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Week Ending</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Week Ending]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Week Ending</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Team</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Team]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Team</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WorkDays</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[WorkDays]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>WorkDays</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Scorecard Score</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Scorecard Score]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Scorecard Score</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Onboards</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Onboards]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Onboards</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Catamaran Outbound</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Catamaran Outbound]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Catamaran Outbound</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Catamaran Inbound</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Catamaran Inbound]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Catamaran Inbound</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Catamaran Avg Response Time - Hours</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Catamaran Avg Response Time - Hours]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Catamaran Avg Response Time - Hours</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Outgoing Emails</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Outgoing Emails]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Outgoing Emails</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Phone Calls - Percent answered In Goal - SLA</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Phone Calls - Percent answered In Goal - SLA]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Phone Calls - Percent answered In Goal - SLA</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Emails - AVG response time: hours (ASA)</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Emails - AVG response time: hours (ASA)]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Emails - AVG response time: hours (ASA)</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Inbound Calls</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Inbound Calls]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Inbound Calls</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Outbound Calls</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Outbound Calls]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Outbound Calls</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Agent Touches</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Agent Touches]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Agent Touches</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Number of People</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Number of People]</local-name>
+            <parent-name>[Customer Care Export]</parent-name>
+            <remote-alias>Number of People</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Customer Care Export_389B117F34FE4A07823B21C0826B9992]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410588876804:qk]&quot;' value='Planned Productivity ' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410589241349:qk]&quot;' value='Daily Productivity ' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410589741062:qk]&quot;' value='Estimated Staffing ' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;' value='   ' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy)_735494118711988235:qk]&quot;' value='  ' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Calculation_735494118711869450:qk]&quot;' value=' ' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Emails - AVG response time: hours (ASA):qk]&quot;' value='Email Avg Response Time - Hours (ASA)' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]&quot;' value='Current Staffing' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_2368893410597445640:qk]&quot;' value='Variance (Addtions &amp; Reductions)' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118724845586:qk]&quot;' value='Catamaran Response - Hours' />
+          <alias key='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118725382163:qk]&quot;' value='Email Response Time - Hours (ASA)' />
+        </aliases>
+      </column>
+      <column caption='Blank (copy) (copy)' datatype='integer' name='[Blank (copy) (copy)_735494118712061964]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+      </column>
+      <column caption='Blank (copy)' datatype='integer' name='[Blank (copy)_735494118711988235]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+      </column>
+      <column caption='Phone Calls - Unassigned Inbound' datatype='real' name='[Calculation_1039768570934009858]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+      </column>
+      <column caption='Phone Calls - %Response (ASA)' datatype='real' name='[Calculation_1039768570934206467]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;(([Calculation_1039768570934009858] * [Email Wavg Response Time - Hours (ASA) (copy)_1039768570929549313]) &#13;&#10;+ ([Phone Calls - Unassigned Response (copy)_1039768570935767045] * [Phone Calls - Unassigned Inbound (copy)_1039768570934718468]))/&#13;&#10;([Calculation_1039768570934009858] + [Phone Calls - Unassigned Inbound (copy)_1039768570934718468])' />
+      </column>
+      <column caption='Phone Goal Variance' datatype='real' name='[Calculation_1039768570942406662]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1039768570934206467] - [Parameters].[Parameter 9]' />
+      </column>
+      <column caption='MaxWeek' datatype='boolean' name='[Calculation_2368893410585899009]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Week Ending] = {FIXED : MAX([Week Ending])}' />
+      </column>
+      <column caption='Productivity / Onboards' datatype='real' name='[Calculation_2368893410587774979]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_735494118704619521] / SUM([Onboards])' />
+      </column>
+      <column caption='Planned Productivity' datatype='real' name='[Calculation_2368893410588876804]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Parameters].[Parameter 6] * [Parameters].[Parameter 5]' />
+      </column>
+      <column caption='Daily Productivity' datatype='real' name='[Calculation_2368893410589241349]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_2368893410588876804] / [Parameters].[Parameter 8]' />
+      </column>
+      <column caption='Estimated Staffing' datatype='real' name='[Calculation_2368893410589741062]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_2368893410589241349] / [Parameters].[Parameter 7]' />
+      </column>
+      <column caption='Variance' datatype='real' name='[Calculation_2368893410597445640]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_2368893410589741062] - SUM([Number of People])' />
+      </column>
+      <column caption='Communications' datatype='real' name='[Calculation_735494118702452736]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Catamaran Outbound]) + SUM([Inbound Calls]) + SUM([Outbound Calls])+ SUM([Outgoing Emails])' />
+      </column>
+      <column caption='Productivity' datatype='real' name='[Calculation_735494118704619521]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='MAX([Calculation_735494118702452736], SUM([Agent Touches]))' />
+      </column>
+      <column caption='Weekly Productivity Per Person' datatype='real' name='[Calculation_735494118705160194]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_735494118704619521] / SUM([Number of People])' />
+      </column>
+      <column caption='Daily Productivity Per Person' datatype='real' name='[Calculation_735494118705688579]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_735494118705160194] / AVG([WorkDays])' />
+      </column>
+      <column caption='Productivity Variance' datatype='real' name='[Calculation_735494118706278405]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_735494118705688579] - [Parameters].[Parameter 1]' />
+      </column>
+      <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+      </column>
+      <column caption='Catamaran VAR' datatype='integer' name='[Calculation_735494118711140360]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Catamaran Inbound]) - SUM([Catamaran Outbound])' />
+      </column>
+      <column caption='Call VAR' datatype='real' name='[Calculation_735494118711414793]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Inbound Calls]) - SUM([Outbound Calls])' />
+      </column>
+      <column caption='Blank' datatype='integer' name='[Calculation_735494118711869450]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+      </column>
+      <column caption='Productivity Goal Met' datatype='boolean' name='[Calculation_735494118714245133]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_735494118705688579] &gt; [Parameters].[Parameter 1] THEN TRUE ELSE FALSE END' />
+      </column>
+      <column caption='Onboards Per Person' datatype='real' name='[Calculation_735494118717874190]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Onboards]) / SUM([Number of People])' />
+      </column>
+      <column caption='Catamaran Goal Variance' datatype='real' name='[Calculation_735494118720012303]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_735494118724845586] - [Parameters].[Parameter 3]' />
+      </column>
+      <column caption='Email Goal Variance' datatype='real' name='[Calculation_735494118722981905]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_735494118725382163] - [Parameters].[Parameter 4]' />
+      </column>
+      <column caption='Catamaran Wavg Response - Hours' datatype='real' name='[Calculation_735494118724845586]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Catamaran Avg Response Time - Hours]*[Catamaran Outbound])/SUM([Catamaran Outbound])' />
+      </column>
+      <column caption='Email Wavg Response Time - Hours (ASA)' datatype='real' name='[Calculation_735494118725382163]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(SUM([Emails - AVG response time: hours (ASA)]*[Outgoing Emails]))/SUM([Outgoing Emails])' />
+      </column>
+      <column caption='Phone Reponse Goal Met' datatype='boolean' name='[Catamaran Reponse Goal Met (copy)_1039768570943442952]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Phone Calls - Unassigned Response (copy)_1039768570935767045] &gt; [Parameters].[Parameter 9] THEN TRUE ELSE FALSE END' />
+      </column>
+      <column caption='Planned Daily Productivity Per Person' datatype='real' name='[Daily Productivity Per Person (copy)_2368893410597924873]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Parameters].[Parameter 7]' />
+      </column>
+      <column caption='Catamaran Reponse Goal Met' datatype='boolean' name='[Email Reponse Goal Met (copy)_735494118726750229]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_735494118724845586] &lt; [Parameters].[Parameter 3] THEN TRUE ELSE FALSE END' />
+      </column>
+      <column caption='Phone Calls - Unassigned Response' datatype='real' name='[Email Wavg Response Time - Hours (ASA) (copy)_1039768570929549313]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;&#13;&#10;(&#13;&#10;SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )&#13;&#10;*&#13;&#10;&#13;&#10;AVG( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Phone Calls - Percent answered In Goal - SLA] END&#13;&#10;           )&#13;&#10;)&#13;&#10;&#13;&#10;/&#13;&#10;&#13;&#10;SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+      </column>
+      <column datatype='real' name='[Emails - AVG response time: hours (ASA)]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[Number of People]' role='measure' type='quantitative' />
+      <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+      <column caption='Phone Calls -Assigned Inbound' datatype='real' name='[Phone Calls - Unassigned Inbound (copy)_1039768570934718468]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+      </column>
+      <column caption='Phone Calls - Assigned Response' datatype='real' name='[Phone Calls - Unassigned Response (copy)_1039768570935767045]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;&#13;&#10;(&#13;&#10;SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           &#13;&#10;*&#13;&#10;IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Phone Calls - Percent answered In Goal - SLA] END&#13;&#10;           )&#13;&#10;)&#13;&#10;&#13;&#10;/&#13;&#10;&#13;&#10;SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+      </column>
+      <column caption='Email Reponse Goal Met' datatype='boolean' name='[Productivity Goal Met (copy)_735494118726557716]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_735494118725382163] &lt; [Parameters].[Parameter 4] THEN TRUE ELSE FALSE END' />
+      </column>
+      <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+      <column caption='Work Days' datatype='integer' name='[WorkDays]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Customer Care Export' datatype='table' name='[__tableau_internal_object_id__].[Customer Care Export_389B117F34FE4A07823B21C0826B9992]' role='measure' type='quantitative' />
+      <column-instance column='[Calculation_2368893410588876804]' derivation='Avg' name='[avg:Calculation_2368893410588876804:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_2368893410589241349]' derivation='Avg' name='[avg:Calculation_2368893410589241349:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_2368893410589741062]' derivation='Avg' name='[avg:Calculation_2368893410589741062:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Team]' derivation='None' name='[none:Team:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Blank (copy) (copy)_735494118712061964]' derivation='Sum' name='[sum:Blank (copy) (copy)_735494118712061964:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Blank (copy)_735494118711988235]' derivation='Sum' name='[sum:Blank (copy)_735494118711988235:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_735494118711869450]' derivation='Sum' name='[sum:Calculation_735494118711869450:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Emails - AVG response time: hours (ASA)]' derivation='Sum' name='[sum:Emails - AVG response time: hours (ASA):qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Number of People]' derivation='Sum' name='[sum:Number of People:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_2368893410597445640]' derivation='User' name='[usr:Calculation_2368893410597445640:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_735494118714245133]' derivation='User' name='[usr:Calculation_735494118714245133:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Calculation_735494118724845586]' derivation='User' name='[usr:Calculation_735494118724845586:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_735494118725382163]' derivation='User' name='[usr:Calculation_735494118725382163:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Catamaran Reponse Goal Met (copy)_1039768570943442952]' derivation='User' name='[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Email Reponse Goal Met (copy)_735494118726750229]' derivation='User' name='[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Productivity Goal Met (copy)_735494118726557716]' derivation='User' name='[usr:Productivity Goal Met (copy)_735494118726557716:nk]' pivot='key' type='nominal' />
+      <extract _.fcp.ObjectModelExtractV2.true...object-id='Customer Care Export_389B117F34FE4A07823B21C0826B9992' _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname='dd3e62a4-e783-471a-a2ec-58ecf8a87308' default-settings='yes' extract-engine='true' schema='Extract' tablename='Extract' update-time='03/27/2024 06:35:14 PM'>
+          <_.fcp.ObjectModelEncapsulateLegacy.false...relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <_.fcp.ObjectModelEncapsulateLegacy.true...relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='Customer Care Export (Customer Service Performance Data)' increment-value='%null%' refresh-type='create' rows-inserted='672' timestamp-start='2024-03-27 18:35:13.948' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>Week Ending</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[Week Ending]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Week Ending</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>48</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Team</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Team]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Team</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>14</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>WorkDays</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[WorkDays]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>WorkDays</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Scorecard Score</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Scorecard Score]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Scorecard Score</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>37</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Onboards</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Onboards]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Onboards</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>468</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Catamaran Outbound</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Catamaran Outbound]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Catamaran Outbound</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>250</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Catamaran Inbound</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Catamaran Inbound]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Catamaran Inbound</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>261</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Catamaran Avg Response Time - Hours</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Catamaran Avg Response Time - Hours]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Catamaran Avg Response Time - Hours</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>114</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Outgoing Emails</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Outgoing Emails]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Outgoing Emails</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>207</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Phone Calls - Percent answered In Goal - SLA</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Phone Calls - Percent answered In Goal - SLA]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Phone Calls - Percent answered In Goal - SLA</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>23</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Emails - AVG response time: hours (ASA)</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Emails - AVG response time: hours (ASA)]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Emails - AVG response time: hours (ASA)</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>245</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Inbound Calls</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Inbound Calls]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Inbound Calls</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>84</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Outbound Calls</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Outbound Calls]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Outbound Calls</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>75</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Agent Touches</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Agent Touches]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Agent Touches</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>211</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Number of People</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Number of People]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Number of People</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Customer Care Export</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' _.fcp.SchemaViewerObjectModel.true...common-percentage='0.80984' _.fcp.SchemaViewerObjectModel.true...user-set-layout-v2='true' dim-ordering='alphabetic' measure-ordering='alphabetic' parameter-percentage='0.19016' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:Team:nk]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;Blue Team - FPCC2&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;CCTEAM1&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;Green Team - FPCC3&quot;</bucket>
+            </map>
+            <map to='#79706e'>
+              <bucket>&quot;QUARATE/CORNERSTONE&quot;</bucket>
+            </map>
+            <map to='#8cd17d'>
+              <bucket>&quot;CRATE &amp; BARREL&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;Purple Team - FPCC5&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;Creative Solutions&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;FragilePAK Customer Care&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;Unassigned&quot;</bucket>
+            </map>
+            <map to='#d37295'>
+              <bucket>&quot;Burgundy Team - FPCC4&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;Red Team - FPCC1&quot;</bucket>
+            </map>
+            <map to='#f1ce63'>
+              <bucket>&quot;RESDIRECT_CC&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;AAFES Team - AAFES&quot;</bucket>
+            </map>
+            <map to='#ff9d9a'>
+              <bucket>&quot;ABBYSON Team&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]' type='palette'>
+            <map to='#59a14f'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#ee0000'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]' type='palette'>
+            <map to='#59a14f'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#ee0000'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Productivity Goal Met (copy)_735494118726557716:nk]' type='palette'>
+            <map to='#59a14f'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#ee0000'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[usr:Calculation_735494118714245133:nk]' type='palette'>
+            <map to='#55aa00'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#ee0000'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Productivity Per Person Goal' datatype='integer' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='125'>
+          <calculation class='tableau' formula='125' />
+        </column>
+        <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+        </column>
+        <column caption='Catamaran Response Goal' datatype='integer' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+          <calculation class='tableau' formula='24' />
+        </column>
+        <column caption='Email Response Goal' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+          <calculation class='tableau' formula='24' />
+        </column>
+        <column caption='Planned Onboards' datatype='integer' default-format='N' name='[Parameter 5]' param-domain-type='any' role='measure' type='quantitative' value='10000'>
+          <calculation class='tableau' formula='10000' />
+        </column>
+        <column caption='Planned Productivity / Onboards' datatype='real' name='[Parameter 6]' param-domain-type='any' role='measure' type='quantitative' value='1.39'>
+          <calculation class='tableau' formula='1.39' />
+        </column>
+        <column caption='Productivity Per Person Per Day' datatype='real' name='[Parameter 7]' param-domain-type='any' role='measure' type='quantitative' value='91.26'>
+          <calculation class='tableau' formula='91.26' />
+        </column>
+        <column caption='Planned Work Days' datatype='integer' datatype-customized='true' name='[Parameter 8]' param-domain-type='any' role='measure' type='quantitative' value='5'>
+          <calculation class='tableau' formula='5' />
+        </column>
+        <column caption='Phone Respnose Goal' datatype='real' default-format='p0.00%' name='[Parameter 9]' param-domain-type='any' role='measure' type='quantitative' value='0.8'>
+          <calculation class='tableau' formula='0.8' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Customer Care Export' id='Customer Care Export_389B117F34FE4A07823B21C0826B9992'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.18tsy8y167i9921dwsslq06fgq41' name='Customer Care Export' table='[&apos;Customer Care Export$&apos;]' type='table'>
+                <columns gridOrigin='A1:O673:no:A1:O673:0' header='yes' outcome='2'>
+                  <column datatype='datetime' name='Week Ending' ordinal='0' />
+                  <column datatype='string' name='Team' ordinal='1' />
+                  <column datatype='integer' name='WorkDays' ordinal='2' />
+                  <column datatype='real' name='Scorecard Score' ordinal='3' />
+                  <column datatype='integer' name='Onboards' ordinal='4' />
+                  <column datatype='integer' name='Catamaran Outbound' ordinal='5' />
+                  <column datatype='integer' name='Catamaran Inbound' ordinal='6' />
+                  <column datatype='integer' name='Catamaran Avg Response Time - Hours' ordinal='7' />
+                  <column datatype='integer' name='Outgoing Emails' ordinal='8' />
+                  <column datatype='real' name='Phone Calls - Percent answered In Goal - SLA' ordinal='9' />
+                  <column datatype='real' name='Emails - AVG response time: hours (ASA)' ordinal='10' />
+                  <column datatype='real' name='Inbound Calls' ordinal='11' />
+                  <column datatype='real' name='Outbound Calls' ordinal='12' />
+                  <column datatype='integer' name='Agent Touches' ordinal='13' />
+                  <column datatype='integer' name='Number of People' ordinal='14' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Catamaran Response Time'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/CatamaranResponseTime?rev=' id='CatamaranResponseTime' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+            <column caption='Catamaran Response Goal' datatype='integer' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+              <calculation class='tableau' formula='24' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Catamaran Wavg Response - Hours' datatype='real' name='[Calculation_735494118724845586]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Avg Response Time - Hours]*[Catamaran Outbound])/SUM([Catamaran Outbound])' />
+            </column>
+            <column datatype='integer' name='[Catamaran Avg Response Time - Hours]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Catamaran Outbound]' role='measure' type='quantitative' />
+            <column caption='Catamaran Reponse Goal Met' datatype='boolean' name='[Email Reponse Goal Met (copy)_735494118726750229]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_735494118724845586] &lt; [Parameters].[Parameter 3] THEN TRUE ELSE FALSE END' />
+            </column>
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118724845586]' derivation='User' name='[usr:Calculation_735494118724845586:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Email Reponse Goal Met (copy)_735494118726750229]' derivation='User' name='[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-04 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]' value='Response Goal Met T/F'>
+              <formatted-text>
+                <run>Response Goal Met T/F</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='7' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118724845586:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='automatic' probability='95' scope='per-table' value-column='[Parameters].[Parameter 3]' z-order='1' />
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118724845586:qk]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{263176D1-4DA6-478D-94A2-8944C8519473}' />
+    </worksheet>
+    <worksheet name='Communications'>
+      <repository-location id='Communications' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize='12'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column datatype='integer' name='[Agent Touches]' role='measure' type='quantitative' />
+            <column caption='Blank (copy) (copy)' datatype='integer' name='[Blank (copy) (copy)_735494118712061964]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column caption='Blank (copy)' datatype='integer' name='[Blank (copy)_735494118711988235]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column caption='Communications' datatype='real' name='[Calculation_735494118702452736]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Outbound]) + SUM([Inbound Calls]) + SUM([Outbound Calls])+ SUM([Outgoing Emails])' />
+            </column>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Catamaran VAR' datatype='integer' name='[Calculation_735494118711140360]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Inbound]) - SUM([Catamaran Outbound])' />
+            </column>
+            <column caption='Call VAR' datatype='real' name='[Calculation_735494118711414793]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Inbound Calls]) - SUM([Outbound Calls])' />
+            </column>
+            <column caption='Blank' datatype='integer' name='[Calculation_735494118711869450]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column datatype='integer' name='[Catamaran Inbound]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Catamaran Outbound]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Inbound Calls]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Outbound Calls]' role='measure' type='quantitative' />
+            <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Agent Touches]' derivation='Sum' name='[sum:Agent Touches:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Blank (copy) (copy)_735494118712061964]' derivation='Sum' name='[sum:Blank (copy) (copy)_735494118712061964:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Blank (copy)_735494118711988235]' derivation='Sum' name='[sum:Blank (copy)_735494118711988235:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118711869450]' derivation='Sum' name='[sum:Calculation_735494118711869450:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Inbound]' derivation='Sum' name='[sum:Catamaran Inbound:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Outbound]' derivation='Sum' name='[sum:Catamaran Outbound:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Inbound Calls]' derivation='Sum' name='[sum:Inbound Calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outbound Calls]' derivation='Sum' name='[sum:Outbound Calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outgoing Emails]' derivation='Sum' name='[sum:Outgoing Emails:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118702452736]' derivation='User' name='[usr:Calculation_735494118702452736:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118711140360]' derivation='User' name='[usr:Calculation_735494118711140360:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118711414793]' derivation='User' name='[usr:Calculation_735494118711414793:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Inbound:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Outbound:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Calculation_735494118711869450:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Inbound Calls:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outbound Calls:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy)_735494118711988235:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outgoing Emails:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118702452736:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Agent Touches:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Inbound:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Outbound:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118711140360:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Calculation_735494118711869450:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Inbound Calls:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outbound Calls:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118711414793:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy)_735494118711988235:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outgoing Emails:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118702452736:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Agent Touches:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-03 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' value='248' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{683AC80F-B031-4722-8A5B-1C217F798DC4}' />
+    </worksheet>
+    <worksheet name='Daily Productivity By Person'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/DailyProductivityByPerson?rev=' id='DailyProductivityByPerson' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Productivity Per Person Goal' datatype='integer' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='125'>
+              <calculation class='tableau' formula='125' />
+            </column>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column datatype='integer' name='[Agent Touches]' role='measure' type='quantitative' />
+            <column caption='Communications' datatype='real' name='[Calculation_735494118702452736]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Outbound]) + SUM([Inbound Calls]) + SUM([Outbound Calls])+ SUM([Outgoing Emails])' />
+            </column>
+            <column caption='Productivity' datatype='real' name='[Calculation_735494118704619521]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='MAX([Calculation_735494118702452736], SUM([Agent Touches]))' />
+            </column>
+            <column caption='Weekly Productivity Per Person' datatype='real' name='[Calculation_735494118705160194]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118704619521] / SUM([Number of People])' />
+            </column>
+            <column caption='Daily Productivity Per Person' datatype='real' name='[Calculation_735494118705688579]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118705160194] / AVG([WorkDays])' />
+            </column>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Productivity Goal Met' datatype='boolean' name='[Calculation_735494118714245133]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_735494118705688579] &gt; [Parameters].[Parameter 1] THEN TRUE ELSE FALSE END' />
+            </column>
+            <column datatype='integer' name='[Catamaran Outbound]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Inbound Calls]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Number of People]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Outbound Calls]' role='measure' type='quantitative' />
+            <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column caption='Work Days' datatype='integer' name='[WorkDays]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118705688579]' derivation='User' name='[usr:Calculation_735494118705688579:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118714245133]' derivation='User' name='[usr:Calculation_735494118714245133:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-04 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]' value='Productivity Goal Met T/F'>
+              <formatted-text>
+                <run>Productivity Goal Met T/F</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='4' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705688579:qk]' enable-instant-analytics='true' formula='average' id='refline1' label-type='automatic' probability='95' scope='per-table' value-column='[Parameters].[Parameter 1]' z-order='1' />
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705688579:qk]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{CA6671C6-4AF7-456A-AB4D-8E82A1ADDA74}' />
+    </worksheet>
+    <worksheet name='Email Response Time'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/EmailResponseTime?rev=' id='EmailResponseTime' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+            <column caption='Email Response Goal' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+              <calculation class='tableau' formula='24' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Email Wavg Response Time - Hours (ASA)' datatype='real' name='[Calculation_735494118725382163]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([Emails - AVG response time: hours (ASA)]*[Outgoing Emails]))/SUM([Outgoing Emails])' />
+            </column>
+            <column datatype='real' name='[Emails - AVG response time: hours (ASA)]' role='measure' type='quantitative' />
+            <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+            <column caption='Email Reponse Goal Met' datatype='boolean' name='[Productivity Goal Met (copy)_735494118726557716]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_735494118725382163] &lt; [Parameters].[Parameter 4] THEN TRUE ELSE FALSE END' />
+            </column>
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118725382163]' derivation='User' name='[usr:Calculation_735494118725382163:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Productivity Goal Met (copy)_735494118726557716]' derivation='User' name='[usr:Productivity Goal Met (copy)_735494118726557716:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-04 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Productivity Goal Met (copy)_735494118726557716:nk]' value='Response Goal Met T/F'>
+              <formatted-text>
+                <run>Response Goal Met T/F</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='7' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Productivity Goal Met (copy)_735494118726557716:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118725382163:qk]' enable-instant-analytics='true' formula='average' id='refline1' label-type='automatic' probability='95' scope='per-table' value-column='[Parameters].[Parameter 4]' z-order='1' />
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118725382163:qk]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{43AA2F1B-50D2-40A6-9773-FE21766D4E9F}' />
+    </worksheet>
+    <worksheet name='Network'>
+      <repository-location id='Network' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize='12'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column datatype='integer' name='[Agent Touches]' role='measure' type='quantitative' />
+            <column caption='Communications' datatype='real' name='[Calculation_735494118702452736]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Outbound]) + SUM([Inbound Calls]) + SUM([Outbound Calls])+ SUM([Outgoing Emails])' />
+            </column>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column datatype='integer' name='[Catamaran Inbound]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Catamaran Outbound]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Inbound Calls]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Onboards]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Outbound Calls]' role='measure' type='quantitative' />
+            <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Scorecard Score]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Scorecard Score]' derivation='Avg' name='[avg:Scorecard Score:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Agent Touches]' derivation='Sum' name='[sum:Agent Touches:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Inbound]' derivation='Sum' name='[sum:Catamaran Inbound:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Outbound]' derivation='Sum' name='[sum:Catamaran Outbound:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Inbound Calls]' derivation='Sum' name='[sum:Inbound Calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Onboards]' derivation='Sum' name='[sum:Onboards:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outbound Calls]' derivation='Sum' name='[sum:Outbound Calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outgoing Emails]' derivation='Sum' name='[sum:Outgoing Emails:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118702452736]' derivation='User' name='[usr:Calculation_735494118702452736:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Onboards:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Scorecard Score:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Inbound:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Outbound:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Inbound Calls:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outbound Calls:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outgoing Emails:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118702452736:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Agent Touches:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Onboards:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Scorecard Score:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-03 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Scorecard Score:qk]' value='N' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' value='248' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{3648C26B-B6B9-4654-8D96-DFD6028689DE}' />
+    </worksheet>
+    <worksheet name='Phone Response'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/PhoneResponse?rev=' id='PhoneResponse' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+            <column caption='Phone Respnose Goal' datatype='real' default-format='p0.00%' name='[Parameter 9]' param-domain-type='any' role='measure' type='quantitative' value='0.8'>
+              <calculation class='tableau' formula='0.8' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column caption='Phone Calls - Unassigned Inbound' datatype='real' name='[Calculation_1039768570934009858]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column caption='Phone Calls - %Response (ASA)' datatype='real' name='[Calculation_1039768570934206467]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;(([Calculation_1039768570934009858] * [Email Wavg Response Time - Hours (ASA) (copy)_1039768570929549313]) &#13;&#10;+ ([Phone Calls - Unassigned Response (copy)_1039768570935767045] * [Phone Calls - Unassigned Inbound (copy)_1039768570934718468]))/&#13;&#10;([Calculation_1039768570934009858] + [Phone Calls - Unassigned Inbound (copy)_1039768570934718468])' />
+            </column>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Phone Reponse Goal Met' datatype='boolean' name='[Catamaran Reponse Goal Met (copy)_1039768570943442952]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Phone Calls - Unassigned Response (copy)_1039768570935767045] &gt; [Parameters].[Parameter 9] THEN TRUE ELSE FALSE END' />
+            </column>
+            <column caption='Phone Calls - Unassigned Response' datatype='real' name='[Email Wavg Response Time - Hours (ASA) (copy)_1039768570929549313]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;&#13;&#10;(&#13;&#10;SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )&#13;&#10;*&#13;&#10;&#13;&#10;AVG( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Phone Calls - Percent answered In Goal - SLA] END&#13;&#10;           )&#13;&#10;)&#13;&#10;&#13;&#10;/&#13;&#10;&#13;&#10;SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column datatype='real' name='[Inbound Calls]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Phone Calls - Percent answered In Goal - SLA]' role='measure' type='quantitative' />
+            <column caption='Phone Calls -Assigned Inbound' datatype='real' name='[Phone Calls - Unassigned Inbound (copy)_1039768570934718468]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column caption='Phone Calls - Assigned Response' datatype='real' name='[Phone Calls - Unassigned Response (copy)_1039768570935767045]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;&#13;&#10;(&#13;&#10;SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           &#13;&#10;*&#13;&#10;IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Phone Calls - Percent answered In Goal - SLA] END&#13;&#10;           )&#13;&#10;)&#13;&#10;&#13;&#10;/&#13;&#10;&#13;&#10;SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1039768570934206467]' derivation='User' name='[usr:Calculation_1039768570934206467:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Reponse Goal Met (copy)_1039768570943442952]' derivation='User' name='[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-04 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570934206467:qk]' value='p0%' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]' value='Response Goal Met T/F' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='9' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570934206467:qk]' enable-instant-analytics='true' formula='average' id='refline1' label-type='automatic' probability='95' scope='per-table' value-column='[Parameters].[Parameter 9]' z-order='1' />
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570934206467:qk]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{17E82E16-BEA3-4515-BA37-24974248CD2E}' />
+    </worksheet>
+    <worksheet name='Productivity'>
+      <repository-location id='Productivity' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize='12'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Productivity Per Person Goal' datatype='integer' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='125'>
+              <calculation class='tableau' formula='125' />
+            </column>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column datatype='integer' name='[Agent Touches]' role='measure' type='quantitative' />
+            <column caption='Productivity / Onboards' datatype='real' name='[Calculation_2368893410587774979]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118704619521] / SUM([Onboards])' />
+            </column>
+            <column caption='Communications' datatype='real' name='[Calculation_735494118702452736]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Outbound]) + SUM([Inbound Calls]) + SUM([Outbound Calls])+ SUM([Outgoing Emails])' />
+            </column>
+            <column caption='Productivity' datatype='real' name='[Calculation_735494118704619521]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='MAX([Calculation_735494118702452736], SUM([Agent Touches]))' />
+            </column>
+            <column caption='Weekly Productivity Per Person' datatype='real' name='[Calculation_735494118705160194]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118704619521] / SUM([Number of People])' />
+            </column>
+            <column caption='Daily Productivity Per Person' datatype='real' name='[Calculation_735494118705688579]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118705160194] / AVG([WorkDays])' />
+            </column>
+            <column caption='Productivity Variance' datatype='real' name='[Calculation_735494118706278405]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118705688579] - [Parameters].[Parameter 1]' />
+            </column>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column datatype='integer' name='[Catamaran Inbound]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Catamaran Outbound]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Inbound Calls]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Number of People]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Onboards]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Outbound Calls]' role='measure' type='quantitative' />
+            <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column caption='Work Days' datatype='integer' name='[WorkDays]' role='measure' type='quantitative' />
+            <column-instance column='[WorkDays]' derivation='Avg' name='[avg:WorkDays:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Agent Touches]' derivation='Sum' name='[sum:Agent Touches:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Inbound]' derivation='Sum' name='[sum:Catamaran Inbound:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Catamaran Outbound]' derivation='Sum' name='[sum:Catamaran Outbound:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Inbound Calls]' derivation='Sum' name='[sum:Inbound Calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Number of People]' derivation='Sum' name='[sum:Number of People:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outbound Calls]' derivation='Sum' name='[sum:Outbound Calls:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Outgoing Emails]' derivation='Sum' name='[sum:Outgoing Emails:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2368893410587774979]' derivation='User' name='[usr:Calculation_2368893410587774979:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118702452736]' derivation='User' name='[usr:Calculation_735494118702452736:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118704619521]' derivation='User' name='[usr:Calculation_735494118704619521:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118705160194]' derivation='User' name='[usr:Calculation_735494118705160194:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118705688579]' derivation='User' name='[usr:Calculation_735494118705688579:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118706278405]' derivation='User' name='[usr:Calculation_735494118706278405:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118704619521:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705160194:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:WorkDays:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705688579:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 1]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118706278405:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_2368893410587774979:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Inbound:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Catamaran Outbound:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Inbound Calls:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outbound Calls:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Outgoing Emails:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118702452736:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Agent Touches:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118704619521:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705160194:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:WorkDays:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705688579:qk]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 1]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118706278405:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-04 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_2368893410587774979:qk]' value='n#,##0.00;-#,##0.00' />
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118705688579:qk]' value='n#,##0.00;-#,##0.00' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' value='248' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{B0630F4A-F2DE-4CDE-8B0D-B109DC0B4CA7}' />
+    </worksheet>
+    <worksheet name='Response Times'>
+      <repository-location id='ResponseTimes' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize='12'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+            <column caption='Catamaran Response Goal' datatype='integer' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+              <calculation class='tableau' formula='24' />
+            </column>
+            <column caption='Email Response Goal' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+              <calculation class='tableau' formula='24' />
+            </column>
+            <column caption='Phone Respnose Goal' datatype='real' default-format='p0.00%' name='[Parameter 9]' param-domain-type='any' role='measure' type='quantitative' value='0.8'>
+              <calculation class='tableau' formula='0.8' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column caption='Blank (copy) (copy)' datatype='integer' name='[Blank (copy) (copy)_735494118712061964]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column caption='Phone Calls - Unassigned Inbound' datatype='real' name='[Calculation_1039768570934009858]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column caption='Phone Calls - %Response (ASA)' datatype='real' name='[Calculation_1039768570934206467]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;(([Calculation_1039768570934009858] * [Email Wavg Response Time - Hours (ASA) (copy)_1039768570929549313]) &#13;&#10;+ ([Phone Calls - Unassigned Response (copy)_1039768570935767045] * [Phone Calls - Unassigned Inbound (copy)_1039768570934718468]))/&#13;&#10;([Calculation_1039768570934009858] + [Phone Calls - Unassigned Inbound (copy)_1039768570934718468])' />
+            </column>
+            <column caption='Phone Goal Variance' datatype='real' name='[Calculation_1039768570942406662]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1039768570934206467] - [Parameters].[Parameter 9]' />
+            </column>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Blank' datatype='integer' name='[Calculation_735494118711869450]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column caption='Catamaran Goal Variance' datatype='real' name='[Calculation_735494118720012303]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118724845586] - [Parameters].[Parameter 3]' />
+            </column>
+            <column caption='Email Goal Variance' datatype='real' name='[Calculation_735494118722981905]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_735494118725382163] - [Parameters].[Parameter 4]' />
+            </column>
+            <column caption='Catamaran Wavg Response - Hours' datatype='real' name='[Calculation_735494118724845586]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Catamaran Avg Response Time - Hours]*[Catamaran Outbound])/SUM([Catamaran Outbound])' />
+            </column>
+            <column caption='Email Wavg Response Time - Hours (ASA)' datatype='real' name='[Calculation_735494118725382163]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([Emails - AVG response time: hours (ASA)]*[Outgoing Emails]))/SUM([Outgoing Emails])' />
+            </column>
+            <column datatype='integer' name='[Catamaran Avg Response Time - Hours]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Catamaran Outbound]' role='measure' type='quantitative' />
+            <column caption='Phone Calls - Unassigned Response' datatype='real' name='[Email Wavg Response Time - Hours (ASA) (copy)_1039768570929549313]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;&#13;&#10;(&#13;&#10;SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )&#13;&#10;*&#13;&#10;&#13;&#10;AVG( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Phone Calls - Percent answered In Goal - SLA] END&#13;&#10;           )&#13;&#10;)&#13;&#10;&#13;&#10;/&#13;&#10;&#13;&#10;SUM( IF [Team] = &apos;CRATE &amp; BARREL&apos;&#13;&#10;                OR [Team] = &apos;ABBYSON Team&apos;&#13;&#10;                OR [Team] = &apos;Red Team - FPCC1&apos;&#13;&#10;                OR [Team] = &apos;Green Team - FPCC3&apos;&#13;&#10;                OR [Team] = &apos;Blue Team - FPCC2&apos;&#13;&#10;                OR [Team] = &apos;Purple Team - FPCC5&apos;&#13;&#10;                OR [Team] = &apos;CCTEAM1&apos;&#13;&#10;                OR [Team] = &apos;FragilePAK Customer Care&apos;&#13;&#10;                OR [Team] = &apos;Creative Solutions&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column datatype='real' name='[Emails - AVG response time: hours (ASA)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Inbound Calls]' role='measure' type='quantitative' />
+            <column caption='Outbound Emails' datatype='integer' name='[Outgoing Emails]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Phone Calls - Percent answered In Goal - SLA]' role='measure' type='quantitative' />
+            <column caption='Phone Calls -Assigned Inbound' datatype='real' name='[Phone Calls - Unassigned Inbound (copy)_1039768570934718468]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column caption='Phone Calls - Assigned Response' datatype='real' name='[Phone Calls - Unassigned Response (copy)_1039768570935767045]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='//(SUM([Phone Calls - Percent answered In Goal - SLA]*[Inbound Calls]))/SUM([Inbound Calls])&#13;&#10;&#13;&#10;&#13;&#10;(&#13;&#10;SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           &#13;&#10;*&#13;&#10;IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Phone Calls - Percent answered In Goal - SLA] END&#13;&#10;           )&#13;&#10;)&#13;&#10;&#13;&#10;/&#13;&#10;&#13;&#10;SUM( IF [Team] = &apos;AAFES Team - AAFES&apos;&#13;&#10;                OR [Team] = &apos;RESDIRECT_CC&apos;&#13;&#10;                OR [Team] = &apos;QUARATE/CORNERSTONE&apos;&#13;&#10;                OR [Team] = &apos;Burgundy Team - FPCC4&apos;&#13;&#10;                //OR [Team] = &apos;Unassigned&apos;&#13;&#10;THEN [Inbound Calls] END&#13;&#10;           )' />
+            </column>
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Blank (copy) (copy)_735494118712061964]' derivation='Sum' name='[sum:Blank (copy) (copy)_735494118712061964:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118711869450]' derivation='Sum' name='[sum:Calculation_735494118711869450:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1039768570934206467]' derivation='User' name='[usr:Calculation_1039768570934206467:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1039768570942406662]' derivation='User' name='[usr:Calculation_1039768570942406662:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118720012303]' derivation='User' name='[usr:Calculation_735494118720012303:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118722981905]' derivation='User' name='[usr:Calculation_735494118722981905:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118724845586]' derivation='User' name='[usr:Calculation_735494118724845586:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118725382163]' derivation='User' name='[usr:Calculation_735494118725382163:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118724845586:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 3]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118720012303:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Calculation_735494118711869450:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118725382163:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 4]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118722981905:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570934206467:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 9]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570942406662:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118724845586:qk]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 3]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118720012303:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Calculation_735494118711869450:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118725382163:qk]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 4]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118722981905:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570934206467:qk]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 9]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570942406662:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-03 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570934206467:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_1039768570942406662:qk]' value='p0.00%' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' value='248' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{680B9484-792D-4255-AFC7-DD6BC9C6FBF1}' />
+    </worksheet>
+    <worksheet name='Staffing Analysis Calculator'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize='12'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/StaffingAnalysisCalculator?rev=' id='StaffingAnalysisCalculator' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Planned Onboards' datatype='integer' default-format='N' name='[Parameter 5]' param-domain-type='any' role='measure' type='quantitative' value='10000'>
+              <calculation class='tableau' formula='10000' />
+            </column>
+            <column caption='Planned Productivity / Onboards' datatype='real' name='[Parameter 6]' param-domain-type='any' role='measure' type='quantitative' value='1.39'>
+              <calculation class='tableau' formula='1.39' />
+            </column>
+            <column caption='Productivity Per Person Per Day' datatype='real' name='[Parameter 7]' param-domain-type='any' role='measure' type='quantitative' value='91.26'>
+              <calculation class='tableau' formula='91.26' />
+            </column>
+            <column caption='Planned Work Days' datatype='integer' datatype-customized='true' name='[Parameter 8]' param-domain-type='any' role='measure' type='quantitative' value='5'>
+              <calculation class='tableau' formula='5' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column caption='Blank (copy) (copy)' datatype='integer' name='[Blank (copy) (copy)_735494118712061964]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column caption='MaxWeek' datatype='boolean' name='[Calculation_2368893410585899009]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Week Ending] = {FIXED : MAX([Week Ending])}' />
+            </column>
+            <column caption='Planned Productivity' datatype='real' name='[Calculation_2368893410588876804]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Parameters].[Parameter 6] * [Parameters].[Parameter 5]' />
+            </column>
+            <column caption='Daily Productivity' datatype='real' name='[Calculation_2368893410589241349]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_2368893410588876804] / [Parameters].[Parameter 8]' />
+            </column>
+            <column caption='Estimated Staffing' datatype='real' name='[Calculation_2368893410589741062]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_2368893410589241349] / [Parameters].[Parameter 7]' />
+            </column>
+            <column caption='Variance' datatype='real' name='[Calculation_2368893410597445640]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_2368893410589741062] - SUM([Number of People])' />
+            </column>
+            <column caption='Blank' datatype='integer' name='[Calculation_735494118711869450]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF FALSE THEN 0 ELSE NULL END' />
+            </column>
+            <column datatype='integer' name='[Number of People]' role='measure' type='quantitative' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_2368893410588876804]' derivation='Avg' name='[avg:Calculation_2368893410588876804:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2368893410589241349]' derivation='Avg' name='[avg:Calculation_2368893410589241349:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2368893410589741062]' derivation='Avg' name='[avg:Calculation_2368893410589741062:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2368893410585899009]' derivation='None' name='[none:Calculation_2368893410585899009:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Blank (copy) (copy)_735494118712061964]' derivation='Sum' name='[sum:Blank (copy) (copy)_735494118712061964:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118711869450]' derivation='Sum' name='[sum:Calculation_735494118711869450:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Number of People]' derivation='Sum' name='[sum:Number of People:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2368893410597445640]' derivation='User' name='[usr:Calculation_2368893410597445640:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 5]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 6]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410589241349:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410588876804:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 8]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[Parameters].[Parameter 7]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410589741062:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Calculation_735494118711869450:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_2368893410597445640:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[Parameters].[Parameter 5]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 6]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410589241349:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410588876804:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Blank (copy) (copy)_735494118712061964:qk]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 8]&quot;</bucket>
+              <bucket>&quot;[Parameters].[Parameter 7]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[avg:Calculation_2368893410589741062:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_2368893410585899009:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2368893410585899009:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_2368893410585899009:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[Parameters].[Parameter 6]' value='N' />
+            <format attr='text-format' field='[Parameters].[Parameter 7]' value='N' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]' value='248' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{ECE1EF06-EA11-46EC-B674-D9ACC1D24212}' />
+    </worksheet>
+    <worksheet name='Weekly Onboards Per Team'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/WeeklyOnboardsPerTeam?rev=' id='WeeklyOnboardsPerTeam' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Customer Care Export (Customer Service Performance Data)' name='federated.0vz847i0zlx6jg1gecj9z1svqs99' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0vz847i0zlx6jg1gecj9z1svqs99'>
+            <column caption='Teams Selected' datatype='boolean' name='[Calculation_735494118707122183]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 2] = &apos;All&apos; THEN True&#13;&#10;ELSEIF [Parameters].[Parameter 2] = [Team] THEN True&#13;&#10;ELSE False&#13;&#10;END' />
+            </column>
+            <column caption='Onboards Per Person' datatype='real' name='[Calculation_735494118717874190]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Onboards]) / SUM([Number of People])' />
+            </column>
+            <column datatype='integer' name='[Number of People]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Onboards]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Team]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Week Ending]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_735494118707122183]' derivation='None' name='[none:Calculation_735494118707122183:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Team]' derivation='None' name='[none:Team:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Week Ending]' derivation='None' name='[none:Week Ending:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Number of People]' derivation='Sum' name='[sum:Number of People:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_735494118717874190]' derivation='User' name='[usr:Calculation_735494118717874190:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]'>
+            <groupfilter function='member' level='[none:Calculation_735494118707122183:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='quantitative' column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]' included-values='in-range'>
+            <min>#2023-01-03 00:00:00#</min>
+          </filter>
+          <slices>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</column>
+            <column>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]' value='*mm/dd/yy' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='9' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='10' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118717874190:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]' />
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118717874190:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='11' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]' />
+              <text column='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118717874190:qk] + [federated.0vz847i0zlx6jg1gecj9z1svqs99].[sum:Number of People:qk])</rows>
+        <cols>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</cols>
+      </table>
+      <simple-id uuid='{3105D3C7-27D0-4DE9-A72C-563FF7280A8E}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Customer Care'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CustomerCare/CustomerCare?rev=' id='CustomerCare' path='/t/fragilepaktableau/workbooks/CustomerCare' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1100' maxwidth='1400' minheight='1100' minwidth='1400' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Productivity Per Person Goal' datatype='integer' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='125'>
+          <calculation class='tableau' formula='125' />
+        </column>
+        <column caption='Teams' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+          <members>
+            <member value='&quot;All&quot;' />
+            <member value='&quot;AAFES Team - AAFES&quot;' />
+            <member value='&quot;ABBYSON Team&quot;' />
+            <member value='&quot;Blue Team - FPCC2&quot;' />
+            <member value='&quot;Burgundy Team - FPCC4&quot;' />
+            <member value='&quot;CCTEAM1&quot;' />
+            <member value='&quot;CRATE &amp; BARREL&quot;' />
+            <member value='&quot;Creative Solutions&quot;' />
+            <member value='&quot;FragilePAK Customer Care&quot;' />
+            <member value='&quot;Green Team - FPCC3&quot;' />
+            <member value='&quot;Purple Team - FPCC5&quot;' />
+            <member value='&quot;QUARATE/CORNERSTONE&quot;' />
+            <member value='&quot;Red Team - FPCC1&quot;' />
+            <member value='&quot;RESDIRECT_CC&quot;' />
+            <member value='&quot;Unassigned&quot;' />
+          </members>
+        </column>
+        <column caption='Catamaran Response Goal' datatype='integer' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+          <calculation class='tableau' formula='24' />
+        </column>
+        <column caption='Email Response Goal' datatype='integer' name='[Parameter 4]' param-domain-type='any' role='measure' type='quantitative' value='24'>
+          <calculation class='tableau' formula='24' />
+        </column>
+        <column caption='Phone Respnose Goal' datatype='real' default-format='p0.00%' name='[Parameter 9]' param-domain-type='any' role='measure' type='quantitative' value='0.8'>
+          <calculation class='tableau' formula='0.8' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98546' id='14' param='vert' type-v2='layout-flow' w='98858' x='571' y='727'>
+            <zone h='3818' id='15' type-v2='title' w='98858' x='571' y='727'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='94728' id='7' param='horz' type-v2='layout-flow' w='98858' x='571' y='4545'>
+              <zone h='94728' id='5' type-v2='layout-basic' w='85144' x='571' y='4545'>
+                <zone h='27851' id='3' name='Communications' w='85144' x='571' y='18727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='23229' id='10' name='Productivity' w='85144' x='571' y='46578'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='14182' id='11' name='Network' w='85144' x='571' y='4545'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='29466' id='33' name='Response Times' w='85144' x='571' y='69807'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone fixed-size='192' h='94728' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='13714' x='85715' y='4545'>
+                <zone h='4727' id='9' mode='compact' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='13714' x='85715' y='4545'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='8' mode='type_in' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='13714' x='85715' y='9272'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='17' mode='type_in' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='13714' x='85715' y='13999'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='18' mode='type_in' param='[Parameters].[Parameter 4]' type-v2='paramctrl' w='13714' x='85715' y='18726'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='34' mode='type_in' param='[Parameters].[Parameter 9]' type-v2='paramctrl' w='13714' x='85715' y='23453'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='1400' minheight='1400' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='46' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98546' id='45' param='vert' type-v2='layout-flow' w='98858' x='571' y='727'>
+                <zone h='3818' id='15' type-v2='title' w='98858' x='571' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='148' h='14182' id='11' is-fixed='true' name='Network' w='85144' x='571' y='4545'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='9' mode='compact' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='13714' x='85715' y='4545'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='8' mode='type_in' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='13714' x='85715' y='9272'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='17' mode='type_in' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='13714' x='85715' y='13999'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='18' mode='type_in' param='[Parameters].[Parameter 4]' type-v2='paramctrl' w='13714' x='85715' y='18726'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='27851' id='3' is-fixed='true' name='Communications' w='85144' x='571' y='18727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4727' id='34' mode='type_in' param='[Parameters].[Parameter 9]' type-v2='paramctrl' w='13714' x='85715' y='23453'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='248' h='23229' id='10' is-fixed='true' name='Productivity' w='85144' x='571' y='46578'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='29466' id='33' is-fixed='true' name='Response Times' w='85144' x='571' y='69807'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{EE71FC2D-07F2-4DBE-8EBD-9A9BFDE3BBBE}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Communications'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{B13AA6B2-A3D8-4D33-AFD2-96344BE04B11}' />
+    </window>
+    <window class='worksheet' name='Network'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{0A75D16C-5B1B-4FEE-AB9C-078B9D0830DB}' />
+    </window>
+    <window class='worksheet' name='Productivity'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{FD6A1C96-0B8B-4EDC-BB8F-AB6620113D38}' />
+    </window>
+    <window class='worksheet' name='Staffing Analysis Calculator'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='type_in' param='[Parameters].[Parameter 5]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 6]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 8]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 7]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_2368893410585899009:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{7E53532D-1CEF-4DCF-BCF8-291EBF56CEF7}' />
+    </window>
+    <window class='worksheet' name='Response Times'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 3]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 4]' type='parameter' />
+            <card mode='type_in' param='[Parameters].[Parameter 9]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{E20D3F13-4D78-4BC6-9145-38FBBE2065AF}' />
+    </window>
+    <window class='dashboard' name='Customer Care'>
+      <viewpoints>
+        <viewpoint name='Communications' />
+        <viewpoint name='Network' />
+        <viewpoint name='Productivity' />
+        <viewpoint name='Response Times' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{CA4BD420-99A8-430A-B561-7274F4DEDF07}' />
+    </window>
+    <window class='worksheet' name='Daily Productivity By Person'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card pane-specification-id='4' param='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]' type='color' />
+            <card mode='type_in' param='[Parameters].[Parameter 1]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{C1771C88-41A3-4AFA-A9DB-7AB725D5994C}' />
+    </window>
+    <window class='worksheet' name='Catamaran Response Time'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card pane-specification-id='7' param='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]' type='color' />
+            <card mode='type_in' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Email Reponse Goal Met (copy)_735494118726750229:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{2A8B214C-65E2-44C8-9068-2533C20A9341}' />
+    </window>
+    <window class='worksheet' name='Email Response Time'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card pane-specification-id='7' param='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Productivity Goal Met (copy)_735494118726557716:nk]' type='color' />
+            <card mode='type_in' param='[Parameters].[Parameter 4]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Email Reponse Goal Met (copy)_735494118726750229:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Productivity Goal Met (copy)_735494118726557716:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{3485ADA7-D0F3-4895-9316-131EF87F7232}' />
+    </window>
+    <window class='worksheet' name='Phone Response'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card pane-specification-id='9' param='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]' type='color' />
+            <card mode='type_in' param='[Parameters].[Parameter 9]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[:Measure Names]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Email Reponse Goal Met (copy)_735494118726750229:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Catamaran Reponse Goal Met (copy)_1039768570943442952:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Email Reponse Goal Met (copy)_735494118726750229:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{DB1B2AC3-35F0-4853-831F-AB5E16A9B58E}' />
+    </window>
+    <window class='worksheet' name='Weekly Onboards Per Team'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='300'>
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card pane-specification-id='10' param='[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Calculation_735494118707122183:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Team:nk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:ok]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[none:Week Ending:qk]</field>
+            <field>[federated.0vz847i0zlx6jg1gecj9z1svqs99].[usr:Calculation_735494118714245133:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{61E3290D-75B7-4D3B-B8BD-38D765CD4ED9}' />
+    </window>
+  </windows>
+</workbook>

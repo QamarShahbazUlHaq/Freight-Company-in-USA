@@ -1,0 +1,67 @@
+== 1. Homebrew ==
+Homebrew 7.0.11
+== 2. Microsoft ODBC driver for SQL Server ==
+Trusting Microsoft's ODBC driver formula: microsoft/mssql-release/msodbcsql17
+Already trusted formula: microsoft/mssql-release/msodbcsql17
+==> Fetching downloads for: msodbcsql17
+✔︎ Formula msodbcsql17 (17.11.1.1)
+==> Would install 1 formula:
+microsoft/mssql-release/msodbcsql17 17.11.1.1
+==> Would install 1 dependency for msodbcsql17:
+openssl@4 4.1.0
+✔︎ Bottle openssl@4 (4.1.0)
+==> Installing msodbcsql17 from microsoft/mssql-release
+==> Installing microsoft/mssql-release/msodbcsql17 dependency: openssl@4 (4.1.0)
+==> Pouring openssl@4--4.1.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openssl@4/4.1.0: 6,869 files, 24.6MB
+==> Installing microsoft/mssql-release/msodbcsql17
+The license terms for this product can be downloaded from
+https://aka.ms/odbc17eula and found in
+/usr/local/share/doc/msodbcsql17/LICENSE.txt . By entering 'YES',
+you indicate that you accept the license terms.
+
+Do you accept the license terms? (Enter YES or NO)
+Yes
+[34m==>[0m [1modbcinst -u -d -n "ODBC Driver 17 for SQL Server"[0m
+
+
+[34m==>[0m [1modbcinst -i -d -f ./odbcinst.ini[0m
+🍺  /opt/homebrew/Cellar/msodbcsql17/17.11.1.1: 11 files, 1.9MB, built in 16 minutes
+==> Caveats
+==> msodbcsql17
+If you installed this formula with the registration option (default), you'll
+need to manually remove [ODBC Driver 17 for SQL Server] section from
+odbcinst.ini after the formula is uninstalled. This can be done by executing
+the following command:
+    odbcinst -u -d -n "ODBC Driver 17 for SQL Server"
+== 3. Python environment (.venv in the Python folder) ==
+Python 3.12.16
+Requirement already satisfied: pip in ./.venv/lib/python3.12/site-packages (26.2.2)
+Requirement already satisfied: openpyxl>=3.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 1)) (3.1.5)
+Requirement already satisfied: xlwings>=0.30 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (0.37.8)
+Requirement already satisfied: pyodbc>=5.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 3)) (5.3.0)
+Requirement already satisfied: et-xmlfile in ./.venv/lib/python3.12/site-packages (from openpyxl>=3.1->-r requirements.txt (line 1)) (2.0.0)
+Requirement already satisfied: psutil>=2.0.0 in ./.venv/lib/python3.12/site-packages (from xlwings>=0.30->-r requirements.txt (line 2)) (7.2.2)
+Requirement already satisfied: appscript>=1.0.1 in ./.venv/lib/python3.12/site-packages (from xlwings>=0.30->-r requirements.txt (line 2)) (1.5.0)
+Requirement already satisfied: lxml>=4.7.1 in ./.venv/lib/python3.12/site-packages (from appscript>=1.0.1->xlwings>=0.30->-r requirements.txt (line 2)) (6.1.3)
+== 4. Checks ==
+openpyxl 3.1.5 | xlwings 0.37.8 | pyodbc 5.3.0
+ODBC drivers: ['ODBC Driver 17 for SQL Server']
+Microsoft Excel: found
+Testing SQL Server connection (needs the office network / VPN)...
+ODBC drivers installed: ['ODBC Driver 17 for SQL Server']
+Using driver: ODBC Driver 17 for SQL Server
+Connecting to 10.0.0.10 / tagnet ...
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 71, in <module>
+    rows = query_sql_server("SELECT @@SERVERNAME AS server_name, GETDATE() AS server_time")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 50, in query_sql_server
+    cnxn = get_connection()
+           ^^^^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 42, in get_connection
+    return pyodbc.connect(conn_str, timeout=0, autocommit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pyodbc.OperationalError: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SSL Provider: [OpenSSL library could not be loaded, make sure OpenSSL 1.0, 1.1, or 3.0 is installed] (-1) (SQLDriverConnect)')
+SQL connection test FAILED - see message above
+SETUP FINISHED

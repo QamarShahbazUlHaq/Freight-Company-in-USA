@@ -1,0 +1,1702 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0321.1622                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/TempurSealyReturns?rev=1.9' id='TempurSealyReturns' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2021-07-01#'>
+        <calculation class='tableau' formula='#2021-07-01#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-12-18#'>
+        <calculation class='tableau' formula='#2023-12-18#' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet' inline='true' name='federated.1il5e6k09ixztt13v4gip0xwg1rt' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1tt8l9i1r3icoa12jxiii18skocb'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+          <named-connection caption='TS_FPK HUBS' name='excel-direct.0gan4md1858bkc12guftw0x1rust'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='Data/Downloads/TS_FPK HUBS.xlsx' interpretationMode='0' server='' validate='no' workgroup-auth-mode='as-is' />
+          </named-connection>
+          <named-connection caption='TS_Hubs' name='cloudfile:googledrive-excel-direct.0jrezuy1whuya814upcqk0jxljjx'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1WF5jnwUCP8KoYf2W8GsTHoPkfa0gCOH-00WVqa22FYI' cloudFileMetadata_-_folder='root' cloudFileName='TEMP_1o8q7bx0mkj2zc18tzhax1l4xaiy.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1WF5jnwUCP8KoYf2W8GsTHoPkfa0gCOH-00WVqa22FYI/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='TEMP_1o8q7bx0mkj2zc18tzhax1l4xaiy.xlsx' google-sheets-upgraded='true' interpretationMode='1' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='cloudfile:googledrive-excel-direct.0jrezuy1whuya814upcqk0jxljjx' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:M81:no:A1:M81:0' header='yes' outcome='2'>
+            <column datatype='string' name='SCAC' ordinal='0' />
+            <column datatype='string' name='FPK Hub' ordinal='1' />
+            <column datatype='string' name='Hub Name' ordinal='2' />
+            <column datatype='string' name='Hub Address' ordinal='3' />
+            <column datatype='string' name='Hub City' ordinal='4' />
+            <column datatype='string' name='Hub State' ordinal='5' />
+            <column datatype='integer' name='Hub Zip' ordinal='6' />
+            <column datatype='string' name='Receiving Days of Week' ordinal='7' />
+            <column datatype='string' name='Receiving hours' ordinal='8' />
+            <column datatype='string' name='Scheduling Contacts' ordinal='9' />
+            <column datatype='string' name='Scheduling Contacts 1' ordinal='10' />
+            <column datatype='string' name='Contacts for HD planners' ordinal='11' />
+            <column datatype='string' name='Notes' ordinal='12' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='sqlserver.1tt8l9i1r3icoa12jxiii18skocb' name='Custom SQL Query' type='text'><![CDATA[Select
+Orders.PartnerPrimaryOrderID,
+Headers.Reference1,
+headers.reference2,
+paor.reference,
+sl.ServiceLevel,
+fcp.fcp,
+pfi.Quantity [Pieces],
+pfi.weight,
+pfi.description,
+
+Headers.DateAdded,
+ISNULL(onbscan.onb, MAX(VP.puActualArrive)) as [Onboard],
+
+
+MAX(ConfirmedDL.lastdl) as [Delivered]
+
+FROM dbo.tagnet_appointmentSPN_Orders as Orders
+
+INNER JOIN dbo.tagnet_AppointmentSPN_Partners as Partners
+ON Partners.PartnerID = Orders.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders as Headers
+ON Headers.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'vendor_pickup'
+AND OrderStatus !='Canceled/Ignore') as VP
+ON VP.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) lastdl
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'delivery'
+AND Orderstatus !='Canceled/Ignore'
+AND Orderstatus not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+GROUP BY PartnerPrimaryOrderID) as ConfirmedDL
+ON ConfirmedDL.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT b.PartnerPrimaryOrderID, MIN(a.MovementDate) onb 
+FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+WHERE a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+and MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+GROUP BY b.PartnerPrimaryOrderID) onbscan ON
+onbscan.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT
+partnerprimaryorderid,
+SUM(QuantityOnboarded) QuantityOnboarded,
+sum(Quantity) Quantity,
+[description],
+[weight]
+FROM tagnet_AppointmentSPN_PartnerFreightItems
+GROUP BY partnerprimaryorderid, [description], [weight]
+) pfi on
+pfi.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, OrderStatus, servicelevel
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE ServiceLevel = 'return'
+AND Orderstate NOT IN (10,50,82)
+) as returnservice
+ON returnservice.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+	AND sp.PartnerID = orders.PartnerID
+	AND sp.JobType IN ('PICKUP', 'LINEHAUL')
+	--and sp.ServiceLevel = 'return'
+	and sp.ServiceProviderID != 'TPLCE'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+outer apply (select ord.servicelevel
+from dbo.tagnet_appointmentSPN_Orders ord
+where ord.partnerprimaryorderid = orders.partnerprimaryorderid
+
+--and ord.ServiceLevel = 'Return'
+and ord.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and ord.ServiceLevel != 'VENDOR_PICKUP'
+and ord.JobType = 'Delivery'
+
+) sl
+
+join dbo.tagnet_AppointmentSPN_PartnerOrderAdditionalReferences paor ON paor.PartnerPrimaryOrderID = orders.partnerprimaryorderID and paor.PartnerID = orders.PartnerID
+and referencetype = 'CR' 
+
+
+
+--Pickup, linehaul return
+
+WHERE OrderState NOT IN (10,50,82)
+ and Dateadded >>=  '2021-08-01 00:00:00.000'
+--and dateadded << '2021-06-09 00:00:00.000'
+AND Orders.PartnerID IN('737', '735', '739')
+and ConfirmedDL.lastdl is null
+AND orders.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+)
+
+and orders.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and sl.ServiceLevel not in ('VENDOR_PICKUP')
+and orders.JobType = 'Delivery'
+and onbscan.onb is not null
+and sl.ServiceLevel is not null
+and fcp.fcp is not null
+and fcp.fcp != '0'
+
+/*and fcp.fcp in (SELECT ServiceProviderID FROM tagnet_AppointmentSPN_Orders
+    WHERE serviceproviderid = 'TP001'
+
+)*/
+
+--and 
+--and paor.ReferenceType = 'CR'
+--and sl.ServiceLevel = 'Return'
+
+--RA, RT, R
+--reference to their HuB, BUMT = MT057
+
+--partnerorderheaders
+--and orders.PartnerPrimaryOrderID = '735U1560945'
+
+GROUP BY
+Orders.PartnerPrimaryOrderID,
+Orders.PartnerID,
+Headers.DateAdded,
+paor.reference,
+onbscan.onb,
+ConfirmedDL.lastdl,
+pfi.Quantity,
+headers.Reference1,
+headers.Reference2,
+pfi.weight,
+pfi.description,
+fcp.fcp,
+sl.ServiceLevel]]></relation>
+          <relation connection='cloudfile:googledrive-excel-direct.0jrezuy1whuya814upcqk0jxljjx' name='Sheet1' table='[Sheet1$]' type='table'>
+            <columns gridOrigin='A1:M81:no:A1:M81:0' header='yes' outcome='2'>
+              <column datatype='string' name='SCAC' ordinal='0' />
+              <column datatype='string' name='FPK Hub' ordinal='1' />
+              <column datatype='string' name='Hub Name' ordinal='2' />
+              <column datatype='string' name='Hub Address' ordinal='3' />
+              <column datatype='string' name='Hub City' ordinal='4' />
+              <column datatype='string' name='Hub State' ordinal='5' />
+              <column datatype='integer' name='Hub Zip' ordinal='6' />
+              <column datatype='string' name='Receiving Days of Week' ordinal='7' />
+              <column datatype='string' name='Receiving hours' ordinal='8' />
+              <column datatype='string' name='Scheduling Contacts' ordinal='9' />
+              <column datatype='string' name='Scheduling Contacts 1' ordinal='10' />
+              <column datatype='string' name='Contacts for HD planners' ordinal='11' />
+              <column datatype='string' name='Notes' ordinal='12' />
+            </columns>
+          </relation>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>2</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:M81:no:A1:M81:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference1]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Reference1</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>reference2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[reference2]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>reference2</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>reference</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[reference]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>reference</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fcp</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fcp]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>fcp</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pieces</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Pieces]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Pieces</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>weight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[weight]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>weight</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>description</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[description]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>description</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Onboard</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Onboard]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Onboard</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivered</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivered]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Delivered</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_936778350B784F279C356358C0E08694]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SCAC</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SCAC]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>SCAC</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FPK Hub</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FPK Hub]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>FPK Hub</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub Name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Hub Name]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Hub Name</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub Address</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Hub Address]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Hub Address</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub City</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Hub City]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Hub City</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub State</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Hub State]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Hub State</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Hub Zip</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Hub Zip]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Hub Zip</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Receiving Days of Week</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Receiving Days of Week]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Receiving Days of Week</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Receiving hours</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Receiving hours]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Receiving hours</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Scheduling Contacts</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Scheduling Contacts]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Scheduling Contacts</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Scheduling Contacts 1</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Scheduling Contacts 1]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Scheduling Contacts 1</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Contacts for HD planners</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Contacts for HD planners]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Contacts for HD planners</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Notes</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Notes]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Notes</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='SL Select' datatype='boolean' name='[Calculation_1130122038554820608]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ServiceLevel Set]' />
+      </column>
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_1130122038556889090]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='if  [Parameters].[Parameter 1] &lt;= [Onboard] AND   [Onboard]&lt;= [Parameters].[Parameter 2]   then true&#13;&#10;else false&#13;&#10;end' />
+      </column>
+      <column caption='FCP Select' datatype='boolean' name='[Calculation_1754715012523855872]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP Set]' />
+      </column>
+      <column caption='Hub Select' datatype='boolean' name='[Calculation_1754715012524068865]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Hub Set]' />
+      </column>
+      <column caption='#' datatype='integer' name='[Calculation_1819735742276005888]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='INDEX()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Pro Num Select' datatype='boolean' name='[Calculation_2041538018315350016]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[PRO # Set]' />
+      </column>
+      <column datatype='string' name='[Hub City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption='Hub Name1' datatype='string' name='[Hub Name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Hub State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column aggregation='Sum' datatype='integer' default-format='*00000' name='[Hub Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='Hub' datatype='string' name='[SCAC]' role='dimension' type='nominal' />
+      <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_936778350B784F279C356358C0E08694]' role='measure' type='quantitative' />
+      <column caption='FCP' datatype='string' name='[fcp]' role='dimension' type='nominal' />
+      <group caption='FCP Set' name='[FCP Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[fcp]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Hub Set' name='[Hub Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[SCAC]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='PRO # Set' name='[PRO # Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-manual-selection='true' user:ui-manual-selection-all-when-empty='true' user:ui-marker='enumerate'>
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1480675&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1485954&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1486141&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1486322&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1487082&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1487319&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1487764&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1489328&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1489421&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1489423&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1490810&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1492543&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1492544&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1496490&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1496517&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1498292&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1500109&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1501890&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1503962&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1503963&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1503964&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1503965&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1504048&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1504843&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1504844&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1508193&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1509194&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1520164&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1520166&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1521165&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1524387&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1526785&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1526787&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1526788&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1526789&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1526790&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1527236&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1527983&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1529992&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1529994&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1529996&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1529999&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1531697&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1532103&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1534065&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1534097&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1534099&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1534100&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1536078&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538142&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538479&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538481&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538484&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538488&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538489&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538493&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1538525&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1539472&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1539910&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1540478&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1540960&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1540961&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1540964&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1540967&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1541588&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1543093&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1543096&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1543890&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1544206&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1545371&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1547215&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1547478&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1548044&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1549767&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1549773&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1549777&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1549779&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1549780&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1549781&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1550407&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1551756&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1552122&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1552694&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1553949&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1555230&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1556111&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1556115&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1556945&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1556946&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1558127&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1558142&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1558144&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1558153&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1558865&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1558964&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1560308&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1560484&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1560955&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1561922&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1561923&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563021&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563023&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563028&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563037&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563038&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563834&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1563908&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565438&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565440&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565449&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565452&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565456&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565459&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1565465&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1567899&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1567900&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1567901&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1568625&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1568983&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1569973&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1569978&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1569980&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1570772&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1573580&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574108&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574112&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574113&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574710&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574711&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574996&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574997&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574998&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1574999&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1575831&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1576668&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1576671&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1576672&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1576674&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579191&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579194&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579195&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579198&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579200&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579204&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1579206&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1580739&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1580741&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1580742&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1580743&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1581788&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1581789&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1581793&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1581794&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1581796&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1582634&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1582824&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585125&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585129&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585130&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585491&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585740&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585741&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585743&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1585744&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1586022&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1587286&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1587287&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1587288&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1588063&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1588113&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1588237&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1589299&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1589495&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1589498&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1589500&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590126&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590128&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590129&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590131&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590132&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590133&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590318&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1590870&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1591398&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1591817&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1591818&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1591819&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1591823&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1591825&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592143&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592144&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592394&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592457&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592458&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592460&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1592488&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1593943&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1593944&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1593947&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1593948&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1593951&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1594084&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1594644&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596092&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596093&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596097&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596100&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596594&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596596&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1596678&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1597268&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1597269&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1597272&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598601&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598602&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598603&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598605&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598607&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598608&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1598609&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1599181&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1599333&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1599349&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1600540&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1600541&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1600542&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1600544&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1601065&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1601382&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1601383&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1601384&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602473&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602474&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602475&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602476&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602477&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602478&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1602483&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1603407&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1603735&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1603736&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604801&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604802&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604805&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604807&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604808&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604809&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604995&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1604996&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1605439&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1605499&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1605735&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1605737&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1606996&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1607003&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1607007&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1607389&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1607985&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608093&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608155&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608157&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608158&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608160&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608161&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608163&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608164&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608234&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608971&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608972&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608973&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608975&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608980&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608981&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608983&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1608985&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1609893&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1610790&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1610791&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611246&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611248&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611250&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611252&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611253&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611254&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611255&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611257&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611966&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1611967&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1612382&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1613447&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1613452&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1613455&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1613458&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1613459&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1615267&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1615268&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1615269&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1615270&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1615271&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1615915&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618013&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618014&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618015&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618016&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618018&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618020&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618023&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618153&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618154&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618245&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618395&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618397&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618602&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618690&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1618694&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1619868&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1619869&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1620480&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1620482&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1620483&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1620646&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1621628&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1621633&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1622649&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1622673&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1624573&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1624575&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1625419&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627097&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627098&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627120&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627121&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627243&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627492&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1627494&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629235&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629237&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629241&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629243&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629244&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629245&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629246&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629562&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1629947&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1630260&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1630262&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1631280&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1633614&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;735U1636562&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;737U1586932&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;737U1593497&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;737U1604585&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;737U1621615&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;739U1551709&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;AMLO&#9;TX026&#9;PDIB AMARILLO HUB&#9;209 SOUTH ARTHUR STREET&#9;AMARILLO&#9;TX&#9;79102&#9;M-F&#9;0900-1200&#9;user_fe59b5@example.com&#9;user_c52c3f@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BEND&#9;OR012&#9;PDIB BEND HUB&#9;2350 NORTHEAST 2ND STREET&#9;BEND&#9;OR&#9;97701&#9;M-F&#9;800-1600&#9;user_fe59b5@example.com&#9;user_2c18df@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BFLD&#9;CA073&#9;PDIB FRESNO HUB&#9;4069 W SHAW AVE SUITE 103&#9;FRESNO&#9;CA&#9;93722&#9;M-F&#9;0600-1700&#9;user_fe59b5@example.com&#9;user_c50ef4@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BIDA&#9;ID002&#9;PDIB BOISE HUB&#9;1445 COMMERCE AVENUE - SUITE 400&#9;BOISE&#9;ID&#9;83706&#9;M-F&#9;1100-1500&#9;user_fe59b5@example.com&#9;user_20340f@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BLOO&#9;IL013&#9;PDIB BLOOMINGTON HUB&#9;211 EAST HAMILTON ROAD - SUITE 100&#9;BLOOMINGTON&#9;IL&#9;61704&#9;M-F&#9;1000-1500&#9;user_fe59b5@example.com&#9;user_bb5356@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BRTN&#9;CO011&#9;PDIB BRIGHTON HUB&#9;22700 EAST I-76 FRONTAGE ROAD - SUITE 100&#9;BRIGHTON&#9;CO&#9;80603&#9;M-F&#9;0900 - 1500&#9;user_fe59b5@example.com&#9;user_6d9dfb@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BTHM&#9;PA013&#9;PDIB BETHELHEM HUB&#9;1866 AUBURN STREET&#9;BETHLEHEM&#9;PA&#9;18015&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_99c856@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;BUMT&#9;MT057&#9;PDIB BUTTE HUB&#9;3941 WYNNE AVENUE&#9;BUTTE&#9;MT&#9;59701&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_2038ee@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CARS&#9;IL025&#9;PDIB CAROL STREAM HUB&#9;2N225 N Grace St&#9;LOMBARD&#9;IL&#9;60148&#9;M-F&#9;0800 - 1500&#9;user_fe59b5@example.com&#9;user_545777@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CDRP&#9;IA001&#9;PDIB CEDAR RAPIDS HUB&#9;1151 26th AVENUE SOUTHWEST&#9;CEDAR RAPIDS&#9;IA&#9;52404&#9;M-F&#9;900-1300&#9;user_fe59b5@example.com&#9;user_86c821@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CENP&#9;OR013&#9;PDIB CENTRAL POINT HUB&#9;1208 BEALL LANE - SUITE B&#9;CENTRAL POINT&#9;OR&#9;97502&#9;M-F&#9;800-1400&#9;user_fe59b5@example.com&#9;user_756af8@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CHEK&#9;NY030&#9;PDIB CHEEKTOWAGA HUB&#9;575 Kenedy Road - Bay 16-19&#9;CHEEKTOWAGA&#9;NY&#9;14227&#9;M-F&#9;0900-1500&#9;user_fe59b5@example.com&#9;user_5797fe@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CLPA&#9;PA004&#9;PDIB CLINTON HUB&#9;1728 ROUTE 30&#9;CLINTON&#9;PA&#9;15026&#9;M-F&#9;0800 - 1400&#9;user_fe59b5@example.com&#9;user_bb52af@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;COLA&#9;FL040&#9;PDIB PENSACOLA HUB&#9;6243 NORTH DAVIS HIGHWAY&#9;PENSACOLA&#9;FL&#9;32504&#9;M-F&#9;0900-1600&#9;user_fe59b5@example.com&#9;user_5b8f21@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CSON&#9;NV013&#9;PDIB CARSON CITY HUB&#9;45 AFFONSO DRIVE A&#9;CARSON CITY&#9;NV&#9;89706&#9;M-R&#9;0800-1400&#9;user_fe59b5@example.com&#9;user_9f3f27@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CSPR&#9;WY001&#9;PDIB CASPER HUB&#9;330 SOUTH SPRUCE STREET&#9;CASPER&#9;WY&#9;82601&#9;M-F&#9;800-1200&#9;user_fe59b5@example.com&#9;user_d3cf21@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;CUSE&#9;NY023&#9;PDIB SYRACUSE HUB&#9;6412 DEERE ROAD&#9;SYRACUSE&#9;NY&#9;13206&#9;M-F&#9;900-1600&#9;user_fe59b5@example.com&#9;user_700193@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;DMIA&#9;IA002&#9;PDIB WEST DES MOINES HUB&#9;523 SOUTH 18TH STREET&#9;WEST DES MOINES&#9;IA&#9;50265&#9;M-F&#9;0800-1400&#9;user_fe59b5@example.com&#9;user_ccfd82@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;DRGO&#9;CO014&#9;PDIB DURANGO HUB&#9;13200 COUNTY ROAD 213&#9;DURANGO&#9;CO&#9;81301&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_712590@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;ELKT&#9;IN014&#9;PDIB ELKHART HUB&#9;2113 AEROPLEX DRIVE&#9;ELKHART&#9;IN&#9;46514&#9;M-F&#9;900-1500&#9;user_fe59b5@example.com&#9;user_6fe21d@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;GRJU&#9;CO009&#9;PDIB GRAND JUNCTION HUB&#9;2285 RIVER ROAD&#9;GRAND JUNCTION&#9;CO&#9;81501&#9;M-F&#9;0900-1300&#9;user_fe59b5@example.com&#9;user_a1876f@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;KWAS&#9;WA045&#9;PDIB KENT HUB&#9;7817 SOUTH 210TH STREET - SUITE B110&#9;SPOKANE VALLEY&#9;WA&#9;98032&#9;M-F&#9;0900-1300&#9;user_fe59b5@example.com&#9;user_2aae5d@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;LAND&#9;MO001&#9;PDIB OVERLAND HUB&#9;2001 INNERBELT BUSINESS CENTER DRIVE&#9;OVERLAND&#9;MO&#9;63114&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_9b12e7@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;LOUI&#9;KY007&#9;PDIB LOUISVILLE HUB&#9;1733 RESEARCH DR.&#9;LOUISVILLE&#9;KY&#9;40299&#9;M-F&#9;800-1200&#9;user_fe59b5@example.com&#9;user_c947b0@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;MANY&#9;NY004&#9;PDIB MALTA HUB&#9;10 STONEBREAK ROAD&#9;MALTA&#9;NY&#9;12020&#9;M-F&#9;0900 - 1500&#9;user_fe59b5@example.com&#9;NY004@agentgrid,net&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;MFLO&#9;FL006&#9;PDIB MIDWAY HUB&#9;495 FORTUNE BOULEVARD&#9;MIDWAY&#9;FL&#9;32243&#9;M-F&#9;0700-1500&#9;user_fe59b5@example.com&#9;user_f09976@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;MTWN&#9;TN003&#9;PDIB MORRISTOWN HUB&#9;195 BOWNMAN STREET - SUITE D&#9;MORRISTOWN&#9;TN&#9;37814&#9;M-F&#9;0700 - 1600 &#9;user_fe59b5@example.com&#9;user_1201ff@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;MVEW&#9;MN003&#9;PDIB MOUNDS VIEW HUB&#9;8490 CORAL SEA ST NE&#9;MOUNDS VIEW&#9;MN&#9;55112&#9;M-F&#9;0900-1200&#9;user_fe59b5@example.com&#9;user_e58af3@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;NRTN&#9;MA001&#9;PDIB NORTON HUB&#9;380 SOUTH WORCESTER STREET&#9;NORTON&#9;MA&#9;02766&#9;M-F&#9;0800 - 1400&#9;user_fe59b5@example.com&#9;user_2e49e1@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;OBIS&#9;CA027&#9;PDIB SAN LUIS OBISPO HUB&#9;925 BUCKLEY ROAD&#9;SAN LUIS OBISPO&#9;CA&#9;93401&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_e465ec@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;OLTH&#9;KS009&#9;PDIB OLATHE HUB&#9;15342 SOUTH KEELER STREET SUITE A&#9;OLATHE&#9;KS&#9;66062&#9;M-F&#9;0800-1200&#9;user_fe59b5@example.com&#9;user_7ef20e@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;OLYP&#9;PA002&#9;PDIB OLYPHANT HUB&#9;1106 MID VALLEY DRIVE&#9;OLYPHANT&#9;PA&#9;18447&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_fda92b@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;OMNE&#9;NE001&#9;PDIB OMAHA HUB&#9;8006 J STREET&#9;OMAHA&#9;NE&#9;68127&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_c5f532@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;PAUK&#9;WI012&#9;PDIB PEWAUKEE HUB&#9;N17W25081 BLUEMOUND ROAD&#9;PEWAUKEE&#9;WI&#9;53072&#9;M-F&#9;0800-1400&#9;user_fe59b5@example.com&#9;user_226056@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;PHIA&#9;PA014&#9;PDIB PHILADELPHIA HUB&#9;11000 ROOSEVELT BOULEVARD - SUITE 300&#9;PHILADELPHIA&#9;PA&#9;19116&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_c62d64@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;PORL&#9;OR001&#9;PDIB PORTLAND HUB&#9;5107 NORTHEAST 158TH AVENUE&#9;PORTLAND&#9;OR&#9;97230&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_30679f@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;POUG&#9;NY015&#9;PDIB POUGHKEEPSIE HUB&#9;1282 DUTCHESS TURNPIKE&#9;POUGHKEEPSIE&#9;NY&#9;12603&#9;M-F&#9;0800-1200&#9;user_fe59b5@example.com&#9;user_065a0f@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;PTEL&#9;ID004&#9;PDIB POCATELLO HUB&#9;175 OAKLAND AVENUE&#9;POCATELLO&#9;ID&#9;83201&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_b201b5@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SCAC&#9;FPK Hub&#9;Hub Name&#9;Hub Address&#9;Hub City&#9;Hub State&#9;Hub Zip&#9;Receiving Days of Week&#9;Receiving hours&#9;Scheduling Contacts&#9;Scheduling Contacts&#9;Contacts for HD planners&#9;Notes&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SCME&#9;ME003&#9;PDIB SCARBOROUGH HUB&#9;117 PLEASANT HILL ROAD - SUITE I&#9;SCARBOROUGH&#9;ME&#9;04074&#9;M-F&#9;0900 - 1630 &#9;user_fe59b5@example.com&#9;me002@agentgrid,net&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SCRM&#9;CA032&#9;PDIB SACRAMENTO HUB&#9;477 SEQUOIA PACIFIC BLVD&#9;SACRAMENTO&#9;CA&#9;95811&#9;M-F&#9;0800-1200&#9;user_fe59b5@example.com&#9;user_75a575@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SEFR&#9;FL003&#9;PDIB SEFFNER HUB&#9;6325 MANGO ROAD SUITE 104&#9;SEFFNER&#9;FL&#9;33584&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_a4a625@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SFIE&#9;MO003&#9;PDIB SPRINGFIELD HUB&#9;2546 NORTH EASTGATE AVENUE&#9;SPRINGFIELD&#9;MO&#9;65803&#9;M-F&#9;0830-1200&#9;user_fe59b5@example.com&#9;user_aa4adf@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SLCT&#9;UT005&#9;PDIB SALT LAKE CITY HUB&#9;2930 WEST DIRECTORS ROW&#9;SALT LAKE CITY&#9;UT&#9;84104&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_e68b93@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SLCT&#9;UT010&#9;PDIB SALT LAKE CITY HUB&#9;2930 WEST DIRECTORS ROW&#9;SALT LAKE CITY&#9;UT&#9;84104&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_e68b93@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;SPOW&#9;WA034&#9;PDIB SPOKANE HUB&#9;6021 EAST VALLEYWAY AVENUE&#9;SPOKANE&#9;WA&#9;99212&#9;M-F&#9;0900-1300&#9;user_fe59b5@example.com&#9;user_2aae5d@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;TRCI&#9;MI008&#9;PDIB TRAVERSE CITY HUB&#9;2040 TRAVERSEFIELD DRIVE&#9;TRAVERSE CITY&#9;MI&#9;49686&#9;M-F&#9;0900 - 1600&#9;user_fe59b5@example.com&#9;user_80dd8a@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;TWID&#9;ID003&#9;PDIB TWIN FALLS HUB&#9;2440 ELDRIDGE AVENUE&#9;TWIN FALLS&#9;ID&#9;83301&#9;M-F&#9;1100-1500&#9;user_fe59b5@example.com&#9;user_6d0b5c@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;WAUT&#9;UT002&#9;PDIB WASHINGTON HUB&#9;1281 REDLEDGE ROAD&#9;WASHINGTON&#9;UT&#9;84780&#9;M-F&#9;48hr advanced scheduled&#9;user_fe59b5@example.com&#9;user_94e082@example.com&#9;&#9;Effective Date TBD&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;WCOL&#9;SC005&#9;PDIB WEST COLUMBIA HUB&#9;120 QUEEN PARKWAY&#9;WEST COLUMBIA&#9;SC&#9;29169&#9;M-F&#9;0900 - 1400&#9;user_fe59b5@example.com&#9;user_6854c9@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;WCON&#9;CT001&#9;PDIB WINDSOR HUB&#9;800 MARSHALL PHELPS ROAD - BUILDING 3&#9;WINDSOR&#9;CT&#9;06095&#9;M-F&#9;0800 - 1200&#9;user_fe59b5@example.com&#9;user_003016@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;WITA&#9;KS008&#9;PDIB WICHITA HUB&#9;2111 INDUSTRIAL DRIVE&#9;WICHITA&#9;KS&#9;67216&#9;M-F&#9;1000-1400&#9;user_fe59b5@example.com&#9;user_d5f2e4@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;YAKA&#9;WA023&#9;PDIB YAKINA HUB&#9;645 KEYS ROAD&#9;YAKIMA&#9;WA&#9;98901&#9;M-F&#9;0900-1300&#9;user_fe59b5@example.com&#9;user_8fa6bc@example.com&quot;' />
+          <groupfilter function='member' level='[PartnerPrimaryOrderID]' member='&quot;ZEEL&#9;MI006&#9;PDIB ZEELAND HUB&#9;600 EAST RILEY STREET&#9;ZEELAND&#9;MI&#9;49464&#9;M-F&#9;0900 - 1600&#9;user_fe59b5@example.com&#9;user_fd106c@example.com&quot;' />
+        </groupfilter>
+      </group>
+      <group caption='ServiceLevel Set' name='[ServiceLevel Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='except' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='level-members' level='[ServiceLevel]' />
+          <groupfilter function='union'>
+            <groupfilter function='member' level='[ServiceLevel]' member='&quot;Handling Fee&quot;' />
+            <groupfilter function='member' level='[ServiceLevel]' member='%null%' />
+          </groupfilter>
+        </groupfilter>
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2021-07-01#'>
+          <calculation class='tableau' formula='#2021-07-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-12-18#'>
+          <calculation class='tableau' formula='#2023-12-18#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.0jrezuy1whuya814upcqk0jxljjx' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:M81:no:A1:M81:0' header='yes' outcome='2'>
+                  <column datatype='string' name='SCAC' ordinal='0' />
+                  <column datatype='string' name='FPK Hub' ordinal='1' />
+                  <column datatype='string' name='Hub Name' ordinal='2' />
+                  <column datatype='string' name='Hub Address' ordinal='3' />
+                  <column datatype='string' name='Hub City' ordinal='4' />
+                  <column datatype='string' name='Hub State' ordinal='5' />
+                  <column datatype='integer' name='Hub Zip' ordinal='6' />
+                  <column datatype='string' name='Receiving Days of Week' ordinal='7' />
+                  <column datatype='string' name='Receiving hours' ordinal='8' />
+                  <column datatype='string' name='Scheduling Contacts' ordinal='9' />
+                  <column datatype='string' name='Scheduling Contacts 1' ordinal='10' />
+                  <column datatype='string' name='Contacts for HD planners' ordinal='11' />
+                  <column datatype='string' name='Notes' ordinal='12' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query' id='_936778350B784F279C356358C0E08694'>
+            <properties context=''>
+              <relation connection='sqlserver.1tt8l9i1r3icoa12jxiii18skocb' name='Custom SQL Query' type='text'><![CDATA[Select
+Orders.PartnerPrimaryOrderID,
+Headers.Reference1,
+headers.reference2,
+paor.reference,
+sl.ServiceLevel,
+fcp.fcp,
+pfi.Quantity [Pieces],
+pfi.weight,
+pfi.description,
+
+Headers.DateAdded,
+ISNULL(onbscan.onb, MAX(VP.puActualArrive)) as [Onboard],
+
+
+MAX(ConfirmedDL.lastdl) as [Delivered]
+
+FROM dbo.tagnet_appointmentSPN_Orders as Orders
+
+INNER JOIN dbo.tagnet_AppointmentSPN_Partners as Partners
+ON Partners.PartnerID = Orders.PartnerID
+
+LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders as Headers
+ON Headers.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, PUActualArrive
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'vendor_pickup'
+AND OrderStatus !='Canceled/Ignore') as VP
+ON VP.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) lastdl
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE Jobtype = 'delivery'
+AND Orderstatus !='Canceled/Ignore'
+AND Orderstatus not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+GROUP BY PartnerPrimaryOrderID) as ConfirmedDL
+ON ConfirmedDL.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT b.PartnerPrimaryOrderID, MIN(a.MovementDate) onb 
+FROM dbo.tagnet_AppointmentSPN_OrderMovementEvents a
+INNER JOIN dbo.tagnet_appointmentSPN_Orders b ON b.jobrecid = a.JobRecID
+WHERE a.movementcode IN ('SetOnboardScan','SetTruckLoad','SetTruckUnload')
+and MovementFacilityId NOT IN('ASN', 'NC012', 'IL012', 'WA029', 'DDDC', 'WDDC', 'WCDC', 'ACKTX', 'CA043', 'CO007','LVSAC','NC011', 'NJ008', 'SCDCH', 'SCDCO','SCDDP','SCDDV','SCDPT')
+GROUP BY b.PartnerPrimaryOrderID) onbscan ON
+onbscan.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT
+partnerprimaryorderid,
+SUM(QuantityOnboarded) QuantityOnboarded,
+sum(Quantity) Quantity,
+[description],
+[weight]
+FROM tagnet_AppointmentSPN_PartnerFreightItems
+GROUP BY partnerprimaryorderid, [description], [weight]
+) pfi on
+pfi.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+
+
+LEFT JOIN (SELECT PartnerPrimaryOrderID, DLActualArrive, OrderStatus, servicelevel
+FROM dbo.tagnet_appointmentSPN_Orders
+WHERE ServiceLevel = 'return'
+AND Orderstate NOT IN (10,50,82)
+) as returnservice
+ON returnservice.PartnerPrimaryOrderID = Orders.PartnerPrimaryOrderID
+
+OUTER APPLY( SELECT TOP 1 sp.ServiceProviderID fcp
+	FROM dbo.tagnet_appointmentSPN_Orders sp
+	WHERE sp.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+	AND sp.PartnerID = orders.PartnerID
+	AND sp.JobType IN ('PICKUP', 'LINEHAUL')
+	--and sp.ServiceLevel = 'return'
+	and sp.ServiceProviderID != 'TPLCE'
+	AND sp.ServiceProviderID NOT IN (
+		(SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+		WHERE ISNULL(MasterSPCode, '' ) <<>> ''))
+	ORDER BY sp.CreatedDate DESC
+	) fcp
+
+outer apply (select ord.servicelevel
+from dbo.tagnet_appointmentSPN_Orders ord
+where ord.partnerprimaryorderid = orders.partnerprimaryorderid
+
+--and ord.ServiceLevel = 'Return'
+and ord.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and ord.ServiceLevel != 'VENDOR_PICKUP'
+and ord.JobType = 'Delivery'
+
+) sl
+
+join dbo.tagnet_AppointmentSPN_PartnerOrderAdditionalReferences paor ON paor.PartnerPrimaryOrderID = orders.partnerprimaryorderID and paor.PartnerID = orders.PartnerID
+and referencetype = 'CR' 
+
+
+
+--Pickup, linehaul return
+
+WHERE OrderState NOT IN (10,50,82)
+ and Dateadded >>=  '2021-08-01 00:00:00.000'
+--and dateadded << '2021-06-09 00:00:00.000'
+AND Orders.PartnerID IN('737', '735', '739')
+and ConfirmedDL.lastdl is null
+AND orders.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+)
+
+and orders.OrderStatus  not IN ('Completed (NO POD)', 'Confirmed Returned', 'Delivered and Approved')
+and sl.ServiceLevel not in ('VENDOR_PICKUP')
+and orders.JobType = 'Delivery'
+and onbscan.onb is not null
+and sl.ServiceLevel is not null
+and fcp.fcp is not null
+and fcp.fcp != '0'
+
+/*and fcp.fcp in (SELECT ServiceProviderID FROM tagnet_AppointmentSPN_Orders
+    WHERE serviceproviderid = 'TP001'
+
+)*/
+
+--and 
+--and paor.ReferenceType = 'CR'
+--and sl.ServiceLevel = 'Return'
+
+--RA, RT, R
+--reference to their HuB, BUMT = MT057
+
+--partnerorderheaders
+--and orders.PartnerPrimaryOrderID = '735U1560945'
+
+GROUP BY
+Orders.PartnerPrimaryOrderID,
+Orders.PartnerID,
+Headers.DateAdded,
+paor.reference,
+onbscan.onb,
+ConfirmedDL.lastdl,
+pfi.Quantity,
+headers.Reference1,
+headers.Reference2,
+pfi.weight,
+pfi.description,
+fcp.fcp,
+sl.ServiceLevel]]></relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[fcp]' />
+              <expression op='[FPK Hub]' />
+            </expression>
+            <first-end-point object-id='_936778350B784F279C356358C0E08694' />
+            <second-end-point object-id='Sheet1_87FA39EFC91E4E619C11E6CC49AD9C60' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Tempur Sealy Returns'>
+      <repository-location id='TempurSealyReturns' path='/t/fragilepaktableau/workbooks/TempurSealyReturns' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet' name='federated.1il5e6k09ixztt13v4gip0xwg1rt' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2021-07-01#'>
+              <calculation class='tableau' formula='#2021-07-01#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-12-18#'>
+              <calculation class='tableau' formula='#2023-12-18#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1il5e6k09ixztt13v4gip0xwg1rt'>
+            <column caption='SL Select' datatype='boolean' name='[Calculation_1130122038554820608]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[ServiceLevel Set]' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1130122038556889090]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='if  [Parameters].[Parameter 1] &lt;= [Onboard] AND   [Onboard]&lt;= [Parameters].[Parameter 2]   then true&#13;&#10;else false&#13;&#10;end' />
+            </column>
+            <column caption='FCP Select' datatype='boolean' name='[Calculation_1754715012523855872]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP Set]' />
+            </column>
+            <column caption='Hub Select' datatype='boolean' name='[Calculation_1754715012524068865]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Hub Set]' />
+            </column>
+            <column caption='#' datatype='integer' name='[Calculation_1819735742276005888]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='INDEX()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column caption='Hub Name1' datatype='string' name='[Hub Name]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Onboard]' role='dimension' type='ordinal' />
+            <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Pieces]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Reference1]' role='dimension' type='nominal' />
+            <column caption='Hub' datatype='string' name='[SCAC]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column datatype='string' name='[description]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[fcp]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1130122038554820608]' derivation='None' name='[none:Calculation_1130122038554820608:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1130122038556889090]' derivation='None' name='[none:Calculation_1130122038556889090:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1754715012523855872]' derivation='None' name='[none:Calculation_1754715012523855872:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1754715012524068865]' derivation='None' name='[none:Calculation_1754715012524068865:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateAdded]' derivation='None' name='[none:DateAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Hub Name]' derivation='None' name='[none:Hub Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Onboard]' derivation='None' name='[none:Onboard:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Reference1]' derivation='None' name='[none:Reference1:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SCAC]' derivation='None' name='[none:SCAC:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[description]' derivation='None' name='[none:description:nk]' pivot='key' type='nominal' />
+            <column-instance column='[fcp]' derivation='None' name='[none:fcp:nk]' pivot='key' type='nominal' />
+            <column-instance column='[reference2]' derivation='None' name='[none:reference2:nk]' pivot='key' type='nominal' />
+            <column-instance column='[reference]' derivation='None' name='[none:reference:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[reference2]' role='dimension' type='nominal' />
+            <column datatype='string' name='[reference]' role='dimension' type='nominal' />
+            <column-instance column='[Pieces]' derivation='Sum' name='[sum:Pieces:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[weight]' derivation='Sum' name='[sum:weight:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1819735742276005888]' derivation='User' name='[usr:Calculation_1819735742276005888:ok]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+            <column datatype='integer' name='[weight]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1il5e6k09ixztt13v4gip0xwg1rt].[sum:Pieces:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1il5e6k09ixztt13v4gip0xwg1rt].[sum:weight:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1130122038554820608:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1130122038554820608:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1130122038556889090:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1130122038556889090:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1754715012523855872:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1754715012523855872:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1754715012524068865:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1754715012524068865:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1il5e6k09ixztt13v4gip0xwg1rt].[:Measure Names]</column>
+            <column>[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1130122038554820608:nk]</column>
+            <column>[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1130122038556889090:nk]</column>
+            <column>[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1754715012523855872:nk]</column>
+            <column>[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Calculation_1754715012524068865:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[sum:Pieces:qk]' value='N' />
+            <format attr='text-format' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[sum:weight:qk]' value='N' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:ServiceLevel:nk]' value='112' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:PartnerPrimaryOrderID:nk]' value='136' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:reference2:nk]' value='132' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:description:nk]' value='220' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Reference1:nk]' value='124' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:reference:nk]' value='148' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:DateAdded:ok]' value='104' />
+            <format attr='width' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Hub Name:nk]' value='208' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:DateAdded:ok]' value='*m/d/yyyy' />
+            <format attr='text-format' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Onboard:ok]' value='*m/d/yyyy' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[ServiceLevel Set]' value='ServiceLevel Select'>
+              <formatted-text>
+                <run>ServiceLevel Select</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[Hub Set]' value='Hub Select:'>
+              <formatted-text>
+                <run>Hub Select:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[FCP Set]' value='FCP Select:'>
+              <formatted-text>
+                <run>FCP Select:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1il5e6k09ixztt13v4gip0xwg1rt].[usr:Calculation_1819735742276005888:ok] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:PartnerPrimaryOrderID:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:ServiceLevel:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:fcp:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:SCAC:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Hub Name:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:DateAdded:ok] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Onboard:ok] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:description:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:reference2:nk] / ([federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:Reference1:nk] / [federated.1il5e6k09ixztt13v4gip0xwg1rt].[none:reference:nk])))))))))))</rows>
+        <cols>[federated.1il5e6k09ixztt13v4gip0xwg1rt].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{728337C5-D9EC-4C9D-A535-63C935267C79}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Dashboard 1'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/TempurSealyReturns/Dashboard1?rev=' id='Dashboard1' path='/t/fragilepaktableau/workbooks/TempurSealyReturns' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1100' minheight='800' minwidth='1100' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='tagnet' name='federated.1il5e6k09ixztt13v4gip0xwg1rt' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2021-07-01#'>
+          <calculation class='tableau' formula='#2021-07-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-12-18#'>
+          <calculation class='tableau' formula='#2023-12-18#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1il5e6k09ixztt13v4gip0xwg1rt' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='5' param='horz' type-v2='layout-flow' w='85455' x='727' y='1000'>
+            <zone h='98000' id='3' type-v2='layout-basic' w='85455' x='727' y='1000'>
+              <zone h='98000' id='1' name='Tempur Sealy Returns' w='85455' x='727' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='7875' id='7' type-v2='empty' w='13091' x='86182' y='1000'>
+            <zone h='7875' id='7' mode='checkdropdown' name='Tempur Sealy Returns' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[FCP Set]' type-v2='setMembership' w='13091' x='86182' y='1000'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='6750' id='8' type-v2='empty' w='13091' x='86182' y='8875'>
+            <zone h='6750' id='8' mode='checkdropdown' name='Tempur Sealy Returns' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[ServiceLevel Set]' type-v2='setMembership' w='13091' x='86182' y='8875'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='7000' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='13091' x='86182' y='23000'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='69000' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='13091' x='86182' y='30000'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='7375' id='6' type-v2='empty' w='13091' x='86182' y='15625'>
+            <zone h='7375' id='6' mode='checkdropdown' name='Tempur Sealy Returns' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[Hub Set]' type-v2='setMembership' w='13091' x='86182' y='15625'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='30' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='29' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='7875' id='7' type-v2='empty' w='13091' x='86182' y='1000'>
+                  <zone h='7875' id='7' mode='checkdropdown' name='Tempur Sealy Returns' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[FCP Set]' type-v2='setMembership' w='13091' x='86182' y='1000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='6750' id='8' type-v2='empty' w='13091' x='86182' y='8875'>
+                  <zone h='6750' id='8' mode='checkdropdown' name='Tempur Sealy Returns' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[ServiceLevel Set]' type-v2='setMembership' w='13091' x='86182' y='8875'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='7375' id='6' type-v2='empty' w='13091' x='86182' y='15625'>
+                  <zone h='7375' id='6' mode='checkdropdown' name='Tempur Sealy Returns' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[Hub Set]' type-v2='setMembership' w='13091' x='86182' y='15625'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='98000' id='1' is-fixed='true' name='Tempur Sealy Returns' w='85455' x='727' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='13091' x='86182' y='23000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='69000' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='13091' x='86182' y='30000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{5EC942D3-57B3-415D-AE58-7DD1D7D8CE52}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Tempur Sealy Returns'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='136'>
+            <card mode='checkdropdown' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[Hub Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[FCP Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1il5e6k09ixztt13v4gip0xwg1rt].[ServiceLevel Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F04AEA6C-9245-445D-A8AA-AE68377AE3DA}' />
+    </window>
+    <window class='dashboard' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Tempur Sealy Returns' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{46A4436C-29BE-48EE-B84B-0E1DD56FC7CC}' />
+    </window>
+  </windows>
+</workbook>

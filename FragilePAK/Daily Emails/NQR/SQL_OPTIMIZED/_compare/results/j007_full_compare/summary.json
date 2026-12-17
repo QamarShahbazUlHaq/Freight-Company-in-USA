@@ -1,0 +1,640 @@
+[
+ {
+  "name": "AAFES_NQR",
+  "label": "orig",
+  "file": "sql/AAFES_NQR.sql",
+  "seconds": 5.02,
+  "rows": 1156,
+  "cols": 69
+ },
+ {
+  "name": "AAFES_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/AAFES_NQR.sql",
+  "seconds": 3.53,
+  "rows": 1156,
+  "cols": 69,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "AAFES_Orders",
+  "label": "orig",
+  "file": "sql/AAFES_Orders.sql",
+  "seconds": 14.32,
+  "rows": 3717,
+  "cols": 12
+ },
+ {
+  "name": "AAFES_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/AAFES_Orders.sql",
+  "seconds": 5.33,
+  "rows": 3717,
+  "cols": 12
+ },
+ {
+  "name": "Abbyson_NQR",
+  "label": "orig",
+  "file": "sql/Abbyson_NQR.sql",
+  "seconds": 0.93,
+  "rows": 0,
+  "cols": 75
+ },
+ {
+  "name": "Abbyson_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Abbyson_NQR.sql",
+  "seconds": 0.93,
+  "rows": 0,
+  "cols": 75
+ },
+ {
+  "name": "Abbyson_Orders",
+  "label": "orig",
+  "file": "sql/Abbyson_Orders.sql",
+  "seconds": 7.51,
+  "rows": 342,
+  "cols": 12
+ },
+ {
+  "name": "Abbyson_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Abbyson_Orders.sql",
+  "seconds": 0.74,
+  "rows": 342,
+  "cols": 12
+ },
+ {
+  "name": "Article_NQR",
+  "label": "orig",
+  "file": "sql/Article_NQR.sql",
+  "seconds": 1.18,
+  "rows": 75,
+  "cols": 79
+ },
+ {
+  "name": "Article_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Article_NQR.sql",
+  "seconds": 0.76,
+  "rows": 75,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Article_Orders",
+  "label": "orig",
+  "file": "sql/Article_Orders.sql",
+  "seconds": 2.56,
+  "rows": 6403,
+  "cols": 13
+ },
+ {
+  "name": "Article_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Article_Orders.sql",
+  "seconds": 2.58,
+  "rows": 6403,
+  "cols": 13
+ },
+ {
+  "name": "BTX_NQR",
+  "label": "orig",
+  "file": "sql/BTX_NQR.sql",
+  "seconds": 2.33,
+  "rows": 15,
+  "cols": 78
+ },
+ {
+  "name": "BTX_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/BTX_NQR.sql",
+  "seconds": 1.33,
+  "rows": 15,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "BTX_Orders",
+  "label": "orig",
+  "file": "sql/BTX_Orders.sql",
+  "seconds": 1.63,
+  "rows": 1437,
+  "cols": 12
+ },
+ {
+  "name": "BTX_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/BTX_Orders.sql",
+  "seconds": 1.85,
+  "rows": 1437,
+  "cols": 12
+ },
+ {
+  "name": "Cornerstone_NQR",
+  "label": "orig",
+  "file": "sql/Cornerstone_NQR.sql",
+  "seconds": 27.13,
+  "rows": 388,
+  "cols": 70
+ },
+ {
+  "name": "Cornerstone_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Cornerstone_NQR.sql",
+  "seconds": 2.49,
+  "rows": 388,
+  "cols": 70
+ },
+ {
+  "name": "Cornerstone_Orders",
+  "label": "orig",
+  "file": "sql/Cornerstone_Orders.sql",
+  "seconds": 13.83,
+  "rows": 6667,
+  "cols": 12
+ },
+ {
+  "name": "Cornerstone_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Cornerstone_Orders.sql",
+  "seconds": 5.89,
+  "rows": 6667,
+  "cols": 12
+ },
+ {
+  "name": "Crate_NQR",
+  "label": "orig",
+  "file": "sql/Crate_NQR.sql",
+  "seconds": 8.92,
+  "rows": 461,
+  "cols": 79
+ },
+ {
+  "name": "Crate_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Crate_NQR.sql",
+  "seconds": 9.12,
+  "rows": 461,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Crate_Orders",
+  "label": "orig",
+  "file": "sql/Crate_Orders.sql",
+  "seconds": 8.64,
+  "rows": 9332,
+  "cols": 12
+ },
+ {
+  "name": "Crate_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Crate_Orders.sql",
+  "seconds": 6.82,
+  "rows": 9332,
+  "cols": 12
+ },
+ {
+  "name": "Design_NQR",
+  "label": "orig",
+  "file": "sql/Design_NQR.sql",
+  "seconds": 1.7,
+  "rows": 60,
+  "cols": 77
+ },
+ {
+  "name": "Design_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Design_NQR.sql",
+  "seconds": 1.08,
+  "rows": 60,
+  "cols": 77,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Design_Orders",
+  "label": "orig",
+  "file": "sql/Design_Orders.sql",
+  "seconds": 7.52,
+  "rows": 4170,
+  "cols": 13
+ },
+ {
+  "name": "Design_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Design_Orders.sql",
+  "seconds": 12.18,
+  "rows": 4170,
+  "cols": 13
+ },
+ {
+  "name": "Eshipping_NQR",
+  "label": "orig",
+  "file": "sql/Eshipping_NQR.sql",
+  "seconds": 1.22,
+  "rows": 71,
+  "cols": 78
+ },
+ {
+  "name": "Eshipping_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Eshipping_NQR.sql",
+  "seconds": 2.67,
+  "rows": 71,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Eshipping_Orders",
+  "label": "orig",
+  "file": "sql/Eshipping_Orders.sql",
+  "seconds": 6.97,
+  "rows": 7844,
+  "cols": 12
+ },
+ {
+  "name": "Eshipping_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Eshipping_Orders.sql",
+  "seconds": 5.14,
+  "rows": 7844,
+  "cols": 12
+ },
+ {
+  "name": "FragilePakDM_NQR",
+  "label": "orig",
+  "file": "sql/FragilePakDM_NQR.sql",
+  "seconds": 3.56,
+  "rows": 283,
+  "cols": 87
+ },
+ {
+  "name": "FragilePakDM_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePakDM_NQR.sql",
+  "seconds": 2.28,
+  "rows": 283,
+  "cols": 87,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "FragilePakDM_Orders",
+  "label": "orig",
+  "file": "sql/FragilePakDM_Orders.sql",
+  "seconds": 7.64,
+  "rows": 963,
+  "cols": 12
+ },
+ {
+  "name": "FragilePakDM_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePakDM_Orders.sql",
+  "seconds": 8.58,
+  "rows": 963,
+  "cols": 12
+ },
+ {
+  "name": "FragilePak_NQR",
+  "label": "orig",
+  "file": "sql/FragilePak_NQR.sql",
+  "seconds": 15.04,
+  "rows": 4868,
+  "cols": 79
+ },
+ {
+  "name": "FragilePak_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_NQR.sql",
+  "seconds": 57.87,
+  "rows": 4868,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "FragilePak_Orders",
+  "label": "orig",
+  "file": "sql/FragilePak_Orders.sql",
+  "seconds": 13.06,
+  "rows": 17089,
+  "cols": 12
+ },
+ {
+  "name": "FragilePak_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_Orders.sql",
+  "seconds": 10.37,
+  "rows": 17089,
+  "cols": 12
+ },
+ {
+  "name": "Harbor_NQR",
+  "label": "orig",
+  "file": "sql/Harbor_NQR.sql",
+  "seconds": 1.74,
+  "rows": 403,
+  "cols": 79
+ },
+ {
+  "name": "Harbor_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Harbor_NQR.sql",
+  "seconds": 1.21,
+  "rows": 403,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Harbor_Orders",
+  "label": "orig",
+  "file": "sql/Harbor_Orders.sql",
+  "seconds": 9.23,
+  "rows": 2762,
+  "cols": 12
+ },
+ {
+  "name": "Harbor_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Harbor_Orders.sql",
+  "seconds": 4.51,
+  "rows": 2762,
+  "cols": 12
+ },
+ {
+  "name": "Havenly_NQR",
+  "label": "orig",
+  "file": "sql/Havenly_NQR.sql",
+  "seconds": 1.21,
+  "rows": 11,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Havenly_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Havenly_NQR.sql",
+  "seconds": 0.72,
+  "rows": 11,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation.",
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Havenly_Orders",
+  "label": "orig",
+  "file": "sql/Havenly_Orders.sql",
+  "seconds": 0.46,
+  "rows": 1305,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Havenly_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Havenly_Orders.sql",
+  "seconds": 0.9,
+  "rows": 1305,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_NQR",
+  "label": "orig",
+  "file": "sql/InExpress_NQR.sql",
+  "seconds": 1.69,
+  "rows": 69,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/InExpress_NQR.sql",
+  "seconds": 1.27,
+  "rows": 69,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation.",
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_Orders",
+  "label": "orig",
+  "file": "sql/InExpress_Orders.sql",
+  "seconds": 13.59,
+  "rows": 1168,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/InExpress_Orders.sql",
+  "seconds": 1.37,
+  "rows": 1168,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Life_NQR",
+  "label": "orig",
+  "file": "sql/Life_NQR.sql",
+  "seconds": 1.88,
+  "rows": 21,
+  "cols": 78
+ },
+ {
+  "name": "Life_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Life_NQR.sql",
+  "seconds": 1.31,
+  "rows": 21,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Life_Orders",
+  "label": "orig",
+  "file": "sql/Life_Orders.sql",
+  "seconds": 8.85,
+  "rows": 617,
+  "cols": 12
+ },
+ {
+  "name": "Life_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Life_Orders.sql",
+  "seconds": 1.15,
+  "rows": 617,
+  "cols": 12
+ },
+ {
+  "name": "LoveSac_NQR",
+  "label": "orig",
+  "file": "sql/LoveSac_NQR.sql",
+  "seconds": 2.29,
+  "rows": 152,
+  "cols": 78
+ },
+ {
+  "name": "LoveSac_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/LoveSac_NQR.sql",
+  "seconds": 1.24,
+  "rows": 152,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "LoveSac_Orders",
+  "label": "orig",
+  "file": "sql/LoveSac_Orders.sql",
+  "seconds": 11.76,
+  "rows": 5832,
+  "cols": 12
+ },
+ {
+  "name": "LoveSac_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/LoveSac_Orders.sql",
+  "seconds": 4.02,
+  "rows": 5832,
+  "cols": 12
+ },
+ {
+  "name": "Rocket_NQR",
+  "label": "orig",
+  "file": "sql/Rocket_NQR.sql",
+  "seconds": 1.1,
+  "rows": 24,
+  "cols": 70
+ },
+ {
+  "name": "Rocket_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Rocket_NQR.sql",
+  "seconds": 0.63,
+  "rows": 24,
+  "cols": 70
+ },
+ {
+  "name": "Rocket_Orders",
+  "label": "orig",
+  "file": "sql/Rocket_Orders.sql",
+  "seconds": 0.46,
+  "rows": 524,
+  "cols": 12
+ },
+ {
+  "name": "Rocket_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Rocket_Orders.sql",
+  "seconds": 1.06,
+  "rows": 524,
+  "cols": 12
+ },
+ {
+  "name": "Surya_NQR",
+  "label": "orig",
+  "file": "sql/Surya_NQR.sql",
+  "seconds": 1.73,
+  "rows": 0,
+  "cols": 77
+ },
+ {
+  "name": "Surya_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Surya_NQR.sql",
+  "seconds": 0.72,
+  "rows": 0,
+  "cols": 77
+ },
+ {
+  "name": "Surya_Orders",
+  "label": "orig",
+  "file": "sql/Surya_Orders.sql",
+  "seconds": 2.87,
+  "rows": 2952,
+  "cols": 13
+ },
+ {
+  "name": "Surya_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Surya_Orders.sql",
+  "seconds": 3.93,
+  "rows": 2952,
+  "cols": 13
+ },
+ {
+  "name": "TempurSealy_NQR",
+  "label": "orig",
+  "file": "sql/TempurSealy_NQR.sql",
+  "seconds": 1.72,
+  "rows": 72,
+  "cols": 79
+ },
+ {
+  "name": "TempurSealy_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/TempurSealy_NQR.sql",
+  "seconds": 1.04,
+  "rows": 72,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "TempurSealy_Orders",
+  "label": "orig",
+  "file": "sql/TempurSealy_Orders.sql",
+  "seconds": 6.82,
+  "rows": 2690,
+  "cols": 12
+ },
+ {
+  "name": "TempurSealy_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/TempurSealy_Orders.sql",
+  "seconds": 2.1,
+  "rows": 2690,
+  "cols": 12
+ }
+]

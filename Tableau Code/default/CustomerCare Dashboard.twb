@@ -1,0 +1,1891 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20261.26.0325.1300                               -->
+<workbook original-version='18.1' source-build='2025.2.1 (20252.25.0710.1712)' source-platform='mac' version='18.1' xml:base='http://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <BasicButtonObject />
+    <BasicButtonObjectTextSupport />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SingleValuePerNestSorting />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CustomerCareDashboard?rev=1.1' id='CustomerCareDashboard' path='/t/fragilepaktableau/workbooks' revision='1.2' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Duration' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Weekly&quot;'>
+        <calculation class='tableau' formula='&quot;Weekly&quot;' />
+        <members>
+          <member value='&quot;Weekly&quot;' />
+          <member value='&quot;Monthly&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' inline='true' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='TagnetAllTables' name='publishedConnection.0hgzy191b67kox1ampdm003ulsyh'>
+            <connection class='publishedConnection' resourceId='93d67f4c-b18a-497b-9481-3f2518cfd525' resourceName='TagnetAllTables' server-oauth='' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='publishedConnection.0hgzy191b67kox1ampdm003ulsyh' name='FCT_CUSTOMER_CARE_DASHBOARD' table='[6b8412e0-8f6b-4e63-b0e2-4139319b3fb7].[FCT_CUSTOMER_CARE_DASHBOARD]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>96d67f42-29f2-3504-8533-c5d0bb424d6b</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[96d67f42-29f2-3504-8533-c5d0bb424d6b]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>96d67f42-29f2-3504-8533-c5d0bb424d6b</remote-alias>
+            <caption>Team</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>82265837-278c-3ae1-a72a-dbb47e30e48b</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[82265837-278c-3ae1-a72a-dbb47e30e48b]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>82265837-278c-3ae1-a72a-dbb47e30e48b</remote-alias>
+            <caption>Sub Team</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3</remote-alias>
+            <caption>Partner Name</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>d75873ad-3be6-3a09-abca-6eebf873f38e</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[d75873ad-3be6-3a09-abca-6eebf873f38e]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>d75873ad-3be6-3a09-abca-6eebf873f38e</remote-alias>
+            <caption>Kpi Name</caption>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>05b45680-7d0b-3b1a-b907-8707850ac066</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[05b45680-7d0b-3b1a-b907-8707850ac066]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>05b45680-7d0b-3b1a-b907-8707850ac066</remote-alias>
+            <caption>Start Date</caption>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>472d6ab7-016f-32e7-bfdb-cecce1d6c241</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[472d6ab7-016f-32e7-bfdb-cecce1d6c241]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>472d6ab7-016f-32e7-bfdb-cecce1d6c241</remote-alias>
+            <caption>End Date</caption>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>e258b9b7-07da-35ae-8eac-dc6ff3d19e7c</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]</local-name>
+            <parent-name>[FCT_CUSTOMER_CARE_DASHBOARD]</parent-name>
+            <remote-alias>e258b9b7-07da-35ae-8eac-dc6ff3d19e7c</remote-alias>
+            <caption>KPI Value</caption>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LROOT' />
+            <object-id>[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[05b45680-7d0b-3b1a-b907-8707850ac066]' role='dimension' type='ordinal' />
+      <column caption='End Date' datatype='date' name='[472d6ab7-016f-32e7-bfdb-cecce1d6c241]' role='dimension' type='ordinal' />
+      <column caption='Sub Team' datatype='string' name='[82265837-278c-3ae1-a72a-dbb47e30e48b]' role='dimension' type='nominal' />
+      <column caption='Team' datatype='string' name='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' role='dimension' type='nominal' />
+      <column caption='Date' datatype='datetime' name='[Calculation_742179196890083330]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#10;//WHEN &quot;Daily&quot; THEN DATETRUNC(&apos;day&apos;, [Start Date])&#10;WHEN &quot;Weekly&quot; THEN DATEADD(&apos;day&apos;, 1, DATETRUNC(&apos;week&apos;, DATEADD(&apos;day&apos;, -1, [05b45680-7d0b-3b1a-b907-8707850ac066])))&#10;WHEN &quot;Monthly&quot; THEN DATETRUNC(&apos;month&apos;, [05b45680-7d0b-3b1a-b907-8707850ac066])&#10;END' />
+      </column>
+      <column caption='Growth' datatype='real' name='[Calculation_742179196942303238]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]) - LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)) &#10;/ LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Indicator' datatype='string' name='[Calculation_742179196943368199]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_742179196942303238] &gt; 0 THEN&#10;    &quot;(&quot; + STR(ABS(INT([Calculation_742179196942303238] * 100))) + &quot;% ▲&quot; + &quot;)&quot;&#10;ELSEIF [Calculation_742179196942303238] &lt; 0 THEN&#10;    &quot;(&quot; + STR(ABS(INT([Calculation_742179196942303238] * 100))) + &quot;% ▼&quot; + &quot;)&quot;&#10;ELSE&#10;    &quot;(&quot; + STR(INT([Calculation_742179196942303238] * 100)) + &quot;% ●&quot; + &quot;)&quot;&#10;END'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Indicator color' datatype='string' name='[Calculation_742179196944363528]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_742179196942303238] &gt; 0 THEN &quot;Positive&quot;&#10;ELSEIF [Calculation_742179196942303238] &lt; 0 THEN &quot;Negative&quot;&#10;ELSE &quot;Neutral&quot;&#10;END'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Box' datatype='string' name='[Calculation_742179197131096073]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;&quot;' />
+      </column>
+      <column caption='FCT_CUSTOMER_CARE_DASHBOARD' datatype='table' name='[__tableau_internal_object_id__].[FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8]' role='measure' type='quantitative' />
+      <column caption='Partner Name' datatype='string' name='[c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3]' role='dimension' type='nominal' />
+      <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+      <column caption='KPI Value' datatype='real' name='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' role='measure' type='quantitative' />
+      <column-instance column='[Calculation_742179196944363528]' derivation='User' name='[usr:Calculation_742179196944363528:nk:1]' pivot='key' type='nominal'>
+        <table-calc ordering-type='Columns' />
+        <table-calc field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[Calculation_742179196942303238]' ordering-type='Rows' />
+      </column-instance>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[usr:Calculation_742179196944363528:nk:1]' type='palette'>
+            <map to='#49525e'>
+              <bucket>&quot;Neutral&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;Positive&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;Negative&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Ireland&quot;' />
+      </semantic-values>
+      <date-options start-of-week='monday' />
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Duration' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Weekly&quot;'>
+          <calculation class='tableau' formula='&quot;Weekly&quot;' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='FCT_CUSTOMER_CARE_DASHBOARD' id='FCT_CUSTOMER_CARE_DASHBOARD_85D83B723AD345D28181BC9242D46BF8'>
+            <properties context=''>
+              <relation connection='publishedConnection.0hgzy191b67kox1ampdm003ulsyh' name='FCT_CUSTOMER_CARE_DASHBOARD' table='[6b8412e0-8f6b-4e63-b0e2-4139319b3fb7].[FCT_CUSTOMER_CARE_DASHBOARD]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <shared-views>
+    <shared-view name='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+      <datasources>
+        <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+        <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+        <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]'>
+        <groupfilter function='level-members' level='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </filter>
+    </shared-view>
+  </shared-views>
+  <worksheets>
+    <worksheet name='BOX'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+            <column caption='Box' datatype='string' name='[Calculation_742179197131096073]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_742179197131096073]' derivation='None' name='[none:Calculation_742179197131096073:nk]' pivot='key' type='nominal' />
+            <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <slices>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='band-color' scope='rows' value='#00000000' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='band-color' scope='rows' value='#00000000' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+            <format attr='band-size' scope='rows' value='1' />
+          </style-rule>
+          <style-rule element='legend'>
+            <format attr='font-family' value='Tableau Medium' />
+          </style-rule>
+          <style-rule element='annotation'>
+            <format attr='border-style' id='annotation_1' value='solid' />
+            <format attr='rounding' id='annotation_1' value='large' />
+            <format attr='fill-color' id='annotation_1' value='#163c59fe' />
+            <format attr='rounding' id='annotation_2' value='large' />
+            <format attr='border-color' id='annotation_2' value='#163c59' />
+            <format attr='border-style' id='annotation_2' value='solid' />
+            <format attr='border-width' id='annotation_2' value='4' />
+            <format attr='border-color' id='annotation_1' value='#163c59' />
+            <format attr='fill-color' id='annotation_2' value='#163c59ed' />
+            <format attr='rounding' id='annotation_4' value='large' />
+            <format attr='border-color' id='annotation_4' value='#ffffff' />
+            <format attr='border-width' id='annotation_4' value='0' />
+            <format attr='border-style' id='annotation_4' value='none' />
+            <format attr='fill-color' id='annotation_4' value='#fffffff7' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='KPI'>
+              <formatted-text>
+                <run bold='true' fontcolor='#ffffff'>KPI</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179197131096073:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+        <annotations>
+          <annotation class='area' id='1' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.00315209'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.0105559'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.41056'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.0415201'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='2' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.00630418'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.0513723'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.989362'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.623505'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='4' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.00985028'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.0584096'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.985422'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.615764'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+        </annotations>
+      </table>
+      <simple-id uuid='{E1BAEF0D-FD24-43FC-835A-8E9DC31BED92}' />
+    </worksheet>
+    <worksheet name='BOX2'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+            <column caption='Box' datatype='string' name='[Calculation_742179197131096073]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_742179197131096073]' derivation='None' name='[none:Calculation_742179197131096073:nk]' pivot='key' type='nominal' />
+            <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <slices>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='annotation'>
+            <format attr='fill-color' id='annotation_9' value='#163c59fe' />
+            <format attr='border-color' id='annotation_9' value='#163c59' />
+            <format attr='border-style' id='annotation_9' value='solid' />
+            <format attr='rounding' id='annotation_9' value='large' />
+            <format attr='rounding' id='annotation_10' value='large' />
+            <format attr='border-color' id='annotation_10' value='#163c59' />
+            <format attr='border-style' id='annotation_10' value='solid' />
+            <format attr='fill-color' id='annotation_10' value='#163c59ed' />
+            <format attr='border-width' id='annotation_10' value='4' />
+            <format attr='rounding' id='annotation_11' value='large' />
+            <format attr='fill-color' id='annotation_11' value='#fffffff7' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='KPI'>
+              <formatted-text>
+                <run bold='true' fontcolor='#ffffff'>KPI</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179197131096073:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+        <annotations>
+          <annotation class='area' id='9' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.00472813'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.00774103'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.599291'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.044335'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='10' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.00630418'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.0548909'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.99606'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.990852'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='11' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.00945626'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.0612245'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.990938'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.982407'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+        </annotations>
+      </table>
+      <simple-id uuid='{6D063FFB-9805-42DE-B367-535402CCE7FC}' />
+    </worksheet>
+    <worksheet lock-updates='true' name='CustomerCare Summary'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='18'>S</run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='14'>UMMARY</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+            <column caption='Start Date' datatype='date' name='[05b45680-7d0b-3b1a-b907-8707850ac066]' role='dimension' type='ordinal' />
+            <column caption='Team' datatype='string' name='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' role='dimension' type='nominal' />
+            <column caption='Growth' datatype='real' name='[Calculation_742179196942303238]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]) - LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)) &#10;/ LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Indicator' datatype='string' name='[Calculation_742179196943368199]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_742179196942303238] &gt; 0 THEN&#10;    &quot;(&quot; + STR(ABS(INT([Calculation_742179196942303238] * 100))) + &quot;% ▲&quot; + &quot;)&quot;&#10;ELSEIF [Calculation_742179196942303238] &lt; 0 THEN&#10;    &quot;(&quot; + STR(ABS(INT([Calculation_742179196942303238] * 100))) + &quot;% ▼&quot; + &quot;)&quot;&#10;ELSE&#10;    &quot;(&quot; + STR(INT([Calculation_742179196942303238] * 100)) + &quot;% ●&quot; + &quot;)&quot;&#10;END'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Indicator color' datatype='string' name='[Calculation_742179196944363528]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_742179196942303238] &gt; 0 THEN &quot;Positive&quot;&#10;ELSEIF [Calculation_742179196942303238] &lt; 0 THEN &quot;Negative&quot;&#10;ELSE &quot;Neutral&quot;&#10;END'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+            <column caption='KPI Value' datatype='real' name='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' role='measure' type='quantitative' />
+            <column-instance column='[05b45680-7d0b-3b1a-b907-8707850ac066]' derivation='None' name='[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' derivation='None' name='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' pivot='key' type='nominal' />
+            <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+            <column-instance column='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' derivation='Sum' name='[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_742179196942303238]' derivation='User' name='[usr:Calculation_742179196942303238:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_742179196943368199]' derivation='User' name='[usr:Calculation_742179196943368199:nk:1]' pivot='key' type='nominal'>
+              <table-calc ordering-type='Columns' />
+              <table-calc field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[Calculation_742179196942303238]' ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_742179196944363528]' derivation='User' name='[usr:Calculation_742179196944363528:nk:1]' pivot='key' type='nominal'>
+              <table-calc ordering-type='Columns' />
+              <table-calc field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[Calculation_742179196942303238]' ordering-type='Rows' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196942303238:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]' value='129' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='134' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='34' />
+            <format attr='text-align' value='center' />
+            <format attr='text-format' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196942303238:qk]' value='p0%' />
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='196' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]' value='60' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='118' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='29' />
+            <format attr='border-style' value='solid' />
+            <format attr='font-weight' data-class='total' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='bold' />
+            <format attr='font-weight' data-class='subtotal' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='bold' />
+          </style-rule>
+          <style-rule element='field-labels'>
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-align' value='left' />
+            <format attr='text-align' scope='cols' value='center' />
+            <format attr='text-align' scope='rows' value='left' />
+            <format attr='text-format' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='*dd-mmm-yyyy\ \Www' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='bold' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='#000000' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='bold' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='#000000' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='legend'>
+            <format attr='color' value='#ffffff' />
+            <format attr='font-weight' value='bold' />
+            <format attr='font-style' value='italic' />
+          </style-rule>
+          <style-rule element='legend-title'>
+            <format attr='color' value='#ffffff' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' value='Indicator'>
+              <formatted-text>
+                <run>Indicator</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' />
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]' />
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196943368199:nk:1]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontname='Tableau Light' fontsize='11'><![CDATA[<[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]>]]></run>
+                <run>Æ     </run>
+                <run fontname='Tableau Semibold' fontsize='10'><![CDATA[ <[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196943368199:nk:1]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minheight' value='-1' />
+                <format attr='maxheight' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk] / [federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk])</rows>
+        <cols>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</cols>
+      </table>
+      <simple-id uuid='{05062D92-37A7-4A48-9394-3EE215535C7A}' />
+    </worksheet>
+    <worksheet name='CustomerCare vs Partner Absolute'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='18'>P</run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='14'>ARTNER </run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='18'>A</run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='14'>BSOLUTE</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+            <column caption='Start Date' datatype='date' name='[05b45680-7d0b-3b1a-b907-8707850ac066]' role='dimension' type='ordinal' />
+            <column caption='Sub Team' datatype='string' name='[82265837-278c-3ae1-a72a-dbb47e30e48b]' role='dimension' type='nominal' />
+            <column caption='Team' datatype='string' name='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' role='dimension' type='nominal' />
+            <column caption='Growth' datatype='real' name='[Calculation_742179196942303238]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]) - LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)) &#10;/ LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Partner Name' datatype='string' name='[c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3]' role='dimension' type='nominal' />
+            <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+            <column caption='KPI Value' datatype='real' name='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' role='measure' type='quantitative' />
+            <column-instance column='[05b45680-7d0b-3b1a-b907-8707850ac066]' derivation='None' name='[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[82265837-278c-3ae1-a72a-dbb47e30e48b]' derivation='None' name='[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' pivot='key' type='nominal' />
+            <column-instance column='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' derivation='None' name='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' pivot='key' type='nominal' />
+            <column-instance column='[c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3]' derivation='None' name='[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]' pivot='key' type='nominal' />
+            <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+            <column-instance column='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' derivation='Sum' name='[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_742179196942303238]' derivation='User' name='[usr:Calculation_742179196942303238:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196942303238:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' context='true' filter-group='4'>
+            <groupfilter function='level-members' level='[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' context='true' filter-group='3'>
+            <groupfilter function='member' level='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' member='&quot;Customer Care&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]'>
+            <groupfilter function='level-members' level='[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]' value='129' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='124' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='43' />
+            <format attr='text-align' value='center' />
+            <format attr='text-format' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196942303238:qk]' value='p0%' />
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='196' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]' value='60' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]' value='146' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='168' />
+            <format attr='border-style' value='solid' />
+            <format attr='font-weight' data-class='total' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='bold' />
+            <format attr='font-weight' data-class='subtotal' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='bold' />
+          </style-rule>
+          <style-rule element='field-labels'>
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-align' value='left' />
+            <format attr='text-align' scope='cols' value='center' />
+            <format attr='text-align' scope='rows' value='left' />
+            <format attr='text-format' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='*dd-mmm-yyyy\ \Www' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='bold' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='#000000' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='#000000' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='bold' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='#000000' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='bold' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='legend'>
+            <format attr='color' value='#ffffff' />
+            <format attr='font-family' value='Tableau Medium' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='legend-title'>
+            <format attr='color' value='#ffffff' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]' value='Partner'>
+              <formatted-text>
+                <run>Partner</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+          <style-rule element='quick-filter-title'>
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#ffffff' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontname='Tableau Light' fontsize='11'>&lt;</run>
+                <run bold='true' fontname='Tableau Light' fontsize='11'>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]</run>
+                <run bold='true' fontname='Tableau Light' fontsize='11'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minheight' value='-1' />
+                <format attr='maxheight' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk] / ([federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk] / [federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]))</rows>
+        <cols>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</cols>
+      </table>
+      <simple-id uuid='{83D53F7B-52AB-4903-B068-4FAAB032BA90}' />
+    </worksheet>
+    <worksheet name='CustomerCare vs Partner Growth'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='18'>P</run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='14'>ARTNER </run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='18'>G</run>
+            <run bold='true' fontcolor='#000000' fontname='Tableau Medium' fontsize='14'>ROWTH</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+            <column caption='Start Date' datatype='date' name='[05b45680-7d0b-3b1a-b907-8707850ac066]' role='dimension' type='ordinal' />
+            <column caption='Sub Team' datatype='string' name='[82265837-278c-3ae1-a72a-dbb47e30e48b]' role='dimension' type='nominal' />
+            <column caption='Team' datatype='string' name='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' role='dimension' type='nominal' />
+            <column caption='Growth' datatype='real' name='[Calculation_742179196942303238]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]) - LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)) &#10;/ LOOKUP(SUM([e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]), -1)'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Indicator' datatype='string' name='[Calculation_742179196943368199]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_742179196942303238] &gt; 0 THEN&#10;    &quot;(&quot; + STR(ABS(INT([Calculation_742179196942303238] * 100))) + &quot;% ▲&quot; + &quot;)&quot;&#10;ELSEIF [Calculation_742179196942303238] &lt; 0 THEN&#10;    &quot;(&quot; + STR(ABS(INT([Calculation_742179196942303238] * 100))) + &quot;% ▼&quot; + &quot;)&quot;&#10;ELSE&#10;    &quot;(&quot; + STR(INT([Calculation_742179196942303238] * 100)) + &quot;% ●&quot; + &quot;)&quot;&#10;END'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Indicator color' datatype='string' name='[Calculation_742179196944363528]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_742179196942303238] &gt; 0 THEN &quot;Positive&quot;&#10;ELSEIF [Calculation_742179196942303238] &lt; 0 THEN &quot;Negative&quot;&#10;ELSE &quot;Neutral&quot;&#10;END'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+            <column caption='KPI Value' datatype='real' name='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' role='measure' type='quantitative' />
+            <column-instance column='[05b45680-7d0b-3b1a-b907-8707850ac066]' derivation='None' name='[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[82265837-278c-3ae1-a72a-dbb47e30e48b]' derivation='None' name='[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' pivot='key' type='nominal' />
+            <column-instance column='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' derivation='None' name='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' pivot='key' type='nominal' />
+            <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+            <column-instance column='[e258b9b7-07da-35ae-8eac-dc6ff3d19e7c]' derivation='Sum' name='[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_742179196942303238]' derivation='User' name='[usr:Calculation_742179196942303238:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_742179196943368199]' derivation='User' name='[usr:Calculation_742179196943368199:nk:1]' pivot='key' type='nominal'>
+              <table-calc ordering-type='Columns' />
+              <table-calc field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[Calculation_742179196942303238]' ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_742179196944363528]' derivation='User' name='[usr:Calculation_742179196944363528:nk:1]' pivot='key' type='nominal'>
+              <table-calc ordering-type='Columns' />
+              <table-calc field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[Calculation_742179196942303238]' ordering-type='Rows' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196942303238:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' context='true' filter-group='4'>
+            <groupfilter function='level-members' level='[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' context='true' filter-group='3'>
+            <groupfilter function='member' level='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' member='&quot;Customer Care&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <single-value-per-nest-shelf-sorts>
+            <single-value-per-nest-shelf-sort dimension-to-sort='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' direction='ASC' measure-to-sort-by='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' shelf='rows' />
+          </single-value-per-nest-shelf-sorts>
+          <slices>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]</column>
+            <column>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]' value='129' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='124' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='43' />
+            <format attr='text-align' value='center' />
+            <format attr='text-format' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196942303238:qk]' value='p0%' />
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='196' />
+            <format attr='height' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]' value='60' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='168' />
+            <format attr='width' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='110' />
+            <format attr='border-style' value='solid' />
+            <format attr='font-weight' data-class='total' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='bold' />
+            <format attr='font-weight' data-class='subtotal' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='bold' />
+          </style-rule>
+          <style-rule element='field-labels'>
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-align' value='left' />
+            <format attr='text-align' scope='cols' value='center' />
+            <format attr='text-align' scope='rows' value='left' />
+            <format attr='text-format' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='*dd-mmm-yyyy\ \Www' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]' value='bold' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='normal' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' value='#000000' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='#000000' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='bold' />
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='#000000' />
+            <format attr='font-weight' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' value='bold' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-style' value='solid' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='legend'>
+            <format attr='color' value='#ffffff' />
+            <format attr='font-family' value='Tableau Medium' />
+            <format attr='font-weight' value='bold' />
+            <format attr='font-style' value='italic' />
+            <format attr='font-size' value='8' />
+          </style-rule>
+          <style-rule element='legend-title'>
+            <format attr='color' value='#ffffff' />
+            <format attr='font-weight' value='bold' />
+            <format attr='font-style' value='italic' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' value='Indicator :'>
+              <formatted-text>
+                <run italic='true'>Indicator :</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' value='KPI'>
+              <formatted-text>
+                <run>KPI</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+          <style-rule element='quick-filter-title'>
+            <format attr='font-weight' value='bold' />
+            <format attr='color' value='#ffffff' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' />
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]' />
+              <text column='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196943368199:nk:1]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontname='Tableau Light' fontsize='11'><![CDATA[<[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:qk]>]]></run>
+                <run fontsize='11'>Æ </run>
+                <run>Æ    </run>
+                <run fontsize='10'>Æ </run>
+                <run fontname='Tableau Semibold' fontsize='10'><![CDATA[ <[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196943368199:nk:1]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minheight' value='-1' />
+                <format attr='maxheight' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk] / ([federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk] / [federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]))</rows>
+        <cols>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</cols>
+      </table>
+      <simple-id uuid='{AB94B587-C179-4A21-B7B6-4B18B82717B6}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Absolute'>
+      <repository-location id='Absolute' path='/t/fragilepaktableau/workbooks/CustomerCareDashboard' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='1440' maxwidth='2560' minheight='1440' minwidth='2560' preset-index='0' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+        <column caption='Sub Team' datatype='string' name='[82265837-278c-3ae1-a72a-dbb47e30e48b]' role='dimension' type='nominal' />
+        <column caption='Team' datatype='string' name='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' role='dimension' type='nominal' />
+        <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+        <column-instance column='[82265837-278c-3ae1-a72a-dbb47e30e48b]' derivation='None' name='[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' pivot='key' type='nominal' />
+        <column-instance column='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' derivation='None' name='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' pivot='key' type='nominal' />
+        <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='98681' id='131' name='BOX2' show-title='false' w='99141' x='0' y='0' />
+        <zone h='2639' id='28' type-v2='dashboard-object' w='9414' x='64648' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{45C90C38-228D-4764-9B70-5705FE778019}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Summary</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#bfbfbf' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone h='2639' id='29' type-v2='dashboard-object' w='9414' x='74102' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{E0BE9487-C23C-49F3-B39F-7161B879A92E}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Team Absolute</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#333333' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone fixed-size='64' h='2153' id='6' is-fixed='true' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='54453' x='1016' y='1389'>
+          <zone fixed-size='221' h='2153' id='11' is-fixed='true' mode='checkdropdown' name='CustomerCare vs Partner Absolute' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type-v2='filter' values='database' w='18164' x='1016' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='2153' id='140' mode='checkdropdown' name='CustomerCare vs Partner Absolute' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' type-v2='filter' values='database' w='18164' x='19180' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='2153' id='141' mode='checkdropdown' name='CustomerCare vs Partner Absolute' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' type-v2='filter' values='database' w='18125' x='37344' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+        </zone>
+        <zone h='89931' id='83' name='CustomerCare vs Partner Absolute' show-title='false' w='95898' x='1641' y='6319' />
+        <zone h='2639' id='154' type-v2='dashboard-object' w='9414' x='83555' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Team Growth</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#bfbfbf' />
+            </button-visual-state>
+          </button>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run fontname='Tableau Bold'>&lt;Sheet Name&gt;</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='1000' minheight='1000' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='182' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98888' id='181' param='vert' type-v2='layout-flow' w='99374' x='313' y='556'>
+                <zone fixed-size='280' h='98681' id='131' is-fixed='true' name='BOX2' show-title='false' w='99141' x='0' y='0'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='28' type-v2='dashboard-object' w='9414' x='64648' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{45C90C38-228D-4764-9B70-5705FE778019}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Summary</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#bfbfbf' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='29' type-v2='dashboard-object' w='9414' x='74102' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{E0BE9487-C23C-49F3-B39F-7161B879A92E}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Team Absolute</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#333333' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='154' type-v2='dashboard-object' w='9414' x='83555' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Team Growth</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#bfbfbf' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='221' h='2153' id='11' mode='checkdropdown' name='CustomerCare vs Partner Absolute' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type-v2='filter' values='database' w='18164' x='1016' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2153' id='140' mode='checkdropdown' name='CustomerCare vs Partner Absolute' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' type-v2='filter' values='database' w='18164' x='19180' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2153' id='141' mode='checkdropdown' name='CustomerCare vs Partner Absolute' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' type-v2='filter' values='database' w='18125' x='37344' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='89931' id='83' is-fixed='true' name='CustomerCare vs Partner Absolute' show-title='false' w='95898' x='1641' y='6319'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{59F2574A-9B9A-4B3C-B9FC-D5768C5914BB}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' lock-updates='true' name='Customer Care Overview'>
+      <repository-location id='CustomerCareOverview' path='/t/fragilepaktableau/workbooks/CustomerCareDashboard' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='1440' maxwidth='2560' minheight='1440' minwidth='2560' preset-index='0' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+        <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+        <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='98681' id='64' name='BOX' show-title='false' w='99141' x='195' y='0'>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='padding' value='0' />
+          </zone-style>
+        </zone>
+        <zone h='2639' id='28' type-v2='dashboard-object' w='9414' x='44922' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{45C90C38-228D-4764-9B70-5705FE778019}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Summary</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#333333' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone h='2639' id='29' type-v2='dashboard-object' w='9414' x='54375' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{E0BE9487-C23C-49F3-B39F-7161B879A92E}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Team Absolute</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#bfbfbf' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone fixed-size='64' h='2153' id='6' is-fixed='true' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='39336' x='1016' y='1389'>
+          <zone fixed-size='221' h='2153' id='11' is-fixed='true' mode='checkdropdown' name='BOX' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type-v2='filter' values='database' w='19687' x='1016' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='2153' id='141' name='CustomerCare Summary' pane-specification-id='1' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' show-title='false' type-v2='color' w='19649' x='20703' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+        </zone>
+        <zone h='53819' id='19' name='CustomerCare Summary' w='95898' x='1641' y='6319'>
+          <layout-cache cell-count-h='4' non-cell-size-h='65' type-h='cell' type-w='fixed' />
+        </zone>
+        <zone h='2639' id='144' type-v2='dashboard-object' w='9414' x='63828' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Team Growth</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#bfbfbf' />
+            </button-visual-state>
+          </button>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run fontname='Tableau Bold'>&lt;Sheet Name&gt;</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='950' minheight='950' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='176' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98888' id='175' param='vert' type-v2='layout-flow' w='99374' x='313' y='556'>
+                <zone fixed-size='221' h='2153' id='11' mode='checkdropdown' name='BOX' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type-v2='filter' values='database' w='19687' x='1016' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98681' id='64' is-fixed='true' name='BOX' show-title='false' w='99141' x='195' y='0'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='28' type-v2='dashboard-object' w='9414' x='44922' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{45C90C38-228D-4764-9B70-5705FE778019}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Summary</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#333333' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='29' type-v2='dashboard-object' w='9414' x='54375' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{E0BE9487-C23C-49F3-B39F-7161B879A92E}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Team Absolute</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#bfbfbf' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='144' type-v2='dashboard-object' w='9414' x='63828' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Team Growth</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#bfbfbf' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='53819' id='19' is-fixed='true' name='CustomerCare Summary' w='95898' x='1641' y='6319'>
+                  <layout-cache cell-count-h='4' non-cell-size-h='65' type-h='cell' type-w='fixed' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2153' id='141' name='CustomerCare Summary' pane-specification-id='1' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' show-title='false' type-v2='color' w='19649' x='20703' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{79CEB442-83FE-4534-9C8D-0303E02EE2F2}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='Growth'>
+      <repository-location id='Growth' path='/t/fragilepaktableau/workbooks/CustomerCareDashboard' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname='Tableau Bold'>&lt;Sheet Name&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <style />
+      <size maxheight='1440' maxwidth='2560' minheight='1440' minwidth='2560' preset-index='0' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='FCT_CUSTOMER_CARE_DASHBOARD (TagnetAllTables)' name='federated.0vfsov81hlo1mt113ejmv0fhfo3y' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0vfsov81hlo1mt113ejmv0fhfo3y'>
+        <column caption='Sub Team' datatype='string' name='[82265837-278c-3ae1-a72a-dbb47e30e48b]' role='dimension' type='nominal' />
+        <column caption='Team' datatype='string' name='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' role='dimension' type='nominal' />
+        <column caption='KPI' datatype='string' name='[d75873ad-3be6-3a09-abca-6eebf873f38e]' role='dimension' type='nominal' />
+        <column-instance column='[82265837-278c-3ae1-a72a-dbb47e30e48b]' derivation='None' name='[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' pivot='key' type='nominal' />
+        <column-instance column='[96d67f42-29f2-3504-8533-c5d0bb424d6b]' derivation='None' name='[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' pivot='key' type='nominal' />
+        <column-instance column='[d75873ad-3be6-3a09-abca-6eebf873f38e]' derivation='None' name='[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='98681' id='131' name='BOX2' show-title='false' w='99141' x='0' y='0' />
+        <zone h='2639' id='28' type-v2='dashboard-object' w='9414' x='64648' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{45C90C38-228D-4764-9B70-5705FE778019}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Summary</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#bfbfbf' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone h='2639' id='29' type-v2='dashboard-object' w='9414' x='74102' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{E0BE9487-C23C-49F3-B39F-7161B879A92E}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Team Absolute</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#bfbfbf' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone fixed-size='64' h='2153' id='6' is-fixed='true' layout-strategy-id='distribute-evenly' param='horz' type-v2='layout-flow' w='57852' x='1016' y='1389'>
+          <zone fixed-size='221' h='2153' id='11' is-fixed='true' mode='checkdropdown' name='BOX2' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type-v2='filter' values='database' w='14492' x='1016' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='2153' id='140' mode='checkdropdown' name='CustomerCare vs Partner Growth' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' type-v2='filter' values='database' w='14453' x='15508' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='2153' id='141' mode='checkdropdown' name='CustomerCare vs Partner Growth' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' type-v2='filter' values='database' w='14453' x='29961' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='2153' id='158' name='CustomerCare vs Partner Growth' pane-specification-id='1' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' show-title='false' type-v2='color' w='14453' x='44414' y='1389'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+        </zone>
+        <zone h='2639' id='154' type-v2='dashboard-object' w='9414' x='83555' y='1319'>
+          <button action='tabdoc:goto-sheet window-id=&quot;{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}&quot;' button-type='text'>
+            <button-visual-state>
+              <caption>Team Growth</caption>
+              <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+              <format attr='background-color' value='#333333' />
+            </button-visual-state>
+          </button>
+        </zone>
+        <zone h='89931' id='157' name='CustomerCare vs Partner Growth' show-title='false' w='95898' x='1641' y='6319' />
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run fontname='Tableau Bold'>&lt;Sheet Name&gt;</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='1050' minheight='1050' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='182' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98888' id='181' param='vert' type-v2='layout-flow' w='99374' x='313' y='556'>
+                <zone fixed-size='221' h='2153' id='11' mode='checkdropdown' name='BOX2' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type-v2='filter' values='database' w='14492' x='1016' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98681' id='131' is-fixed='true' name='BOX2' show-title='false' w='99141' x='0' y='0'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='28' type-v2='dashboard-object' w='9414' x='64648' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{45C90C38-228D-4764-9B70-5705FE778019}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Summary</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#bfbfbf' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='29' type-v2='dashboard-object' w='9414' x='74102' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{E0BE9487-C23C-49F3-B39F-7161B879A92E}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Team Absolute</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#bfbfbf' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2639' id='154' type-v2='dashboard-object' w='9414' x='83555' y='1319'>
+                  <button action='tabdoc:goto-sheet window-id=&quot;{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}&quot;' button-type='text'>
+                    <button-visual-state>
+                      <caption>Team Growth</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='background-color' value='#333333' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2153' id='140' mode='checkdropdown' name='CustomerCare vs Partner Growth' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' type-v2='filter' values='database' w='14453' x='15508' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2153' id='141' mode='checkdropdown' name='CustomerCare vs Partner Growth' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' type-v2='filter' values='database' w='14453' x='29961' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='89931' id='157' is-fixed='true' name='CustomerCare vs Partner Growth' show-title='false' w='95898' x='1641' y='6319'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='2153' id='158' name='CustomerCare vs Partner Growth' pane-specification-id='1' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' show-title='false' type-v2='color' w='14453' x='44414' y='1389'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{AE99378D-6910-40FC-9205-D6D669F17F45}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name='Customer Care Overview'>
+      <viewpoints>
+        <viewpoint name='BOX'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='CustomerCare Summary'>
+          <zoom type='fit-height' />
+        </viewpoint>
+      </viewpoints>
+      <active id='64' />
+      <device-preview selected='Desktop' visible='true'>
+        <device name='Large Desktop Monitor' type='Desktop' />
+      </device-preview>
+      <simple-id uuid='{45C90C38-228D-4764-9B70-5705FE778019}' />
+    </window>
+    <window class='dashboard' name='Absolute'>
+      <viewpoints>
+        <viewpoint name='BOX2'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='CustomerCare vs Partner Absolute' />
+      </viewpoints>
+      <active id='154' />
+      <device-preview selected='Desktop' visible='true'>
+        <device name='Large Desktop Monitor' type='Desktop' />
+      </device-preview>
+      <simple-id uuid='{E0BE9487-C23C-49F3-B39F-7161B879A92E}' />
+    </window>
+    <window class='dashboard' name='Growth'>
+      <viewpoints>
+        <viewpoint name='BOX2'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='CustomerCare vs Partner Growth' />
+      </viewpoints>
+      <active id='29' />
+      <device-preview selected='Desktop' visible='true'>
+        <device name='Large Desktop Monitor' type='Desktop' />
+      </device-preview>
+      <simple-id uuid='{FE9639C9-54E1-4C42-8BEE-C70ADCA04EC5}' />
+    </window>
+    <window class='worksheet' hidden='true' name='BOX'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179197131096073:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{5C58099A-BECA-44F6-B92C-119CE8DD9B36}' />
+    </window>
+    <window class='worksheet' hidden='true' name='BOX2'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Box (copy)_1580270941675991040:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179197131096073:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{E96962DD-2A7C-410F-9195-5F56A570ADD5}' />
+    </window>
+    <window class='worksheet' hidden='true' name='CustomerCare Summary'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type='filter' />
+            <card pane-specification-id='1' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[Parameters].[Parameter 1]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179196890083330:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[yr:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[yr:Calculation_742179196890083330:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{CE0773BC-0F97-4D5E-863A-7E04251E926F}' />
+    </window>
+    <window class='worksheet' hidden='true' name='CustomerCare vs Partner Absolute'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[Parameters].[Parameter 1]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179196890083330:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[yr:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[yr:Calculation_742179196890083330:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{B7D0812E-5920-476D-9A84-76144939FCF6}' />
+    </window>
+    <window class='worksheet' hidden='true' name='CustomerCare vs Partner Growth'>
+      <cards>
+        <edge name='left'>
+          <strip size='198'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]' type='filter' values='context' />
+            <card mode='checkdropdown' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]' type='filter' />
+            <card pane-specification-id='1' param='[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[Parameters].[Parameter 1]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[:Measure Names]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:82265837-278c-3ae1-a72a-dbb47e30e48b:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:96d67f42-29f2-3504-8533-c5d0bb424d6b:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:Calculation_742179196890083330:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:c914d7d7-37de-3bfd-afd1-f3d26e1bcfd3:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[none:d75873ad-3be6-3a09-abca-6eebf873f38e:nk]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[sum:e258b9b7-07da-35ae-8eac-dc6ff3d19e7c:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[usr:Calculation_742179196944363528:nk:1]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[yr:05b45680-7d0b-3b1a-b907-8707850ac066:ok]</field>
+            <field>[federated.0vfsov81hlo1mt113ejmv0fhfo3y].[yr:Calculation_742179196890083330:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{FD39D017-9029-4A28-A810-A743BEBC1D1F}' />
+    </window>
+  </windows>
+</workbook>

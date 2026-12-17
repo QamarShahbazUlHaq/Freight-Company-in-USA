@@ -1,0 +1,770 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/RevenueZonevs_PayMiles?rev=1.2' id='RevenueZonevs_PayMiles' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-10#'>
+        <calculation class='tableau' formula='#2023-08-10#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-16#'>
+        <calculation class='tableau' formula='#2023-08-16#' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles (tagnet)' inline='true' name='federated.1g5tvb60cvcqqs12mymjt1vgqyu0' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1ytk53413gh8111bvuf6r14ddym7'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1ytk53413gh8111bvuf6r14ddym7' name='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles' stored-proc='[dbo].[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]' type='stored-proc' />
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.1ytk53413gh8111bvuf6r14ddym7' name='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles' stored-proc='[dbo].[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]' type='stored-proc' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP_Origin_Zipcode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCP_Origin_Zipcode]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>FCP_Origin_Zipcode</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLZipcode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DLZipcode]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>DLZipcode</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DeliveredDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DeliveredDate]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>DeliveredDate</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RevenueBaseRate</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[RevenueBaseRate]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>RevenueBaseRate</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RevenueBeyond</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[RevenueBeyond]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>RevenueBeyond</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RevenueAddOns</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[RevenueAddOns]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>RevenueAddOns</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TOTAL_FinalMile_RevenueNoFSC</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[TOTAL_FinalMile_RevenueNoFSC]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>TOTAL_FinalMile_RevenueNoFSC</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>12</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TOTAL_FCP_CostNoFSC</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[TOTAL_FCP_CostNoFSC]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>TOTAL_FCP_CostNoFSC</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>12</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalRevenue</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[TotalRevenue]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>TotalRevenue</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalCost</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[TotalCost]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>TotalCost</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RevenueZoneOrMiles</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[RevenueZoneOrMiles]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>RevenueZoneOrMiles</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PayMiles</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PayMiles]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>PayMiles</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderLockedZone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderLockedZone]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>OrderLockedZone</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CurrentZone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CurrentZone]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>CurrentZone</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cubes</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[cubes]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>cubes</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>quantityonboarded</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[quantityonboarded]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>quantityonboarded</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalWeight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[TotalWeight]</local-name>
+            <parent-name>[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]</parent-name>
+            <remote-alias>TotalWeight</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>3</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_CD20685FD5E74087972EA934D672D792]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:quantityonboarded:qk]&quot;' value='Pieces Onboarded' />
+        </aliases>
+      </column>
+      <column caption='Origin select' datatype='boolean' name='[Calculation_1464795838155808768]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[OriginZip Set]' />
+      </column>
+      <column caption='PartnerName Select' datatype='boolean' name='[Calculation_1464795838160842753]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[PartnerName Set]' />
+      </column>
+      <column caption='DLZip Select' datatype='boolean' name='[Calculation_1464795838161494018]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[DLZipcode Set]' />
+      </column>
+      <column caption='date filter' datatype='boolean' name='[Calculation_1464795838174257156]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [DeliveredDate] &gt;= [Parameters].[Parameter 1] AND [DeliveredDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='FCP Filter' datatype='boolean' name='[Calculation_2269814277282508800]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP Set]' />
+      </column>
+      <column datatype='string' name='[DLZipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column caption='OriginZip' datatype='string' name='[FCP_Origin_Zipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+      <column caption='PRO#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_CD20685FD5E74087972EA934D672D792]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[quantityonboarded]' role='measure' type='quantitative' />
+      <column-instance column='[quantityonboarded]' derivation='Sum' name='[sum:quantityonboarded:qk]' pivot='key' type='quantitative' />
+      <group caption='DLZipcode Set' name='[DLZipcode Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[DLZipcode]' user:ui-manual-selection='true' user:ui-manual-selection-all-when-empty='true' user:ui-manual-selection-is-empty='true' user:ui-marker='enumerate' />
+      </group>
+      <group caption='FCP Set' name='[FCP Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[ServiceProviderID]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='OriginZip Set' name='[OriginZip Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[FCP_Origin_Zipcode]' user:ui-manual-selection='true' user:ui-manual-selection-all-when-empty='true' user:ui-manual-selection-is-empty='true' user:ui-marker='enumerate' />
+      </group>
+      <group caption='PartnerName Set' name='[PartnerName Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;1st Choice Furniture Direct&quot;' function='range' level='[PartnerName]' to='&quot;Yakworks-Vendor Pickup&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-10#'>
+          <calculation class='tableau' formula='#2023-08-10#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-16#'>
+          <calculation class='tableau' formula='#2023-08-16#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles' id='StoredProcedure_CD20685FD5E74087972EA934D672D792'>
+            <properties context=''>
+              <relation connection='sqlserver.1ytk53413gh8111bvuf6r14ddym7' name='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles' stored-proc='[dbo].[tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles]' type='stored-proc' />
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/RevenueZonevs_PayMiles/Sheet1?rev=' id='Sheet1' path='/t/fragilepaktableau/workbooks/RevenueZonevs_PayMiles' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_SPN_ReportForShane_RevenueZone_vs_PayMiles (tagnet)' name='federated.1g5tvb60cvcqqs12mymjt1vgqyu0' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-10#'>
+              <calculation class='tableau' formula='#2023-08-10#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-16#'>
+              <calculation class='tableau' formula='#2023-08-16#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1g5tvb60cvcqqs12mymjt1vgqyu0'>
+            <column caption='Origin select' datatype='boolean' name='[Calculation_1464795838155808768]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[OriginZip Set]' />
+            </column>
+            <column caption='PartnerName Select' datatype='boolean' name='[Calculation_1464795838160842753]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[PartnerName Set]' />
+            </column>
+            <column caption='DLZip Select' datatype='boolean' name='[Calculation_1464795838161494018]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[DLZipcode Set]' />
+            </column>
+            <column caption='date filter' datatype='boolean' name='[Calculation_1464795838174257156]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [DeliveredDate] &gt;= [Parameters].[Parameter 1] AND [DeliveredDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='FCP Filter' datatype='boolean' name='[Calculation_2269814277282508800]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP Set]' />
+            </column>
+            <column datatype='string' name='[DLZipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column datatype='datetime' name='[DeliveredDate]' role='dimension' type='ordinal' />
+            <column caption='OriginZip' datatype='string' name='[FCP_Origin_Zipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='PRO#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[PayMiles]' role='measure' type='quantitative' />
+            <column datatype='real' name='[RevenueAddOns]' role='measure' type='quantitative' />
+            <column datatype='real' name='[RevenueBaseRate]' role='measure' type='quantitative' />
+            <column datatype='real' name='[RevenueBeyond]' role='measure' type='quantitative' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='real' name='[TOTAL_FCP_CostNoFSC]' role='measure' type='quantitative' />
+            <column datatype='real' name='[TOTAL_FinalMile_RevenueNoFSC]' role='measure' type='quantitative' />
+            <column datatype='real' name='[TotalCost]' role='measure' type='quantitative' />
+            <column datatype='real' name='[TotalRevenue]' role='measure' type='quantitative' />
+            <column datatype='real' name='[TotalWeight]' role='measure' type='quantitative' />
+            <column datatype='real' name='[cubes]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_1464795838155808768]' derivation='None' name='[none:Calculation_1464795838155808768:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1464795838160842753]' derivation='None' name='[none:Calculation_1464795838160842753:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1464795838161494018]' derivation='None' name='[none:Calculation_1464795838161494018:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1464795838174257156]' derivation='None' name='[none:Calculation_1464795838174257156:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2269814277282508800]' derivation='None' name='[none:Calculation_2269814277282508800:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DLZipcode]' derivation='None' name='[none:DLZipcode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DeliveredDate]' derivation='None' name='[none:DeliveredDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[FCP_Origin_Zipcode]' derivation='None' name='[none:FCP_Origin_Zipcode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column datatype='integer' name='[quantityonboarded]' role='measure' type='quantitative' />
+            <column-instance column='[PayMiles]' derivation='Sum' name='[sum:PayMiles:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[RevenueAddOns]' derivation='Sum' name='[sum:RevenueAddOns:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[RevenueBaseRate]' derivation='Sum' name='[sum:RevenueBaseRate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[RevenueBeyond]' derivation='Sum' name='[sum:RevenueBeyond:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TOTAL_FCP_CostNoFSC]' derivation='Sum' name='[sum:TOTAL_FCP_CostNoFSC:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TOTAL_FinalMile_RevenueNoFSC]' derivation='Sum' name='[sum:TOTAL_FinalMile_RevenueNoFSC:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalCost]' derivation='Sum' name='[sum:TotalCost:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalRevenue]' derivation='Sum' name='[sum:TotalRevenue:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalWeight]' derivation='Sum' name='[sum:TotalWeight:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[cubes]' derivation='Sum' name='[sum:cubes:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[quantityonboarded]' derivation='Sum' name='[sum:quantityonboarded:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:PayMiles:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:quantityonboarded:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueAddOns:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueBaseRate:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueBeyond:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TOTAL_FCP_CostNoFSC:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TOTAL_FinalMile_RevenueNoFSC:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalCost:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalRevenue:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalWeight:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:cubes:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:PayMiles:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:quantityonboarded:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueAddOns:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueBaseRate:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueBeyond:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TOTAL_FCP_CostNoFSC:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TOTAL_FinalMile_RevenueNoFSC:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalCost:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalRevenue:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalWeight:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:cubes:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838155808768:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1464795838155808768:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838160842753:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1464795838160842753:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838161494018:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1464795838161494018:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838174257156:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1464795838174257156:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_2269814277282508800:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2269814277282508800:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[:Measure Names]</column>
+            <column>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838155808768:nk]</column>
+            <column>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838160842753:nk]</column>
+            <column>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838161494018:nk]</column>
+            <column>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838174257156:nk]</column>
+            <column>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_2269814277282508800:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[:Measure Names]' value='251' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:PayMiles:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueAddOns:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueBaseRate:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:RevenueBeyond:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TOTAL_FCP_CostNoFSC:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TOTAL_FinalMile_RevenueNoFSC:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalCost:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[sum:TotalRevenue:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerPrimaryOrderID:nk]' value='112' />
+            <format attr='width' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerName:nk]' value='112' />
+            <format attr='width' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:DeliveredDate:ok]' value='164' />
+            <format attr='width' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:ServiceLevel:nk]' value='104' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[PartnerName Set]' value='PartnerName Select:'>
+              <formatted-text>
+                <run>PartnerName Select:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[OriginZip Set]' value='OriginZip Filter:'>
+              <formatted-text>
+                <run>OriginZip Filter:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[DLZipcode Set]' value='DLZip Filter: '>
+              <formatted-text>
+                <run>DLZip Filter: </run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[FCP Set]' value='FCP Select'>
+              <formatted-text>
+                <run>FCP Select</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerName:nk] / ([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerID:ok] / ([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerPrimaryOrderID:nk] / ([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:ServiceLevel:nk] / ([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:FCP_Origin_Zipcode:nk] / ([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:ServiceProviderID:nk] / ([federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:DLZipcode:nk] / [federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:DeliveredDate:ok])))))))</rows>
+        <cols>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{A9CCD498-C24B-4865-9CC4-AF18E9254B54}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Sheet 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[FCP Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[PartnerName Set]' type='setMembership' />
+            <card mode='typeinlist' param='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[OriginZip Set]' type='setMembership' />
+            <card mode='typeinlist' param='[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[DLZipcode Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838155808768:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838160842753:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838161494018:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_1464795838174257156:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:Calculation_2269814277282508800:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:DLZipcode:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:DeliveredDate:ok]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:FCP_Origin_Zipcode:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerID:ok]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerName:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:RevenueBaseRate:qk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:ServiceLevel:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[none:quantityonboarded:ok]</field>
+            <field>[federated.1g5tvb60cvcqqs12mymjt1vgqyu0].[yr:DeliveredDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{C7EAB019-527A-4AF4-9F62-4E64D50C6DF4}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,21 @@
+trigger:
+- main
+
+pool:
+    name: Default
+
+steps:
+- task: SSISBuild@1
+  inputs:
+    projectPath: '$(Build.Repository.LocalPath)/TableauCaching/CachingFramework/CachingFramework.dtproj'
+    stripSensitive: true
+    outputPath: '$(Build.ArtifactStagingDirectory)'  
+- task: SSISDeploy@1
+  inputs:
+    sourcePath: '$(Build.ArtifactStagingDirectory)'
+    destinationType: 'ssisdb'
+    destinationServer: 'sqlserver02.example.local'
+    destinationPath: '/SSISDB/TableauCaching/CachingFramework'
+    authType: 'win'
+    whetherOverwrite: 'yes'
+    whetherContinue: 'no'

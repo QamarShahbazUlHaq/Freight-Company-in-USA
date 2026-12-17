@@ -1,0 +1,653 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0904.1456                               -->
+<workbook original-version='18.1' source-build='2024.1.5 (20241.24.0705.0334)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AccessibleZoneTabOrder.true...AccessibleZoneTabOrder />
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TestDisposition?rev=1.6' id='TestDisposition' path='/t/fragilepaktableau/workbooks' revision='1.7' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1gtquz802wfb7y1539j8e1nmpvb7].[Calculation_1125055511012196352]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-19#'>
+        <calculation class='tableau' formula='#2024-09-19#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1gtquz802wfb7y1539j8e1nmpvb7].[Calculation_1125055511012196352]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-19#'>
+        <calculation class='tableau' formula='#2024-09-19#' />
+      </column>
+    </datasource>
+    <datasource caption='Length of Time in Disposition' inline='true' name='federated.0qh2iax0ckfih41caswmk0ms28ac' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.17emi351yun96k17u7cf01sxjxlb'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.17emi351yun96k17u7cf01sxjxlb' name='Custom SQL Query' type='text'><![CDATA[select
+audits.JobRecId,
+orders.PartnerPrimaryOrderID,
+orders.partnerid,
+aud2.AuditDate as EnterDate,
+audits.AuditDate LeaveDate,
+DATEDIFF(day,aud2.AuditDate, audits.AuditDate) as DispositionDuration,
+Details.MaxDate LastUpdatedDate,
+orders.OrderStatus ChildOrderStatus,
+Details.ConsigneeName,
+Details.CurrentState LatestOrderStatus
+
+from audit.SPNOrders audits
+
+Left join (select jobrecID,PartnerPrimaryOrderID, OrderStatus, jobtype, PartnerID from tagnet_AppointmentSPN_Orders
+where JobType = 'DELIVERY') orders on orders.JobRecID = audits.JobRecId
+ 
+cross apply (select top 1 
+			case when isnull(LastStateChange, LastUpdate) <<= LastUpdate then lastupdate ELSE LastStateChange END as MaxDate,
+			OrderStatus as CurrentState, DLname as ConsigneeName
+			from tagnet_AppointmentSPN_Orders orders2
+			where orders2.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+			order by MaxDate desc) Details
+
+outer apply (select aud2.AuditDate from audit.SPNOrders aud2 where audits.JobRecId = aud2.JobRecId
+and aud2.NewOrderStateId = 60
+) aud2
+
+
+where audits.PrevOrderStateId = 60
+--and audits.NewOrderStateId <<>> 60
+
+and audits.AuditDate >> <[Parameters].[Parámetro 1]>
+and cast(audits.AuditDate as date) <<= <[Parameters].[Parámetro 2]>]]></_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.17emi351yun96k17u7cf01sxjxlb' name='Custom SQL Query' type='text'><![CDATA[select
+audits.JobRecId,
+orders.PartnerPrimaryOrderID,
+orders.partnerid,
+aud2.AuditDate as EnterDate,
+audits.AuditDate LeaveDate,
+DATEDIFF(day,aud2.AuditDate, audits.AuditDate) as DispositionDuration,
+Details.MaxDate LastUpdatedDate,
+orders.OrderStatus ChildOrderStatus,
+Details.ConsigneeName,
+Details.CurrentState LatestOrderStatus
+
+from audit.SPNOrders audits
+
+Left join (select jobrecID,PartnerPrimaryOrderID, OrderStatus, jobtype, PartnerID from tagnet_AppointmentSPN_Orders
+where JobType = 'DELIVERY') orders on orders.JobRecID = audits.JobRecId
+ 
+cross apply (select top 1 
+			case when isnull(LastStateChange, LastUpdate) <<= LastUpdate then lastupdate ELSE LastStateChange END as MaxDate,
+			OrderStatus as CurrentState, DLname as ConsigneeName
+			from tagnet_AppointmentSPN_Orders orders2
+			where orders2.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+			order by MaxDate desc) Details
+
+outer apply (select aud2.AuditDate from audit.SPNOrders aud2 where audits.JobRecId = aud2.JobRecId
+and aud2.NewOrderStateId = 60
+) aud2
+
+
+where audits.PrevOrderStateId = 60
+--and audits.NewOrderStateId <<>> 60
+
+and audits.AuditDate >> <[Parameters].[Parámetro 1]>
+and cast(audits.AuditDate as date) <<= <[Parameters].[Parámetro 2]>]]></_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>JobRecId</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[JobRecId]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>JobRecId</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnerid</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerid]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerid</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EnterDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EnterDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EnterDate</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LeaveDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[LeaveDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LeaveDate</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DispositionDuration</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[DispositionDuration]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DispositionDuration</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastUpdatedDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[LastUpdatedDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LastUpdatedDate</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ChildOrderStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ChildOrderStatus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ChildOrderStatus</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ConsigneeName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ConsigneeName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ConsigneeName</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LatestOrderStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LatestOrderStatus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LatestOrderStatus</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_D750C838E20C4530B541415EF2577542]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='test' datatype='boolean' name='[Calculation_2898347898647732224]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ChildOrderStatus] = [LatestOrderStatus]' />
+      </column>
+      <column caption='Sort' datatype='datetime' name='[Calculation_2898347898675826689]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='[LeaveDate]' />
+      </column>
+      <column caption='Duration (days)' datatype='integer' default-format='n#,##0;-#,##0' name='[DispositionDuration]' role='measure' type='quantitative' />
+      <column caption='Moved into Disposition Date' datatype='datetime' name='[EnterDate]' role='dimension' type='ordinal' />
+      <column caption='Moved out of Disposition Date' datatype='datetime' name='[LeaveDate]' role='dimension' type='ordinal' />
+      <column caption='Pro#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_D750C838E20C4530B541415EF2577542]' role='measure' type='quantitative' />
+      <column caption='partnerID' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1gtquz802wfb7y1539j8e1nmpvb7].[Calculation_1125055511012196352]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-19#'>
+          <calculation class='tableau' formula='#2024-09-19#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1gtquz802wfb7y1539j8e1nmpvb7].[Calculation_1125055511012196352]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-19#'>
+          <calculation class='tableau' formula='#2024-09-19#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_D750C838E20C4530B541415EF2577542'>
+            <properties context=''>
+              <relation connection='sqlserver.17emi351yun96k17u7cf01sxjxlb' name='Custom SQL Query' type='text'><![CDATA[select
+audits.JobRecId,
+orders.PartnerPrimaryOrderID,
+orders.partnerid,
+aud2.AuditDate as EnterDate,
+audits.AuditDate LeaveDate,
+DATEDIFF(day,aud2.AuditDate, audits.AuditDate) as DispositionDuration,
+Details.MaxDate LastUpdatedDate,
+orders.OrderStatus ChildOrderStatus,
+Details.ConsigneeName,
+Details.CurrentState LatestOrderStatus
+
+from audit.SPNOrders audits
+
+Left join (select jobrecID,PartnerPrimaryOrderID, OrderStatus, jobtype, PartnerID from tagnet_AppointmentSPN_Orders
+where JobType = 'DELIVERY') orders on orders.JobRecID = audits.JobRecId
+ 
+cross apply (select top 1 
+			case when isnull(LastStateChange, LastUpdate) <<= LastUpdate then lastupdate ELSE LastStateChange END as MaxDate,
+			OrderStatus as CurrentState, DLname as ConsigneeName
+			from tagnet_AppointmentSPN_Orders orders2
+			where orders2.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+			order by MaxDate desc) Details
+
+outer apply (select aud2.AuditDate from audit.SPNOrders aud2 where audits.JobRecId = aud2.JobRecId
+and aud2.NewOrderStateId = 60
+) aud2
+
+
+where audits.PrevOrderStateId = 60
+--and audits.NewOrderStateId <<>> 60
+
+and audits.AuditDate >> <[Parameters].[Parámetro 1]>
+and cast(audits.AuditDate as date) <<= <[Parameters].[Parámetro 2]>]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Go to Tagnet' name='[Action1_76404E5B07B54B529E2D7821A3257A1C]'>
+      <source datasource='federated.0qh2iax0ckfih41caswmk0ms28ac' type='datasource' />
+      <link caption='' expression='https://tagnet.fragilepak.com/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[partnerid]&gt;&amp;ppoi=&lt;[PartnerPrimaryOrderID]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='Length of Time in Disposition' name='federated.0qh2iax0ckfih41caswmk0ms28ac' />
+    </datasources>
+    <datasource-dependencies datasource='federated.0qh2iax0ckfih41caswmk0ms28ac'>
+      <column caption='Pro#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='partnerID' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='Disposition Duration'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Length of Time in Disposition' name='federated.0qh2iax0ckfih41caswmk0ms28ac' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0qh2iax0ckfih41caswmk0ms28ac'>
+            <column caption='Sort' datatype='datetime' name='[Calculation_2898347898675826689]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='[LeaveDate]' />
+            </column>
+            <column datatype='string' name='[ChildOrderStatus]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ConsigneeName]' role='dimension' type='nominal' />
+            <column caption='Duration (days)' datatype='integer' default-format='n#,##0;-#,##0' name='[DispositionDuration]' role='measure' type='quantitative' />
+            <column caption='Moved into Disposition Date' datatype='datetime' name='[EnterDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[JobRecId]' role='dimension' type='nominal' />
+            <column datatype='string' name='[LatestOrderStatus]' role='dimension' type='nominal' />
+            <column caption='Moved out of Disposition Date' datatype='datetime' name='[LeaveDate]' role='dimension' type='ordinal' />
+            <column caption='Pro#' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[JobRecId]' derivation='Attribute' name='[attr:JobRecId:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2898347898675826689]' derivation='None' name='[none:Calculation_2898347898675826689:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ChildOrderStatus]' derivation='None' name='[none:ChildOrderStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ConsigneeName]' derivation='None' name='[none:ConsigneeName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[EnterDate]' derivation='None' name='[none:EnterDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[LatestOrderStatus]' derivation='None' name='[none:LatestOrderStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LeaveDate]' derivation='None' name='[none:LeaveDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[partnerid]' derivation='None' name='[none:partnerid:nk]' pivot='key' type='ordinal' />
+            <column caption='partnerID' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+            <column-instance column='[DispositionDuration]' derivation='Sum' name='[sum:DispositionDuration:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0qh2iax0ckfih41caswmk0ms28ac].[:Measure Names]'>
+            <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0qh2iax0ckfih41caswmk0ms28ac].[sum:DispositionDuration:qk]&quot;' user:op='manual' />
+          </filter>
+          <natural-sort column='[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:Calculation_2898347898675826689:ok]' direction='DESC' />
+          <filter class='categorical' column='[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:ok]'>
+            <groupfilter function='level-members' level='[none:LeaveDate:ok]' />
+          </filter>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:ok]' direction='DESC' measure-to-sort-by='[federated.0qh2iax0ckfih41caswmk0ms28ac].[sum:DispositionDuration:qk]' shelf='rows' />
+          </shelf-sorts>
+          <slices>
+            <column>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:ok]</column>
+            <column>[federated.0qh2iax0ckfih41caswmk0ms28ac].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0qh2iax0ckfih41caswmk0ms28ac].[:Measure Names]' value='85' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:partnerid:nk]' value='false' />
+            <format attr='display' field='[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:ok]' value='true' />
+            <format attr='display' field='[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:Calculation_2898347898675826689:ok]' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <tooltip column='[federated.0qh2iax0ckfih41caswmk0ms28ac].[attr:JobRecId:nk]' />
+              <text column='[federated.0qh2iax0ckfih41caswmk0ms28ac].[Multiple Values]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Pro#:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:PartnerPrimaryOrderID:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>ChildOrderStatus:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:ChildOrderStatus:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>ConsigneeName:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:ConsigneeName:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Moved into Disposition Date:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:EnterDate:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>LatestOrderStatus:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LatestOrderStatus:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Moved out of Disposition Date:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>JobRecId:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[attr:JobRecId:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Disposition Duration:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0qh2iax0ckfih41caswmk0ms28ac].[sum:DispositionDuration:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:Calculation_2898347898675826689:ok] / ([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:partnerid:nk] / ([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:PartnerPrimaryOrderID:nk] / ([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:EnterDate:ok] / ([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:ok] / ([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:ConsigneeName:nk] / ([federated.0qh2iax0ckfih41caswmk0ms28ac].[none:ChildOrderStatus:nk] / [federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LatestOrderStatus:nk])))))))</rows>
+        <cols>[federated.0qh2iax0ckfih41caswmk0ms28ac].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{9122F541-B64B-4DF2-AF78-342FFEEF6FF8}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='Disposition Duration '>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/TestDisposition/DispositionDuration?rev=' id='DispositionDuration' path='/t/fragilepaktableau/workbooks/TestDisposition' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1100' minheight='800' minwidth='1100' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1gtquz802wfb7y1539j8e1nmpvb7].[Calculation_1125055511012196352]' caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-19#'>
+          <calculation class='tableau' formula='#2024-09-19#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1gtquz802wfb7y1539j8e1nmpvb7].[Calculation_1125055511012196352]' caption='EndDate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-09-19#'>
+          <calculation class='tableau' formula='#2024-09-19#' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='13' param='horz' type-v2='layout-flow' w='98546' x='727' y='1000'>
+            <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='84001' x='727' y='1000'>
+              <zone h='98000' id='5' type-v2='layout-basic' w='84001' x='727' y='1000'>
+                <zone h='98000' id='3' name='Disposition Duration' w='84001' x='727' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='12' is-fixed='true' param='vert' type-v2='layout-flow' w='14545' x='84728' y='1000'>
+              <zone h='7000' id='14' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='14545' x='84728' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='7000' id='15' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='14545' x='84728' y='8000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='23' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='22' param='vert' type-v2='layout-flow' w='98546' x='727' y='1000'>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Disposition Duration' w='84001' x='727' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='14' mode='datetime' param='[Parameters].[Parámetro 1]' type-v2='paramctrl' w='14545' x='84728' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7000' id='15' mode='datetime' param='[Parameters].[Parámetro 2]' type-v2='paramctrl' w='14545' x='84728' y='8000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{4BDC9E07-EF99-41F8-A623-F05F2EA96DF4}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Disposition Duration'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:Calculation_2898347898647732224:nk]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:Calculation_2898347898675826689:ok]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:ConsigneeName:nk]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:DispositionDuration:ok]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:DispositionDuration:qk]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:EnterDate:ok]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:JobRecId:nk]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:ok]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:LeaveDate:qk]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[none:partnerid:ok]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[usr:Calculation_606297162973073411:ok:1]</field>
+            <field>[federated.0qh2iax0ckfih41caswmk0ms28ac].[usr:Calculation_606297162973073411:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{C75D6571-8DC5-4F59-B75A-60DDA001708E}' />
+    </window>
+    <window class='dashboard' name='Disposition Duration '>
+      <viewpoints>
+        <viewpoint name='Disposition Duration'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{05238406-1448-464A-94CD-FC8FF9D8C9F0}' />
+    </window>
+  </windows>
+</workbook>

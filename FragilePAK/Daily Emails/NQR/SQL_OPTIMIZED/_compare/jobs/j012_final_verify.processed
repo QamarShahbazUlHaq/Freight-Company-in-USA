@@ -1,0 +1,259 @@
+{
+ "id": "j012_final_verify",
+ "as_of": "2026-11-09T09:00:00",
+ "plan": false,
+ "tasks": [
+  {
+   "name": "AAFES_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/AAFES_NQR.sql",
+    "orig": "sql/AAFES_NQR.sql"
+   }
+  },
+  {
+   "name": "AAFES_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/AAFES_Orders.sql",
+    "orig": "sql/AAFES_Orders.sql"
+   }
+  },
+  {
+   "name": "Abbyson_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Abbyson_NQR.sql",
+    "orig": "sql/Abbyson_NQR.sql"
+   }
+  },
+  {
+   "name": "Abbyson_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Abbyson_Orders.sql",
+    "orig": "sql/Abbyson_Orders.sql"
+   }
+  },
+  {
+   "name": "Article_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Article_NQR.sql",
+    "orig": "sql/Article_NQR.sql"
+   }
+  },
+  {
+   "name": "Article_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Article_Orders.sql",
+    "orig": "sql/Article_Orders.sql"
+   }
+  },
+  {
+   "name": "BTX_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/BTX_NQR.sql",
+    "orig": "sql/BTX_NQR.sql"
+   }
+  },
+  {
+   "name": "BTX_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/BTX_Orders.sql",
+    "orig": "sql/BTX_Orders.sql"
+   }
+  },
+  {
+   "name": "Cornerstone_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Cornerstone_NQR.sql",
+    "orig": "sql/Cornerstone_NQR.sql"
+   }
+  },
+  {
+   "name": "Cornerstone_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Cornerstone_Orders.sql",
+    "orig": "sql/Cornerstone_Orders.sql"
+   }
+  },
+  {
+   "name": "Crate_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Crate_NQR.sql",
+    "orig": "sql/Crate_NQR.sql"
+   }
+  },
+  {
+   "name": "Crate_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Crate_Orders.sql",
+    "orig": "sql/Crate_Orders.sql"
+   }
+  },
+  {
+   "name": "Design_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Design_NQR.sql",
+    "orig": "sql/Design_NQR.sql"
+   }
+  },
+  {
+   "name": "Design_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Design_Orders.sql",
+    "orig": "sql/Design_Orders.sql"
+   }
+  },
+  {
+   "name": "Eshipping_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Eshipping_NQR.sql",
+    "orig": "sql/Eshipping_NQR.sql"
+   }
+  },
+  {
+   "name": "Eshipping_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Eshipping_Orders.sql",
+    "orig": "sql/Eshipping_Orders.sql"
+   }
+  },
+  {
+   "name": "FragilePakDM_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/FragilePakDM_NQR.sql",
+    "orig": "sql/FragilePakDM_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePakDM_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/FragilePakDM_Orders.sql",
+    "orig": "sql/FragilePakDM_Orders.sql"
+   }
+  },
+  {
+   "name": "FragilePak_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/FragilePak_NQR.sql",
+    "orig": "sql/FragilePak_NQR.sql"
+   }
+  },
+  {
+   "name": "FragilePak_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/FragilePak_Orders.sql",
+    "orig": "sql/FragilePak_Orders.sql"
+   }
+  },
+  {
+   "name": "Harbor_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Harbor_NQR.sql",
+    "orig": "sql/Harbor_NQR.sql"
+   }
+  },
+  {
+   "name": "Harbor_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Harbor_Orders.sql",
+    "orig": "sql/Harbor_Orders.sql"
+   }
+  },
+  {
+   "name": "Havenly_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Havenly_NQR.sql",
+    "orig": "sql/Havenly_NQR.sql"
+   }
+  },
+  {
+   "name": "Havenly_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Havenly_Orders.sql",
+    "orig": "sql/Havenly_Orders.sql"
+   }
+  },
+  {
+   "name": "InExpress_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/InExpress_NQR.sql",
+    "orig": "sql/InExpress_NQR.sql"
+   }
+  },
+  {
+   "name": "InExpress_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/InExpress_Orders.sql",
+    "orig": "sql/InExpress_Orders.sql"
+   }
+  },
+  {
+   "name": "Life_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Life_NQR.sql",
+    "orig": "sql/Life_NQR.sql"
+   }
+  },
+  {
+   "name": "Life_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Life_Orders.sql",
+    "orig": "sql/Life_Orders.sql"
+   }
+  },
+  {
+   "name": "LoveSac_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/LoveSac_NQR.sql",
+    "orig": "sql/LoveSac_NQR.sql"
+   }
+  },
+  {
+   "name": "LoveSac_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/LoveSac_Orders.sql",
+    "orig": "sql/LoveSac_Orders.sql"
+   }
+  },
+  {
+   "name": "Rocket_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Rocket_NQR.sql",
+    "orig": "sql/Rocket_NQR.sql"
+   }
+  },
+  {
+   "name": "Rocket_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Rocket_Orders.sql",
+    "orig": "sql/Rocket_Orders.sql"
+   }
+  },
+  {
+   "name": "Surya_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Surya_NQR.sql",
+    "orig": "sql/Surya_NQR.sql"
+   }
+  },
+  {
+   "name": "Surya_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/Surya_Orders.sql",
+    "orig": "sql/Surya_Orders.sql"
+   }
+  },
+  {
+   "name": "TempurSealy_NQR",
+   "files": {
+    "opt": "SQL_OPTIMIZED/TempurSealy_NQR.sql",
+    "orig": "sql/TempurSealy_NQR.sql"
+   }
+  },
+  {
+   "name": "TempurSealy_Orders",
+   "files": {
+    "opt": "SQL_OPTIMIZED/TempurSealy_Orders.sql",
+    "orig": "sql/TempurSealy_Orders.sql"
+   }
+  }
+ ]
+}

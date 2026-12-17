@@ -1,0 +1,49 @@
+Started    : 2026-11-09 18:51:49   (log: Python/logs/nqr_20261109_185149.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 09 Nov 2026  (source: Monday 02 Nov 2026)
+SQL 'today': Mon 09 Nov 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261102/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261109/formulas
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : finalize, xlsb
+Finalizing: AAFES Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Article Weekdays NQR 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Article Workdays NQR 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: BTX 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Cornerstone NQR 11-01-26 to 11-07-26 Formulas.xlsx
+Skipping pivot sheet: Transit By SP
+Finalizing: Crate and Barrel Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx
+Skipping pivot sheet: Online Scheduling
+Finalizing: Design Within Reach Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Eshipping 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: FragilePAK Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: FragilePakDM Network Quality Report DM 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Harbor Freight Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Havenly 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: InExpress 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Life Fitness_BTX 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: LoveSac 11-01-26 to 11-07-26 Formulas.xlsx
+Finalizing: Rocket NQR 11-01-26 to 11-07-26 Formulas.xlsx
+Skipping pivot sheet: Transit By SP
+Finalizing: TempurSealy Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx
+Converted: AAFES Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx -> AAFES Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Article Weekdays NQR 11-01-26 to 11-07-26 Formulas.xlsx -> Article Weekdays NQR 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Article Workdays NQR 11-01-26 to 11-07-26 Formulas.xlsx -> Article Workdays NQR 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: BTX 11-01-26 to 11-07-26 Formulas.xlsx -> BTX 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Cornerstone NQR 11-01-26 to 11-07-26 Formulas.xlsx -> Cornerstone NQR 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Crate and Barrel Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx -> Crate and Barrel Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Design Within Reach Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx -> Design Within Reach Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Eshipping 11-01-26 to 11-07-26 Formulas.xlsx -> Eshipping 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: FragilePAK Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx -> FragilePAK Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: FragilePakDM Network Quality Report DM 11-01-26 to 11-07-26 Formulas.xlsx -> FragilePakDM Network Quality Report DM 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Harbor Freight Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx -> Harbor Freight Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Havenly 11-01-26 to 11-07-26 Formulas.xlsx -> Havenly 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: InExpress 11-01-26 to 11-07-26 Formulas.xlsx -> InExpress 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Life Fitness_BTX 11-01-26 to 11-07-26 Formulas.xlsx -> Life Fitness_BTX 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: LoveSac 11-01-26 to 11-07-26 Formulas.xlsx -> LoveSac 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: Rocket NQR 11-01-26 to 11-07-26 Formulas.xlsx -> Rocket NQR 11-01-26 to 11-07-26 Formulas.xlsb
+Converted: TempurSealy Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsx -> TempurSealy Network Quality Report 11-01-26 to 11-07-26 Formulas.xlsb
+Done in 88.5 seconds
+Output     : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261109/formulas
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261109/final
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261109/formulas_xlsb

@@ -1,0 +1,2374 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <_.fcp.SingleValuePerNestSorting.true...SingleValuePerNestSorting />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/CubiscanOrders?rev=1.0' id='CubiscanOrders' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+        <calculation class='tableau' formula='#2024-02-09#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+        <calculation class='tableau' formula='#2023-08-12#' />
+      </column>
+      <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+        <calculation class='tableau' formula='&quot;Week&quot;' />
+        <members>
+          <member value='&quot;Day&quot;' />
+          <member value='&quot;Week&quot;' />
+          <member value='&quot;Month&quot;' />
+          <member value='&quot;Year&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='tagnet_Cubiscan_FreightDIMS+ (tagnet)' inline='true' name='federated.0hhrkc418di5to1cj6c3v0ioly35' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0497pv91kod1zb12vq8f910azyxm'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='Custom SQL Query' type='text'>SeLECT partnerprimaryorderid, SUM(qbft) as OriginalCubes FROM tagnet_AppointmentSPN_PartnerFreightItems&#13;
+group by partnerprimaryorderID</_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_Cubiscan_FreightDIMS' table='[dbo].[tagnet_Cubiscan_FreightDIMS]' type='table' />
+          <relation join='inner' type='join'>
+            <clause type='join'>
+              <expression op='='>
+                <expression op='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[PartnerPrimaryOrderID]' />
+                <expression op='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[PartnerPrimaryOrderID]' />
+              </expression>
+            </clause>
+            <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_SPNQuoting_OrderCubiscanRevenueLog' table='[dbo].[tagnet_SPNQuoting_OrderCubiscanRevenueLog]' type='table' />
+            <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_SPNQuoting_OrderExpectedRevenueLog' table='[dbo].[tagnet_SPNQuoting_OrderExpectedRevenueLog]' type='table' />
+          </relation>
+          <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_AppointmentSPN_PartnerOrderHeaders' table='[dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders]' type='table' />
+          <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='Custom SQL Query' type='text'>SeLECT partnerprimaryorderid, SUM(qbft) as OriginalCubes FROM tagnet_AppointmentSPN_PartnerFreightItems&#13;
+group by partnerprimaryorderID</relation>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <cols>
+          <map key='[Accepted]' value='[tagnet_Cubiscan_FreightDIMS].[Accepted]' />
+          <map key='[Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[Accessorials]' />
+          <map key='[Accessorials]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[Accessorials]' />
+          <map key='[AssignedServiceProvider]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[AssignedServiceProvider]' />
+          <map key='[Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[Base]' />
+          <map key='[Base]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[Base]' />
+          <map key='[Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[Beyond]' />
+          <map key='[Beyond]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[Beyond]' />
+          <map key='[BillingCompanyNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[BillingCompanyNumber]' />
+          <map key='[BillingControlNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[BillingControlNumber]' />
+          <map key='[BillingSubmissionDate]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[BillingSubmissionDate]' />
+          <map key='[BypassReason]' value='[tagnet_Cubiscan_FreightDIMS].[BypassReason]' />
+          <map key='[Bypass]' value='[tagnet_Cubiscan_FreightDIMS].[Bypass]' />
+          <map key='[CuFt]' value='[tagnet_Cubiscan_FreightDIMS].[CuFt]' />
+          <map key='[DateAdded (tagnet_AppointmentSPN_PartnerOrderHeaders)]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[DateAdded]' />
+          <map key='[DateAdded]' value='[tagnet_Cubiscan_FreightDIMS].[DateAdded]' />
+          <map key='[DateUpdated]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[DateUpdated]' />
+          <map key='[Declined]' value='[tagnet_Cubiscan_FreightDIMS].[Declined]' />
+          <map key='[DimWeight]' value='[tagnet_Cubiscan_FreightDIMS].[DimWeight]' />
+          <map key='[FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[FSC]' />
+          <map key='[FSC]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[FSC]' />
+          <map key='[FSC_Perc (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[FSC_Perc]' />
+          <map key='[FSC_Perc]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[FSC_Perc]' />
+          <map key='[FinalCuFt]' value='[tagnet_Cubiscan_FreightDIMS].[FinalCuFt]' />
+          <map key='[FinalDimWeight]' value='[tagnet_Cubiscan_FreightDIMS].[FinalDimWeight]' />
+          <map key='[FinalHeight]' value='[tagnet_Cubiscan_FreightDIMS].[FinalHeight]' />
+          <map key='[FinalLength]' value='[tagnet_Cubiscan_FreightDIMS].[FinalLength]' />
+          <map key='[FinalWidth]' value='[tagnet_Cubiscan_FreightDIMS].[FinalWidth]' />
+          <map key='[GoesToCeiling]' value='[tagnet_Cubiscan_FreightDIMS].[GoesToCeiling]' />
+          <map key='[HandlingUnit]' value='[tagnet_Cubiscan_FreightDIMS].[HandlingUnit]' />
+          <map key='[Height]' value='[tagnet_Cubiscan_FreightDIMS].[Height]' />
+          <map key='[ItemId]' value='[tagnet_Cubiscan_FreightDIMS].[ItemId]' />
+          <map key='[LastEDIControlNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[LastEDIControlNumber]' />
+          <map key='[LegacyCompanyNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[LegacyCompanyNumber]' />
+          <map key='[LegacyControlNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[LegacyControlNumber]' />
+          <map key='[Length]' value='[tagnet_Cubiscan_FreightDIMS].[Length]' />
+          <map key='[ManualDims]' value='[tagnet_Cubiscan_FreightDIMS].[ManualDims]' />
+          <map key='[OrderedBy]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[OrderedBy]' />
+          <map key='[OriginalCubes]' value='[Custom SQL Query].[OriginalCubes]' />
+          <map key='[PartnerID]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[PartnerID]' />
+          <map key='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderId]' value='[tagnet_Cubiscan_FreightDIMS].[PartnerPrimaryOrderId]' />
+          <map key='[QuoteID]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[QuoteID]' />
+          <map key='[ReCube]' value='[tagnet_Cubiscan_FreightDIMS].[ReCube]' />
+          <map key='[Reference1]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[Reference1]' />
+          <map key='[Reference2]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[Reference2]' />
+          <map key='[ServiceLevel]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[ServiceLevel]' />
+          <map key='[ServiceProviderId]' value='[tagnet_Cubiscan_FreightDIMS].[ServiceProviderId]' />
+          <map key='[ShipperName]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[ShipperName]' />
+          <map key='[Sku]' value='[tagnet_Cubiscan_FreightDIMS].[Sku]' />
+          <map key='[Source]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[Source]' />
+          <map key='[StatusCode]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[StatusCode]' />
+          <map key='[Transportation (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[Transportation]' />
+          <map key='[Transportation]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[Transportation]' />
+          <map key='[Weight]' value='[tagnet_Cubiscan_FreightDIMS].[Weight]' />
+          <map key='[Width]' value='[tagnet_Cubiscan_FreightDIMS].[Width]' />
+          <map key='[id (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' value='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[id]' />
+          <map key='[id]' value='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[id]' />
+          <map key='[partnerprimaryorderid]' value='[Custom SQL Query].[partnerprimaryorderid]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderId</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderId]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>PartnerPrimaryOrderId</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>25</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ItemId</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ItemId]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>ItemId</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Sku</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Sku]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Sku</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>100</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>HandlingUnit</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[HandlingUnit]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>HandlingUnit</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Length</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Length]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Length</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Width</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Width]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Width</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Height</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Height]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Height</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Weight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Weight]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Weight</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CuFt</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[CuFt]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>CuFt</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DimWeight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[DimWeight]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>DimWeight</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>GoesToCeiling</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[GoesToCeiling]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>GoesToCeiling</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderId</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderId]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>ServiceProviderId</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Accepted</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[Accepted]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Accepted</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Declined</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[Declined]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Declined</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReCube</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[ReCube]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>ReCube</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FinalLength</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FinalLength]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>FinalLength</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FinalWidth</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FinalWidth]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>FinalWidth</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FinalHeight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FinalHeight]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>FinalHeight</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FinalCuFt</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FinalCuFt]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>FinalCuFt</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FinalDimWeight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FinalDimWeight]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>FinalDimWeight</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Bypass</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[Bypass]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>Bypass</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BypassReason</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[BypassReason]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>BypassReason</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>500</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ManualDims</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[ManualDims]</local-name>
+            <parent-name>[tagnet_Cubiscan_FreightDIMS]</parent-name>
+            <remote-alias>ManualDims</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>id</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[id]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>id</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Base</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Base]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>Base</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Beyond</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Beyond]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>Beyond</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Transportation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Transportation]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>Transportation</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>FSC</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC_Perc</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC_Perc]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>FSC_Perc</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Accessorials</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Accessorials]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderCubiscanRevenueLog]</parent-name>
+            <remote-alias>Accessorials</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>id</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[id (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>id</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Base</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>Base</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Beyond</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>Beyond</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Transportation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Transportation (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>Transportation</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>FSC</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC_Perc</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC_Perc (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>FSC_Perc</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Accessorials</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)]</local-name>
+            <parent-name>[tagnet_SPNQuoting_OrderExpectedRevenueLog]</parent-name>
+            <remote-alias>Accessorials</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StatusCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[StatusCode]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>StatusCode</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>1</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded (tagnet_AppointmentSPN_PartnerOrderHeaders)]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateUpdated</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateUpdated]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>DateUpdated</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShipperName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ShipperName]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>ShipperName</remote-alias>
+            <ordinal>49</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>60</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>QuoteID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[QuoteID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>QuoteID</remote-alias>
+            <ordinal>50</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference1]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>Reference1</remote-alias>
+            <ordinal>51</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference2]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>Reference2</remote-alias>
+            <ordinal>52</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AssignedServiceProvider</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AssignedServiceProvider]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>AssignedServiceProvider</remote-alias>
+            <ordinal>53</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>54</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastEDIControlNumber</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LastEDIControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>LastEDIControlNumber</remote-alias>
+            <ordinal>55</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>16</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LegacyCompanyNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[LegacyCompanyNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>LegacyCompanyNumber</remote-alias>
+            <ordinal>56</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>3</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LegacyControlNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[LegacyControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>LegacyControlNumber</remote-alias>
+            <ordinal>57</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillingSubmissionDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[BillingSubmissionDate]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>BillingSubmissionDate</remote-alias>
+            <ordinal>58</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillingCompanyNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[BillingCompanyNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>BillingCompanyNumber</remote-alias>
+            <ordinal>59</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>3</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillingControlNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[BillingControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>BillingControlNumber</remote-alias>
+            <ordinal>60</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderedBy</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderedBy]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>OrderedBy</remote-alias>
+            <ordinal>61</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Source]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>Source</remote-alias>
+            <ordinal>62</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnerprimaryorderid</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[partnerprimaryorderid]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerprimaryorderid</remote-alias>
+            <ordinal>64</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FAA9E52BDB84DF59DF02649200D56E8]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OriginalCubes</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[OriginalCubes]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OriginalCubes</remote-alias>
+            <ordinal>65</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FAA9E52BDB84DF59DF02649200D56E8]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]&quot;' value='Pieces' />
+          <alias key='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:CuFt:qk]&quot;' value='Registered CuFt' />
+          <alias key='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:FinalCuFt:qk]&quot;' value='Final CuFt' />
+        </aliases>
+      </column>
+      <column caption='Accessorials (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+      <column caption='Assigned Service Provider' datatype='string' name='[AssignedServiceProvider]' role='dimension' type='nominal' />
+      <column caption='Base (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+      <column caption='Beyond (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+      <column caption='Billing Company Number' datatype='integer' name='[BillingCompanyNumber]' role='dimension' type='ordinal' />
+      <column caption='Billing Control Number' datatype='integer' name='[BillingControlNumber]' role='dimension' type='ordinal' />
+      <column caption='Billing Submission Date' datatype='datetime' name='[BillingSubmissionDate]' role='dimension' type='ordinal' />
+      <column caption='Bypass Reason' datatype='string' name='[BypassReason]' role='dimension' type='nominal' />
+      <column caption='Expected' datatype='real' name='[Calculation_1416382094359109632]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)])}' />
+      </column>
+      <column caption='Actual' datatype='real' name='[Calculation_1416382094359543809]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Base])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Beyond])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([FSC])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Accessorials])}' />
+      </column>
+      <column caption='Variance' datatype='real' name='[Calculation_1416382094360403971]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1416382094359543809] - [Calculation_1416382094359109632]' />
+      </column>
+      <column caption='Cubiscan Accessorial' datatype='real' name='[Calculation_1416382094361387012]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Calculation_1416382094360403971] &gt; 0 THEN 22.80&#13;&#10;ELSEIF [Calculation_1416382094360403971] &lt; -27.80 THEN 22.80&#13;&#10;ELSE 0 &#13;&#10;END' />
+      </column>
+      <column caption='DateScanned' datatype='datetime' name='[Calculation_1416382094363410438]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : MIN([DateAdded])}' />
+      </column>
+      <column caption='CFD Date Filter' datatype='boolean' name='[Calculation_1416382094364213256]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_1416382094382084107] &gt;= [Parameters].[Parameter 1] AND [Calculation_1416382094382084107] &lt;= [Parameters].[Parameter 2] THEN TRUE&#13;&#10;ELSE FALSE     &#13;&#10;END' />
+      </column>
+      <column caption='RL - Aggregation' datatype='date' name='[Calculation_1416382094368411657]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [Calculation_1416382094363410438]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Calculation_1416382094363410438],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Calculation_1416382094363410438])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Calculation_1416382094363410438])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Calculation_1416382094363410438])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='ScannedDate' datatype='datetime' name='[Calculation_1416382094382084107]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([DateAdded])}' />
+      </column>
+      <column caption='Declined Pieces' datatype='integer' name='[Calculation_1416382094384107535]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Declined] = TRUE THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='Orders' datatype='integer' name='[Calculation_1416382094388367378]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM(1)}' />
+      </column>
+      <column caption='Yesterday' datatype='date' name='[Calculation_1416382094390669331]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-1' />
+      </column>
+      <column caption='5wks ago' datatype='date' name='[Calculation_1416382094390734868]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-(7*5)' />
+      </column>
+      <column caption='Additional Revenue' datatype='real' name='[Calculation_1416382094392549397]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1416382094360403971] + [Calculation_1416382094361387012]' />
+      </column>
+      <column caption='PartnerID' datatype='string' name='[Calculation_1916000174035939328]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='left([PartnerPrimaryOrderID],3)' />
+      </column>
+      <column caption='PartnerID select' datatype='boolean' name='[Calculation_1916000174433288193]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Partner ID Set]' />
+      </column>
+      <column caption='Cu Ft' datatype='real' name='[CuFt]' role='measure' type='quantitative' />
+      <column caption='DateAdded (tagnet AppointmentSPN PartnerOrderHeaders)' datatype='datetime' name='[DateAdded (tagnet_AppointmentSPN_PartnerOrderHeaders)]' role='dimension' type='ordinal' />
+      <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+      <column caption='RL - Crossdock' datatype='string' name='[DateScanned (copy)_1416382094385520657]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : MIN([ServiceProviderId])}' />
+      </column>
+      <column caption='Date Updated' datatype='datetime' name='[DateUpdated]' role='dimension' type='ordinal' />
+      <column caption='Accepted Pieces' datatype='integer' name='[Declined Pieces (copy)_1416382094384496656]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Accepted] = TRUE THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='Dim Weight' datatype='real' name='[DimWeight]' role='measure' type='quantitative' />
+      <column caption='FSC (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+      <column caption='FSC Perc (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[FSC_Perc (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+      <column caption='FSC Perc' datatype='real' name='[FSC_Perc]' role='measure' type='quantitative' />
+      <column caption='Final Cu Ft' datatype='real' name='[FinalCuFt]' role='measure' type='quantitative' />
+      <column caption='Final Dim Weight' datatype='real' name='[FinalDimWeight]' role='measure' type='quantitative' />
+      <column caption='Final Height' datatype='real' name='[FinalHeight]' role='measure' type='quantitative' />
+      <column caption='Final Length' datatype='real' name='[FinalLength]' role='measure' type='quantitative' />
+      <column caption='Final Width' datatype='real' name='[FinalWidth]' role='measure' type='quantitative' />
+      <column caption='Goes To Ceiling' datatype='boolean' name='[GoesToCeiling]' role='dimension' type='nominal' />
+      <column caption='Handling Unit' datatype='string' name='[HandlingUnit]' role='dimension' type='nominal' />
+      <column caption='Item Id' datatype='string' name='[ItemId]' role='dimension' type='nominal' />
+      <column caption='Last EDI Control Number' datatype='string' name='[LastEDIControlNumber]' role='dimension' type='nominal' />
+      <column caption='Legacy Company Number' datatype='integer' name='[LegacyCompanyNumber]' role='dimension' type='ordinal' />
+      <column caption='Legacy Control Number' datatype='integer' name='[LegacyControlNumber]' role='dimension' type='ordinal' />
+      <column caption='Ordered By' datatype='string' name='[OrderedBy]' role='dimension' type='nominal' />
+      <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='PartnerPrimaryOrderID (tagnet AppointmentSPN PartnerOrderHeaders)' datatype='string' name='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' role='dimension' type='nominal' />
+      <column caption='PartnerPrimaryOrderID (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='string' name='[PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='dimension' type='nominal' />
+      <column caption='Partner Primary Order ID' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='Partner Primary Order Id' datatype='string' name='[PartnerPrimaryOrderId]' role='dimension' type='nominal' />
+      <column caption='Quote ID' datatype='string' name='[QuoteID]' role='dimension' type='nominal' />
+      <column caption='CFD - Aggregation' datatype='date' name='[RL - Aggregation (copy)_1416382094383415309]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [Calculation_1416382094382084107]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Calculation_1416382094382084107],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Calculation_1416382094382084107])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Calculation_1416382094382084107])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Calculation_1416382094382084107])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='Re Cube' datatype='boolean' name='[ReCube]' role='dimension' type='nominal' />
+      <column caption='Crossdock' datatype='string' name='[ScannedDate (copy)_1416382094383083532]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([ServiceProviderId])}' />
+      </column>
+      <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+      <column caption='Service Provider Id' datatype='string' name='[ServiceProviderId]' role='dimension' type='nominal' />
+      <column caption='Shipper Name' datatype='string' name='[ShipperName]' role='dimension' type='nominal' />
+      <column caption='Status Code' datatype='string' name='[StatusCode]' role='dimension' type='nominal' />
+      <column caption='Transportation (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Transportation (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_3FAA9E52BDB84DF59DF02649200D56E8]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_AppointmentSPN_PartnerOrderHeaders' datatype='table' name='[__tableau_internal_object_id__].[tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_Cubiscan_FreightDIMS' datatype='table' name='[__tableau_internal_object_id__].[tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_SPNQuoting_OrderCubiscanRevenueLog' datatype='table' name='[__tableau_internal_object_id__].[tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E]' role='measure' type='quantitative' />
+      <column caption='id (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='integer' name='[id (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='dimension' type='ordinal' />
+      <column caption='Id' datatype='integer' name='[id]' role='dimension' type='ordinal' />
+      <column-instance column='[ItemId]' derivation='Count' name='[cnt:ItemId:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[CuFt]' derivation='Sum' name='[sum:CuFt:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[FinalCuFt]' derivation='Sum' name='[sum:FinalCuFt:qk]' pivot='key' type='quantitative' />
+      <group caption='Partner ID Set' name='[Partner ID Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='member' level='[PartnerID]' member='361' />
+          <groupfilter function='member' level='[PartnerID]' member='362' />
+        </groupfilter>
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+          <calculation class='tableau' formula='#2024-02-09#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+          <calculation class='tableau' formula='#2023-08-12#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+          <calculation class='tableau' formula='&quot;Week&quot;' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_3FAA9E52BDB84DF59DF02649200D56E8'>
+            <properties context=''>
+              <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='Custom SQL Query' type='text'>SeLECT partnerprimaryorderid, SUM(qbft) as OriginalCubes FROM tagnet_AppointmentSPN_PartnerFreightItems&#13;
+group by partnerprimaryorderID</relation>
+            </properties>
+          </object>
+          <object caption='tagnet_AppointmentSPN_PartnerOrderHeaders' id='tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810'>
+            <properties context=''>
+              <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_AppointmentSPN_PartnerOrderHeaders' table='[dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders]' type='table' />
+            </properties>
+          </object>
+          <object caption='tagnet_Cubiscan_FreightDIMS' id='tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB'>
+            <properties context=''>
+              <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_Cubiscan_FreightDIMS' table='[dbo].[tagnet_Cubiscan_FreightDIMS]' type='table' />
+            </properties>
+          </object>
+          <object caption='tagnet_SPNQuoting_OrderCubiscanRevenueLog' id='tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E'>
+            <properties context=''>
+              <relation join='inner' type='join'>
+                <clause type='join'>
+                  <expression op='='>
+                    <expression op='[tagnet_SPNQuoting_OrderCubiscanRevenueLog].[PartnerPrimaryOrderID]' />
+                    <expression op='[tagnet_SPNQuoting_OrderExpectedRevenueLog].[PartnerPrimaryOrderID]' />
+                  </expression>
+                </clause>
+                <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_SPNQuoting_OrderCubiscanRevenueLog' table='[dbo].[tagnet_SPNQuoting_OrderCubiscanRevenueLog]' type='table' />
+                <relation connection='sqlserver.0497pv91kod1zb12vq8f910azyxm' name='tagnet_SPNQuoting_OrderExpectedRevenueLog' table='[dbo].[tagnet_SPNQuoting_OrderExpectedRevenueLog]' type='table' />
+              </relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' />
+              <expression op='[partnerprimaryorderid]' />
+            </expression>
+            <first-end-point object-id='tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810' />
+            <second-end-point object-id='_3FAA9E52BDB84DF59DF02649200D56E8' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerPrimaryOrderID]' />
+              <expression op='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' />
+            </expression>
+            <first-end-point object-id='tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E' />
+            <second-end-point object-id='tagnet_AppointmentSPN_PartnerOrderHeaders_F01587CF69354E368302787D1356D810' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerPrimaryOrderId]' />
+              <expression op='[PartnerPrimaryOrderID]' />
+            </expression>
+            <first-end-point object-id='tagnet_Cubiscan_FreightDIMS_17E75C035FAF4710BFBD687B9D7BEDDB' />
+            <second-end-point object-id='tagnet_SPNQuoting_OrderCubiscanRevenueLog_D8AEFE9AB9234327855C0F11B208187E' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Cubiscan Orders'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CubiscanOrders/CubiscanOrders?rev=' id='CubiscanOrders' path='/t/fragilepaktableau/workbooks/CubiscanOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Cubiscan_FreightDIMS+ (tagnet)' name='federated.0hhrkc418di5to1cj6c3v0ioly35' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+              <calculation class='tableau' formula='#2024-02-09#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+              <calculation class='tableau' formula='#2023-08-12#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hhrkc418di5to1cj6c3v0ioly35'>
+            <column datatype='boolean' name='[Accepted]' role='dimension' type='nominal' />
+            <column caption='CFD Date Filter' datatype='boolean' name='[Calculation_1416382094364213256]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_1416382094382084107] &gt;= [Parameters].[Parameter 1] AND [Calculation_1416382094382084107] &lt;= [Parameters].[Parameter 2] THEN TRUE&#13;&#10;ELSE FALSE     &#13;&#10;END' />
+            </column>
+            <column caption='ScannedDate' datatype='datetime' name='[Calculation_1416382094382084107]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([DateAdded])}' />
+            </column>
+            <column caption='Declined Pieces' datatype='integer' name='[Calculation_1416382094384107535]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Declined] = TRUE THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='5wks ago' datatype='date' name='[Calculation_1416382094390734868]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-(7*5)' />
+            </column>
+            <column caption='PartnerID select' datatype='boolean' name='[Calculation_1916000174433288193]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Partner ID Set]' />
+            </column>
+            <column caption='Cu Ft' datatype='real' name='[CuFt]' role='measure' type='quantitative' />
+            <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column caption='Accepted Pieces' datatype='integer' name='[Declined Pieces (copy)_1416382094384496656]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Accepted] = TRUE THEN 1 ELSE 0 END' />
+            </column>
+            <column datatype='boolean' name='[Declined]' role='dimension' type='nominal' />
+            <column caption='Final Cu Ft' datatype='real' name='[FinalCuFt]' role='measure' type='quantitative' />
+            <column caption='Item Id' datatype='string' name='[ItemId]' role='dimension' type='nominal' />
+            <column datatype='real' name='[OriginalCubes]' role='measure' type='quantitative' />
+            <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='Partner Primary Order Id' datatype='string' name='[PartnerPrimaryOrderId]' role='dimension' type='nominal' />
+            <column caption='Crossdock' datatype='string' name='[ScannedDate (copy)_1416382094383083532]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([ServiceProviderId])}' />
+            </column>
+            <column caption='Service Provider Id' datatype='string' name='[ServiceProviderId]' role='dimension' type='nominal' />
+            <column-instance column='[ItemId]' derivation='Count' name='[cnt:ItemId:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094364213256]' derivation='None' name='[none:Calculation_1416382094364213256:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1416382094382084107]' derivation='None' name='[none:Calculation_1416382094382084107:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1916000174433288193]' derivation='None' name='[none:Calculation_1916000174433288193:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderId]' derivation='None' name='[none:PartnerPrimaryOrderId:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ScannedDate (copy)_1416382094383083532]' derivation='None' name='[none:ScannedDate (copy)_1416382094383083532:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1416382094384107535]' derivation='Sum' name='[sum:Calculation_1416382094384107535:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[CuFt]' derivation='Sum' name='[sum:CuFt:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Declined Pieces (copy)_1416382094384496656]' derivation='Sum' name='[sum:Declined Pieces (copy)_1416382094384496656:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FinalCuFt]' derivation='Sum' name='[sum:FinalCuFt:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[OriginalCubes]' derivation='Sum' name='[sum:OriginalCubes:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Declined Pieces (copy)_1416382094384496656:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094384107535:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:OriginalCubes:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:FinalCuFt:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Declined Pieces (copy)_1416382094384496656:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094384107535:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:OriginalCubes:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:CuFt:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:FinalCuFt:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1416382094364213256:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1916000174433288193:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' value='133' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]' value='n#,##0;-#,##0' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Declined Pieces (copy)_1416382094384496656:qk]' value='n#,##0;-#,##0' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094384107535:qk]' value='n#,##0;-#,##0' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094382084107:ok]' value='124' />
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderId:nk]' value='124' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094382084107:ok]' value='*mm/dd/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderId:nk] / ([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerID:ok] / ([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:ScannedDate (copy)_1416382094383083532:nk] / [federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094382084107:ok])))</rows>
+        <cols>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{B8E1324F-CDF5-47B6-830B-5451AB0721BF}' />
+    </worksheet>
+    <worksheet name='Cubiscan Summary'>
+      <repository-location id='CubiscanSummary' path='/t/fragilepaktableau/workbooks/CubiscanOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Cubiscan_FreightDIMS+ (tagnet)' name='federated.0hhrkc418di5to1cj6c3v0ioly35' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+              <calculation class='tableau' formula='#2024-02-09#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+              <calculation class='tableau' formula='#2023-08-12#' />
+            </column>
+            <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hhrkc418di5to1cj6c3v0ioly35'>
+            <column datatype='boolean' name='[Accepted]' role='dimension' type='nominal' />
+            <column caption='CFD Date Filter' datatype='boolean' name='[Calculation_1416382094364213256]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_1416382094382084107] &gt;= [Parameters].[Parameter 1] AND [Calculation_1416382094382084107] &lt;= [Parameters].[Parameter 2] THEN TRUE&#13;&#10;ELSE FALSE     &#13;&#10;END' />
+            </column>
+            <column caption='ScannedDate' datatype='datetime' name='[Calculation_1416382094382084107]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([DateAdded])}' />
+            </column>
+            <column caption='Declined Pieces' datatype='integer' name='[Calculation_1416382094384107535]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Declined] = TRUE THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='5wks ago' datatype='date' name='[Calculation_1416382094390734868]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-(7*5)' />
+            </column>
+            <column caption='PartnerID select' datatype='boolean' name='[Calculation_1916000174433288193]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Partner ID Set]' />
+            </column>
+            <column caption='Cu Ft' datatype='real' name='[CuFt]' role='measure' type='quantitative' />
+            <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column caption='Accepted Pieces' datatype='integer' name='[Declined Pieces (copy)_1416382094384496656]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Accepted] = TRUE THEN 1 ELSE 0 END' />
+            </column>
+            <column datatype='boolean' name='[Declined]' role='dimension' type='nominal' />
+            <column caption='Final Cu Ft' datatype='real' name='[FinalCuFt]' role='measure' type='quantitative' />
+            <column caption='Item Id' datatype='string' name='[ItemId]' role='dimension' type='nominal' />
+            <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='Partner Primary Order Id' datatype='string' name='[PartnerPrimaryOrderId]' role='dimension' type='nominal' />
+            <column caption='CFD - Aggregation' datatype='date' name='[RL - Aggregation (copy)_1416382094383415309]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [Calculation_1416382094382084107]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Calculation_1416382094382084107],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Calculation_1416382094382084107])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Calculation_1416382094382084107])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Calculation_1416382094382084107])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='Crossdock' datatype='string' name='[ScannedDate (copy)_1416382094383083532]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([ServiceProviderId])}' />
+            </column>
+            <column caption='Service Provider Id' datatype='string' name='[ServiceProviderId]' role='dimension' type='nominal' />
+            <column-instance column='[ItemId]' derivation='Count' name='[cnt:ItemId:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094364213256]' derivation='None' name='[none:Calculation_1416382094364213256:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1916000174433288193]' derivation='None' name='[none:Calculation_1916000174433288193:nk]' pivot='key' type='nominal' />
+            <column-instance column='[RL - Aggregation (copy)_1416382094383415309]' derivation='None' name='[none:RL - Aggregation (copy)_1416382094383415309:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ScannedDate (copy)_1416382094383083532]' derivation='None' name='[none:ScannedDate (copy)_1416382094383083532:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1416382094384107535]' derivation='Sum' name='[sum:Calculation_1416382094384107535:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[CuFt]' derivation='Sum' name='[sum:CuFt:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Declined Pieces (copy)_1416382094384496656]' derivation='Sum' name='[sum:Declined Pieces (copy)_1416382094384496656:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FinalCuFt]' derivation='Sum' name='[sum:FinalCuFt:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Declined Pieces (copy)_1416382094384496656:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094384107535:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Declined Pieces (copy)_1416382094384496656:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094384107535:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:CuFt:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:FinalCuFt:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1416382094364213256:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1916000174433288193:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' value='98' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[cnt:ItemId:qk]' value='n#,##0;-#,##0' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Declined Pieces (copy)_1416382094384496656:qk]' value='n#,##0;-#,##0' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094384107535:qk]' value='n#,##0;-#,##0' />
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:RL - Aggregation (copy)_1416382094383415309:ok]' value='114' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' value='140' />
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:ScannedDate (copy)_1416382094383083532:nk]' value='124' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:ScannedDate (copy)_1416382094383083532:nk] / [federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names])</rows>
+        <cols total='true'>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:RL - Aggregation (copy)_1416382094383415309:ok]</cols>
+      </table>
+      <simple-id uuid='{269BEB9F-F81D-4F46-9F1B-6BF350EC8784}' />
+    </worksheet>
+    <worksheet name='Revenue Adjustment Summary'>
+      <repository-location id='RevenueAdjustmentSummary' path='/t/fragilepaktableau/workbooks/CubiscanOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Cubiscan_FreightDIMS+ (tagnet)' name='federated.0hhrkc418di5to1cj6c3v0ioly35' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+              <calculation class='tableau' formula='#2024-02-09#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+              <calculation class='tableau' formula='#2023-08-12#' />
+            </column>
+            <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hhrkc418di5to1cj6c3v0ioly35'>
+            <column caption='Accessorials (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Accessorials]' role='measure' type='quantitative' />
+            <column caption='Base (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Base]' role='measure' type='quantitative' />
+            <column caption='Beyond (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Beyond]' role='measure' type='quantitative' />
+            <column caption='Expected' datatype='real' name='[Calculation_1416382094359109632]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)])}' />
+            </column>
+            <column caption='Actual' datatype='real' name='[Calculation_1416382094359543809]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Base])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Beyond])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([FSC])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Accessorials])}' />
+            </column>
+            <column caption='Variance' datatype='real' name='[Calculation_1416382094360403971]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1416382094359543809] - [Calculation_1416382094359109632]' />
+            </column>
+            <column caption='Cubiscan Accessorial' datatype='real' name='[Calculation_1416382094361387012]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Calculation_1416382094360403971] &gt; 0 THEN 22.80&#13;&#10;ELSEIF [Calculation_1416382094360403971] &lt; -27.80 THEN 22.80&#13;&#10;ELSE 0 &#13;&#10;END' />
+            </column>
+            <column caption='DateScanned' datatype='datetime' name='[Calculation_1416382094363410438]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : MIN([DateAdded])}' />
+            </column>
+            <column caption='CFD Date Filter' datatype='boolean' name='[Calculation_1416382094364213256]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_1416382094382084107] &gt;= [Parameters].[Parameter 1] AND [Calculation_1416382094382084107] &lt;= [Parameters].[Parameter 2] THEN TRUE&#13;&#10;ELSE FALSE     &#13;&#10;END' />
+            </column>
+            <column caption='RL - Aggregation' datatype='date' name='[Calculation_1416382094368411657]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [Calculation_1416382094363410438]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Calculation_1416382094363410438],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Calculation_1416382094363410438])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Calculation_1416382094363410438])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Calculation_1416382094363410438])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='ScannedDate' datatype='datetime' name='[Calculation_1416382094382084107]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([DateAdded])}' />
+            </column>
+            <column caption='Orders' datatype='integer' name='[Calculation_1416382094388367378]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM(1)}' />
+            </column>
+            <column caption='5wks ago' datatype='date' name='[Calculation_1416382094390734868]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-(7*5)' />
+            </column>
+            <column caption='Additional Revenue' datatype='real' name='[Calculation_1416382094392549397]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1416382094360403971] + [Calculation_1416382094361387012]' />
+            </column>
+            <column caption='PartnerID select' datatype='boolean' name='[Calculation_1916000174433288193]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Partner ID Set]' />
+            </column>
+            <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column caption='RL - Crossdock' datatype='string' name='[DateScanned (copy)_1416382094385520657]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : MIN([ServiceProviderId])}' />
+            </column>
+            <column caption='FSC (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[FSC]' role='measure' type='quantitative' />
+            <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='PartnerPrimaryOrderID (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='string' name='[PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='dimension' type='nominal' />
+            <column caption='Partner Primary Order Id' datatype='string' name='[PartnerPrimaryOrderId]' role='dimension' type='nominal' />
+            <column caption='Service Provider Id' datatype='string' name='[ServiceProviderId]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1416382094364213256]' derivation='None' name='[none:Calculation_1416382094364213256:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1416382094368411657]' derivation='None' name='[none:Calculation_1416382094368411657:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1916000174433288193]' derivation='None' name='[none:Calculation_1916000174433288193:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateScanned (copy)_1416382094385520657]' derivation='None' name='[none:DateScanned (copy)_1416382094385520657:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1416382094359109632]' derivation='Sum' name='[sum:Calculation_1416382094359109632:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094359543809]' derivation='Sum' name='[sum:Calculation_1416382094359543809:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094360403971]' derivation='Sum' name='[sum:Calculation_1416382094360403971:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094361387012]' derivation='Sum' name='[sum:Calculation_1416382094361387012:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094388367378]' derivation='Sum' name='[sum:Calculation_1416382094388367378:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094392549397]' derivation='Sum' name='[sum:Calculation_1416382094392549397:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094388367378:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359109632:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359543809:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094360403971:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094361387012:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094392549397:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094388367378:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359109632:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359543809:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094360403971:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094361387012:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1416382094364213256:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1916000174433288193:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' value='100' />
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094368411657:ok]' value='116' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359109632:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359543809:qk]' value='C1033%' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094360403971:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094361387012:qk]' value='C1033%' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094392549397:qk]' value='C1033%' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' value='140' />
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:DateScanned (copy)_1416382094385520657:nk]' value='120' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:DateScanned (copy)_1416382094385520657:nk] / [federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names])</rows>
+        <cols total='true'>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094368411657:ok]</cols>
+      </table>
+      <simple-id uuid='{D97DECCA-D745-463B-9E9E-59788FE72002}' />
+    </worksheet>
+    <worksheet name='Revenue Adjustments'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CubiscanFinancial/RevenueAdjustments?rev=' id='RevenueAdjustments' path='/t/fragilepaktableau/workbooks/CubiscanOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Cubiscan_FreightDIMS+ (tagnet)' name='federated.0hhrkc418di5to1cj6c3v0ioly35' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+              <calculation class='tableau' formula='#2024-02-09#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+              <calculation class='tableau' formula='#2023-08-12#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hhrkc418di5to1cj6c3v0ioly35'>
+            <column caption='Accessorials (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Accessorials]' role='measure' type='quantitative' />
+            <column caption='Base (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Base]' role='measure' type='quantitative' />
+            <column caption='Beyond (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Beyond]' role='measure' type='quantitative' />
+            <column caption='Expected' datatype='real' name='[Calculation_1416382094359109632]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Base (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Beyond (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Accessorials (tagnet_SPNQuoting_OrderExpectedRevenueLog)])}' />
+            </column>
+            <column caption='Actual' datatype='real' name='[Calculation_1416382094359543809]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Base])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Beyond])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([FSC])} + {FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : SUM([Accessorials])}' />
+            </column>
+            <column caption='Variance' datatype='real' name='[Calculation_1416382094360403971]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1416382094359543809] - [Calculation_1416382094359109632]' />
+            </column>
+            <column caption='Cubiscan Accessorial' datatype='real' name='[Calculation_1416382094361387012]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Calculation_1416382094360403971] &gt; 0 THEN 22.80&#13;&#10;ELSEIF [Calculation_1416382094360403971] &lt; -27.80 THEN 22.80&#13;&#10;ELSE 0 &#13;&#10;END' />
+            </column>
+            <column caption='DateScanned' datatype='datetime' name='[Calculation_1416382094363410438]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)] : MIN([DateAdded])}' />
+            </column>
+            <column caption='CFD Date Filter' datatype='boolean' name='[Calculation_1416382094364213256]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_1416382094382084107] &gt;= [Parameters].[Parameter 1] AND [Calculation_1416382094382084107] &lt;= [Parameters].[Parameter 2] THEN TRUE&#13;&#10;ELSE FALSE     &#13;&#10;END' />
+            </column>
+            <column caption='ScannedDate' datatype='datetime' name='[Calculation_1416382094382084107]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{FIXED [PartnerPrimaryOrderId] : MIN([DateAdded])}' />
+            </column>
+            <column caption='5wks ago' datatype='date' name='[Calculation_1416382094390734868]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-(7*5)' />
+            </column>
+            <column caption='PartnerID select' datatype='boolean' name='[Calculation_1916000174433288193]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Partner ID Set]' />
+            </column>
+            <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column caption='FSC (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='real' name='[FSC (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='measure' type='quantitative' />
+            <column datatype='real' name='[FSC]' role='measure' type='quantitative' />
+            <column caption='Partner ID' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='PartnerPrimaryOrderID (tagnet SPNQuoting OrderExpectedRevenueLog)' datatype='string' name='[PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' role='dimension' type='nominal' />
+            <column caption='Partner Primary Order Id' datatype='string' name='[PartnerPrimaryOrderId]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1416382094363410438]' derivation='None' name='[none:Calculation_1416382094363410438:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1416382094364213256]' derivation='None' name='[none:Calculation_1416382094364213256:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1916000174433288193]' derivation='None' name='[none:Calculation_1916000174433288193:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog)]' derivation='None' name='[none:PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog):nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1416382094359109632]' derivation='Sum' name='[sum:Calculation_1416382094359109632:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094359543809]' derivation='Sum' name='[sum:Calculation_1416382094359543809:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094360403971]' derivation='Sum' name='[sum:Calculation_1416382094360403971:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1416382094361387012]' derivation='Sum' name='[sum:Calculation_1416382094361387012:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359109632:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359543809:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094360403971:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094361387012:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359109632:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359543809:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094360403971:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094361387012:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1416382094364213256:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1916000174433288193:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <_.fcp.SingleValuePerNestSorting.true...single-value-per-nest-shelf-sorts>
+            <single-value-per-nest-shelf-sort dimension-to-sort='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog):nk]' direction='ASC' measure-to-sort-by='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094363410438:ok]' shelf='rows' />
+          </_.fcp.SingleValuePerNestSorting.true...single-value-per-nest-shelf-sorts>
+          <slices>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</column>
+            <column>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]' value='133' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359109632:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094359543809:qk]' value='C1033%' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094360403971:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[sum:Calculation_1416382094361387012:qk]' value='C1033%' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094363410438:ok]' value='108' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094363410438:ok]' value='*mm/dd/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog):nk] / ([federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerID:ok] / [federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094363410438:ok]))</rows>
+        <cols>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{FB599209-7B3A-463C-B090-64129F68E96E}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Cubiscan Financial Report'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/CubiscanFinancial/CubiscanFinancialReport?rev=' id='CubiscanFinancialReport' path='/t/fragilepaktableau/workbooks/CubiscanOrders' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1100' maxwidth='1000' minheight='1100' minwidth='1000' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Calculation_1416382094390734868]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-09#'>
+          <calculation class='tableau' formula='#2024-02-09#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2023-08-12#'>
+          <calculation class='tableau' formula='#2023-08-12#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+          <calculation class='tableau' formula='&quot;Week&quot;' />
+          <members>
+            <member value='&quot;Day&quot;' />
+            <member value='&quot;Week&quot;' />
+            <member value='&quot;Month&quot;' />
+            <member value='&quot;Year&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='8909' id='13' param='vert' type-v2='layout-flow' w='53918' x='800' y='727'>
+            <zone fixed-size='58' h='6000' id='14' is-fixed='true' type-v2='title' w='53918' x='800' y='727'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='6000' id='15' param='vert' type-v2='layout-flow' w='44482' x='54718' y='727'>
+            <zone h='3091' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='44482' x='54718' y='727'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone fixed-size='24' h='2909' id='9' is-fixed='true' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='44482' x='54718' y='3818'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='47546' id='11' name='Cubiscan Summary' w='98400' x='800' y='51727'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='42091' id='3' name='Revenue Adjustment Summary' w='98400' x='800' y='9636'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone fixed-size='1014' h='2909' id='10' is-fixed='true' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='44482' x='54718' y='6727'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='850' minheight='850' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='23' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='22' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone fixed-size='58' h='6000' id='14' type-v2='title' w='53918' x='800' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3091' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='44482' x='54718' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='24' h='2909' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='44482' x='54718' y='3818'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='1014' h='2909' id='10' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='44482' x='54718' y='6727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='42091' id='3' is-fixed='true' name='Revenue Adjustment Summary' w='98400' x='800' y='9636'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='47546' id='11' is-fixed='true' name='Cubiscan Summary' w='98400' x='800' y='51727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{1AEFA88B-C248-42C8-A212-9BB7F1C60686}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Revenue Adjustments' tab-color='#4f779a'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Partner ID Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094363410438:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerID:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog):nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[yr:Calculation_1416382094363410438:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{22AD0D7E-A04D-41B1-AC1F-EA785F643A69}' />
+    </window>
+    <window class='worksheet' name='Cubiscan Orders' tab-color='#4f779a'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='132'>
+            <card mode='checkdropdown' param='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Partner ID Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Accepted:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094382084107:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174035939328:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:DateAdded:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerID:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderId:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:ScannedDate (copy)_1416382094383083532:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[yr:DateAdded:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{A6E70E88-11C4-429F-A4C9-39C3CEE57F21}' />
+    </window>
+    <window class='dashboard' name='Cubiscan Financial Report' tab-color='#4f779a'>
+      <viewpoints>
+        <viewpoint name='Cubiscan Summary' />
+        <viewpoint name='Revenue Adjustment Summary' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{8B726931-AA58-4701-B7C9-7C5A76AFD8F3}' />
+    </window>
+    <window class='worksheet' name='Revenue Adjustment Summary'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Partner ID Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094363410438:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094368411657:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:DateScanned (copy)_1416382094385520657:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderID (tagnet_SPNQuoting_OrderExpectedRevenueLog):nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[yr:Calculation_1416382094363410438:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{D39BC12E-FF86-46AD-A5D9-B5CDE58D3612}' />
+    </window>
+    <window class='worksheet' name='Cubiscan Summary'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0hhrkc418di5to1cj6c3v0ioly35].[Partner ID Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[:Measure Names]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Accepted:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094364213256:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1416382094382084107:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:Calculation_1916000174433288193:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:DateAdded:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:PartnerPrimaryOrderId:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:RL - Aggregation (copy)_1416382094383415309:ok]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[none:ScannedDate (copy)_1416382094383083532:nk]</field>
+            <field>[federated.0hhrkc418di5to1cj6c3v0ioly35].[yr:DateAdded:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{250935A4-DDA5-4A20-B915-A8B4554E0AAF}' />
+    </window>
+  </windows>
+</workbook>

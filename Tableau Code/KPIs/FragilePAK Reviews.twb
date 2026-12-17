@@ -1,0 +1,1649 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0321.1622                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/FragilePAKReviews?rev=1.0' id='FragilePAKReviews' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+        <calculation class='tableau' formula='&quot;Week&quot;' />
+        <members>
+          <member value='&quot;Day&quot;' />
+          <member value='&quot;Week&quot;' />
+          <member value='&quot;Month&quot;' />
+        </members>
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+        <calculation class='tableau' formula='#2024-02-14#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+        <calculation class='tableau' formula='#2024-03-27#' />
+      </column>
+    </datasource>
+    <datasource caption='Data (FragilePAK Review)' inline='true' name='federated.05r0jrv128gpij1g1831o017sfvn' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='FragilePAK Review' name='cloudfile:googledrive-excel-direct.04n27vj11x6rzd1di54m00d6jith'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1ei8mPclZEMgVAE324wE1AqUreQt36I-jeGMJSz1jQ8w' cloudFileMetadata_-_folder='root' cloudFileName='.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1ei8mPclZEMgVAE324wE1AqUreQt36I-jeGMJSz1jQ8w/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='.xlsx.xlsx' google-sheets-upgraded='true' interpretationMode='1' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='cloudfile:googledrive-excel-direct.04n27vj11x6rzd1di54m00d6jith' name='Data' table='[Data$]' type='table'>
+          <columns gridOrigin='A1:R1247:no:A1:R1247:0' header='yes' outcome='2'>
+            <column datatype='date' name='Date' ordinal='0' />
+            <column datatype='string' name='Complaint/Type of Complaint or Compliment' ordinal='1' />
+            <column datatype='string' name='1' ordinal='2' />
+            <column datatype='string' name='2' ordinal='3' />
+            <column datatype='string' name='3' ordinal='4' />
+            <column datatype='string' name='4' ordinal='5' />
+            <column datatype='string' name='5' ordinal='6' />
+            <column datatype='string' name='Positive Reviews' ordinal='7' />
+            <column datatype='string' name='Comb' ordinal='8' />
+            <column datatype='string' name='Name' ordinal='9' />
+            <column datatype='string' name='SiteofComplaint' ordinal='10' />
+            <column datatype='string' name='Complaint Link if Relevant' ordinal='11' />
+            <column datatype='string' name='Week' ordinal='12' />
+            <column datatype='integer' name='Year' ordinal='13' />
+            <column datatype='integer' name='MONTHNUM' ordinal='14' />
+            <column datatype='string' name='F16' ordinal='15' />
+            <column datatype='string' name='Order Number' ordinal='16' />
+            <column datatype='string' name='DELETED' ordinal='17' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='cloudfile:googledrive-excel-direct.04n27vj11x6rzd1di54m00d6jith' name='Data' table='[Data$]' type='table'>
+          <columns gridOrigin='A1:R1247:no:A1:R1247:0' header='yes' outcome='2'>
+            <column datatype='date' name='Date' ordinal='0' />
+            <column datatype='string' name='Complaint/Type of Complaint or Compliment' ordinal='1' />
+            <column datatype='string' name='1' ordinal='2' />
+            <column datatype='string' name='2' ordinal='3' />
+            <column datatype='string' name='3' ordinal='4' />
+            <column datatype='string' name='4' ordinal='5' />
+            <column datatype='string' name='5' ordinal='6' />
+            <column datatype='string' name='Positive Reviews' ordinal='7' />
+            <column datatype='string' name='Comb' ordinal='8' />
+            <column datatype='string' name='Name' ordinal='9' />
+            <column datatype='string' name='SiteofComplaint' ordinal='10' />
+            <column datatype='string' name='Complaint Link if Relevant' ordinal='11' />
+            <column datatype='string' name='Week' ordinal='12' />
+            <column datatype='integer' name='Year' ordinal='13' />
+            <column datatype='integer' name='MONTHNUM' ordinal='14' />
+            <column datatype='string' name='F16' ordinal='15' />
+            <column datatype='string' name='Order Number' ordinal='16' />
+            <column datatype='string' name='DELETED' ordinal='17' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Data]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>2</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:R1247:no:A1:R1247:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Date]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Date</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Complaint/Type of Complaint or Compliment</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Complaint/Type of Complaint or Compliment]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Complaint/Type of Complaint or Compliment</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>1</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[1]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>1</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>2</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[2]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>2</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>3</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[3]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>3</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>4</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[4]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>4</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>5</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[5]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>5</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Positive Reviews</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Positive Reviews]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Positive Reviews</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Comb</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Comb]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Comb</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Name]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Name</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SiteofComplaint</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SiteofComplaint]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>SiteofComplaint</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Complaint Link if Relevant</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Complaint Link if Relevant]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Complaint Link if Relevant</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Week</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Week]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Week</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Year</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Year]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Year</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MONTHNUM</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[MONTHNUM]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>MONTHNUM</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>F16</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[F16]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>F16</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Order Number</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Order Number]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>Order Number</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DELETED</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[DELETED]</local-name>
+            <parent-name>[Data]</parent-name>
+            <remote-alias>DELETED</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Data_3664F26AC90A486EA57A4CE9F269A5B9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='real' default-format='p0.00%' name='[Calculation1]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([Date]) / TOTAL(COUNT([Date]))'>
+          <table-calc ordering-field='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' ordering-type='Field' />
+        </calculation>
+      </column>
+      <column datatype='real' default-format='p0.00%' name='[Calculation2]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([Date]) / TOTAL(COUNT([Date]))'>
+          <table-calc ordering-type='Columns' />
+        </calculation>
+      </column>
+      <column caption='Aggregation Selected' datatype='date' name='[Calculation_1105915244454977537]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; THEN [Date]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Date],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Date])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_1105915244455919619]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1105915244454977537] &gt;= [Parameters].[Parameter 2] and [Calculation_1105915244454977537] &lt;= [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Week&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537]&lt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1105915244454977537]&gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3])&#13;&#10;END' />
+      </column>
+      <column caption='P/N' datatype='string' name='[Calculation_1105915244458065924]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Positive Reviews] = &apos;x&apos; THEN &apos;Positive&apos; ELSE &apos;Negative&apos; END' />
+      </column>
+      <column caption='Incomplete Delivery Issue' datatype='integer' name='[Calculation_1105915244461051909]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [1]  = &apos;X&apos; Then 1 ELSE 0 END' />
+      </column>
+      <column caption='Email Issue' datatype='integer' name='[Calculation_1105915244461400070]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [2]  = &apos;X&apos; Then 1 ELSE 0 END' />
+      </column>
+      <column caption='Phone Issue' datatype='integer' name='[Calculation_1105915244461461511]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [3]  = &apos;X&apos; Then 1 ELSE 0 END' />
+      </column>
+      <column caption='HDS Issue' datatype='integer' name='[Calculation_1105915244461535240]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [4]  = &apos;X&apos; Then 1 ELSE 0 END' />
+      </column>
+      <column caption='Other Issue' datatype='integer' name='[Calculation_1105915244461604873]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [5]  = &apos;X&apos; Then 1 ELSE 0 END' />
+      </column>
+      <column caption='Total Issues' datatype='integer' name='[Calculation_1105915244462432266]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1105915244461400070]+[Calculation_1105915244461535240]+[Calculation_1105915244461051909]+[Calculation_1105915244461604873]+[Calculation_1105915244461461511]' />
+      </column>
+      <column caption='Negative Reviews' datatype='integer' name='[Calculation_1105915244462800907]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Positive Reviews] = &quot;x&quot; THEN 0 ELSE 1 END' />
+      </column>
+      <column caption='Positive Reviews' datatype='integer' name='[Calculation_1105915244463050764]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Positive Reviews] = &quot;x&quot; THEN 1 ELSE 0 END' />
+      </column>
+      <column caption='% Negative Reviews' datatype='real' name='[Calculation_1105915244463464461]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Calculation_1105915244462800907]) / (SUM([Calculation_1105915244463050764]) + SUM([Calculation_1105915244462800907]))' />
+      </column>
+      <column caption='Issues Per Review' datatype='real' name='[Calculation_1105915244468137998]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Calculation_1105915244462432266]) / SUM([Calculation_1105915244462800907])' />
+      </column>
+      <column caption='Today' datatype='date' name='[Calculation_1105915244469518351]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='today()' />
+      </column>
+      <column caption='Start' datatype='datetime' name='[Calculation_1105915244469579792]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATEADD(&apos;week&apos;,-6, today())' />
+      </column>
+      <column caption='Monthnum' datatype='integer' name='[MONTHNUM]' role='measure' type='quantitative' />
+      <column caption='Positive Reviews Orginal' datatype='string' name='[Positive Reviews]' role='dimension' type='nominal' />
+      <column caption='Siteof Complaint' datatype='string' name='[SiteofComplaint]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[Year]' role='dimension' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Data' datatype='table' name='[__tableau_internal_object_id__].[Data_3664F26AC90A486EA57A4CE9F269A5B9]' role='measure' type='quantitative' />
+      <column-instance column='[Calculation_1105915244458065924]' derivation='None' name='[none:Calculation_1105915244458065924:nk]' pivot='key' type='nominal' />
+      <column-instance column='[SiteofComplaint]' derivation='None' name='[none:SiteofComplaint:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Calculation_1105915244461051909]' derivation='Sum' name='[sum:Calculation_1105915244461051909:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1105915244461400070]' derivation='Sum' name='[sum:Calculation_1105915244461400070:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1105915244461461511]' derivation='Sum' name='[sum:Calculation_1105915244461461511:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1105915244461535240]' derivation='Sum' name='[sum:Calculation_1105915244461535240:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_1105915244461604873]' derivation='Sum' name='[sum:Calculation_1105915244461604873:qk]' pivot='key' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' _.fcp.SchemaViewerObjectModel.true...common-percentage='0.918883' _.fcp.SchemaViewerObjectModel.true...user-set-layout-v2='true' dim-ordering='alphabetic' measure-ordering='alphabetic' parameter-percentage='0.081117' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]&quot;</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:SiteofComplaint:nk]' palette='color_blind_10_0' type='palette'>
+            <map to='#1170aa'>
+              <bucket>&quot;Birdseye&quot;</bucket>
+            </map>
+            <map to='#57606c'>
+              <bucket>&quot;Trustpilot&quot;</bucket>
+            </map>
+            <map to='#5fa2ce'>
+              <bucket>&quot;BBB&quot;</bucket>
+            </map>
+            <map to='#a3acb9'>
+              <bucket>&quot;Google&quot;</bucket>
+            </map>
+            <map to='#c85200'>
+              <bucket>&quot;Yelp&quot;</bucket>
+            </map>
+            <map to='#fc7d0b'>
+              <bucket>&quot;Twitter&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:Calculation_1105915244458065924:nk]' palette='traffic_light_10_0' type='palette'>
+            <map to='#309143'>
+              <bucket>&quot;Positive&quot;</bucket>
+            </map>
+            <map to='#b60a1c'>
+              <bucket>&quot;Negative&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+          <calculation class='tableau' formula='&quot;Week&quot;' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+          <calculation class='tableau' formula='#2024-02-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+          <calculation class='tableau' formula='#2024-03-27#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Data' id='Data_3664F26AC90A486EA57A4CE9F269A5B9'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.04n27vj11x6rzd1di54m00d6jith' name='Data' table='[Data$]' type='table'>
+                <columns gridOrigin='A1:R1247:no:A1:R1247:0' header='yes' outcome='2'>
+                  <column datatype='date' name='Date' ordinal='0' />
+                  <column datatype='string' name='Complaint/Type of Complaint or Compliment' ordinal='1' />
+                  <column datatype='string' name='1' ordinal='2' />
+                  <column datatype='string' name='2' ordinal='3' />
+                  <column datatype='string' name='3' ordinal='4' />
+                  <column datatype='string' name='4' ordinal='5' />
+                  <column datatype='string' name='5' ordinal='6' />
+                  <column datatype='string' name='Positive Reviews' ordinal='7' />
+                  <column datatype='string' name='Comb' ordinal='8' />
+                  <column datatype='string' name='Name' ordinal='9' />
+                  <column datatype='string' name='SiteofComplaint' ordinal='10' />
+                  <column datatype='string' name='Complaint Link if Relevant' ordinal='11' />
+                  <column datatype='string' name='Week' ordinal='12' />
+                  <column datatype='integer' name='Year' ordinal='13' />
+                  <column datatype='integer' name='MONTHNUM' ordinal='14' />
+                  <column datatype='string' name='F16' ordinal='15' />
+                  <column datatype='string' name='Order Number' ordinal='16' />
+                  <column datatype='string' name='DELETED' ordinal='17' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Highlight1' name='[Action1_7FAAF6C393AC43EEB5D027B2C367B46A]'>
+      <activation auto-clear='true' type='on-hover' />
+      <source dashboard='FragilePAK Reviews' type='sheet'>
+        <exclude-sheet name='Positive /  Negative' />
+        <exclude-sheet name='Reviews' />
+      </source>
+      <command command='tsc:brush'>
+        <param name='exclude' value='Positive /  Negative,Reviews' />
+        <param name='special-fields' value='all' />
+        <param name='target' value='FragilePAK Reviews' />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name='Issues'>
+      <repository-location id='Issues' path='/t/fragilepaktableau/workbooks/FragilePAKReviews' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Data (FragilePAK Review)' name='federated.05r0jrv128gpij1g1831o017sfvn' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+              <calculation class='tableau' formula='#2024-03-27#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.05r0jrv128gpij1g1831o017sfvn'>
+            <column datatype='string' name='[1]' role='dimension' type='nominal' />
+            <column datatype='string' name='[2]' role='dimension' type='nominal' />
+            <column datatype='string' name='[3]' role='dimension' type='nominal' />
+            <column datatype='string' name='[4]' role='dimension' type='nominal' />
+            <column datatype='string' name='[5]' role='dimension' type='nominal' />
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1105915244454977537]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; THEN [Date]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Date],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Date])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1105915244455919619]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1105915244454977537] &gt;= [Parameters].[Parameter 2] and [Calculation_1105915244454977537] &lt;= [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Week&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537]&lt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1105915244454977537]&gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3])&#13;&#10;END' />
+            </column>
+            <column caption='Incomplete Delivery Issue' datatype='integer' name='[Calculation_1105915244461051909]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [1]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Email Issue' datatype='integer' name='[Calculation_1105915244461400070]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [2]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Phone Issue' datatype='integer' name='[Calculation_1105915244461461511]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [3]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='HDS Issue' datatype='integer' name='[Calculation_1105915244461535240]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [4]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Other Issue' datatype='integer' name='[Calculation_1105915244461604873]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [5]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Today' datatype='date' name='[Calculation_1105915244469518351]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='today()' />
+            </column>
+            <column caption='Start' datatype='datetime' name='[Calculation_1105915244469579792]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATEADD(&apos;week&apos;,-6, today())' />
+            </column>
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_1105915244455919619]' derivation='None' name='[none:Calculation_1105915244455919619:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1105915244461051909]' derivation='Sum' name='[sum:Calculation_1105915244461051909:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461400070]' derivation='Sum' name='[sum:Calculation_1105915244461400070:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461461511]' derivation='Sum' name='[sum:Calculation_1105915244461461511:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461535240]' derivation='Sum' name='[sum:Calculation_1105915244461535240:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461604873]' derivation='Sum' name='[sum:Calculation_1105915244461604873:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1105915244455919619:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</column>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]' value='N' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='band-color' scope='rows' value='#00000000' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='band-color' scope='rows' value='#00000000' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='band-size' scope='rows' value='1' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='font-size' value='10' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{5BF21FEB-4881-434D-AB03-6C1661871D99}' />
+    </worksheet>
+    <worksheet name='Positive /  Negative'>
+      <repository-location id='PositiveNegative' path='/t/fragilepaktableau/workbooks/FragilePAKReviews' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Data (FragilePAK Review)' name='federated.05r0jrv128gpij1g1831o017sfvn' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+              <calculation class='tableau' formula='#2024-03-27#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.05r0jrv128gpij1g1831o017sfvn'>
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1105915244454977537]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; THEN [Date]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Date],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Date])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1105915244455919619]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1105915244454977537] &gt;= [Parameters].[Parameter 2] and [Calculation_1105915244454977537] &lt;= [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Week&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537]&lt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1105915244454977537]&gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3])&#13;&#10;END' />
+            </column>
+            <column caption='P/N' datatype='string' name='[Calculation_1105915244458065924]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Positive Reviews] = &apos;x&apos; THEN &apos;Positive&apos; ELSE &apos;Negative&apos; END' />
+            </column>
+            <column caption='Today' datatype='date' name='[Calculation_1105915244469518351]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='today()' />
+            </column>
+            <column caption='Start' datatype='datetime' name='[Calculation_1105915244469579792]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATEADD(&apos;week&apos;,-6, today())' />
+            </column>
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column caption='Positive Reviews Orginal' datatype='string' name='[Positive Reviews]' role='dimension' type='nominal' />
+            <column-instance column='[Date]' derivation='Count' name='[cnt:Date:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244455919619]' derivation='None' name='[none:Calculation_1105915244455919619:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1105915244458065924]' derivation='None' name='[none:Calculation_1105915244458065924:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Date]' derivation='Count' name='[pcto:cnt:Date:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' type='PctTotal' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1105915244455919619:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk]' value='p0.0%' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Pie' />
+            <encodings>
+              <color column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244458065924:nk]' />
+              <wedge-size column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' />
+              <size column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244458065924:nk]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>P/N:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244458065924:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Reviews:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>% of Total:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{C5B1069E-B587-4E05-ABF1-A2E6A1091AD1}' />
+    </worksheet>
+    <worksheet name='Reviews'>
+      <repository-location id='Reviews' path='/t/fragilepaktableau/workbooks/FragilePAKReviews' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Data (FragilePAK Review)' name='federated.05r0jrv128gpij1g1831o017sfvn' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+              <calculation class='tableau' formula='#2024-03-27#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.05r0jrv128gpij1g1831o017sfvn'>
+            <column datatype='string' name='[1]' role='dimension' type='nominal' />
+            <column datatype='string' name='[2]' role='dimension' type='nominal' />
+            <column datatype='string' name='[3]' role='dimension' type='nominal' />
+            <column datatype='string' name='[4]' role='dimension' type='nominal' />
+            <column datatype='string' name='[5]' role='dimension' type='nominal' />
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1105915244454977537]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; THEN [Date]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Date],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Date])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1105915244455919619]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1105915244454977537] &gt;= [Parameters].[Parameter 2] and [Calculation_1105915244454977537] &lt;= [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Week&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537]&lt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1105915244454977537]&gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3])&#13;&#10;END' />
+            </column>
+            <column caption='Incomplete Delivery Issue' datatype='integer' name='[Calculation_1105915244461051909]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [1]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Email Issue' datatype='integer' name='[Calculation_1105915244461400070]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [2]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Phone Issue' datatype='integer' name='[Calculation_1105915244461461511]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [3]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='HDS Issue' datatype='integer' name='[Calculation_1105915244461535240]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [4]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Other Issue' datatype='integer' name='[Calculation_1105915244461604873]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [5]  = &apos;X&apos; Then 1 ELSE 0 END' />
+            </column>
+            <column caption='Total Issues' datatype='integer' name='[Calculation_1105915244462432266]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1105915244461400070]+[Calculation_1105915244461535240]+[Calculation_1105915244461051909]+[Calculation_1105915244461604873]+[Calculation_1105915244461461511]' />
+            </column>
+            <column caption='Negative Reviews' datatype='integer' name='[Calculation_1105915244462800907]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Positive Reviews] = &quot;x&quot; THEN 0 ELSE 1 END' />
+            </column>
+            <column caption='Positive Reviews' datatype='integer' name='[Calculation_1105915244463050764]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Positive Reviews] = &quot;x&quot; THEN 1 ELSE 0 END' />
+            </column>
+            <column caption='% Negative Reviews' datatype='real' name='[Calculation_1105915244463464461]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Calculation_1105915244462800907]) / (SUM([Calculation_1105915244463050764]) + SUM([Calculation_1105915244462800907]))' />
+            </column>
+            <column caption='Issues Per Review' datatype='real' name='[Calculation_1105915244468137998]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Calculation_1105915244462432266]) / SUM([Calculation_1105915244462800907])' />
+            </column>
+            <column caption='Today' datatype='date' name='[Calculation_1105915244469518351]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='today()' />
+            </column>
+            <column caption='Start' datatype='datetime' name='[Calculation_1105915244469579792]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATEADD(&apos;week&apos;,-6, today())' />
+            </column>
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column caption='Positive Reviews Orginal' datatype='string' name='[Positive Reviews]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1105915244454977537]' derivation='None' name='[none:Calculation_1105915244454977537:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1105915244455919619]' derivation='None' name='[none:Calculation_1105915244455919619:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1105915244461051909]' derivation='Sum' name='[sum:Calculation_1105915244461051909:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461400070]' derivation='Sum' name='[sum:Calculation_1105915244461400070:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461461511]' derivation='Sum' name='[sum:Calculation_1105915244461461511:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461535240]' derivation='Sum' name='[sum:Calculation_1105915244461535240:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244461604873]' derivation='Sum' name='[sum:Calculation_1105915244461604873:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244462432266]' derivation='Sum' name='[sum:Calculation_1105915244462432266:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244462800907]' derivation='Sum' name='[sum:Calculation_1105915244462800907:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244463050764]' derivation='Sum' name='[sum:Calculation_1105915244463050764:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244463464461]' derivation='User' name='[usr:Calculation_1105915244463464461:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244468137998]' derivation='User' name='[usr:Calculation_1105915244468137998:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462432266:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[usr:Calculation_1105915244468137998:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462800907:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244463050764:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[usr:Calculation_1105915244463464461:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462432266:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[usr:Calculation_1105915244468137998:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462800907:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244463050764:qk]&quot;</bucket>
+              <bucket>&quot;[federated.05r0jrv128gpij1g1831o017sfvn].[usr:Calculation_1105915244463464461:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1105915244455919619:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</column>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]' value='101' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[usr:Calculation_1105915244463464461:qk]' value='p0.0%' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461400070:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461535240:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461051909:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461604873:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244461461511:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462432266:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462800907:qk]' value='N' />
+            <format attr='text-format' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244463050764:qk]' value='N' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]' value='212' />
+            <format attr='band-color' scope='rows' value='#00000000' />
+            <format attr='background-color' field='[federated.05r0jrv128gpij1g1831o017sfvn].[sum:Calculation_1105915244462432266:qk]' value='#ffffff' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='band-color' scope='rows' value='#00000000' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='band-size' scope='rows' value='1' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+            <format attr='font-size' value='10' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]</rows>
+        <cols total='true'>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]</cols>
+      </table>
+      <simple-id uuid='{556F5A2F-5330-415E-A414-7BE29E549036}' />
+    </worksheet>
+    <worksheet name='Reviews By Site'>
+      <repository-location id='ReviewsBySite' path='/t/fragilepaktableau/workbooks/FragilePAKReviews' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Data (FragilePAK Review)' name='federated.05r0jrv128gpij1g1831o017sfvn' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+              <calculation class='tableau' formula='#2024-03-27#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.05r0jrv128gpij1g1831o017sfvn'>
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1105915244454977537]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; THEN [Date]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Date],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Date])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1105915244455919619]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1105915244454977537] &gt;= [Parameters].[Parameter 2] and [Calculation_1105915244454977537] &lt;= [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Week&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537]&lt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1105915244454977537]&gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3])&#13;&#10;END' />
+            </column>
+            <column caption='Today' datatype='date' name='[Calculation_1105915244469518351]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='today()' />
+            </column>
+            <column caption='Start' datatype='datetime' name='[Calculation_1105915244469579792]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATEADD(&apos;week&apos;,-6, today())' />
+            </column>
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column caption='Siteof Complaint' datatype='string' name='[SiteofComplaint]' role='dimension' type='nominal' />
+            <column-instance column='[Date]' derivation='Count' name='[cnt:Date:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244454977537]' derivation='None' name='[none:Calculation_1105915244454977537:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1105915244455919619]' derivation='None' name='[none:Calculation_1105915244455919619:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SiteofComplaint]' derivation='None' name='[none:SiteofComplaint:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Date]' derivation='Count' name='[pcto:cnt:Date:qk:2]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' type='PctTotal' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1105915244455919619:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <manual-sort column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;Birdseye&quot;</bucket>
+              <bucket>&quot;Twitter&quot;</bucket>
+              <bucket>&quot;Google&quot;</bucket>
+              <bucket>&quot;Trustpilot&quot;</bucket>
+              <bucket>&quot;BBB&quot;</bucket>
+              <bucket>&quot;Yelp&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' scope='rows' value='Reviews' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='text-format' id='refline0' value='n#,##0.00;-#,##0.00' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' value='Site'>
+              <formatted-text>
+                <run>Site</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk:2]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' enable-instant-analytics='true' formula='average' id='refline0' label-type='automatic' probability='95' scope='per-table' value-column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' z-order='1' />
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Aggregation Selected:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Site:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Reviews:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>% of Total:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk:2]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]</rows>
+        <cols>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]</cols>
+      </table>
+      <simple-id uuid='{BE4A575B-4DB3-466D-9339-161304DE808A}' />
+    </worksheet>
+    <worksheet name='Reviews By Site (2)'>
+      <repository-location id='ReviewsBySite2' path='/t/fragilepaktableau/workbooks/FragilePAKReviews' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Data (FragilePAK Review)' name='federated.05r0jrv128gpij1g1831o017sfvn' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+              <calculation class='tableau' formula='#2024-03-27#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.05r0jrv128gpij1g1831o017sfvn'>
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1105915244454977537]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; THEN [Date]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[Date],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Date])&#13;&#10;When &apos;Quarter&apos; Then DATETRUNC(&apos;quarter&apos;,[Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1105915244455919619]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 1]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1105915244454977537] &gt;= [Parameters].[Parameter 2] and [Calculation_1105915244454977537] &lt;= [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Week&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537]&lt;= DATEADD(&apos;week&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1105915244454977537]&gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 3])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1105915244454977537] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2]) AND [Calculation_1105915244454977537] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 3])&#13;&#10;END' />
+            </column>
+            <column caption='Today' datatype='date' name='[Calculation_1105915244469518351]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='today()' />
+            </column>
+            <column caption='Start' datatype='datetime' name='[Calculation_1105915244469579792]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATEADD(&apos;week&apos;,-6, today())' />
+            </column>
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column caption='Siteof Complaint' datatype='string' name='[SiteofComplaint]' role='dimension' type='nominal' />
+            <column-instance column='[Date]' derivation='Count' name='[cnt:Date:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1105915244455919619]' derivation='None' name='[none:Calculation_1105915244455919619:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SiteofComplaint]' derivation='None' name='[none:SiteofComplaint:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Date]' derivation='Count' name='[pcto:cnt:Date:qk:3]' pivot='key' type='quantitative'>
+              <table-calc ordering-field='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' ordering-type='Field' type='PctTotal' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1105915244455919619:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <manual-sort column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;Birdseye&quot;</bucket>
+              <bucket>&quot;Twitter&quot;</bucket>
+              <bucket>&quot;Google&quot;</bucket>
+              <bucket>&quot;Trustpilot&quot;</bucket>
+              <bucket>&quot;BBB&quot;</bucket>
+              <bucket>&quot;Yelp&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='text-format' id='refline0' value='n#,##0.00;-#,##0.00' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='color' field='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' value='Site'>
+              <formatted-text>
+                <run>Site</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Pie' />
+            <encodings>
+              <color column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' />
+              <wedge-size column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' />
+              <size column='[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk:3]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' />
+              <text column='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Site:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Reviews:&#9;</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>% of Total:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk:3]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{F671C241-205A-41AE-AF16-E00571DF1B68}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='FragilePAK Reviews'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/FragilePAKReviews/FragilePAKReviews?rev=' id='FragilePAKReviews' path='/t/fragilepaktableau/workbooks/FragilePAKReviews' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='900' maxwidth='1000' minheight='900' minwidth='1000' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Aggregation' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+          <calculation class='tableau' formula='&quot;Week&quot;' />
+          <members>
+            <member value='&quot;Day&quot;' />
+            <member value='&quot;Week&quot;' />
+            <member value='&quot;Month&quot;' />
+          </members>
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469579792]' caption='Start Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+          <calculation class='tableau' formula='#2024-02-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.05r0jrv128gpij1g1831o017sfvn].[Calculation_1105915244469518351]' caption='End Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-27#'>
+          <calculation class='tableau' formula='#2024-03-27#' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='9020' id='17' param='vert' type-v2='layout-flow' w='98400' x='800' y='889'>
+            <zone h='9020' id='15' type-v2='layout-basic' w='98400' x='800' y='889'>
+              <zone fixed-size='160' h='9020' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='32800' x='66400' y='889'>
+                <zone h='4510' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='32800' x='66400' y='889'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='4510' id='10' mode='datetime' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='32800' x='66400' y='5399'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='9020' id='18' type-v2='title' w='40300' x='800' y='889'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='9020' id='8' mode='compact' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='25300' x='41100' y='889'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='32444' id='19' name='Reviews' w='98400' x='800' y='66667'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='20424' id='13' name='Positive /  Negative' show-title='false' w='24200' x='75000' y='9909'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='15334' id='12' name='Reviews By Site' pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' type-v2='color' w='24200' x='75000' y='30333'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='56758' id='11' name='Reviews By Site' w='74200' x='800' y='9909'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='21000' id='22' name='Reviews By Site (2)' show-title='false' w='24200' x='75000' y='45667'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='1300' minheight='1300' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='26' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98222' id='25' param='vert' type-v2='layout-flow' w='98400' x='800' y='889'>
+                <zone h='9020' id='18' type-v2='title' w='40300' x='800' y='889'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='9020' id='8' mode='compact' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='25300' x='41100' y='889'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4510' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='32800' x='66400' y='889'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4510' id='10' mode='datetime' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='32800' x='66400' y='5399'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='56758' id='11' is-fixed='true' name='Reviews By Site' w='74200' x='800' y='9909'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='15334' id='12' name='Reviews By Site' pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' type-v2='color' w='24200' x='75000' y='30333'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='176' h='20424' id='13' is-fixed='true' name='Positive /  Negative' show-title='false' w='24200' x='75000' y='9909'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='181' h='21000' id='22' is-fixed='true' name='Reviews By Site (2)' show-title='false' w='24200' x='75000' y='45667'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='32444' id='19' is-fixed='true' name='Reviews' w='98400' x='800' y='66667'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{89320F77-971D-4CFA-ABD4-089E38124E91}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Positive /  Negative'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244458065924:nk]' type='color' />
+            <card pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[cnt:Date:qk]' type='size' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244458065924:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{DED7DF81-6AB4-44AD-A9A0-C3191A320D29}' />
+    </window>
+    <window class='worksheet' name='Reviews'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='compact' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Calculation_1105915244454977537:ok]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{D26DEC82-58CB-44A3-9DE4-512A36159956}' />
+    </window>
+    <window class='worksheet' name='Issues'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='compact' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[:Measure Names]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Calculation_1105915244454977537:ok]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{DD670453-120A-46DC-B168-012D8A9C277C}' />
+    </window>
+    <window class='worksheet' name='Reviews By Site'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='compact' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+            <card pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{05D0A954-6FE7-4CF8-8D4E-F15F104DF022}' />
+    </window>
+    <window class='worksheet' name='Reviews By Site (2)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='compact' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 3]' type='parameter' />
+            <card pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]' type='color' />
+            <card pane-specification-id='0' param='[federated.05r0jrv128gpij1g1831o017sfvn].[pcto:cnt:Date:qk:3]' type='size' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244454977537:ok]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244455919619:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[none:SiteofComplaint:nk]</field>
+            <field>[federated.05r0jrv128gpij1g1831o017sfvn].[yr:Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{8AFA6154-8521-4840-AE6F-BF9A0B5FE23F}' />
+    </window>
+    <window class='dashboard' name='FragilePAK Reviews'>
+      <viewpoints>
+        <viewpoint name='Positive /  Negative'>
+          <zoom type='entire-view' />
+          <highlight field='[federated.05r0jrv128gpij1g1831o017sfvn].[none:Calculation_1105915244458065924:nk]'>
+            <bucket-selection />
+          </highlight>
+        </viewpoint>
+        <viewpoint name='Reviews' />
+        <viewpoint name='Reviews By Site'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Reviews By Site (2)'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{9C9AD75F-7DE5-4138-83CE-02292B548EDE}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,10 @@
+[
+ {
+  "name": "cp_notes",
+  "label": "probe",
+  "file": "SQL_OPTIMIZED/_compare/probe/cp_notes.sql",
+  "seconds": 0.57,
+  "rows": 678,
+  "cols": 6
+ }
+]

@@ -1,0 +1,2095 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelRelationshipPerfOptions.true...ObjectModelRelationshipPerfOptions />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/NoteCodes-LFSummary?rev=1.3' id='NoteCodes-LFSummary' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+        <calculation class='tableau' formula='#2024-02-14#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+        <calculation class='tableau' formula='#2024-03-14#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...source-field='[federated.0oomxqx1pixia819qq44g132yeui].[NoteCode]' caption='Note' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;LF&quot;'>
+        <calculation class='tableau' formula='&quot;LF&quot;' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet_AppointmentSPN_OrderNotes (tagnet)' inline='true' name='federated.0oomxqx1pixia819qq44g132yeui' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1bc00dk0f735i40zkdcjo0956sf3'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_OrderNotes' table='[dbo].[tagnet_AppointmentSPN_OrderNotes]' type='table' />
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_OrderNotes' table='[dbo].[tagnet_AppointmentSPN_OrderNotes]' type='table' />
+          <relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_PartnerOrderHeaders' table='[dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders]' type='table' />
+          <relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_Partners' table='[dbo].[tagnet_AppointmentSPN_Partners]' type='table' />
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <cols>
+          <map key='[AllowDimWeightToOverwritePhysicalWeight]' value='[tagnet_AppointmentSPN_Partners].[AllowDimWeightToOverwritePhysicalWeight]' />
+          <map key='[AltLookup]' value='[tagnet_AppointmentSPN_Partners].[AltLookup]' />
+          <map key='[AssignedServiceProvider]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[AssignedServiceProvider]' />
+          <map key='[AutoAssignPrimaryOrderID]' value='[tagnet_AppointmentSPN_Partners].[AutoAssignPrimaryOrderID]' />
+          <map key='[BillingCompanyNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[BillingCompanyNumber]' />
+          <map key='[BillingControlNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[BillingControlNumber]' />
+          <map key='[BillingSubmissionDate]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[BillingSubmissionDate]' />
+          <map key='[COPSBillingCompany]' value='[tagnet_AppointmentSPN_Partners].[COPSBillingCompany]' />
+          <map key='[COPSBillingCustomer]' value='[tagnet_AppointmentSPN_Partners].[COPSBillingCustomer]' />
+          <map key='[COPSPayCompany]' value='[tagnet_AppointmentSPN_Partners].[COPSPayCompany]' />
+          <map key='[COPSPayCustomer]' value='[tagnet_AppointmentSPN_Partners].[COPSPayCustomer]' />
+          <map key='[CustomerEmailRecepients]' value='[tagnet_AppointmentSPN_Partners].[CustomerEmailRecepients]' />
+          <map key='[DateAdded]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[DateAdded]' />
+          <map key='[DateUpdated]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[DateUpdated]' />
+          <map key='[DimWeightFactor]' value='[tagnet_AppointmentSPN_Partners].[DimWeightFactor]' />
+          <map key='[IsVisiableToServicePartner]' value='[tagnet_AppointmentSPN_OrderNotes].[IsVisiableToServicePartner]' />
+          <map key='[IsVisibleToCustomer]' value='[tagnet_AppointmentSPN_OrderNotes].[IsVisibleToCustomer]' />
+          <map key='[LastControlNumberIssued]' value='[tagnet_AppointmentSPN_Partners].[LastControlNumberIssued]' />
+          <map key='[LastEDIControlNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[LastEDIControlNumber]' />
+          <map key='[LastInterchangeControlNumber]' value='[tagnet_AppointmentSPN_Partners].[LastInterchangeControlNumber]' />
+          <map key='[LegacyCompanyNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[LegacyCompanyNumber]' />
+          <map key='[LegacyControlNumber]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[LegacyControlNumber]' />
+          <map key='[NoteCode]' value='[tagnet_AppointmentSPN_OrderNotes].[NoteCode]' />
+          <map key='[NoteDate]' value='[tagnet_AppointmentSPN_OrderNotes].[NoteDate]' />
+          <map key='[Note]' value='[tagnet_AppointmentSPN_OrderNotes].[Note]' />
+          <map key='[Order_RE]' value='[tagnet_AppointmentSPN_OrderNotes].[Order_RE]' />
+          <map key='[OrderedBy]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[OrderedBy]' />
+          <map key='[PartnerAccountTypeId]' value='[tagnet_AppointmentSPN_Partners].[PartnerAccountTypeId]' />
+          <map key='[PartnerID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[PartnerID]' />
+          <map key='[PartnerID (tagnet_AppointmentSPN_Partners)]' value='[tagnet_AppointmentSPN_Partners].[PartnerID]' />
+          <map key='[PartnerID]' value='[tagnet_AppointmentSPN_OrderNotes].[PartnerID]' />
+          <map key='[PartnerName]' value='[tagnet_AppointmentSPN_Partners].[PartnerName]' />
+          <map key='[PartnerPrefix]' value='[tagnet_AppointmentSPN_Partners].[PartnerPrefix]' />
+          <map key='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID]' value='[tagnet_AppointmentSPN_OrderNotes].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerUniqueIdentifier]' value='[tagnet_AppointmentSPN_Partners].[PartnerUniqueIdentifier]' />
+          <map key='[QuoteID]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[QuoteID]' />
+          <map key='[Reference1Label]' value='[tagnet_AppointmentSPN_Partners].[Reference1Label]' />
+          <map key='[Reference1]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[Reference1]' />
+          <map key='[Reference2Label]' value='[tagnet_AppointmentSPN_Partners].[Reference2Label]' />
+          <map key='[Reference2]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[Reference2]' />
+          <map key='[Reference3Label]' value='[tagnet_AppointmentSPN_Partners].[Reference3Label]' />
+          <map key='[Reference4Label]' value='[tagnet_AppointmentSPN_Partners].[Reference4Label]' />
+          <map key='[ScannedPaperworkRequired]' value='[tagnet_AppointmentSPN_Partners].[ScannedPaperworkRequired]' />
+          <map key='[ServiceLevel]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[ServiceLevel]' />
+          <map key='[ShipperName]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[ShipperName]' />
+          <map key='[Source]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[Source]' />
+          <map key='[StatusCode]' value='[tagnet_AppointmentSPN_PartnerOrderHeaders].[StatusCode]' />
+          <map key='[WorkflowId]' value='[tagnet_AppointmentSPN_Partners].[WorkflowId]' />
+          <map key='[noteID]' value='[tagnet_AppointmentSPN_OrderNotes].[noteID]' />
+          <map key='[username]' value='[tagnet_AppointmentSPN_OrderNotes].[username]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>noteID</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[noteID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>noteID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[NoteDate]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>NoteDate</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>username</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[username]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>username</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[NoteCode]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>NoteCode</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Note</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Note]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>Note</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Order_RE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Order_RE]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>Order_RE</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsVisibleToCustomer</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsVisibleToCustomer]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>IsVisibleToCustomer</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsVisiableToServicePartner</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsVisiableToServicePartner]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_OrderNotes]</parent-name>
+            <remote-alias>IsVisiableToServicePartner</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID (tagnet_AppointmentSPN_PartnerOrderHeaders)]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StatusCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[StatusCode]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>StatusCode</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>1</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateUpdated</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateUpdated]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>DateUpdated</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShipperName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ShipperName]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>ShipperName</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>60</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>QuoteID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[QuoteID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>QuoteID</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference1]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>Reference1</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference2]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>Reference2</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AssignedServiceProvider</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AssignedServiceProvider]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>AssignedServiceProvider</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastEDIControlNumber</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LastEDIControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>LastEDIControlNumber</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>16</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LegacyCompanyNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[LegacyCompanyNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>LegacyCompanyNumber</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>3</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LegacyControlNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[LegacyControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>LegacyControlNumber</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillingSubmissionDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[BillingSubmissionDate]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>BillingSubmissionDate</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillingCompanyNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[BillingCompanyNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>BillingCompanyNumber</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>3</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BillingControlNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[BillingControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>BillingControlNumber</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderedBy</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderedBy]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>OrderedBy</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Source]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_PartnerOrderHeaders]</parent-name>
+            <remote-alias>Source</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID (tagnet_AppointmentSPN_Partners)]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrefix</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrefix]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>PartnerPrefix</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>4</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference1Label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference1Label]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>Reference1Label</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference2Label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference2Label]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>Reference2Label</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastControlNumberIssued</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[LastControlNumberIssued]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>LastControlNumberIssued</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>19</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIGINT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SBIGINT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COPSBillingCompany</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[COPSBillingCompany]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>COPSBillingCompany</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>3</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COPSBillingCustomer</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[COPSBillingCustomer]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>COPSBillingCustomer</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>5</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference3Label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference3Label]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>Reference3Label</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference4Label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference4Label]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>Reference4Label</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AutoAssignPrimaryOrderID</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[AutoAssignPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>AutoAssignPrimaryOrderID</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AllowDimWeightToOverwritePhysicalWeight</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[AllowDimWeightToOverwritePhysicalWeight]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>AllowDimWeightToOverwritePhysicalWeight</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DimWeightFactor</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[DimWeightFactor]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>DimWeightFactor</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AltLookup</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AltLookup]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>AltLookup</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COPSPayCompany</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[COPSPayCompany]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>COPSPayCompany</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>3</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COPSPayCustomer</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[COPSPayCustomer]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>COPSPayCustomer</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>5</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ScannedPaperworkRequired</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[ScannedPaperworkRequired]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>ScannedPaperworkRequired</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CustomerEmailRecepients</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CustomerEmailRecepients]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>CustomerEmailRecepients</remote-alias>
+            <ordinal>49</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>200</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerUniqueIdentifier</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[PartnerUniqueIdentifier]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>PartnerUniqueIdentifier</remote-alias>
+            <ordinal>50</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WorkflowId</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[WorkflowId]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>WorkflowId</remote-alias>
+            <ordinal>51</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerAccountTypeId</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[PartnerAccountTypeId]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>PartnerAccountTypeId</remote-alias>
+            <ordinal>52</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastInterchangeControlNumber</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[LastInterchangeControlNumber]</local-name>
+            <parent-name>[tagnet_AppointmentSPN_Partners]</parent-name>
+            <remote-alias>LastInterchangeControlNumber</remote-alias>
+            <ordinal>53</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Allow Dim Weight To Overwrite Physical Weight' datatype='boolean' name='[AllowDimWeightToOverwritePhysicalWeight]' role='dimension' type='nominal' />
+      <column caption='Alt Lookup' datatype='string' name='[AltLookup]' role='dimension' type='nominal' />
+      <column caption='Assigned Service Provider' datatype='string' name='[AssignedServiceProvider]' role='dimension' type='nominal' />
+      <column caption='Auto Assign Primary Order ID' datatype='boolean' name='[AutoAssignPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='Billing Company Number' datatype='integer' name='[BillingCompanyNumber]' role='dimension' type='ordinal' />
+      <column caption='Billing Control Number' datatype='integer' name='[BillingControlNumber]' role='dimension' type='ordinal' />
+      <column caption='Billing Submission Date' datatype='datetime' name='[BillingSubmissionDate]' role='dimension' type='ordinal' />
+      <column caption='COPS Billing Company' datatype='integer' name='[COPSBillingCompany]' role='measure' type='quantitative' />
+      <column caption='COPS Billing Customer' datatype='integer' name='[COPSBillingCustomer]' role='measure' type='quantitative' />
+      <column caption='COPS Pay Company' datatype='integer' name='[COPSPayCompany]' role='measure' type='quantitative' />
+      <column caption='COPS Pay Customer' datatype='integer' name='[COPSPayCustomer]' role='measure' type='quantitative' />
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_1579637590159040512]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='Note Code Filter' datatype='boolean' name='[Calculation_1579637590164082689]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [NoteCode] = [Parameters].[Parameter 3] THEN TRUE ELSE FALSE END' />
+      </column>
+      <column caption='30Days' datatype='date' name='[Calculation_1579637590168059908]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY() - 30' />
+      </column>
+      <column caption='Yesterday' datatype='date' name='[Calculation_1579637590168186885]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY() -1' />
+      </column>
+      <column caption='Customer Email Recepients' datatype='string' name='[CustomerEmailRecepients]' role='dimension' type='nominal' />
+      <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+      <column caption='Date Updated' datatype='datetime' name='[DateUpdated]' role='dimension' type='ordinal' />
+      <column caption='Dim Weight Factor' datatype='integer' name='[DimWeightFactor]' role='measure' type='quantitative' />
+      <column caption='Is Visiable To Service Partner' datatype='boolean' name='[IsVisiableToServicePartner]' role='dimension' type='nominal' />
+      <column caption='Is Visible To Customer' datatype='boolean' name='[IsVisibleToCustomer]' role='dimension' type='nominal' />
+      <column caption='Last Control Number Issued' datatype='integer' name='[LastControlNumberIssued]' role='measure' type='quantitative' />
+      <column caption='Last EDI Control Number' datatype='string' name='[LastEDIControlNumber]' role='dimension' type='nominal' />
+      <column caption='Last Interchange Control Number' datatype='integer' name='[LastInterchangeControlNumber]' role='dimension' type='ordinal' />
+      <column caption='Legacy Company Number' datatype='integer' name='[LegacyCompanyNumber]' role='dimension' type='ordinal' />
+      <column caption='Legacy Control Number' datatype='integer' name='[LegacyControlNumber]' role='dimension' type='ordinal' />
+      <column caption='Note Code' datatype='string' name='[NoteCode]' role='dimension' type='nominal' />
+      <column caption='Note Date' datatype='datetime' name='[NoteDate]' role='dimension' type='ordinal' />
+      <column caption='Order RE' datatype='string' name='[Order_RE]' role='dimension' type='nominal' />
+      <column caption='Ordered By' datatype='string' name='[OrderedBy]' role='dimension' type='nominal' />
+      <column caption='Partner Account Type Id' datatype='string' name='[PartnerAccountTypeId]' role='dimension' type='nominal' />
+      <column caption='PartnerID (tagnet AppointmentSPN PartnerOrderHeaders)' datatype='integer' name='[PartnerID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' role='dimension' type='ordinal' />
+      <column caption='PartnerID (tagnet AppointmentSPN Partners)' datatype='integer' name='[PartnerID (tagnet_AppointmentSPN_Partners)]' role='dimension' type='ordinal' />
+      <column caption='Partner ID' datatype='integer' datatype-customized='true' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='Partner Name' datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+      <column caption='Partner Prefix' datatype='string' name='[PartnerPrefix]' role='dimension' type='nominal' />
+      <column caption='PartnerPrimaryOrderID (tagnet AppointmentSPN PartnerOrderHeaders)' datatype='string' name='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' role='dimension' type='nominal' />
+      <column caption='PRO Number' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='Partner Unique Identifier' datatype='string' name='[PartnerUniqueIdentifier]' role='dimension' type='nominal' />
+      <column caption='Quote ID' datatype='string' name='[QuoteID]' role='dimension' type='nominal' />
+      <column caption='Scanned Paperwork Required' datatype='boolean' name='[ScannedPaperworkRequired]' role='dimension' type='nominal' />
+      <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+      <column caption='Shipper Name' datatype='string' name='[ShipperName]' role='dimension' type='nominal' />
+      <column caption='Status Code' datatype='string' name='[StatusCode]' role='dimension' type='nominal' />
+      <column caption='Workflow Id' datatype='string' name='[WorkflowId]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_AppointmentSPN_OrderNotes' datatype='table' name='[__tableau_internal_object_id__].[tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_AppointmentSPN_PartnerOrderHeaders' datatype='table' name='[__tableau_internal_object_id__].[tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_AppointmentSPN_Partners' datatype='table' name='[__tableau_internal_object_id__].[tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA]' role='measure' type='quantitative' />
+      <column caption='Note ID' datatype='string' name='[noteID]' role='dimension' type='nominal' />
+      <column caption='Username' datatype='string' name='[username]' role='dimension' type='nominal' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' _.fcp.SchemaViewerObjectModel.true...common-percentage='0.75133' _.fcp.SchemaViewerObjectModel.true...user-set-layout-v2='true' dim-ordering='alphabetic' measure-ordering='alphabetic' parameter-percentage='0.24867' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+          <calculation class='tableau' formula='#2024-02-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+          <calculation class='tableau' formula='#2024-03-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...source-field='[federated.0oomxqx1pixia819qq44g132yeui].[NoteCode]' caption='Note' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;LF&quot;'>
+          <calculation class='tableau' formula='&quot;LF&quot;' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='tagnet_AppointmentSPN_OrderNotes' id='tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9'>
+            <properties context=''>
+              <relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_OrderNotes' table='[dbo].[tagnet_AppointmentSPN_OrderNotes]' type='table' />
+            </properties>
+          </object>
+          <object caption='tagnet_AppointmentSPN_PartnerOrderHeaders' id='tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D'>
+            <properties context=''>
+              <relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_PartnerOrderHeaders' table='[dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders]' type='table' />
+            </properties>
+          </object>
+          <object caption='tagnet_AppointmentSPN_Partners' id='tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA'>
+            <properties context=''>
+              <relation connection='sqlserver.1bc00dk0f735i40zkdcjo0956sf3' name='tagnet_AppointmentSPN_Partners' table='[dbo].[tagnet_AppointmentSPN_Partners]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerPrimaryOrderID]' />
+              <expression op='[PartnerPrimaryOrderID (tagnet_AppointmentSPN_PartnerOrderHeaders)]' />
+            </expression>
+            <first-end-point object-id='tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9' />
+            <second-end-point object-id='tagnet_AppointmentSPN_PartnerOrderHeaders_3D1B0C41F61A4A6C9FAEC7F3F935568D' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerID]' />
+              <expression op='[PartnerID (tagnet_AppointmentSPN_Partners)]' />
+            </expression>
+            <first-end-point object-id='tagnet_AppointmentSPN_OrderNotes_FADBEB2EB47E442FB14ACAD914827CA9' />
+            <second-end-point _.fcp.ObjectModelRelationshipPerfOptions.true...is-db-set-unique-key='true' object-id='tagnet_AppointmentSPN_Partners_FCC2CD7F1B594B1F96C21A58E84071DA' unique-key='true' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Link to Tagnet' name='[Action1_85BA4F80B9C94F498738231E21EAB80F]'>
+      <source dashboard='Note Code Report' type='sheet' />
+      <link caption='' expression='http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[PartnerID]&gt;&amp;ppoi=&lt;[PartnerPrimaryOrderID]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='tagnet_AppointmentSPN_OrderNotes (tagnet)' name='federated.0oomxqx1pixia819qq44g132yeui' />
+    </datasources>
+    <datasource-dependencies datasource='federated.0oomxqx1pixia819qq44g132yeui'>
+      <column caption='Partner ID' datatype='integer' datatype-customized='true' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='PRO Number' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='LF Code Weekly Totals'>
+      <repository-location id='LFCodeWeeklyTotals' path='/t/fragilepaktableau/workbooks/NoteCodes-LFSummary' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_AppointmentSPN_OrderNotes (tagnet)' name='federated.0oomxqx1pixia819qq44g132yeui' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+              <calculation class='tableau' formula='#2024-03-14#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0oomxqx1pixia819qq44g132yeui'>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1579637590159040512]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='30Days' datatype='date' name='[Calculation_1579637590168059908]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() - 30' />
+            </column>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1579637590168186885]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() -1' />
+            </column>
+            <column caption='Note Code' datatype='string' name='[NoteCode]' role='dimension' type='nominal' />
+            <column caption='Note Date' datatype='datetime' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column caption='PRO Number' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1579637590159040512]' derivation='None' name='[none:Calculation_1579637590159040512:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteCode]' derivation='None' name='[none:NoteCode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteDate]' derivation='Week' name='[wk:NoteDate:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1579637590159040512:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]'>
+            <groupfilter function='member' level='[none:NoteCode:nk]' member='&quot;LF&quot;' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]</column>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='286' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[wk:NoteDate:ok]' value='58' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[federated.0oomxqx1pixia819qq44g132yeui].[wk:NoteDate:ok]</cols>
+      </table>
+      <simple-id uuid='{DCECEA2D-55FC-4AC2-89E2-0B5C38DF6F30}' />
+    </worksheet>
+    <worksheet name='LF Codes'>
+      <repository-location id='LFCodes' path='/t/fragilepaktableau/workbooks/NoteCodes-LFSummary' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_AppointmentSPN_OrderNotes (tagnet)' name='federated.0oomxqx1pixia819qq44g132yeui' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+              <calculation class='tableau' formula='#2024-03-14#' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0oomxqx1pixia819qq44g132yeui'>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1579637590159040512]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='30Days' datatype='date' name='[Calculation_1579637590168059908]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() - 30' />
+            </column>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1579637590168186885]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() -1' />
+            </column>
+            <column caption='Note Code' datatype='string' name='[NoteCode]' role='dimension' type='nominal' />
+            <column caption='Note Date' datatype='datetime' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Note]' role='dimension' type='nominal' />
+            <column caption='PRO Number' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1579637590159040512]' derivation='None' name='[none:Calculation_1579637590159040512:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Note]' derivation='None' name='[none:Note:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteCode]' derivation='None' name='[none:NoteCode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[pcto:cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' type='PctTotal' />
+            </column-instance>
+            <column-instance column='[NoteDate]' derivation='Week' name='[wk:NoteDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[NoteDate]' derivation='Year' name='[yr:NoteDate:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1579637590159040512:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]' direction='DESC' using='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' />
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]'>
+            <groupfilter function='member' level='[none:NoteCode:nk]' member='&quot;LF&quot;' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]</column>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='286' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[wk:NoteDate:ok]' value='58' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' />
+              <tooltip column='[federated.0oomxqx1pixia819qq44g132yeui].[pcto:cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]</rows>
+        <cols total='true'>([federated.0oomxqx1pixia819qq44g132yeui].[yr:NoteDate:ok] / [federated.0oomxqx1pixia819qq44g132yeui].[wk:NoteDate:ok])</cols>
+      </table>
+      <simple-id uuid='{114F6BE1-25A6-4161-B79F-C2FF31AE1AAF}' />
+    </worksheet>
+    <worksheet name='Note Codes'>
+      <repository-location id='NoteCodes' path='/t/fragilepaktableau/workbooks/NoteCodes-LFSummary' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>&lt;Sheet Name&gt; - &lt;</run>
+            <run>[Parameters].[Parameter 3]</run>
+            <run>&gt; </run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_AppointmentSPN_OrderNotes (tagnet)' name='federated.0oomxqx1pixia819qq44g132yeui' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+              <calculation class='tableau' formula='#2024-03-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...source-field='[federated.0oomxqx1pixia819qq44g132yeui].[NoteCode]' caption='Note' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;LF&quot;'>
+              <calculation class='tableau' formula='&quot;LF&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0oomxqx1pixia819qq44g132yeui'>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1579637590159040512]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='Note Code Filter' datatype='boolean' name='[Calculation_1579637590164082689]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteCode] = [Parameters].[Parameter 3] THEN TRUE ELSE FALSE END' />
+            </column>
+            <column caption='30Days' datatype='date' name='[Calculation_1579637590168059908]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() - 30' />
+            </column>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1579637590168186885]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() -1' />
+            </column>
+            <column caption='Date Added' datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column caption='Note Code' datatype='string' name='[NoteCode]' role='dimension' type='nominal' />
+            <column caption='Note Date' datatype='datetime' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Note]' role='dimension' type='nominal' />
+            <column caption='Partner ID' datatype='integer' datatype-customized='true' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='Partner Name' datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='PRO Number' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1579637590159040512]' derivation='None' name='[none:Calculation_1579637590159040512:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1579637590164082689]' derivation='None' name='[none:Calculation_1579637590164082689:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateAdded]' derivation='None' name='[none:DateAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Note]' derivation='None' name='[none:Note:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteCode]' derivation='None' name='[none:NoteCode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteDate]' derivation='None' name='[none:NoteDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[username]' derivation='None' name='[none:username:nk]' pivot='key' type='nominal' />
+            <column caption='Username' datatype='string' name='[username]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1579637590159040512:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590164082689:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1579637590164082689:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</column>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590164082689:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='61' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk]' value='188' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk]' value='128' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]' value='120' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok]' value='112' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]' value='80' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerName:nk]' value='140' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerID:ok]' value='56' />
+            <format attr='width' field='[federated.0oomxqx1pixia819qq44g132yeui].[none:DateAdded:ok]' value='100' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Note:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Note Code:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Note Date:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Partner Name:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerName:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>PRO Number:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Username:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Count of Notes:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk] / ([federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerID:ok] / ([federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerName:nk] / ([federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok] / ([federated.0oomxqx1pixia819qq44g132yeui].[none:DateAdded:ok] / ([federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk] / ([federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk] / [federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk])))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{30E481D1-6497-4262-83B2-2C8516969E26}' />
+    </worksheet>
+    <worksheet name='Note Codes Count'>
+      <repository-location id='NoteCodesCount' path='/t/fragilepaktableau/workbooks/NoteCodes-LFSummary' revision='' site='fragilepaktableau' />
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontalignment='1' fontsize='11'>Total Count</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_AppointmentSPN_OrderNotes (tagnet)' name='federated.0oomxqx1pixia819qq44g132yeui' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+              <calculation class='tableau' formula='#2024-02-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+              <calculation class='tableau' formula='#2024-03-14#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...source-field='[federated.0oomxqx1pixia819qq44g132yeui].[NoteCode]' caption='Note' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;LF&quot;'>
+              <calculation class='tableau' formula='&quot;LF&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0oomxqx1pixia819qq44g132yeui'>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_1579637590159040512]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteDate] &gt;= [Parameters].[Parameter 1] AND [NoteDate] &lt; [Parameters].[Parameter 2] + 1 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column caption='Note Code Filter' datatype='boolean' name='[Calculation_1579637590164082689]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [NoteCode] = [Parameters].[Parameter 3] THEN TRUE ELSE FALSE END' />
+            </column>
+            <column caption='30Days' datatype='date' name='[Calculation_1579637590168059908]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() - 30' />
+            </column>
+            <column caption='Yesterday' datatype='date' name='[Calculation_1579637590168186885]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY() -1' />
+            </column>
+            <column caption='Note Code' datatype='string' name='[NoteCode]' role='dimension' type='nominal' />
+            <column caption='Note Date' datatype='datetime' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column caption='PRO Number' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1579637590159040512]' derivation='None' name='[none:Calculation_1579637590159040512:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1579637590164082689]' derivation='None' name='[none:Calculation_1579637590164082689:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1579637590159040512:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590164082689:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1579637590164082689:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</column>
+            <column>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590164082689:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='164' />
+            <format attr='font-size' field='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' value='20' />
+            <format attr='text-align' field='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' value='center' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Total PROs:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0oomxqx1pixia819qq44g132yeui].[cnt:PartnerPrimaryOrderID:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{A8871245-DDE1-4EAE-98AB-F0A644EC0B4B}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='LF Code Summary'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>LF Codes By Week</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://tableau.example.com/workbooks/NoteCodes-LFSummary/LFCodeSummary?rev=' id='LFCodeSummary' path='/t/fragilepaktableau/workbooks/NoteCodes-LFSummary' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1100' maxwidth='1000' minheight='1100' minwidth='1000' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+          <calculation class='tableau' formula='#2024-02-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+          <calculation class='tableau' formula='#2024-03-14#' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98546' id='12' param='vert' type-v2='layout-flow' w='98400' x='800' y='727'>
+            <zone h='4545' id='13' type-v2='title' w='98400' x='800' y='727'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='94001' id='10' type-v2='layout-basic' w='98400' x='800' y='5272'>
+              <zone h='83182' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='16091'>
+                <zone h='83182' id='5' type-v2='layout-basic' w='98400' x='800' y='16091'>
+                  <zone h='83182' id='3' name='LF Codes' show-title='false' w='98400' x='800' y='16091'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                </zone>
+              </zone>
+              <zone fixed-size='160' h='10819' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='98400' x='800' y='5272'>
+                <zone h='5091' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98400' x='800' y='5272'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='5091' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98400' x='800' y='10363'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run>LF Codes By Week</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='27' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='26' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='4545' id='13' type-v2='title' w='98400' x='800' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5091' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98400' x='800' y='5272'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5091' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98400' x='800' y='10363'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='83182' id='3' is-fixed='true' name='LF Codes' show-title='false' w='98400' x='800' y='16091'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{84DBBE37-8032-4D4E-9F41-141E832F7419}' />
+    </dashboard>
+    <dashboard name='Note Code Report'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Note Code Report</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <repository-location derived-from='https://tableau.example.com/workbooks/NoteCodes-LFSummary/NoteCodeReport?rev=' id='NoteCodeReport' path='/t/fragilepaktableau/workbooks/NoteCodes-LFSummary' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1100' maxwidth='1000' minheight='1100' minwidth='1000' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168059908]' caption='Start' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-02-14#'>
+          <calculation class='tableau' formula='#2024-02-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0oomxqx1pixia819qq44g132yeui].[Calculation_1579637590168186885]' caption='End' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-14#'>
+          <calculation class='tableau' formula='#2024-03-14#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...source-field='[federated.0oomxqx1pixia819qq44g132yeui].[NoteCode]' caption='Note' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;LF&quot;'>
+          <calculation class='tableau' formula='&quot;LF&quot;' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='5027' id='13' param='vert' type-v2='layout-flow' w='69906' x='29294' y='727'>
+            <zone h='5027' id='11' type-v2='layout-basic' w='69906' x='29294' y='727'>
+              <zone h='5027' id='7' param='horz' type-v2='layout-flow' w='69906' x='29294' y='727'>
+                <zone h='5027' id='15' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='69906' x='29294' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='7448' id='3' name='Note Codes Count' w='28494' x='800' y='5734'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='5007' id='14' type-v2='title' w='28494' x='800' y='727'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='86091' id='10' name='Note Codes' show-title='false' w='98400' x='800' y='13182'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='3519' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='69906' x='29294' y='5754'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='3909' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='69906' x='29294' y='9273'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <layout-options>
+            <title>
+              <formatted-text>
+                <run>Note Code Report</run>
+              </formatted-text>
+            </title>
+          </layout-options>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='29' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='28' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='5007' id='14' type-v2='title' w='28494' x='800' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5027' id='15' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='69906' x='29294' y='727'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='74' h='7448' id='3' is-fixed='true' name='Note Codes Count' w='28494' x='800' y='5734'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3519' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='69906' x='29294' y='5754'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3909' id='9' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='69906' x='29294' y='9273'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='86091' id='10' is-fixed='true' name='Note Codes' show-title='false' w='98400' x='800' y='13182'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{66C2E165-C841-42FE-A604-5B6E0CDE7982}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Note Codes'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590164082689:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:DateAdded:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDescription:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerID:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerName:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[yr:DateAdded:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[yr:NoteDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{EE46DDD8-34A9-43DD-934A-21ACF90CF995}' />
+    </window>
+    <window class='worksheet' name='Note Codes Count'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590164082689:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[yr:NoteDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{4BB120A0-A910-4DD5-8F3B-80A8454A68C6}' />
+    </window>
+    <window class='worksheet' name='LF Codes'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[wk:NoteDate:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[yr:NoteDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{F039FD0A-ED86-4FAC-A629-CEC6CA253C96}' />
+    </window>
+    <window class='worksheet' name='LF Code Weekly Totals'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Calculation_1579637590159040512:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:Note:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteCode:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:NoteDate:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[none:username:nk]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[wk:NoteDate:ok]</field>
+            <field>[federated.0oomxqx1pixia819qq44g132yeui].[yr:NoteDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{CC705BF6-0108-4811-BF8A-A82B13BBDE6C}' />
+    </window>
+    <window class='dashboard' name='Note Code Report'>
+      <viewpoints>
+        <viewpoint name='Note Codes'>
+          <zoom type='fit-width' />
+        </viewpoint>
+        <viewpoint name='Note Codes Count'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{A09370A3-A119-4FA9-A24B-8E506761E576}' />
+    </window>
+    <window class='dashboard' name='LF Code Summary'>
+      <viewpoints>
+        <viewpoint name='LF Codes'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{3F84A424-D32D-4F3E-9315-A87A5A7627A4}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,345 @@
+[
+ {
+  "name": "AAFES_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/AAFES_NQR.sql",
+  "seconds": 8.88,
+  "rows": 1156,
+  "cols": 69,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Abbyson_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Abbyson_NQR.sql",
+  "seconds": 9.03,
+  "rows": 0,
+  "cols": 75
+ },
+ {
+  "name": "Article_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Article_NQR.sql",
+  "seconds": 10.63,
+  "rows": 75,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "BTX_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/BTX_NQR.sql",
+  "seconds": 8.86,
+  "rows": 15,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Cornerstone_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Cornerstone_NQR.sql",
+  "seconds": 8.88,
+  "rows": 388,
+  "cols": 70
+ },
+ {
+  "name": "Crate_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Crate_NQR.sql",
+  "seconds": 18.98,
+  "rows": 461,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Design_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Design_NQR.sql",
+  "seconds": 10.94,
+  "rows": 60,
+  "cols": 77,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Eshipping_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Eshipping_NQR.sql",
+  "seconds": 19.47,
+  "rows": 71,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "FragilePakDM_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/FragilePakDM_NQR.sql",
+  "seconds": 11.66,
+  "rows": 283,
+  "cols": 87,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Harbor_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Harbor_NQR.sql",
+  "seconds": 4.63,
+  "rows": 403,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Havenly_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Havenly_NQR.sql",
+  "seconds": 5.24,
+  "rows": 11,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation.",
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/InExpress_NQR.sql",
+  "seconds": 7.31,
+  "rows": 69,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation.",
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Life_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Life_NQR.sql",
+  "seconds": 5.57,
+  "rows": 21,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "LoveSac_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/LoveSac_NQR.sql",
+  "seconds": 5.08,
+  "rows": 152,
+  "cols": 78,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Rocket_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Rocket_NQR.sql",
+  "seconds": 7.82,
+  "rows": 24,
+  "cols": 70
+ },
+ {
+  "name": "Surya_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/Surya_NQR.sql",
+  "seconds": 7.89,
+  "rows": 0,
+  "cols": 77
+ },
+ {
+  "name": "TempurSealy_NQR",
+  "label": "B",
+  "file": "SQL_OPTIMIZED/_compare/variants/B/TempurSealy_NQR.sql",
+  "seconds": 7.84,
+  "rows": 73,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Cornerstone_NQR",
+  "label": "A",
+  "file": "SQL_OPTIMIZED/_compare/variants/A/Cornerstone_NQR.sql",
+  "seconds": 10.23,
+  "rows": 388,
+  "cols": 70
+ },
+ {
+  "name": "Rocket_NQR",
+  "label": "A",
+  "file": "SQL_OPTIMIZED/_compare/variants/A/Rocket_NQR.sql",
+  "seconds": 6.47,
+  "rows": 24,
+  "cols": 70
+ },
+ {
+  "name": "AAFES_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/AAFES_Orders.sql",
+  "seconds": 7.52,
+  "rows": 3717,
+  "cols": 12
+ },
+ {
+  "name": "Abbyson_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Abbyson_Orders.sql",
+  "seconds": 3.09,
+  "rows": 342,
+  "cols": 12
+ },
+ {
+  "name": "Article_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Article_Orders.sql",
+  "seconds": 5.67,
+  "rows": 6403,
+  "cols": 13
+ },
+ {
+  "name": "BTX_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/BTX_Orders.sql",
+  "seconds": 2.72,
+  "rows": 1438,
+  "cols": 12
+ },
+ {
+  "name": "Cornerstone_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Cornerstone_Orders.sql",
+  "seconds": 3.62,
+  "rows": 6674,
+  "cols": 12
+ },
+ {
+  "name": "Crate_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Crate_Orders.sql",
+  "seconds": 5.98,
+  "rows": 9332,
+  "cols": 12
+ },
+ {
+  "name": "Design_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Design_Orders.sql",
+  "seconds": 5.42,
+  "rows": 4170,
+  "cols": 13
+ },
+ {
+  "name": "Eshipping_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Eshipping_Orders.sql",
+  "seconds": 4.3,
+  "rows": 7844,
+  "cols": 12
+ },
+ {
+  "name": "FragilePakDM_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePakDM_Orders.sql",
+  "seconds": 7.55,
+  "rows": 963,
+  "cols": 12
+ },
+ {
+  "name": "FragilePak_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_Orders.sql",
+  "seconds": 10.47,
+  "rows": 17091,
+  "cols": 12
+ },
+ {
+  "name": "Harbor_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Harbor_Orders.sql",
+  "seconds": 2.9,
+  "rows": 2762,
+  "cols": 12
+ },
+ {
+  "name": "Havenly_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Havenly_Orders.sql",
+  "seconds": 2.66,
+  "rows": 1493,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/InExpress_Orders.sql",
+  "seconds": 1.62,
+  "rows": 1168,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Life_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Life_Orders.sql",
+  "seconds": 2.46,
+  "rows": 618,
+  "cols": 12
+ },
+ {
+  "name": "LoveSac_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/LoveSac_Orders.sql",
+  "seconds": 6.56,
+  "rows": 5832,
+  "cols": 12
+ },
+ {
+  "name": "Rocket_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Rocket_Orders.sql",
+  "seconds": 3.28,
+  "rows": 524,
+  "cols": 12
+ },
+ {
+  "name": "Surya_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Surya_Orders.sql",
+  "seconds": 6.77,
+  "rows": 2952,
+  "cols": 13
+ },
+ {
+  "name": "TempurSealy_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/TempurSealy_Orders.sql",
+  "seconds": 3.52,
+  "rows": 2690,
+  "cols": 12
+ }
+]

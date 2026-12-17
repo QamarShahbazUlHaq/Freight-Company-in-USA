@@ -1,0 +1,195 @@
+Started    : 2026-12-14 18:09:44   (log: Python/logs/nqr_20261214_180944.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 14 Dec 2026  (source: Monday 07 Dec 2026)
+SQL 'today': Mon 14 Dec 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261214/formulas   <- exists, files will be replaced
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/AAFES Network Quality Report 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 4.174 seconds
+    replace_second_last_column_with_values took 4.335 seconds
+    delete_rows_from_3_to_end Delivered and approved took 2.539 seconds
+    delete_rows_from_3_to_end Orders took 1.501 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Article Weekdays NQR 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 2.282 seconds
+    replace_second_last_column_with_values took 2.481 seconds
+    delete_rows_from_3_to_end Delivered and approved took 2.127 seconds
+    delete_rows_from_3_to_end Orders took 1.903 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Article Workdays NQR 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 2.312 seconds
+    replace_second_last_column_with_values took 2.661 seconds
+    delete_rows_from_3_to_end Delivered and approved took 2.253 seconds
+    delete_rows_from_3_to_end Orders took 2.004 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/BTX 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 2.049 seconds
+    replace_second_last_column_with_values took 2.311 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.724 seconds
+    delete_rows_from_3_to_end Orders took 1.648 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Cornerstone NQR 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 3.131 seconds
+    replace_second_last_column_with_values took 2.858 seconds
+    delete_rows_from_3_to_end Delivered and approved took 14.248 seconds
+    delete_rows_from_3_to_end Orders took 13.877 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Crate and Barrel Network Quality Report 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 3.523 seconds
+    replace_second_last_column_with_values took 2.953 seconds
+    delete_rows_from_3_to_end Delivered and approved took 8.610 seconds
+    delete_rows_from_3_to_end Orders took 8.001 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Design Within Reach Network Quality Report 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 3.559 seconds
+    replace_second_last_column_with_values took 3.200 seconds
+    delete_rows_from_3_to_end Delivered and approved took 3.128 seconds
+    delete_rows_from_3_to_end Orders took 3.048 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Eshipping 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 1.906 seconds
+    replace_second_last_column_with_values took 2.032 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.722 seconds
+    delete_rows_from_3_to_end Orders took 1.299 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/FragilePAK Network Quality Report 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 7.933 seconds
+    replace_second_last_column_with_values took 8.603 seconds
+    delete_rows_from_3_to_end Delivered and approved took 10.092 seconds
+    delete_rows_from_3_to_end Orders took 5.829 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/FragilePakDM Network Quality Report DM 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 2.015 seconds
+    replace_second_last_column_with_values took 2.326 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.596 seconds
+    delete_rows_from_3_to_end Orders took 1.319 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Harbor Freight Network Quality Report 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 2.413 seconds
+    replace_second_last_column_with_values took 2.297 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.016 seconds
+    delete_rows_from_3_to_end Orders took 0.750 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Havenly 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 1.898 seconds
+    replace_second_last_column_with_values took 2.117 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.291 seconds
+    delete_rows_from_3_to_end Orders took 0.815 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/InExpress 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 1.888 seconds
+    replace_second_last_column_with_values took 1.810 seconds
+    delete_rows_from_3_to_end Delivered and approved took 0.461 seconds
+    delete_rows_from_3_to_end Orders took 0.445 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Life Fitness_BTX 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 1.744 seconds
+    replace_second_last_column_with_values took 2.019 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.214 seconds
+    delete_rows_from_3_to_end Orders took 1.152 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/LoveSac 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 1.986 seconds
+    replace_second_last_column_with_values took 2.241 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.924 seconds
+    delete_rows_from_3_to_end Orders took 1.646 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Poly And Bark 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 1.582 seconds
+    replace_second_last_column_with_values took 1.628 seconds
+    delete_rows_from_3_to_end Delivered and approved took 0.254 seconds
+    delete_rows_from_3_to_end Orders took 0.295 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/Rocket NQR 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 2.310 seconds
+    replace_second_last_column_with_values took 2.103 seconds
+    delete_rows_from_3_to_end Delivered and approved took 10.098 seconds
+    delete_rows_from_3_to_end Orders took 10.206 seconds
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261207/formulas/TempurSealy Network Quality Report 11-29-26 to 12-05-26 Formulas.xlsx
+    copy_last_column_to_next took 3.341 seconds
+    replace_second_last_column_with_values took 4.535 seconds
+    delete_rows_from_3_to_end Delivered and approved took 1.439 seconds
+    delete_rows_from_3_to_end Orders took 1.268 seconds
+Populating Data From Database: AAFES Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 2054 rows (query 75.5s, write 3.5s)
+    Orders: 7452 rows (query 25.8s, write 3.2s)
+Populating Data From Database: Article Weekdays NQR 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 105 rows (query 8.7s, write 1.4s)
+    Orders: 6342 rows (query 32.7s, write 2.1s)
+Populating Data From Database: Article Workdays NQR 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 105 rows (query 6.1s, write 1.4s)
+    Orders: 6342 rows (query 17.0s, write 2.1s)
+Populating Data From Database: BTX 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 52 rows (query 5.9s, write 1.5s)
+    Orders: 1415 rows (query 17.8s, write 1.7s)
+Populating Data From Database: Cornerstone NQR 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 493 rows (query 43.9s, write 14.0s)
+    Orders: 6869 rows (query 16.6s, write 14.5s)
+Populating Data From Database: Crate and Barrel Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 414 rows (query 9.8s, write 7.8s)
+    Orders: 8300 rows (query 14.9s, write 8.4s)
+Populating Data From Database: Design Within Reach Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 55 rows (query 4.1s, write 2.7s)
+    Orders: 4159 rows (query 22.4s, write 3.2s)
+Populating Data From Database: Eshipping 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 145 rows (query 10.1s, write 1.0s)
+    Orders: 7491 rows (query 43.0s, write 1.6s)
+Populating Data From Database: FragilePAK Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 7028 rows (query 28.2s, write 16.0s)
+    Orders: 24865 rows (query 24.8s, write 12.8s)
+Populating Data From Database: FragilePakDM Network Quality Report DM 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 237 rows (query 4.6s, write 1.5s)
+    Orders: 933 rows (query 15.2s, write 2.0s)
+Populating Data From Database: Harbor Freight Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 168 rows (query 3.2s, write 0.9s)
+    Orders: 2308 rows (query 5.2s, write 0.9s)
+Populating Data From Database: Havenly 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 408 rows (query 5.1s, write 1.0s)
+    Orders: 5578 rows (query 32.1s, write 1.4s)
+Populating Data From Database: InExpress 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 4 rows (query 3.2s, write 0.3s)
+    Orders: 641 rows (query 2.0s, write 0.5s)
+Populating Data From Database: Life Fitness_BTX 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 34 rows (query 1.9s, write 1.1s)
+    Orders: 844 rows (query 11.7s, write 1.2s)
+Populating Data From Database: LoveSac 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 166 rows (query 4.2s, write 1.3s)
+    Orders: 6877 rows (query 14.2s, write 2.0s)
+Populating Data From Database: Poly And Bark 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 26 rows (query 2.8s, write 0.3s)
+    Orders: 224 rows (query 10.0s, write 0.3s)
+Populating Data From Database: Rocket NQR 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 34 rows (query 1.4s, write 10.0s)
+    Orders: 487 rows (query 3.6s, write 10.1s)
+Populating Data From Database: TempurSealy Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+    Delivered and Approved: 149 rows (query 4.2s, write 1.4s)
+    Orders: 2827 rows (query 14.2s, write 1.5s)
+Finalizing Excel file: AAFES Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Article Weekdays NQR 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Article Workdays NQR 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: BTX 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Cornerstone NQR 12-06-26 to 12-12-26 Formulas.xlsx
+Skipping pivot sheet: Transit By SP
+Finalizing Excel file: Crate and Barrel Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+Skipping pivot sheet: Online Scheduling
+Finalizing Excel file: Design Within Reach Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Eshipping 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: FragilePAK Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: FragilePakDM Network Quality Report DM 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Harbor Freight Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Havenly 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: InExpress 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Life Fitness_BTX 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: LoveSac 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Poly And Bark 12-06-26 to 12-12-26 Formulas.xlsx
+Finalizing Excel file: Rocket NQR 12-06-26 to 12-12-26 Formulas.xlsx
+Skipping pivot sheet: Transit By SP
+Finalizing Excel file: TempurSealy Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx
+Converting to xlsB: AAFES Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx -> AAFES Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Article Weekdays NQR 12-06-26 to 12-12-26 Formulas.xlsx -> Article Weekdays NQR 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Article Workdays NQR 12-06-26 to 12-12-26 Formulas.xlsx -> Article Workdays NQR 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: BTX 12-06-26 to 12-12-26 Formulas.xlsx -> BTX 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Cornerstone NQR 12-06-26 to 12-12-26 Formulas.xlsx -> Cornerstone NQR 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Crate and Barrel Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx -> Crate and Barrel Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Design Within Reach Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx -> Design Within Reach Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Eshipping 12-06-26 to 12-12-26 Formulas.xlsx -> Eshipping 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: FragilePAK Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx -> FragilePAK Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: FragilePakDM Network Quality Report DM 12-06-26 to 12-12-26 Formulas.xlsx -> FragilePakDM Network Quality Report DM 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Harbor Freight Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx -> Harbor Freight Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Havenly 12-06-26 to 12-12-26 Formulas.xlsx -> Havenly 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: InExpress 12-06-26 to 12-12-26 Formulas.xlsx -> InExpress 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Life Fitness_BTX 12-06-26 to 12-12-26 Formulas.xlsx -> Life Fitness_BTX 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: LoveSac 12-06-26 to 12-12-26 Formulas.xlsx -> LoveSac 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Poly And Bark 12-06-26 to 12-12-26 Formulas.xlsx -> Poly And Bark 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: Rocket NQR 12-06-26 to 12-12-26 Formulas.xlsx -> Rocket NQR 12-06-26 to 12-12-26 Formulas.xlsb
+Converting to xlsB: TempurSealy Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsx -> TempurSealy Network Quality Report 12-06-26 to 12-12-26 Formulas.xlsb
+Done in 1061.4 seconds
+Output     : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261214/formulas
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261214/final
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261214/formulas_xlsb

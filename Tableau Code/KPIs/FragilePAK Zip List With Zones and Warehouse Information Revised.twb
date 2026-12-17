@@ -1,0 +1,1400 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.1001.1016                               -->
+<workbook locale='en_US' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FragilePAKZipListWithZonesandWarehouseInformationRevised?rev=2.1' id='FragilePAKZipListWithZonesandWarehouseInformationRevised' path='/t/fragilepaktableau/workbooks' revision='2.2' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0rob8ci0smizvs15pytg20iamfhp' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0sg4fs30sdtpa516pgfo402s4g75'>
+            <connection SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' sslmode='require' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+          <named-connection caption='SP Contact Info' name='cloudfile:googledrive-excel-direct.1a4kfcl1enm71w116269g0f4uu13'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='19jiwkmUWj_eW8pR2NTP1GcbZxzDEqz6IUfxVCS_xIuU' cloudFileMetadata_-_folder='root' cloudFileName='.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/19jiwkmUWj_eW8pR2NTP1GcbZxzDEqz6IUfxVCS_xIuU/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='.xlsx.xlsx' google-sheets-upgraded='true' interpretationMode='1' server='' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='sqlserver.0sg4fs30sdtpa516pgfo402s4g75' name='Custom SQL Query' type='text'>SELECT&#13;
+spn.SPPhysicalZip&#13;
+,&#13;
+CASE&#13;
+WHEN ISNULL(CityName, &apos;&apos;) = &apos;&apos; THEN pap.city&#13;
+ELSE CityName&#13;
+END as CityName&#13;
+--, spn.SPPhysicalState as State2&#13;
+, spn.ServiceProviderID, CONCAT(&apos;FragilePAK_&apos;, spn.ServiceProviderID) as FCPCOde&#13;
+, Destination_Zipcode, isnull(ord.State,pap.State) as State, [Zone]&#13;
+, z2z.Distance&#13;
+, line.CrossDock&#13;
+&#13;
+FROM tagnet_Geo_Zipcode2RouteSPN z2r&#13;
+&#13;
+INNER JOIN tagnet_AppointmentSPN_ServiceProviders spn on spn.ServiceProviderID = z2r.ServiceProviderID&#13;
+&#13;
+CROSS APPLY (SELECT top 1 *&#13;
+    FROM tagnet_Geo_Zipcode2Zone&#13;
+    WHERE Destination_Zipcode = z2r.Zipcode &#13;
+	AND Origin_zipcode = spn.SPPhysicalZip &#13;
+	AND PartnerID = 2) z2z&#13;
+&#13;
+outer apply (select state, zipcode&#13;
+    from dbo.tagnet_Geo_ZipcodeInfo&#13;
+    where Destination_Zipcode = zipcode) ord&#13;
+&#13;
+outer apply (select top 1 state, zipcode, city&#13;
+    from tagnet_AppointmentSPN_PartnerAddressPoints&#13;
+    where Zipcode = SPPhysicalZip&#13;
+	Order by PartnerPrimaryOrderID DESC&#13;
+	) pap&#13;
+&#13;
+&#13;
+outer apply (SELECT&#13;
+	    lr.Origin CrossDock,&#13;
+	    lr.Destination LastMileFacility,&#13;
+	    lr.Lane,&#13;
+		z2r.Zipcode&#13;
+		FROM dbo.tagnet_Linehaul_Routing lr&#13;
+		JOIN dbo.tagnet_Geo_Zipcode2RouteSPN z2r2 ON lr.Destination = z2r2.ServiceProviderID&#13;
+													AND z2r2.IsActiveForNewWork = 1&#13;
+		JOIN dbo.tagnet_AppointmentSPN_ServiceProviders sp ON sp.ServiceProviderID = lr.Origin&#13;
+		WHERE z2r2.Zipcode = z2z.Destination_Zipcode&#13;
+		 AND Destination IN (NextDock)&#13;
+		 AND Origin NOT IN (Destination)&#13;
+		 AND 1 = ISNULL(sp.IsCrossDock, 0)) Line&#13;
+&#13;
+&#13;
+WHERE z2r.IsActiveForNewWork = 1&#13;
+and z2z.Distance &gt;&gt; 0</relation>
+          <relation connection='cloudfile:googledrive-excel-direct.1a4kfcl1enm71w116269g0f4uu13' name='Active Final Mile FCPs' table='[&apos;Active Final Mile FCPs$&apos;]' type='table'>
+            <columns gridOrigin='A1:AL150:no:A1:AL150:0' header='yes' outcome='2'>
+              <column datatype='string' name='FCP' ordinal='0' />
+              <column datatype='string' name='SP Status' ordinal='1' />
+              <column datatype='string' name='SP Long Name' ordinal='2' />
+              <column datatype='string' name='Region City:' ordinal='3' />
+              <column datatype='string' name='Region' ordinal='4' />
+              <column datatype='string' name='ACE email' ordinal='5' />
+              <column datatype='string' name='RM:' ordinal='6' />
+              <column datatype='string' name='NSC Contact' ordinal='7' />
+              <column datatype='string' name='Group Email (distribution list):' ordinal='8' />
+              <column datatype='string' name='Main Phone Line:' ordinal='9' />
+              <column datatype='string' name='Additional phone:' ordinal='10' />
+              <column datatype='string' name='After Hours Contacts:' ordinal='11' />
+              <column datatype='string' name='T/Z:' ordinal='12' />
+              <column datatype='string' name='Office Hours:' ordinal='13' />
+              <column datatype='string' name='Warehouse Hours (XD Inbound Receiving):' ordinal='14' />
+              <column datatype='string' name='Warehouse Hours (customer inbounds - NON XD Loads):' ordinal='15' />
+              <column datatype='string' name='Will Call Hours:' ordinal='16' />
+              <column datatype='string' name='Warehouse Address:' ordinal='17' />
+              <column datatype='string' name='Warehouse City:' ordinal='18' />
+              <column datatype='string' name='Warehouse State:' ordinal='19' />
+              <column datatype='integer' name='Warehouse Zip:' ordinal='20' />
+              <column datatype='string' name='Billing Address:' ordinal='21' />
+              <column datatype='string' name='Primary Contact&apos;s Name:' ordinal='22' />
+              <column datatype='string' name='Second contact name:' ordinal='23' />
+              <column datatype='string' name='Executive Contact:' ordinal='24' />
+              <column datatype='string' name='Signed SP Agreement' ordinal='25' />
+              <column datatype='integer' name='W9 Date' ordinal='26' />
+              <column datatype='string' name='US DOT #' ordinal='27' />
+              <column datatype='string' name='MC #' ordinal='28' />
+              <column datatype='string' name='COI (exp. date)' ordinal='29' />
+              <column datatype='string' name='SP Survey' ordinal='30' />
+              <column datatype='real' name='F32' ordinal='31' />
+              <column datatype='string' name='SP Code' ordinal='32' />
+              <column datatype='string' name='Agreement (Y/N)' ordinal='33' />
+              <column datatype='integer' name='W-9 DATE OF FORM' ordinal='34' />
+              <column datatype='integer' name='DOT' ordinal='35' />
+              <column datatype='string' name='MC#' ordinal='36' />
+              <column datatype='string' name='COI Expiration' ordinal='37' />
+            </columns>
+          </relation>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>5</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:AL150:no:A1:AL150:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SPPhysicalZip</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[SPPhysicalZip]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>SPPhysicalZip</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CityName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CityName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CityName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCPCOde</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FCPCOde]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FCPCOde</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>16</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Destination_Zipcode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Destination_Zipcode]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Destination_Zipcode</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>State</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[State]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>State</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Zone]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Zone</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Distance</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Distance]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Distance</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CrossDock</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[CrossDock]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CrossDock</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_95028E87E9814D729A48E86672B204FE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FCP</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FCP]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>FCP</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SP Status</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SP Status]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>SP Status</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SP Long Name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SP Long Name]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>SP Long Name</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region City:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Region City:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Region City:</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ACE email</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[ACE email]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>ACE email</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RM:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[RM:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>RM:</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NSC Contact</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[NSC Contact]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>NSC Contact</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Group Email (distribution list):</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Group Email (distribution list):]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Group Email (distribution list):</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Main Phone Line:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Main Phone Line:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Main Phone Line:</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Additional phone:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Additional phone:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Additional phone:</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>After Hours Contacts:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[After Hours Contacts:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>After Hours Contacts:</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>T/Z:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[T/Z:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>T/Z:</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Office Hours:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Office Hours:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Office Hours:</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Warehouse Hours (XD Inbound Receiving):</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Warehouse Hours (XD Inbound Receiving):]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Warehouse Hours (XD Inbound Receiving):</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Warehouse Hours (customer inbounds - NON XD Loads):</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Warehouse Hours (customer inbounds - NON XD Loads):]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Warehouse Hours (customer inbounds - NON XD Loads):</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Will Call Hours:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Will Call Hours:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Will Call Hours:</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Warehouse Address:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Warehouse Address:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Warehouse Address:</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Warehouse City:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Warehouse City:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Warehouse City:</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Warehouse State:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Warehouse State:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Warehouse State:</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Warehouse Zip:</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Warehouse Zip:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Warehouse Zip:</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Billing Address:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Billing Address:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Billing Address:</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Primary Contact&apos;s Name:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Primary Contact&apos;s Name:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Primary Contact&apos;s Name:</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Second contact name:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Second contact name:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Second contact name:</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Executive Contact:</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Executive Contact:]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Executive Contact:</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Signed SP Agreement</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Signed SP Agreement]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Signed SP Agreement</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>W9 Date</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[W9 Date]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>W9 Date</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>US DOT #</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[US DOT #]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>US DOT #</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MC #</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[MC #]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>MC #</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COI (exp. date)</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[COI (exp. date)]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>COI (exp. date)</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SP Survey</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SP Survey]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>SP Survey</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>F32</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[F32]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>F32</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SP Code</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[SP Code]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>SP Code</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Agreement (Y/N)</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Agreement (Y/N)]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>Agreement (Y/N)</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>W-9 DATE OF FORM</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[W-9 DATE OF FORM]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>W-9 DATE OF FORM</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DOT</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DOT]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>DOT</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MC#</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[MC#]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>MC#</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>COI Expiration</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[COI Expiration]</local-name>
+            <parent-name>[Active Final Mile FCPs]</parent-name>
+            <remote-alias>COI Expiration</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Additional phone:1' datatype='string' name='[Additional phone:]' role='dimension' type='nominal' />
+      <column caption='After Hours Contacts:1' datatype='string' name='[After Hours Contacts:]' role='dimension' type='nominal' />
+      <column caption='Billing Address:1' datatype='string' name='[Billing Address:]' role='dimension' type='nominal' />
+      <column caption='Row Number' datatype='integer' name='[Calculation_1402589870135255040]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='index()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Zipcode Select' datatype='boolean' name='[Calculation_1402589870168424449]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Destination_Zipcode Set]' />
+      </column>
+      <column caption='sp select' datatype='boolean' name='[Calculation_1541357036297904128]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[SP Set]' />
+      </column>
+      <column caption='CD Select' datatype='boolean' name='[Calculation_1541357036298133505]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Cross Dock Set]' />
+      </column>
+      <column caption='LD Select' datatype='boolean' name='[Calculation_1541357036298358786]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Linehaul Division Set]' />
+      </column>
+      <column caption='FM select' datatype='boolean' name='[Calculation_1541357036298756100]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FragilePAK Final Mile Code: Set]' />
+      </column>
+      <column caption='SP Select' datatype='boolean' name='[Calculation_1541357036303355909]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ServiceProviderID Set]' />
+      </column>
+      <column caption='City Name ' datatype='string' name='[Calculation_292171039677259777]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='UPPER([CityName])' />
+      </column>
+      <column datatype='string' name='[Destination_Zipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column datatype='integer' name='[Distance]' role='measure' type='ordinal' />
+      <column caption='FCP Code' datatype='string' name='[FCPCOde]' role='dimension' type='nominal' />
+      <column caption='Group Email (distribution list):1' datatype='string' name='[Group Email (distribution list):]' role='dimension' type='nominal' />
+      <column caption='Mc #' datatype='string' name='[MC #]' role='dimension' type='nominal' />
+      <column caption='Main Phone Line:1' datatype='string' name='[Main Phone Line:]' role='dimension' type='nominal' />
+      <column caption='Office Hours:1' datatype='string' name='[Office Hours:]' role='dimension' type='nominal' />
+      <column caption='Primary Contact&apos;s Name:1' datatype='string' name='[Primary Contact&apos;s Name:]' role='dimension' type='nominal' />
+      <column caption='RM:1' datatype='string' name='[RM:]' role='dimension' type='nominal' />
+      <column caption='Region City:1' datatype='string' name='[Region City:]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption='Region1' datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column caption='SP Long Name1' datatype='string' name='[SP Long Name]' role='dimension' type='nominal' />
+      <column caption='SP Status1' datatype='string' name='[SP Status]' role='dimension' type='nominal' />
+      <column datatype='string' name='[SPPhysicalZip]' role='dimension' type='nominal' />
+      <column caption='Second contact name:1' datatype='string' name='[Second contact name:]' role='dimension' type='nominal' />
+      <column datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <column caption='T/Z:1' datatype='string' name='[T/Z:]' role='dimension' type='nominal' />
+      <column caption='Us Dot #' datatype='string' name='[US DOT #]' role='dimension' type='nominal' />
+      <column caption='Warehouse Address:1' datatype='string' name='[Warehouse Address:]' role='dimension' type='nominal' />
+      <column caption='Warehouse City:1' datatype='string' name='[Warehouse City:]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption='Warehouse Hours (XD Inbound Receiving):1' datatype='string' name='[Warehouse Hours (XD Inbound Receiving):]' role='dimension' type='nominal' />
+      <column caption='Warehouse Hours (customer inbounds - NON XD Loads):1' datatype='string' name='[Warehouse Hours (customer inbounds - NON XD Loads):]' role='dimension' type='nominal' />
+      <column caption='Warehouse State:1' datatype='string' name='[Warehouse State:]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column aggregation='Sum' caption='Warehouse Zip:1' datatype='integer' default-format='*00000' name='[Warehouse Zip:]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+      <column caption='Will Call Hours:1' datatype='string' name='[Will Call Hours:]' role='dimension' type='nominal' />
+      <column caption='Active Final Mile FCPs' datatype='table' name='[__tableau_internal_object_id__].[Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_95028E87E9814D729A48E86672B204FE]' role='measure' type='quantitative' />
+      <group caption='Cross Dock Set' name='[Cross Dock Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='%null%' function='range' level='[Cross Dock]' to='%null%' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Destination_Zipcode Set' name='[Destination_Zipcode Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Destination_Zipcode]' user:ui-manual-selection='true' user:ui-manual-selection-all-when-empty='true' user:ui-manual-selection-is-empty='true' user:ui-marker='enumerate' />
+      </group>
+      <group caption='FragilePAK Final Mile Code: Set' name='[FragilePAK Final Mile Code: Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='%null%' function='range' level='[FragilePAK Final Mile Code:]' to='%null%' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Linehaul Division Set' name='[Linehaul Division Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='%null%' function='range' level='[Linehaul Division]' to='%null%' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='SP Set' name='[SP Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='%null%' function='range' level='[SP]' to='%null%' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='SPPhysicalZip Set' name='[SPPhysicalZip Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='level-members' level='[SPPhysicalZip]' />
+          <groupfilter function='union'>
+            <groupfilter function='member' level='[SPPhysicalZip]' member='&quot;99301&quot;' />
+            <groupfilter function='member' level='[SPPhysicalZip]' member='%null%' />
+          </groupfilter>
+        </groupfilter>
+      </group>
+      <group caption='ServiceProviderID Set' name='[ServiceProviderID Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+          <groupfilter function='level-members' level='[ServiceProviderID]' />
+          <groupfilter function='member' level='[ServiceProviderID]' member='%null%' />
+        </groupfilter>
+      </group>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='Active Final Mile FCPs' id='Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.1a4kfcl1enm71w116269g0f4uu13' name='Active Final Mile FCPs' table='[&apos;Active Final Mile FCPs$&apos;]' type='table'>
+                <columns gridOrigin='A1:AL150:no:A1:AL150:0' header='yes' outcome='2'>
+                  <column datatype='string' name='FCP' ordinal='0' />
+                  <column datatype='string' name='SP Status' ordinal='1' />
+                  <column datatype='string' name='SP Long Name' ordinal='2' />
+                  <column datatype='string' name='Region City:' ordinal='3' />
+                  <column datatype='string' name='Region' ordinal='4' />
+                  <column datatype='string' name='ACE email' ordinal='5' />
+                  <column datatype='string' name='RM:' ordinal='6' />
+                  <column datatype='string' name='NSC Contact' ordinal='7' />
+                  <column datatype='string' name='Group Email (distribution list):' ordinal='8' />
+                  <column datatype='string' name='Main Phone Line:' ordinal='9' />
+                  <column datatype='string' name='Additional phone:' ordinal='10' />
+                  <column datatype='string' name='After Hours Contacts:' ordinal='11' />
+                  <column datatype='string' name='T/Z:' ordinal='12' />
+                  <column datatype='string' name='Office Hours:' ordinal='13' />
+                  <column datatype='string' name='Warehouse Hours (XD Inbound Receiving):' ordinal='14' />
+                  <column datatype='string' name='Warehouse Hours (customer inbounds - NON XD Loads):' ordinal='15' />
+                  <column datatype='string' name='Will Call Hours:' ordinal='16' />
+                  <column datatype='string' name='Warehouse Address:' ordinal='17' />
+                  <column datatype='string' name='Warehouse City:' ordinal='18' />
+                  <column datatype='string' name='Warehouse State:' ordinal='19' />
+                  <column datatype='integer' name='Warehouse Zip:' ordinal='20' />
+                  <column datatype='string' name='Billing Address:' ordinal='21' />
+                  <column datatype='string' name='Primary Contact&apos;s Name:' ordinal='22' />
+                  <column datatype='string' name='Second contact name:' ordinal='23' />
+                  <column datatype='string' name='Executive Contact:' ordinal='24' />
+                  <column datatype='string' name='Signed SP Agreement' ordinal='25' />
+                  <column datatype='integer' name='W9 Date' ordinal='26' />
+                  <column datatype='string' name='US DOT #' ordinal='27' />
+                  <column datatype='string' name='MC #' ordinal='28' />
+                  <column datatype='string' name='COI (exp. date)' ordinal='29' />
+                  <column datatype='string' name='SP Survey' ordinal='30' />
+                  <column datatype='real' name='F32' ordinal='31' />
+                  <column datatype='string' name='SP Code' ordinal='32' />
+                  <column datatype='string' name='Agreement (Y/N)' ordinal='33' />
+                  <column datatype='integer' name='W-9 DATE OF FORM' ordinal='34' />
+                  <column datatype='integer' name='DOT' ordinal='35' />
+                  <column datatype='string' name='MC#' ordinal='36' />
+                  <column datatype='string' name='COI Expiration' ordinal='37' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query' id='_95028E87E9814D729A48E86672B204FE'>
+            <properties context=''>
+              <relation connection='sqlserver.0sg4fs30sdtpa516pgfo402s4g75' name='Custom SQL Query' type='text'>SELECT&#13;
+spn.SPPhysicalZip&#13;
+,&#13;
+CASE&#13;
+WHEN ISNULL(CityName, &apos;&apos;) = &apos;&apos; THEN pap.city&#13;
+ELSE CityName&#13;
+END as CityName&#13;
+--, spn.SPPhysicalState as State2&#13;
+, spn.ServiceProviderID, CONCAT(&apos;FragilePAK_&apos;, spn.ServiceProviderID) as FCPCOde&#13;
+, Destination_Zipcode, isnull(ord.State,pap.State) as State, [Zone]&#13;
+, z2z.Distance&#13;
+, line.CrossDock&#13;
+&#13;
+FROM tagnet_Geo_Zipcode2RouteSPN z2r&#13;
+&#13;
+INNER JOIN tagnet_AppointmentSPN_ServiceProviders spn on spn.ServiceProviderID = z2r.ServiceProviderID&#13;
+&#13;
+CROSS APPLY (SELECT top 1 *&#13;
+    FROM tagnet_Geo_Zipcode2Zone&#13;
+    WHERE Destination_Zipcode = z2r.Zipcode &#13;
+	AND Origin_zipcode = spn.SPPhysicalZip &#13;
+	AND PartnerID = 2) z2z&#13;
+&#13;
+outer apply (select state, zipcode&#13;
+    from dbo.tagnet_Geo_ZipcodeInfo&#13;
+    where Destination_Zipcode = zipcode) ord&#13;
+&#13;
+outer apply (select top 1 state, zipcode, city&#13;
+    from tagnet_AppointmentSPN_PartnerAddressPoints&#13;
+    where Zipcode = SPPhysicalZip&#13;
+	Order by PartnerPrimaryOrderID DESC&#13;
+	) pap&#13;
+&#13;
+&#13;
+outer apply (SELECT&#13;
+	    lr.Origin CrossDock,&#13;
+	    lr.Destination LastMileFacility,&#13;
+	    lr.Lane,&#13;
+		z2r.Zipcode&#13;
+		FROM dbo.tagnet_Linehaul_Routing lr&#13;
+		JOIN dbo.tagnet_Geo_Zipcode2RouteSPN z2r2 ON lr.Destination = z2r2.ServiceProviderID&#13;
+													AND z2r2.IsActiveForNewWork = 1&#13;
+		JOIN dbo.tagnet_AppointmentSPN_ServiceProviders sp ON sp.ServiceProviderID = lr.Origin&#13;
+		WHERE z2r2.Zipcode = z2z.Destination_Zipcode&#13;
+		 AND Destination IN (NextDock)&#13;
+		 AND Origin NOT IN (Destination)&#13;
+		 AND 1 = ISNULL(sp.IsCrossDock, 0)) Line&#13;
+&#13;
+&#13;
+WHERE z2r.IsActiveForNewWork = 1&#13;
+and z2z.Distance &gt;&gt; 0</relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID]' />
+              <expression op='[FCP]' />
+            </expression>
+            <first-end-point object-id='_95028E87E9814D729A48E86672B204FE' />
+            <second-end-point object-id='Active Final Mile FCPs_7A00338DD2434A5CBA2E436D2646EDE8' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Active Final Mile SPs'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FragilePAKZipListWithZonesandWarehouseInformationRevised/ActiveFinalMileSPs?rev=' id='ActiveFinalMileSPs' path='/t/fragilepaktableau/workbooks/FragilePAKZipListWithZonesandWarehouseInformationRevised' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0rob8ci0smizvs15pytg20iamfhp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0rob8ci0smizvs15pytg20iamfhp'>
+            <column caption='Additional phone:1' datatype='string' name='[Additional phone:]' role='dimension' type='nominal' />
+            <column caption='After Hours Contacts:1' datatype='string' name='[After Hours Contacts:]' role='dimension' type='nominal' />
+            <column caption='Billing Address:1' datatype='string' name='[Billing Address:]' role='dimension' type='nominal' />
+            <column caption='Group Email (distribution list):1' datatype='string' name='[Group Email (distribution list):]' role='dimension' type='nominal' />
+            <column caption='Mc #' datatype='string' name='[MC #]' role='dimension' type='nominal' />
+            <column caption='Main Phone Line:1' datatype='string' name='[Main Phone Line:]' role='dimension' type='nominal' />
+            <column caption='Office Hours:1' datatype='string' name='[Office Hours:]' role='dimension' type='nominal' />
+            <column caption='Primary Contact&apos;s Name:1' datatype='string' name='[Primary Contact&apos;s Name:]' role='dimension' type='nominal' />
+            <column caption='RM:1' datatype='string' name='[RM:]' role='dimension' type='nominal' />
+            <column caption='Region City:1' datatype='string' name='[Region City:]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column caption='Region1' datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column caption='SP Long Name1' datatype='string' name='[SP Long Name]' role='dimension' type='nominal' />
+            <column caption='SP Status1' datatype='string' name='[SP Status]' role='dimension' type='nominal' />
+            <column caption='Second contact name:1' datatype='string' name='[Second contact name:]' role='dimension' type='nominal' />
+            <column caption='T/Z:1' datatype='string' name='[T/Z:]' role='dimension' type='nominal' />
+            <column caption='Us Dot #' datatype='string' name='[US DOT #]' role='dimension' type='nominal' />
+            <column caption='Warehouse Address:1' datatype='string' name='[Warehouse Address:]' role='dimension' type='nominal' />
+            <column caption='Warehouse City:1' datatype='string' name='[Warehouse City:]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column caption='Warehouse Hours (XD Inbound Receiving):1' datatype='string' name='[Warehouse Hours (XD Inbound Receiving):]' role='dimension' type='nominal' />
+            <column caption='Warehouse Hours (customer inbounds - NON XD Loads):1' datatype='string' name='[Warehouse Hours (customer inbounds - NON XD Loads):]' role='dimension' type='nominal' />
+            <column caption='Warehouse State:1' datatype='string' name='[Warehouse State:]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column aggregation='Sum' caption='Warehouse Zip:1' datatype='integer' default-format='*00000' name='[Warehouse Zip:]' role='dimension' semantic-role='[ZipCode].[Name]' type='ordinal' />
+            <column caption='Will Call Hours:1' datatype='string' name='[Will Call Hours:]' role='dimension' type='nominal' />
+            <column-instance column='[Additional phone:]' derivation='None' name='[none:Additional phone::nk]' pivot='key' type='nominal' />
+            <column-instance column='[After Hours Contacts:]' derivation='None' name='[none:After Hours Contacts::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Billing Address:]' derivation='None' name='[none:Billing Address::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Group Email (distribution list):]' derivation='None' name='[none:Group Email (distribution list)::nk]' pivot='key' type='nominal' />
+            <column-instance column='[MC #]' derivation='None' name='[none:MC #:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Main Phone Line:]' derivation='None' name='[none:Main Phone Line::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Office Hours:]' derivation='None' name='[none:Office Hours::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Primary Contact&apos;s Name:]' derivation='None' name='[none:Primary Contact&apos;s Name::nk]' pivot='key' type='nominal' />
+            <column-instance column='[RM:]' derivation='None' name='[none:RM::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region City:]' derivation='None' name='[none:Region City::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SP Long Name]' derivation='None' name='[none:SP Long Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SP Status]' derivation='None' name='[none:SP Status:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Second contact name:]' derivation='None' name='[none:Second contact name::nk]' pivot='key' type='nominal' />
+            <column-instance column='[T/Z:]' derivation='None' name='[none:T/Z::nk]' pivot='key' type='nominal' />
+            <column-instance column='[US DOT #]' derivation='None' name='[none:US DOT #:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Warehouse Address:]' derivation='None' name='[none:Warehouse Address::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Warehouse City:]' derivation='None' name='[none:Warehouse City::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Warehouse Hours (XD Inbound Receiving):]' derivation='None' name='[none:Warehouse Hours (XD Inbound Receiving)::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Warehouse Hours (customer inbounds - NON XD Loads):]' derivation='None' name='[none:Warehouse Hours (customer inbounds - NON XD Loads)::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Warehouse State:]' derivation='None' name='[none:Warehouse State::nk]' pivot='key' type='nominal' />
+            <column-instance column='[Warehouse Zip:]' derivation='None' name='[none:Warehouse Zip::ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Will Call Hours:]' derivation='None' name='[none:Will Call Hours::nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:SP Status:nk]'>
+            <groupfilter function='member' level='[none:SP Status:nk]' member='&quot;Primary&quot;' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0rob8ci0smizvs15pytg20iamfhp].[none:SP Status:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='5' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Zip::ok]' value='132' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse State::nk]' value='160' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Address::nk]' value='184' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Region City::nk]' value='124' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse City::nk]' value='180' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:SP Long Name:nk]' value='352' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:RM::nk]' value='220' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Region:nk]' value='148' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Group Email (distribution list)::nk]' value='232' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Main Phone Line::nk]' value='184' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Additional phone::nk]' value='180' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:After Hours Contacts::nk]' value='248' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Office Hours::nk]' value='184' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Hours (XD Inbound Receiving)::nk]' value='160' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Hours (customer inbounds - NON XD Loads)::nk]' value='196' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Will Call Hours::nk]' value='172' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Billing Address::nk]' value='336' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Primary Contact&apos;s Name::nk]' value='248' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Second contact name::nk]' value='188' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minheight' value='-1' />
+                <format attr='maxheight' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0rob8ci0smizvs15pytg20iamfhp].[none:SP Status:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:SP Long Name:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Region City::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Region:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:RM::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Group Email (distribution list)::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Main Phone Line::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Additional phone::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:After Hours Contacts::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:T/Z::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Office Hours::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Hours (XD Inbound Receiving)::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Hours (customer inbounds - NON XD Loads)::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Will Call Hours::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Address::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse City::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse State::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Warehouse Zip::ok] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Billing Address::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Primary Contact&apos;s Name::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Second contact name::nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:US DOT #:nk] / [federated.0rob8ci0smizvs15pytg20iamfhp].[none:MC #:nk]))))))))))))))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{6D05F950-66E1-4221-8E58-F4C5A173DDFF}' />
+    </worksheet>
+    <worksheet name='Zipcode By Zone'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FragilePAKZipListWithZonesandWarehouseInformationRevised/ZipcodeByZone?rev=' id='ZipcodeByZone' path='/t/fragilepaktableau/workbooks/FragilePAKZipListWithZonesandWarehouseInformationRevised' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0rob8ci0smizvs15pytg20iamfhp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0rob8ci0smizvs15pytg20iamfhp'>
+            <column caption='Row Number' datatype='integer' name='[Calculation_1402589870135255040]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='index()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Zipcode Select' datatype='boolean' name='[Calculation_1402589870168424449]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Destination_Zipcode Set]' />
+            </column>
+            <column caption='SP Select' datatype='boolean' name='[Calculation_1541357036303355909]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[ServiceProviderID Set]' />
+            </column>
+            <column caption='City Name ' datatype='string' name='[Calculation_292171039677259777]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='UPPER([CityName])' />
+            </column>
+            <column datatype='string' name='[CityName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[CrossDock]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Destination_Zipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column datatype='integer' name='[Distance]' role='measure' type='ordinal' />
+            <column caption='FCP Code' datatype='string' name='[FCPCOde]' role='dimension' type='nominal' />
+            <column datatype='string' name='[SPPhysicalZip]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[State]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Zone]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1402589870168424449]' derivation='None' name='[none:Calculation_1402589870168424449:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1541357036303355909]' derivation='None' name='[none:Calculation_1541357036303355909:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_292171039677259777]' derivation='None' name='[none:Calculation_292171039677259777:nk]' pivot='key' type='nominal' />
+            <column-instance column='[CrossDock]' derivation='None' name='[none:CrossDock:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Destination_Zipcode]' derivation='None' name='[none:Destination_Zipcode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FCPCOde]' derivation='None' name='[none:FCPCOde:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SPPhysicalZip]' derivation='None' name='[none:SPPhysicalZip:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[State]' derivation='None' name='[none:State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Zone]' derivation='None' name='[none:Zone:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Distance]' derivation='Sum' name='[sum:Distance:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1402589870135255040]' derivation='User' name='[usr:Calculation_1402589870135255040:ok]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Calculation_1402589870168424449:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1402589870168424449:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Calculation_1541357036303355909:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1541357036303355909:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Calculation_1402589870168424449:nk]</column>
+            <column>[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Calculation_1541357036303355909:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='5' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:SPPhysicalZip:nk]' value='104' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:ServiceProviderID:nk]' value='144' />
+            <format attr='width' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[none:Destination_Zipcode:nk]' value='172' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[usr:Calculation_1402589870135255040:ok]' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[Destination_Zipcode Set]' value='Destination Zipcode:'>
+              <formatted-text>
+                <run>Destination Zipcode:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.0rob8ci0smizvs15pytg20iamfhp].[ServiceProviderID Set]' value='SP:'>
+              <formatted-text>
+                <run>SP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0rob8ci0smizvs15pytg20iamfhp].[usr:Calculation_1402589870135255040:ok] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:SPPhysicalZip:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Calculation_292171039677259777:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:State:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:ServiceProviderID:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:CrossDock:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:FCPCOde:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Destination_Zipcode:nk] / ([federated.0rob8ci0smizvs15pytg20iamfhp].[none:Zone:nk] / [federated.0rob8ci0smizvs15pytg20iamfhp].[sum:Distance:ok])))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{AA8EB625-2E77-4A27-8991-845F8CF49E48}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Zipcode By Zone'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='typeinlist' param='[federated.0rob8ci0smizvs15pytg20iamfhp].[Destination_Zipcode Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.0rob8ci0smizvs15pytg20iamfhp].[ServiceProviderID Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B52D8EF3-94B4-46A6-9C8C-33B50C937ACE}' />
+    </window>
+    <window class='worksheet' name='Active Final Mile SPs'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='62'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{35D6A9E6-369F-4DAE-B9D6-70311DC60591}' />
+    </window>
+  </windows>
+</workbook>

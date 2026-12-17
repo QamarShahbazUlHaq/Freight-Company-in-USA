@@ -1,0 +1,561 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0904.1456                               -->
+<workbook original-version='18.1' source-build='2024.1.5 (20241.24.0705.0334)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CubiscanFinanceReport?rev=1.1' id='CubiscanFinanceReport' path='/t/fragilepaktableau/workbooks' revision='1.2' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='DateEnd' datatype='datetime' name='[DateStart (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-04-01 00:00:00#'>
+        <calculation class='tableau' formula='#2023-04-01 00:00:00#' />
+      </column>
+      <column caption='DateStart' datatype='datetime' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-03-01 00:00:00#'>
+        <calculation class='tableau' formula='#2023-03-01 00:00:00#' />
+      </column>
+      <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+        <calculation class='tableau' formula='&quot;Week&quot;' />
+        <members>
+          <member value='&quot;Day&quot;' />
+          <member value='&quot;Week&quot;' />
+          <member value='&quot;Month&quot;' />
+          <member value='&quot;Year&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='tagnet_Cubiscan_Tableau_FinanceReport_Details (tagnet)' inline='true' name='federated.0hnp18p0tp9til1fwsnxv0si42vy' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.04odla50j0040w0zx055z0ieg9eb'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.04odla50j0040w0zx055z0ieg9eb' name='tagnet_Cubiscan_Tableau_FinanceReport_Details' stored-proc='[dbo].[tagnet_Cubiscan_Tableau_FinanceReport_Details]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@DateEnd' ordinal='2' parameter='[Parameters].[DateStart (copy)]' value='#2023-04-01#' />
+            <column name='@DateStart' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2023-03-01#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.04odla50j0040w0zx055z0ieg9eb' name='tagnet_Cubiscan_Tableau_FinanceReport_Details' stored-proc='[dbo].[tagnet_Cubiscan_Tableau_FinanceReport_Details]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@DateEnd' ordinal='2' parameter='[Parameters].[DateStart (copy)]' value='#2023-04-01#' />
+            <column name='@DateStart' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2023-03-01#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShipperName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ShipperName]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>ShipperName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>60</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Id</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Id]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>Id</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ExpectedRevenue</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ExpectedRevenue]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>ExpectedRevenue</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AdjustedRevenue</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[AdjustedRevenue]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>AdjustedRevenue</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AccessorialRevenue</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[AccessorialRevenue]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>AccessorialRevenue</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateScanned</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateScanned]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>DateScanned</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateApproved</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateApproved]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>DateApproved</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Location</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Location]</local-name>
+            <parent-name>[tagnet_Cubiscan_Tableau_FinanceReport_Details]</parent-name>
+            <remote-alias>Location</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Aggregation Selected' datatype='date' name='[Calculation_1200209352335831040]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Day&apos; THEN [DateScanned]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[DateScanned],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[DateScanned])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[DateScanned])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column aggregation='Sum' datatype='integer' name='[Id]' role='dimension' type='ordinal' />
+      <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_Cubiscan_Tableau_FinanceReport_Details' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='DateEnd' datatype='datetime' name='[DateStart (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-04-01 00:00:00#'>
+          <calculation class='tableau' formula='#2023-04-01 00:00:00#' />
+        </column>
+        <column caption='DateStart' datatype='datetime' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-03-01 00:00:00#'>
+          <calculation class='tableau' formula='#2023-03-01 00:00:00#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+          <calculation class='tableau' formula='&quot;Week&quot;' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='tagnet_Cubiscan_Tableau_FinanceReport_Details' id='StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2'>
+            <properties context=''>
+              <relation connection='sqlserver.04odla50j0040w0zx055z0ieg9eb' name='tagnet_Cubiscan_Tableau_FinanceReport_Details' stored-proc='[dbo].[tagnet_Cubiscan_Tableau_FinanceReport_Details]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@DateEnd' ordinal='2' parameter='[Parameters].[DateStart (copy)]' value='#2023-04-01#' />
+                  <column name='@DateStart' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2023-03-01#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Cubiscan Finance Report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CubiscanFinanceReport/CubiscanFinanceReport?rev=' id='CubiscanFinanceReport' path='/t/fragilepaktableau/workbooks/CubiscanFinanceReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Cubiscan_Tableau_FinanceReport_Details (tagnet)' name='federated.0hnp18p0tp9til1fwsnxv0si42vy' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+              <calculation class='tableau' formula='&quot;Week&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0hnp18p0tp9til1fwsnxv0si42vy'>
+            <column datatype='real' name='[AccessorialRevenue]' role='measure' type='quantitative' />
+            <column datatype='real' name='[AdjustedRevenue]' role='measure' type='quantitative' />
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1200209352335831040]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Day&apos; THEN [DateScanned]&#13;&#10;WHEN  &apos;Week&apos; THEN DATETRUNC(&apos;week&apos;,[DateScanned],&apos;monday&apos;)&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[DateScanned])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[DateScanned])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column datatype='datetime' name='[DateScanned]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[ExpectedRevenue]' role='measure' type='quantitative' />
+            <column aggregation='Sum' datatype='integer' name='[Id]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Location]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <_.fcp.ObjectModelTableType.false...column caption='tagnet_Cubiscan_Tableau_FinanceReport_Details' datatype='integer' name='[__tableau_internal_object_id__].[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]' role='measure' type='quantitative' />
+            <column datatype='string' name='[ShipperName]' role='dimension' type='nominal' />
+            <_.fcp.ObjectModelTableType.true...column caption='tagnet_Cubiscan_Tableau_FinanceReport_Details' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1200209352335831040]' derivation='None' name='[none:Calculation_1200209352335831040:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Id]' derivation='None' name='[none:Id:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Location]' derivation='None' name='[none:Location:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ShipperName]' derivation='None' name='[none:ShipperName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[AccessorialRevenue]' derivation='Sum' name='[sum:AccessorialRevenue:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[AdjustedRevenue]' derivation='Sum' name='[sum:AdjustedRevenue:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[ExpectedRevenue]' derivation='Sum' name='[sum:ExpectedRevenue:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Id]' derivation='Sum' name='[sum:Id:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:AccessorialRevenue:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:AdjustedRevenue:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:ExpectedRevenue:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:AccessorialRevenue:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:AdjustedRevenue:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:ExpectedRevenue:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:Id:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0hnp18p0tp9til1fwsnxv0si42vy].[__tableau_internal_object_id__].[cnt:StoredProcedure_FD7740C98DC24EC3AB928DF48C1A0AF2:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0hnp18p0tp9til1fwsnxv0si42vy].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='368' />
+            <format attr='width' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[:Measure Names]' value='207' />
+            <format attr='text-format' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:AccessorialRevenue:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:AdjustedRevenue:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+            <format attr='text-format' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[sum:ExpectedRevenue:qk]' value='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:Location:nk]' value='72' />
+            <format attr='width' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:PartnerName:nk]' value='248' />
+            <format attr='width' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:PartnerPrimaryOrderID:nk]' value='136' />
+            <format attr='width' field='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:ShipperName:nk]' value='260' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0hnp18p0tp9til1fwsnxv0si42vy].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:PartnerPrimaryOrderID:nk] / ([federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:Id:ok] / ([federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:PartnerName:nk] / ([federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:ShipperName:nk] / [federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:Location:nk]))))</rows>
+        <cols>([federated.0hnp18p0tp9til1fwsnxv0si42vy].[:Measure Names] / [federated.0hnp18p0tp9til1fwsnxv0si42vy].[none:Calculation_1200209352335831040:ok])</cols>
+      </table>
+      <simple-id uuid='{085CFD54-7398-41C0-9145-2B9CDAC0AC5C}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Dashboard 1'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/CubiscanFinanceReport/Dashboard1?rev=' id='Dashboard1' path='/t/fragilepaktableau/workbooks/CubiscanFinanceReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1000' maxwidth='1500' minheight='1000' minwidth='1500' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='DateEnd' datatype='datetime' name='[DateStart (copy)]' param-domain-type='any' role='measure' type='quantitative' value='#2023-04-01 00:00:00#'>
+          <calculation class='tableau' formula='#2023-04-01 00:00:00#' />
+        </column>
+        <column caption='DateStart' datatype='datetime' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2023-03-01 00:00:00#'>
+          <calculation class='tableau' formula='#2023-03-01 00:00:00#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;Week&quot;'>
+          <calculation class='tableau' formula='&quot;Week&quot;' />
+          <members>
+            <member value='&quot;Day&quot;' />
+            <member value='&quot;Week&quot;' />
+            <member value='&quot;Month&quot;' />
+            <member value='&quot;Year&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98400' id='7' param='horz' type-v2='layout-flow' w='98934' x='533' y='800'>
+            <zone h='98400' id='5' type-v2='layout-basic' w='87334' x='533' y='800'>
+              <zone h='98400' id='3' name='Cubiscan Finance Report' w='87334' x='533' y='800'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='174' h='98400' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='11600' x='87867' y='800'>
+              <zone h='5600' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='11600' x='87867' y='800'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='5600' id='9' mode='datetime' param='[Parameters].[DateStart (copy)]' type-v2='paramctrl' w='11600' x='87867' y='6400'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='5600' id='10' mode='compact' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='11600' x='87867' y='12000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='20' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='19' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone fixed-size='280' h='98400' id='3' is-fixed='true' name='Cubiscan Finance Report' w='87334' x='533' y='800'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5600' id='8' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='11600' x='87867' y='800'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5600' id='9' mode='datetime' param='[Parameters].[DateStart (copy)]' type-v2='paramctrl' w='11600' x='87867' y='6400'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5600' id='10' mode='compact' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='11600' x='87867' y='12000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{90810500-DA6D-4761-BD61-0ACA3CBD9099}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Cubiscan Finance Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[DateStart (copy)]' type='parameter' />
+            <card mode='compact' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{720A0301-6300-4D0B-8341-1433EF3A16C1}' />
+    </window>
+    <window class='dashboard' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Cubiscan Finance Report' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{C3D2A410-7E32-4908-A3FA-E5415C3AC824}' />
+    </window>
+  </windows>
+</workbook>

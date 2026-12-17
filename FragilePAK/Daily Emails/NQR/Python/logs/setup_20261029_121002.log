@@ -1,0 +1,50 @@
+== 1. Homebrew ==
+Homebrew 7.0.11
+== 2. Microsoft ODBC driver for SQL Server ==
+Trusting Microsoft's ODBC driver formula: microsoft/mssql-release/msodbcsql17
+Trusted formula: microsoft/mssql-release/msodbcsql17
+==> Would install 1 formula:
+microsoft/mssql-release/msodbcsql17 17.11.1.1
+==> Would install 1 dependency for msodbcsql17:
+openssl@4 4.1.0
+==> Fetching downloads for: msodbcsql17
+✔︎ Bottle Manifest openssl@4 (4.1.0)
+✔︎ Formula msodbcsql17 (17.11.1.1)
+✔︎ Bottle openssl@4 (4.1.0)
+==> Installing msodbcsql17 from microsoft/mssql-release
+Error: Your Command Line Tools are too outdated.
+
+Update them from Software Update in System Settings.
+
+If that doesn't show you any updates, run:
+  sudo rm -rf /Library/Developer/CommandLineTools
+  sudo xcode-select --install
+
+Alternatively, manually download them from:
+  https://developer.apple.com/download/all/.
+You should download the Command Line Tools for Xcode 27.0.
+== 3. Python environment (.venv in the Python folder) ==
+Python 3.12.16
+Requirement already satisfied: pip in ./.venv/lib/python3.12/site-packages (26.2.2)
+Requirement already satisfied: openpyxl>=3.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 1)) (3.1.5)
+Requirement already satisfied: xlwings>=0.30 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (0.37.8)
+Requirement already satisfied: pyodbc>=5.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 3)) (5.3.0)
+Requirement already satisfied: et-xmlfile in ./.venv/lib/python3.12/site-packages (from openpyxl>=3.1->-r requirements.txt (line 1)) (2.0.0)
+Requirement already satisfied: psutil>=2.0.0 in ./.venv/lib/python3.12/site-packages (from xlwings>=0.30->-r requirements.txt (line 2)) (7.2.2)
+Requirement already satisfied: appscript>=1.0.1 in ./.venv/lib/python3.12/site-packages (from xlwings>=0.30->-r requirements.txt (line 2)) (1.5.0)
+Requirement already satisfied: lxml>=4.7.1 in ./.venv/lib/python3.12/site-packages (from appscript>=1.0.1->xlwings>=0.30->-r requirements.txt (line 2)) (6.1.3)
+== 4. Checks ==
+openpyxl 3.1.5 | xlwings 0.37.8 | pyodbc 5.3.0
+ODBC drivers: []
+Microsoft Excel: found
+Testing SQL Server connection (needs the office network / VPN)...
+ODBC drivers installed: []
+Traceback (most recent call last):
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 69, in <module>
+    print("Using driver:", pick_driver())
+                           ^^^^^^^^^^^^^
+  File "/Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/Python/AefasNQRQuery.py", line 28, in pick_driver
+    raise RuntimeError(
+RuntimeError: No Microsoft ODBC driver for SQL Server is installed (found: none). Run setup_mac.sh in the Python folder.
+SQL connection test FAILED - see message above
+SETUP FINISHED

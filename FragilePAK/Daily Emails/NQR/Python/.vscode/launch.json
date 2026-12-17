@@ -1,0 +1,60 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "NQR weekly run (this week's Monday, replaces existing)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Excel.py",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "NQR re-populate only (skip copying from last week)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Excel.py",
+            "args": [
+                "--steps",
+                "populate,finalize,xlsb",
+                "--log-name",
+                "nqr_repopulate"
+            ],
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "NQR test: one workbook in _mac_test",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Excel.py",
+            "args": [
+                "--base-dir",
+                "../_mac_test",
+                "--sql-dir",
+                "../sql",
+                "--date",
+                "20261102",
+                "--steps",
+                "prepare,populate,finalize,xlsb",
+                "--only",
+                "${input:workbook}",
+                "--log-name",
+                "test_vscode"
+            ],
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "workbook",
+            "type": "promptString",
+            "description": "Workbook name starts with (e.g. AAFES)",
+            "default": "AAFES"
+        }
+    ]
+}

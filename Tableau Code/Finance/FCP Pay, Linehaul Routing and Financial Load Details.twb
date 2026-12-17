@@ -1,0 +1,1647 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0524.1727                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AccessibleZoneTabOrder.true...AccessibleZoneTabOrder />
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <BasicButtonObject />
+    <BasicButtonObjectTextSupport />
+    <CollapsiblePane />
+    <_.fcp.DashboardExportButton.true...DashboardExportButton />
+    <_.fcp.DashboardExportButtonCrosstab.true...DashboardExportButtonCrosstab />
+    <Extensions />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+    <ZoneVisibilityControl />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails?rev=1.5' id='FCPPayLinehaulRoutingandFinancialLoadDetails' path='/t/fragilepaktableau/workbooks' revision='1.6' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' datatype-customized='true' default-format='*yyyy/mm/dd' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-05-20#'>
+        <calculation class='tableau' formula='#2024-05-20#' />
+      </column>
+      <column caption='End Date' datatype='date' datatype-customized='true' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-06-19#'>
+        <calculation class='tableau' formula='#2024-06-19#' />
+      </column>
+    </datasource>
+    <datasource caption='tagnet_SPNReporting_LoadDetailsReport_Financial (tagnet)' inline='true' name='federated.1rtjn0y0j64nt0101ejkl07folw5' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1026qcj0ao6qm41a1tslh1p69vty'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' sslmode='require' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1026qcj0ao6qm41a1tslh1p69vty' name='Custom SQL Query' type='text'>SELECT chart.ServiceProviderID, pay.PayChart, pay.ServiceLevel
+, pay.StartRange_Weight, pay.EndRange_Weight, pay.StartRange_Distance, pay.EndRange_Distance
+, pay.[Value], pay.FlatAddOn, pay.IsMultiplier, pay.CreatedDate
+  FROM [tagnet].[dbo].[tagnet_SPNRating_Pay_SP2Chart] chart
+  INNER JOIN [tagnet].[dbo].[tagnet_SPNRating_Pay] pay on chart.PayChart = pay.PayChart</_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.1026qcj0ao6qm41a1tslh1p69vty' name='Custom SQL Query' type='text'>SELECT chart.ServiceProviderID, pay.PayChart, pay.ServiceLevel
+, pay.StartRange_Weight, pay.EndRange_Weight, pay.StartRange_Distance, pay.EndRange_Distance
+, pay.[Value], pay.FlatAddOn, pay.IsMultiplier, pay.CreatedDate
+  FROM [tagnet].[dbo].[tagnet_SPNRating_Pay_SP2Chart] chart
+  INNER JOIN [tagnet].[dbo].[tagnet_SPNRating_Pay] pay on chart.PayChart = pay.PayChart</_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PayChart</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PayChart]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PayChart</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StartRange_Weight</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[StartRange_Weight]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>StartRange_Weight</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EndRange_Weight</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[EndRange_Weight]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EndRange_Weight</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StartRange_Distance</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[StartRange_Distance]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>StartRange_Distance</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EndRange_Distance</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[EndRange_Distance]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EndRange_Distance</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Value</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Value]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Value</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>3</scale>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FlatAddOn</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FlatAddOn]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FlatAddOn</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>3</scale>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsMultiplier</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsMultiplier]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>IsMultiplier</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CreatedDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[CreatedDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CreatedDate</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_A2C37AFC9A844B19807CA5E40C3A48BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Index' datatype='integer' name='[Calculation_1551771562944335873]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='INDEX()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Unique Key' datatype='string' name='[Calculation_44754535232221184]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ServiceProviderID] + [PayChart] + [ServiceLevel] + str([IsMultiplier])&#13;&#10;+ str([CreatedDate]) +STR([Value]) + STR([StartRange_Weight]) &#13;&#10;+ STR([StartRange_Distance])' />
+      </column>
+      <column caption='Created Date' datatype='datetime' name='[CreatedDate]' role='dimension' type='ordinal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[FlatAddOn]' role='measure' type='quantitative' />
+      <column caption='Is Multiplier' datatype='boolean' name='[IsMultiplier]' role='dimension' type='nominal' />
+      <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+      <column caption='Service Provider ID' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Value]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_A2C37AFC9A844B19807CA5E40C3A48BC]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_A2C37AFC9A844B19807CA5E40C3A48BC'>
+            <properties context=''>
+              <relation connection='sqlserver.1026qcj0ao6qm41a1tslh1p69vty' name='Custom SQL Query' type='text'>SELECT chart.ServiceProviderID, pay.PayChart, pay.ServiceLevel
+, pay.StartRange_Weight, pay.EndRange_Weight, pay.StartRange_Distance, pay.EndRange_Distance
+, pay.[Value], pay.FlatAddOn, pay.IsMultiplier, pay.CreatedDate
+  FROM [tagnet].[dbo].[tagnet_SPNRating_Pay_SP2Chart] chart
+  INNER JOIN [tagnet].[dbo].[tagnet_SPNRating_Pay] pay on chart.PayChart = pay.PayChart</relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption='tagnet_SPNReporting_LoadDetailsReport_Financial (tagnet) (2)' inline='true' name='federated.02bb5q21lmmezn1h8nqok1ugtyb2' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0tz89sp0hjsqf315u6bun1mhsfpc'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' sslmode='require' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0tz89sp0hjsqf315u6bun1mhsfpc' name='tagnet_SPNReporting_LoadDetailsReport_Financial' stored-proc='[dbo].[tagnet_SPNReporting_LoadDetailsReport_Financial]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-02-10#' />
+            <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2024-02-01#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.0tz89sp0hjsqf315u6bun1mhsfpc' name='tagnet_SPNReporting_LoadDetailsReport_Financial' stored-proc='[dbo].[tagnet_SPNReporting_LoadDetailsReport_Financial]' type='stored-proc'>
+          <actual-parameters>
+            <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-02-10#' />
+            <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2024-02-01#' />
+          </actual-parameters>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>LoadID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LoadID]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>LoadID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MasterLoadID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[MasterLoadID]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>MasterLoadID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Carrier</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Carrier]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>Carrier</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Origin</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Origin]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>Origin</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Destination</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Destination]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>Destination</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ActualLoadDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ActualLoadDate]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>ActualLoadDate</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ActualUnloadDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ActualUnloadDate]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>ActualUnloadDate</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Distance</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Distance]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>Distance</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Cubes</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Cubes]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>Cubes</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pay</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Pay]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>Pay</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalWeight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[TotalWeight]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>TotalWeight</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>3</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CreatedAt</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[CreatedAt]</local-name>
+            <parent-name>[tagnet_SPNReporting_LoadDetailsReport_Financial]</parent-name>
+            <remote-alias>CreatedAt</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Actual Load Date' datatype='datetime' name='[ActualLoadDate]' role='dimension' type='ordinal' />
+      <column caption='Actual Unload Date' datatype='datetime' name='[ActualUnloadDate]' role='dimension' type='ordinal' />
+      <column caption='Total Weight' datatype='real' name='[TotalWeight]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_SPNReporting_LoadDetailsReport_Financial' datatype='table' name='[__tableau_internal_object_id__].[StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' _.fcp.SchemaViewerObjectModel.true...common-percentage='0.693593' _.fcp.SchemaViewerObjectModel.true...user-set-layout-v2='true' dim-ordering='alphabetic' measure-ordering='alphabetic' parameter-percentage='0.306407' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' datatype-customized='true' default-format='*yyyy/mm/dd' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-05-20#'>
+          <calculation class='tableau' formula='#2024-05-20#' />
+        </column>
+        <column caption='End Date' datatype='date' datatype-customized='true' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-06-19#'>
+          <calculation class='tableau' formula='#2024-06-19#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='tagnet_SPNReporting_LoadDetailsReport_Financial' id='StoredProcedure_5E90E205B23C403EA2205EB30FBBD4BF'>
+            <properties context=''>
+              <relation connection='sqlserver.0tz89sp0hjsqf315u6bun1mhsfpc' name='tagnet_SPNReporting_LoadDetailsReport_Financial' stored-proc='[dbo].[tagnet_SPNReporting_LoadDetailsReport_Financial]' type='stored-proc'>
+                <actual-parameters>
+                  <column name='@EndDate' ordinal='2' parameter='[Parameters].[Parameter 2]' value='#2024-02-10#' />
+                  <column name='@StartDate' ordinal='1' parameter='[Parameters].[Parameter 1]' value='#2024-02-01#' />
+                </actual-parameters>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption='tagnet_Linehaul_Routing (tagnet)' inline='true' name='federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1avnj2x03ok1td1bojvtu14hlbzl'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' sslmode='require' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1avnj2x03ok1td1bojvtu14hlbzl' name='tagnet_Linehaul_Routing' table='[dbo].[tagnet_Linehaul_Routing]' type='table' />
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.1avnj2x03ok1td1bojvtu14hlbzl' name='tagnet_Linehaul_Routing' table='[dbo].[tagnet_Linehaul_Routing]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Origin</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Origin]</local-name>
+            <parent-name>[tagnet_Linehaul_Routing]</parent-name>
+            <remote-alias>Origin</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Linehaul_Routing_2BF4D3B6137C4EA29889CA8AC908FF62]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Destination</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Destination]</local-name>
+            <parent-name>[tagnet_Linehaul_Routing]</parent-name>
+            <remote-alias>Destination</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Linehaul_Routing_2BF4D3B6137C4EA29889CA8AC908FF62]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NextDock</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[NextDock]</local-name>
+            <parent-name>[tagnet_Linehaul_Routing]</parent-name>
+            <remote-alias>NextDock</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Linehaul_Routing_2BF4D3B6137C4EA29889CA8AC908FF62]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Lane</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Lane]</local-name>
+            <parent-name>[tagnet_Linehaul_Routing]</parent-name>
+            <remote-alias>Lane</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[tagnet_Linehaul_Routing_2BF4D3B6137C4EA29889CA8AC908FF62]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='vacio' datatype='string' name='[Calculation_1420041266506485760]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;&quot;' />
+      </column>
+      <column caption='Index' datatype='integer' name='[Calculation_1551771562943881216]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='INDEX()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Next Dock' datatype='string' name='[NextDock]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='tagnet_Linehaul_Routing' datatype='table' name='[__tableau_internal_object_id__].[tagnet_Linehaul_Routing_2BF4D3B6137C4EA29889CA8AC908FF62]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='tagnet_Linehaul_Routing' id='tagnet_Linehaul_Routing_2BF4D3B6137C4EA29889CA8AC908FF62'>
+            <properties context=''>
+              <relation connection='sqlserver.1avnj2x03ok1td1bojvtu14hlbzl' name='tagnet_Linehaul_Routing' table='[dbo].[tagnet_Linehaul_Routing]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Financial Load Details'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_SPNReporting_LoadDetailsReport_Financial (tagnet) (2)' name='federated.02bb5q21lmmezn1h8nqok1ugtyb2' />
+          </datasources>
+          <datasource-dependencies datasource='federated.02bb5q21lmmezn1h8nqok1ugtyb2'>
+            <column caption='Actual Load Date' datatype='datetime' name='[ActualLoadDate]' role='dimension' type='ordinal' />
+            <column caption='Actual Unload Date' datatype='datetime' name='[ActualUnloadDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Carrier]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Cubes]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Destination]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Distance]' role='measure' type='quantitative' />
+            <column datatype='string' name='[LoadID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[MasterLoadID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Origin]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Pay]' role='measure' type='quantitative' />
+            <column caption='Total Weight' datatype='real' name='[TotalWeight]' role='measure' type='quantitative' />
+            <column-instance column='[ActualLoadDate]' derivation='None' name='[none:ActualLoadDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ActualUnloadDate]' derivation='None' name='[none:ActualUnloadDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Carrier]' derivation='None' name='[none:Carrier:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Destination]' derivation='None' name='[none:Destination:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LoadID]' derivation='None' name='[none:LoadID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[MasterLoadID]' derivation='None' name='[none:MasterLoadID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Origin]' derivation='None' name='[none:Origin:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Cubes]' derivation='Sum' name='[sum:Cubes:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Distance]' derivation='Sum' name='[sum:Distance:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Pay]' derivation='Sum' name='[sum:Pay:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[TotalWeight]' derivation='Sum' name='[sum:TotalWeight:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:Distance:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:Cubes:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:Pay:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:TotalWeight:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:Distance:qk]&quot;</bucket>
+              <bucket>&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:Cubes:qk]&quot;</bucket>
+              <bucket>&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:Pay:qk]&quot;</bucket>
+              <bucket>&quot;[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[sum:TotalWeight:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[:Measure Names]' value='105' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Destination:nk]' value='112' />
+            <format attr='width' field='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:ActualLoadDate:ok]' value='228' />
+            <format attr='width' field='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:ActualUnloadDate:ok]' value='228' />
+            <format attr='width' field='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Carrier:nk]' value='72' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='3' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:MasterLoadID:nk] / ([federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:LoadID:nk] / ([federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Carrier:nk] / ([federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Origin:nk] / ([federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Destination:nk] / ([federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:ActualLoadDate:ok] / [federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:ActualUnloadDate:ok]))))))</rows>
+        <cols>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{8A34F9B9-727A-43C6-A8A4-5CEA1F8FB9B5}' />
+    </worksheet>
+    <worksheet name='Service Level'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_SPNReporting_LoadDetailsReport_Financial (tagnet)' name='federated.1rtjn0y0j64nt0101ejkl07folw5' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1rtjn0y0j64nt0101ejkl07folw5'>
+            <column caption='Index' datatype='integer' name='[Calculation_1551771562944335873]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='INDEX()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Created Date' datatype='datetime' name='[CreatedDate]' role='dimension' type='ordinal' />
+            <column datatype='integer' name='[EndRange_Distance]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[EndRange_Weight]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[FlatAddOn]' role='measure' type='quantitative' />
+            <column caption='Is Multiplier' datatype='boolean' name='[IsMultiplier]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PayChart]' role='dimension' type='nominal' />
+            <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='Service Provider ID' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[StartRange_Distance]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[StartRange_Weight]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Value]' role='measure' type='quantitative' />
+            <column-instance column='[CreatedDate]' derivation='None' name='[none:CreatedDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[IsMultiplier]' derivation='None' name='[none:IsMultiplier:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PayChart]' derivation='None' name='[none:PayChart:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[EndRange_Distance]' derivation='Sum' name='[sum:EndRange_Distance:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[EndRange_Weight]' derivation='Sum' name='[sum:EndRange_Weight:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FlatAddOn]' derivation='Sum' name='[sum:FlatAddOn:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[StartRange_Distance]' derivation='Sum' name='[sum:StartRange_Distance:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[StartRange_Weight]' derivation='Sum' name='[sum:StartRange_Weight:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Value]' derivation='Sum' name='[sum:Value:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1551771562944335873]' derivation='User' name='[usr:Calculation_1551771562944335873:ok]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:StartRange_Weight:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:StartRange_Distance:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:EndRange_Weight:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:EndRange_Distance:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:Value:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:FlatAddOn:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:StartRange_Weight:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:StartRange_Distance:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:EndRange_Weight:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:EndRange_Distance:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:Value:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1rtjn0y0j64nt0101ejkl07folw5].[sum:FlatAddOn:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:ok]'>
+            <groupfilter function='level-members' level='[none:CreatedDate:ok]' user:ui-manual-selection='true' user:ui-manual-selection-is-empty='true' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]'>
+            <groupfilter function='level-members' level='[none:ServiceLevel:nk]' />
+          </filter>
+          <natural-sort column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]' direction='ASC' />
+          <filter class='categorical' column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]'>
+            <groupfilter function='level-members' level='[none:ServiceProviderID:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1rtjn0y0j64nt0101ejkl07folw5].[:Measure Names]</column>
+            <column>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]</column>
+            <column>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]</column>
+            <column>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:ok]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='90' />
+            <format attr='width' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[:Measure Names]' value='213' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]' value='148' />
+            <format attr='width' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:ok]' value='204' />
+            <format attr='width' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:PayChart:nk]' value='100' />
+            <format attr='width' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]' value='172' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[usr:Calculation_1551771562944335873:ok]' value='false' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]' value='Service ProviderID'>
+              <formatted-text>
+                <run>Service ProviderID</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]' value='Service Level'>
+              <formatted-text>
+                <run>Service Level</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1rtjn0y0j64nt0101ejkl07folw5].[Multiple Values]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#787878'>Created Date:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Is Multiplier:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:IsMultiplier:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>PayChart:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:PayChart:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Service Level:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'>Service Provider ID:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#787878'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[:Measure Names]>:	]]></run>
+                <run bold='true'><![CDATA[<[federated.1rtjn0y0j64nt0101ejkl07folw5].[Multiple Values]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1rtjn0y0j64nt0101ejkl07folw5].[usr:Calculation_1551771562944335873:ok] / ([federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk] / ([federated.1rtjn0y0j64nt0101ejkl07folw5].[none:PayChart:nk] / ([federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk] / ([federated.1rtjn0y0j64nt0101ejkl07folw5].[none:IsMultiplier:nk] / [federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:ok])))))</rows>
+        <cols>[federated.1rtjn0y0j64nt0101ejkl07folw5].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{99FD1E4C-4BBA-435D-9570-179076768B1B}' />
+    </worksheet>
+    <worksheet name='Tagnet Linehaul Routing'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Tagnet Linehaul Routing</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='tagnet_Linehaul_Routing (tagnet)' name='federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd'>
+            <column caption='vacio' datatype='string' name='[Calculation_1420041266506485760]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column caption='Index' datatype='integer' name='[Calculation_1551771562943881216]' role='measure' type='ordinal'>
+              <calculation class='tableau' formula='INDEX()'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column datatype='string' name='[Destination]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Lane]' role='dimension' type='nominal' />
+            <column caption='Next Dock' datatype='string' name='[NextDock]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Origin]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1420041266506485760]' derivation='Attribute' name='[attr:Calculation_1420041266506485760:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Destination]' derivation='None' name='[none:Destination:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Lane]' derivation='None' name='[none:Lane:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NextDock]' derivation='None' name='[none:NextDock:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Origin]' derivation='None' name='[none:Origin:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1551771562943881216]' derivation='User' name='[usr:Calculation_1551771562943881216:ok]' pivot='key' type='ordinal'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]'>
+            <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:Destination:nk]' />
+              <groupfilter function='member' level='[none:Destination:nk]' member='%null%' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]'>
+            <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:Origin:nk]' />
+              <groupfilter function='member' level='[none:Origin:nk]' member='%null%' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]</column>
+            <column>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='92' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:NextDock:nk]' value='108' />
+            <format attr='width' field='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]' value='124' />
+            <format attr='width' field='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]' value='124' />
+            <format attr='width' field='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Lane:nk]' value='124' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[usr:Calculation_1551771562943881216:ok]' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[attr:Calculation_1420041266506485760:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[usr:Calculation_1551771562943881216:ok] / ([federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk] / ([federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk] / ([federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:NextDock:nk] / [federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Lane:nk]))))</rows>
+        <cols />
+        <tooltip-style tooltip-mode='none' />
+      </table>
+      <simple-id uuid='{A19CCD55-DDBB-4680-97DF-7AAD5422259B}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='FCP Pay Chart Report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails/FCPPayChartReport?rev=' id='FCPPayChartReport' path='/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='768' maxwidth='1600' minheight='768' minwidth='1600' preset-index='0' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='tagnet_SPNReporting_LoadDetailsReport_Financial (tagnet)' name='federated.1rtjn0y0j64nt0101ejkl07folw5' />
+      </datasources>
+      <datasource-dependencies datasource='federated.1rtjn0y0j64nt0101ejkl07folw5'>
+        <column caption='Service Level' datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+        <column caption='Service Provider ID' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+        <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+        <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='97916' id='18' param='vert' type-v2='layout-flow' w='99000' x='500' y='1042'>
+            <zone h='5469' id='19' type-v2='title' w='99000' x='500' y='1042'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='92447' id='7' param='horz' type-v2='layout-flow' w='99000' x='500' y='6511'>
+              <zone h='92447' id='5' type-v2='layout-basic' w='89000' x='500' y='6511'>
+                <zone h='92447' id='3' name='Service Level' show-title='false' w='89000' x='500' y='6511'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone fixed-size='160' h='92447' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='10000' x='89500' y='6511'>
+                <zone h='6771' id='8' mode='checkdropdown' name='Service Level' param='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]' type-v2='filter' values='database' w='10000' x='89500' y='6511'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='10' mode='checkdropdown' name='Service Level' param='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]' type-v2='filter' values='database' w='10000' x='89500' y='13282'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='14' type-v2='dashboard-object' w='10000' x='89500' y='20053'>
+                  <button _.fcp.DashboardExportButtonCrosstab.true...button-click-action-metadata='crosstab' action='' button-type='text'>
+                    <_.fcp.DashboardExportButtonCrosstab.true...export-button-action>tabdoc:abstract-dashboard-button-export-wrapper dashboard-button-export-type=&quot;crosstab&quot; dashboarddoc-id=&quot;{5CB77A44-15FE-4648-A3D6-FD24AB059338}&quot;</_.fcp.DashboardExportButtonCrosstab.true...export-button-action>
+                    <button-visual-state>
+                      <caption>Download Excel</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='border-style' value='solid' />
+                      <format attr='border-width' value='1' />
+                      <format attr='border-color' value='#000000' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='35' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97916' id='34' param='vert' type-v2='layout-flow' w='99000' x='500' y='1042'>
+                <zone h='5469' id='19' type-v2='title' w='99000' x='500' y='1042'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='8' mode='checkdropdown' name='Service Level' param='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]' type-v2='filter' values='database' w='10000' x='89500' y='6511'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='10' mode='checkdropdown' name='Service Level' param='[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]' type-v2='filter' values='database' w='10000' x='89500' y='13282'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='92447' id='3' is-fixed='true' name='Service Level' show-title='false' w='89000' x='500' y='6511'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='14' type-v2='dashboard-object' w='10000' x='89500' y='20053'>
+                  <button _.fcp.DashboardExportButtonCrosstab.true...button-click-action-metadata='crosstab' action='' button-type='text'>
+                    <_.fcp.DashboardExportButtonCrosstab.true...export-button-action>tabdoc:abstract-dashboard-button-export-wrapper dashboard-button-export-type=&quot;crosstab&quot; dashboarddoc-id=&quot;{5CB77A44-15FE-4648-A3D6-FD24AB059338}&quot;</_.fcp.DashboardExportButtonCrosstab.true...export-button-action>
+                    <button-visual-state>
+                      <caption>Download Excel</caption>
+                      <button-caption-font-style fontcolor='#ffffff' fontname='Tableau Bold' fontsize='12' />
+                      <format attr='border-style' value='solid' />
+                      <format attr='border-width' value='1' />
+                      <format attr='border-color' value='#000000' />
+                    </button-visual-state>
+                  </button>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{5CB77A44-15FE-4648-A3D6-FD24AB059338}' />
+    </dashboard>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='Financial Load Details Dasboard'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails/FinancialLoadDetailsDasboard?rev=' id='FinancialLoadDetailsDasboard' path='/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' preset-index='0' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' datatype-customized='true' default-format='*yyyy/mm/dd' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-05-20#'>
+          <calculation class='tableau' formula='#2024-05-20#' />
+        </column>
+        <column caption='End Date' datatype='date' datatype-customized='true' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-06-19#'>
+          <calculation class='tableau' formula='#2024-06-19#' />
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='97916' id='7' param='horz' type-v2='layout-flow' w='98828' x='586' y='1042'>
+            <zone h='97916' id='5' type-v2='layout-basic' w='87115' x='586' y='1042'>
+              <zone h='97916' id='3' name='Financial Load Details' w='87115' x='586' y='1042'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='97916' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='11713' x='87701' y='1042'>
+              <zone h='6771' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='11713' x='87701' y='1042'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6771' id='8' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='11713' x='87701' y='7813'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone forceUpdate='true' h='6901' hidden-by-user='true' id='10' param='[com.tableau.extensions.dateupdater.sandboxed].[1.0.0].[https://extensions.tableauusercontent.com/sandbox/date-updater/index.html]' type-v2='dashboard-object' w='4100' x='95168' y='91667'>
+          <add-in add-in-id='com.tableau.extensions.dateupdater.sandboxed' extension-url='https://extensions.tableauusercontent.com/sandbox/date-updater/index.html' extension-version='1.0.0' instance-id='D1F06E4DC784437CB7C0C545236B07CD'>
+            <instance-settings>
+              <setting key='adjust' value='false' />
+              <setting key='configured' value='true' />
+              <setting key='parameters' value='[{&quot;name&quot;:&quot;End Date&quot;,&quot;selectedDate&quot;:&quot;Today&quot;},{&quot;name&quot;:&quot;Start Date&quot;,&quot;selectedDate&quot;:&quot;30 Days ago&quot;}]' />
+            </instance-settings>
+            <type-settings>
+              <dashboard />
+            </type-settings>
+          </add-in>
+        </zone>
+        <zone h='3125' id='11' type-v2='dashboard-object' w='1757' x='97072' y='94922'>
+          <button action='' active-visual-state-index='1'>
+            <toggle-action>tabdoc:toggle-button-click-action window-id=&quot;{6482CE66-560A-4430-9418-2CA86A4A14DD}&quot; zone-id=&quot;11&quot; zone-ids=[10]</toggle-action>
+            <button-visual-state />
+            <button-visual-state />
+          </button>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='25' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97916' id='24' param='vert' type-v2='layout-flow' w='98828' x='586' y='1042'>
+                <zone fixed-size='280' h='97916' id='3' is-fixed='true' name='Financial Load Details' w='87115' x='586' y='1042'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='11713' x='87701' y='1042'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6771' id='8' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='11713' x='87701' y='7813'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='6901' id='10' param='[com.tableau.extensions.dateupdater.sandboxed].[1.0.0].[https://extensions.tableauusercontent.com/sandbox/date-updater/index.html]' type-v2='dashboard-object' w='4100' x='95168' y='91667'>
+                  <add-in add-in-id='com.tableau.extensions.dateupdater.sandboxed' extension-url='https://extensions.tableauusercontent.com/sandbox/date-updater/index.html' extension-version='1.0.0' instance-id='D1F06E4DC784437CB7C0C545236B07CD'>
+                    <instance-settings>
+                      <setting key='adjust' value='false' />
+                      <setting key='configured' value='true' />
+                      <setting key='parameters' value='[{&quot;name&quot;:&quot;End Date&quot;,&quot;selectedDate&quot;:&quot;Today&quot;},{&quot;name&quot;:&quot;Start Date&quot;,&quot;selectedDate&quot;:&quot;30 Days ago&quot;}]' />
+                    </instance-settings>
+                    <type-settings>
+                      <dashboard />
+                    </type-settings>
+                  </add-in>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{9C6C1027-1123-4A3B-83F1-4056F10E3CCD}' />
+    </dashboard>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='Tagnet Linehaul Routing Dasboard'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails/TagnetLinehaulRoutingDasboard?rev=' id='TagnetLinehaulRoutingDasboard' path='/t/fragilepaktableau/workbooks/FCPPayLinehaulRoutingandFinancialLoadDetails' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' preset-index='1' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='Parámetros' name='Parameters' />
+        <datasource caption='tagnet_Linehaul_Routing (tagnet)' name='federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' datatype-customized='true' default-format='*yyyy/mm/dd' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-05-20#'>
+          <calculation class='tableau' formula='#2024-05-20#' />
+        </column>
+        <column caption='End Date' datatype='date' datatype-customized='true' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-06-19#'>
+          <calculation class='tableau' formula='#2024-06-19#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd'>
+        <column datatype='string' name='[Destination]' role='dimension' type='nominal' />
+        <column datatype='string' name='[Origin]' role='dimension' type='nominal' />
+        <column-instance column='[Destination]' derivation='None' name='[none:Destination:nk]' pivot='key' type='nominal' />
+        <column-instance column='[Origin]' derivation='None' name='[none:Origin:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='82400' x='800' y='1000'>
+              <zone h='98000' id='3' name='Tagnet Linehaul Routing' w='82400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='1000'>
+              <zone h='6500' id='8' mode='checkdropdown' name='Tagnet Linehaul Routing' param='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]' type-v2='filter' w='16000' x='83200' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='9' mode='checkdropdown' name='Tagnet Linehaul Routing' param='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]' type-v2='filter' w='16000' x='83200' y='7500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='22' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='14000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='23' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='16000' x='83200' y='20500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='29' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='28' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='6500' id='8' mode='checkdropdown' name='Tagnet Linehaul Routing' param='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]' type-v2='filter' w='16000' x='83200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='9' mode='checkdropdown' name='Tagnet Linehaul Routing' param='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]' type-v2='filter' w='16000' x='83200' y='7500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Tagnet Linehaul Routing' w='82400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='22' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='14000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='23' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='16000' x='83200' y='20500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{A3A25DE9-AA2A-4C50-ABE1-E592C1B940E3}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='72'>
+    <window class='worksheet' name='Tagnet Linehaul Routing'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='146'>
+            <card mode='checkdropdown' param='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]' type='filter' />
+            <card mode='checkdropdown' param='[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[:Measure Names]</field>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Calculation_1420041266506485760:nk]</field>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Destination:nk]</field>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Lane:nk]</field>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:NextDock:nk]</field>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[none:Origin:nk]</field>
+            <field>[federated.0zeh5ph1hb8zmr1b1e16d0hdvpwd].[usr:Calculation_1551771562943881216:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{3FD490FD-9857-40F2-BF6E-D9D036EF4558}' />
+    </window>
+    <window class='worksheet' name='Service Level'>
+      <cards>
+        <edge name='left'>
+          <strip size='163'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='20'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:Calculation_44754535232221184:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:Carrier:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:ok]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:CreatedDate:qk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:Destination:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:IsMultiplier:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:LoadID:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:MasterLoadID:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:Origin:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:PayChart:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:RecID:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceLevel:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[none:ServiceProviderID:nk]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[usr:Calculation_1551771562944335873:ok]</field>
+            <field>[federated.1rtjn0y0j64nt0101ejkl07folw5].[yr:CreatedDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{F14BB982-0A56-426A-8A4A-686A21996973}' />
+    </window>
+    <window class='worksheet' name='Financial Load Details'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Carrier:nk]</field>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Destination:nk]</field>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:LoadID:nk]</field>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:MasterLoadID:nk]</field>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[none:Origin:nk]</field>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[yr:ActualLoadDate:ok]</field>
+            <field>[federated.02bb5q21lmmezn1h8nqok1ugtyb2].[yr:ActualUnloadDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{620CA62E-E4AE-42E3-A4CE-E0165B9404F4}' />
+    </window>
+    <window class='dashboard' name='FCP Pay Chart Report'>
+      <viewpoints>
+        <viewpoint name='Service Level' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{24903FA0-61D9-4BAD-943D-9C034904D0E8}' />
+    </window>
+    <window class='dashboard' name='Tagnet Linehaul Routing Dasboard'>
+      <viewpoints>
+        <viewpoint name='Tagnet Linehaul Routing' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{BD227D04-BE1B-4EBC-AB07-2A6AF4801225}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Financial Load Details Dasboard'>
+      <viewpoints>
+        <viewpoint name='Financial Load Details' />
+      </viewpoints>
+      <active id='3' />
+      <simple-id uuid='{6482CE66-560A-4430-9418-2CA86A4A14DD}' />
+    </window>
+  </windows>
+  <referenced-extensions>
+    <referenced-extension>
+      <manifest manifest-version='0.1'>
+        <dashboard-extension extension-version='1.0.0' id='com.tableau.extensions.dateupdater.sandboxed'>
+          <default-locale>en_US</default-locale>
+          <name resource-id='name' />
+          <description>Automatically update your date parameters to today, yesterday, a week ago or a month ago.</description>
+          <author email='user_e792f7@example.com' name='Tableau' organization='Tableau' website='https://www.tableau.com' />
+          <min-api-version>0.9</min-api-version>
+          <source-location>
+            <url>https://extensions.tableauusercontent.com/sandbox/date-updater/index.html</url>
+          </source-location>
+          <icon>iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAYAAABxLuKEAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFHGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDUgNzkuMTYzNDk5LCAyMDE4LzA4LzEzLTE2OjQwOjIyICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDE5LTAyLTA2VDE0OjIwOjMwLTA4OjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAxOS0wMi0wNlQxNDoyMDo0Ni0wODowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAxOS0wMi0wNlQxNDoyMDo0Ni0wODowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpmOGFhZDUwYS0xMDhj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</icon>
+          <context-menu>
+            <configure-context-menu-item />
+          </context-menu>
+        </dashboard-extension>
+        <resources>
+          <resource id='name'>
+            <text locale='en_US'>Date Updater</text>
+          </resource>
+        </resources>
+      </manifest>
+      <referenced-views>
+        <referenced-view instances='1' viewId='Financial Load Details Dasboard' />
+      </referenced-views>
+    </referenced-extension>
+  </referenced-extensions>
+</workbook>

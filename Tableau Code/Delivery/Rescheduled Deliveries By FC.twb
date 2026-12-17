@@ -1,0 +1,1517 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0307.1910                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/RescheduledDeliveriesByFC?rev=1.1' id='RescheduledDeliveriesByFC' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2022-04-17#'>
+        <calculation class='tableau' formula='#2022-04-17#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2022-05-10#'>
+        <calculation class='tableau' formula='#2022-05-10#' />
+      </column>
+      <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+        <calculation class='tableau' formula='&quot;Day&quot;' />
+        <members>
+          <member value='&quot;Day&quot;' />
+          <member value='&quot;Month&quot;' />
+          <member value='&quot;Year&quot;' />
+        </members>
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...source-field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer]' caption='Customer Select' datatype='string' name='[Parameter 4]' param-domain-type='list' role='measure' type='nominal' value='&quot;Residential Direct&quot;'>
+        <calculation class='tableau' formula='&quot;Residential Direct&quot;' />
+      </column>
+      <column alias='All' caption='Customer (C&amp;B)' datatype='string' name='[Parameter 5]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+        <calculation class='tableau' formula='&quot;All&quot;' />
+        <aliases>
+          <alias key='&quot;All&quot;' value='All' />
+          <alias key='&quot;Crate and Barrel&quot;' value='Crate and Barrel' />
+        </aliases>
+        <members>
+          <member alias='All' value='&quot;All&quot;' />
+          <member alias='Crate and Barrel' value='&quot;Crate and Barrel&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query+ (tagnet)' inline='true' name='federated.0wnyvvf172zqu21e5h76l0vp9nso' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1kmny3a0ydy7361gn3y421f3nd3y'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.1kmny3a0ydy7361gn3y421f3nd3y' name='Custom SQL Query' type='text'><![CDATA[SELECT
+
+c.JobControlNumber,
+c.PartnerPrimaryOrderID,
+a.EventDate AS EventDate,
+NC.SRCOUNT as [SRCount],
+CC.CCCOUNT,
+ED.EDCOUNT,
+NA.NACOUNT,
+RI.RICount,
+WI.WICount,
+
+/*nc.SRCount,
+NC.CCCount,
+NC.EDCount,
+NC.NACount,
+NC.RICount,
+NC.WICount,*/
+isnull(masp.MasterPartnerName, partner.PartnerName) as [Customer],
+c.partnerID,
+orde.ServiceProviderID as [FC],
+c.DLActualArrive as [Delivery Date],
+
+(SELECT Zone
+FROM dbo.tagnet_Geo_Zipcode2Zone AS GeoZ
+WHERE GeoZ.Destination_Zipcode = c.DLZipcode
+AND GeoZ.Origin_Zipcode = c.PUZipcode
+AND GeoZ.PartnerID = '2') [Zone]
+
+
+FROM tagnet.[dbo].[tagnet_AppointmentDispatchSPN_DailyResources] a
+INNER JOIN [dbo].[tagnet_AppointmentDispatchSPN_Job2Resource] b
+  ON a.[ResourceID] = b.[ResourceID]
+INNER JOIN [dbo].[tagnet_AppointmentSPN_Orders] c
+  ON b.JobRecID = c.JobRecID
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = c.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) orde
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = c.PartnerID
+
+left join dbo.tagnet_AppointmentSPN_Partners as partner
+on partner.PartnerID = c.PartnerID
+
+outer apply (select count(notes.notecode) as [SRCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'SR'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) nc
+
+outer apply (select count(notes.notecode) as [CCCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'CC'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) CC
+
+outer apply (select count(notes.notecode) as [EDCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'ED'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) ED
+
+outer apply (select count(notes.notecode) as [NACount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'NA'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) NA
+
+outer apply (select count(notes.notecode) as [RICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'RI'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) RI
+
+outer apply (select count(notes.notecode) as [WICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'WI'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) WI
+/*outer apply (select SUM(CASE 
+WHEN NOTECODE = 'SR' THEN 1 ELSE 0 END) [SRCount],
+SUM(CASE 
+WHEN NOTECODE = 'CC' THEN 1 ELSE 0 END) [CCCount],
+SUM(CASE 
+WHEN NOTECODE = 'ED' THEN 1 ELSE 0 END) [EDCount],
+SUM(CASE 
+WHEN NOTECODE = 'NA' THEN 1 ELSE 0 END) [NACount],
+SUM(CASE 
+WHEN NOTECODE = 'RI' THEN 1 ELSE 0 END) [RICount],
+SUM(CASE 
+WHEN NOTECODE = 'WI' THEN 1 ELSE 0 END )[WICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+WHERE notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+
+) NC*/
+
+
+
+WHERE cast(a.[EventDate] as date) << cast(GETDATE() as date)
+ AND c.JobType ='DELIVERY'
+--AND c.partnerID = '2'
+--AND A.EVENTDATE >> GETDATE()-365
+AND c.OrderState NOT IN (10,50,82)
+AND c.PartnerID NOT IN (3,999,99,9263)
+
+
+GROUP BY 
+c.JobControlNumber,
+a.EventDate,
+c.partnerID,
+orde.ServiceProviderID,
+c.PartnerPrimaryOrderID,
+c.DLActualArrive,
+ masp.MasterPartnerName
+ ,partner.PartnerName,
+ NC.SRCOUNT,
+CC.CCCOUNT,
+ED.EDCOUNT,
+NA.NACOUNT,
+RI.RICount,
+WI.WICount,
+c.DLZipcode,
+c.PUZipcode
+
+/*nc.SRCount,
+NC.CCCount,
+NC.EDCount,
+NC.NACount,
+NC.RICount,
+NC.WICount*/]]></_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.1kmny3a0ydy7361gn3y421f3nd3y' name='Custom SQL Query' type='text'><![CDATA[SELECT
+
+c.JobControlNumber,
+c.PartnerPrimaryOrderID,
+a.EventDate AS EventDate,
+NC.SRCOUNT as [SRCount],
+CC.CCCOUNT,
+ED.EDCOUNT,
+NA.NACOUNT,
+RI.RICount,
+WI.WICount,
+
+/*nc.SRCount,
+NC.CCCount,
+NC.EDCount,
+NC.NACount,
+NC.RICount,
+NC.WICount,*/
+isnull(masp.MasterPartnerName, partner.PartnerName) as [Customer],
+c.partnerID,
+orde.ServiceProviderID as [FC],
+c.DLActualArrive as [Delivery Date],
+
+(SELECT Zone
+FROM dbo.tagnet_Geo_Zipcode2Zone AS GeoZ
+WHERE GeoZ.Destination_Zipcode = c.DLZipcode
+AND GeoZ.Origin_Zipcode = c.PUZipcode
+AND GeoZ.PartnerID = '2') [Zone]
+
+
+FROM tagnet.[dbo].[tagnet_AppointmentDispatchSPN_DailyResources] a
+INNER JOIN [dbo].[tagnet_AppointmentDispatchSPN_Job2Resource] b
+  ON a.[ResourceID] = b.[ResourceID]
+INNER JOIN [dbo].[tagnet_AppointmentSPN_Orders] c
+  ON b.JobRecID = c.JobRecID
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = c.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) orde
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = c.PartnerID
+
+left join dbo.tagnet_AppointmentSPN_Partners as partner
+on partner.PartnerID = c.PartnerID
+
+outer apply (select count(notes.notecode) as [SRCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'SR'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) nc
+
+outer apply (select count(notes.notecode) as [CCCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'CC'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) CC
+
+outer apply (select count(notes.notecode) as [EDCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'ED'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) ED
+
+outer apply (select count(notes.notecode) as [NACount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'NA'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) NA
+
+outer apply (select count(notes.notecode) as [RICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'RI'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) RI
+
+outer apply (select count(notes.notecode) as [WICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'WI'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) WI
+/*outer apply (select SUM(CASE 
+WHEN NOTECODE = 'SR' THEN 1 ELSE 0 END) [SRCount],
+SUM(CASE 
+WHEN NOTECODE = 'CC' THEN 1 ELSE 0 END) [CCCount],
+SUM(CASE 
+WHEN NOTECODE = 'ED' THEN 1 ELSE 0 END) [EDCount],
+SUM(CASE 
+WHEN NOTECODE = 'NA' THEN 1 ELSE 0 END) [NACount],
+SUM(CASE 
+WHEN NOTECODE = 'RI' THEN 1 ELSE 0 END) [RICount],
+SUM(CASE 
+WHEN NOTECODE = 'WI' THEN 1 ELSE 0 END )[WICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+WHERE notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+
+) NC*/
+
+
+
+WHERE cast(a.[EventDate] as date) << cast(GETDATE() as date)
+ AND c.JobType ='DELIVERY'
+--AND c.partnerID = '2'
+--AND A.EVENTDATE >> GETDATE()-365
+AND c.OrderState NOT IN (10,50,82)
+AND c.PartnerID NOT IN (3,999,99,9263)
+
+
+GROUP BY 
+c.JobControlNumber,
+a.EventDate,
+c.partnerID,
+orde.ServiceProviderID,
+c.PartnerPrimaryOrderID,
+c.DLActualArrive,
+ masp.MasterPartnerName
+ ,partner.PartnerName,
+ NC.SRCOUNT,
+CC.CCCOUNT,
+ED.EDCOUNT,
+NA.NACOUNT,
+RI.RICount,
+WI.WICount,
+c.DLZipcode,
+c.PUZipcode
+
+/*nc.SRCount,
+NC.CCCount,
+NC.EDCount,
+NC.NACount,
+NC.RICount,
+NC.WICount*/]]></_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>JobControlNumber</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[JobControlNumber]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>JobControlNumber</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EventDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EventDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EventDate</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SRCount</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[SRCount]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>SRCount</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CCCOUNT</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[CCCOUNT]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CCCOUNT</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EDCOUNT</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[EDCOUNT]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EDCOUNT</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NACOUNT</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[NACOUNT]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>NACOUNT</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>RICount</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[RICount]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>RICount</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WICount</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[WICount]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>WICount</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Customer</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Customer]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Customer</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerID</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FC</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FC]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FC</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Delivery Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Delivery Date]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Delivery Date</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Zone]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Zone</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_25FBF83F5FE148A9A4EBC599600ACEF1]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[cnt:PartnerPrimaryOrderID:qk]&quot;' value='Deliveries' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[pcto:cnt:PartnerPrimaryOrderID:qk]&quot;' value='% Total' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:Calculation_4285738028405477383:qk]&quot;' value='SR Deliveries' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:CCCOUNT:qk]&quot;' value='CC' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:EDCOUNT:qk]&quot;' value='ED' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:NACOUNT:qk]&quot;' value='NA' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:RICount:qk]&quot;' value='RI' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:SRCount:qk]&quot;' value='SR' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:WICount:qk]&quot;' value='WI' />
+          <alias key='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation_4285738028406288392:qk]&quot;' value='% SR Code' />
+        </aliases>
+      </column>
+      <column datatype='integer' name='[CCCOUNT]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0.00%' name='[Calculation1]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([PartnerPrimaryOrderID]) / TOTAL(COUNT([PartnerPrimaryOrderID]))'>
+          <table-calc ordering-type='Columns' />
+        </calculation>
+      </column>
+      <column caption='Date Filter' datatype='boolean' name='[Calculation_4285738028389318656]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; Then [EventDate] &gt;= [Parameters].[Parameter 1] and [EventDate] &lt;= [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Month&apos; Then [EventDate] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 1]) AND [EventDate] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2])&#13;&#10;WHEN &apos;Year&apos; Then [EventDate] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 1]) AND [EventDate] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2])&#13;&#10;END' />
+      </column>
+      <column caption='Aggregation Selected' datatype='date' name='[Calculation_4285738028389548033]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [EventDate]&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[EventDate])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[EventDate])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='Crate T/F' datatype='boolean' name='[Calculation_4285738028391215107]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='if [Customer] = &apos;Crate and Barrel&apos; then TRUE else FALSE END' />
+      </column>
+      <column caption='SR Counts' datatype='integer' name='[Calculation_4285738028405477383]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [SRCount] &gt; 0 then 1&#13;&#10;else 0&#13;&#10;END' />
+      </column>
+      <column caption='Percent SR Code' datatype='real' name='[Calculation_4285738028406288392]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='sum([Calculation_4285738028405477383])/count([PartnerPrimaryOrderID])' />
+      </column>
+      <column caption='Customer Select' datatype='boolean' name='[Calculation_4285738028410888203]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='case [Parameters].[Parameter 5]&#13;&#10;when &apos;Crate and Barrel&apos; then [Calculation_4285738028391215107] = TRUE&#13;&#10;END' />
+      </column>
+      <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_4285738028747186188]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Customer Set]' />
+      </column>
+      <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+      <column caption='Date Filter AGG Sel' datatype='boolean' name='[Date Filter (copy)_4285738028409110538]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_4285738028389548033] &gt;= [Parameters].[Parameter 1] and [Calculation_4285738028389548033] &lt;= [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_4285738028389548033] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 1]) AND [Calculation_4285738028389548033] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_4285738028389548033] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 1]) AND [Calculation_4285738028389548033] &lt;= DATEADD(&apos;year&apos;,1,[Parameters].[Parameter 2])&#13;&#10;END' />
+      </column>
+      <column caption='POD' datatype='datetime' name='[Delivery Date]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[EDCOUNT]' role='measure' type='quantitative' />
+      <column caption='Scheduled' datatype='datetime' name='[EventDate]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[NACOUNT]' role='measure' type='quantitative' />
+      <column caption='PRO' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[RICount]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[SRCount]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[WICount]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_25FBF83F5FE148A9A4EBC599600ACEF1]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' name='[partnerID]' role='dimension' type='ordinal' />
+      <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[pcto:cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Columns' type='PctTotal' />
+      </column-instance>
+      <column-instance column='[CCCOUNT]' derivation='Sum' name='[sum:CCCOUNT:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_4285738028405477383]' derivation='Sum' name='[sum:Calculation_4285738028405477383:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[EDCOUNT]' derivation='Sum' name='[sum:EDCOUNT:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[NACOUNT]' derivation='Sum' name='[sum:NACOUNT:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[RICount]' derivation='Sum' name='[sum:RICount:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[SRCount]' derivation='Sum' name='[sum:SRCount:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[WICount]' derivation='Sum' name='[sum:WICount:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_4285738028406288392]' derivation='User' name='[usr:Calculation_4285738028406288392:qk]' pivot='key' type='quantitative' />
+      <group caption='Customer Set' name='[Customer Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Customer]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2022-04-17#'>
+          <calculation class='tableau' formula='#2022-04-17#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2022-05-10#'>
+          <calculation class='tableau' formula='#2022-05-10#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+          <calculation class='tableau' formula='&quot;Day&quot;' />
+        </column>
+        <column alias='All' caption='Customer (C&amp;B)' datatype='string' name='[Parameter 5]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+          <aliases>
+            <alias key='&quot;All&quot;' value='All' />
+            <alias key='&quot;Crate and Barrel&quot;' value='Crate and Barrel' />
+          </aliases>
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_25FBF83F5FE148A9A4EBC599600ACEF1'>
+            <properties context=''>
+              <relation connection='sqlserver.1kmny3a0ydy7361gn3y421f3nd3y' name='Custom SQL Query' type='text'><![CDATA[SELECT
+
+c.JobControlNumber,
+c.PartnerPrimaryOrderID,
+a.EventDate AS EventDate,
+NC.SRCOUNT as [SRCount],
+CC.CCCOUNT,
+ED.EDCOUNT,
+NA.NACOUNT,
+RI.RICount,
+WI.WICount,
+
+/*nc.SRCount,
+NC.CCCount,
+NC.EDCount,
+NC.NACount,
+NC.RICount,
+NC.WICount,*/
+isnull(masp.MasterPartnerName, partner.PartnerName) as [Customer],
+c.partnerID,
+orde.ServiceProviderID as [FC],
+c.DLActualArrive as [Delivery Date],
+
+(SELECT Zone
+FROM dbo.tagnet_Geo_Zipcode2Zone AS GeoZ
+WHERE GeoZ.Destination_Zipcode = c.DLZipcode
+AND GeoZ.Origin_Zipcode = c.PUZipcode
+AND GeoZ.PartnerID = '2') [Zone]
+
+
+FROM tagnet.[dbo].[tagnet_AppointmentDispatchSPN_DailyResources] a
+INNER JOIN [dbo].[tagnet_AppointmentDispatchSPN_Job2Resource] b
+  ON a.[ResourceID] = b.[ResourceID]
+INNER JOIN [dbo].[tagnet_AppointmentSPN_Orders] c
+  ON b.JobRecID = c.JobRecID
+
+outer apply (select top 1 serviceproviderID
+from dbo.tagnet_AppointmentSPN_Orders as fc
+where fc.partnerprimaryorderID = c.PartnerPrimaryOrderID
+and jobtype = 'Delivery'
+AND fc.ServiceProviderID NOT IN (
+    SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+    WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+) ) orde
+
+left join dbo.tagnet_AppointmentSPN_partnerid2masterpartner as masp
+on masp.PartnerID = c.PartnerID
+
+left join dbo.tagnet_AppointmentSPN_Partners as partner
+on partner.PartnerID = c.PartnerID
+
+outer apply (select count(notes.notecode) as [SRCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'SR'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) nc
+
+outer apply (select count(notes.notecode) as [CCCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'CC'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) CC
+
+outer apply (select count(notes.notecode) as [EDCount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'ED'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) ED
+
+outer apply (select count(notes.notecode) as [NACount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'NA'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) NA
+
+outer apply (select count(notes.notecode) as [RICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'RI'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) RI
+
+outer apply (select count(notes.notecode) as [WICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+where notes.notecode = 'WI'
+and notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+) WI
+/*outer apply (select SUM(CASE 
+WHEN NOTECODE = 'SR' THEN 1 ELSE 0 END) [SRCount],
+SUM(CASE 
+WHEN NOTECODE = 'CC' THEN 1 ELSE 0 END) [CCCount],
+SUM(CASE 
+WHEN NOTECODE = 'ED' THEN 1 ELSE 0 END) [EDCount],
+SUM(CASE 
+WHEN NOTECODE = 'NA' THEN 1 ELSE 0 END) [NACount],
+SUM(CASE 
+WHEN NOTECODE = 'RI' THEN 1 ELSE 0 END) [RICount],
+SUM(CASE 
+WHEN NOTECODE = 'WI' THEN 1 ELSE 0 END )[WICount]
+from dbo.tagnet_AppointmentSPN_OrderNotes notes
+WHERE notes.PartnerPrimaryOrderID = c.PartnerPrimaryOrderID
+
+
+) NC*/
+
+
+
+WHERE cast(a.[EventDate] as date) << cast(GETDATE() as date)
+ AND c.JobType ='DELIVERY'
+--AND c.partnerID = '2'
+--AND A.EVENTDATE >> GETDATE()-365
+AND c.OrderState NOT IN (10,50,82)
+AND c.PartnerID NOT IN (3,999,99,9263)
+
+
+GROUP BY 
+c.JobControlNumber,
+a.EventDate,
+c.partnerID,
+orde.ServiceProviderID,
+c.PartnerPrimaryOrderID,
+c.DLActualArrive,
+ masp.MasterPartnerName
+ ,partner.PartnerName,
+ NC.SRCOUNT,
+CC.CCCOUNT,
+ED.EDCOUNT,
+NA.NACOUNT,
+RI.RICount,
+WI.WICount,
+c.DLZipcode,
+c.PUZipcode
+
+/*nc.SRCount,
+NC.CCCount,
+NC.EDCount,
+NC.NACount,
+NC.RICount,
+NC.WICount*/]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Link To Tagnet:' name='[Action1_A92C86DD3E914CF9978EC43C96A3175C]'>
+      <source datasource='federated.0wnyvvf172zqu21e5h76l0vp9nso' type='datasource'>
+        <exclude-sheet name='Rescheduled Deliveries By FC' />
+      </source>
+      <link caption='' expression='http://www.agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[partnerID]&gt;&amp;ppoi=&lt;[PartnerPrimaryOrderID]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='Custom SQL Query+ (tagnet)' name='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+    </datasources>
+    <datasource-dependencies datasource='federated.0wnyvvf172zqu21e5h76l0vp9nso'>
+      <column caption='PRO' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column aggregation='Sum' datatype='integer' name='[partnerID]' role='dimension' type='ordinal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='Delivery Data'>
+      <repository-location id='DeliveryData' path='/t/fragilepaktableau/workbooks/RescheduledDeliveriesByFC' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query+ (tagnet)' name='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2022-04-17#'>
+              <calculation class='tableau' formula='#2022-04-17#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2022-05-10#'>
+              <calculation class='tableau' formula='#2022-05-10#' />
+            </column>
+            <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+              <calculation class='tableau' formula='&quot;Day&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0wnyvvf172zqu21e5h76l0vp9nso'>
+            <column datatype='integer' name='[CCCOUNT]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='p0.00%' name='[Calculation1]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT([PartnerPrimaryOrderID]) / TOTAL(COUNT([PartnerPrimaryOrderID]))'>
+                <table-calc ordering-type='Columns' />
+              </calculation>
+            </column>
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_4285738028389318656]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; Then [EventDate] &gt;= [Parameters].[Parameter 1] and [EventDate] &lt;= [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Month&apos; Then [EventDate] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 1]) AND [EventDate] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2])&#13;&#10;WHEN &apos;Year&apos; Then [EventDate] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 1]) AND [EventDate] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2])&#13;&#10;END' />
+            </column>
+            <column caption='SR Counts' datatype='integer' name='[Calculation_4285738028405477383]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [SRCount] &gt; 0 then 1&#13;&#10;else 0&#13;&#10;END' />
+            </column>
+            <column caption='Percent SR Code' datatype='real' name='[Calculation_4285738028406288392]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='sum([Calculation_4285738028405477383])/count([PartnerPrimaryOrderID])' />
+            </column>
+            <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_4285738028747186188]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column caption='POD' datatype='datetime' name='[Delivery Date]' role='dimension' type='ordinal' />
+            <column datatype='integer' name='[EDCOUNT]' role='measure' type='quantitative' />
+            <column caption='Scheduled' datatype='datetime' name='[EventDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[FC]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[NACOUNT]' role='measure' type='quantitative' />
+            <column caption='PRO' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[RICount]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SRCount]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[WICount]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Zone]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_4285738028389318656]' derivation='None' name='[none:Calculation_4285738028389318656:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_4285738028747186188]' derivation='None' name='[none:Calculation_4285738028747186188:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Delivery Date]' derivation='None' name='[none:Delivery Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[EventDate]' derivation='None' name='[none:EventDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[FC]' derivation='None' name='[none:FC:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Zone]' derivation='None' name='[none:Zone:nk]' pivot='key' type='nominal' />
+            <column-instance column='[partnerID]' derivation='None' name='[none:partnerID:ok]' pivot='key' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[partnerID]' role='dimension' type='ordinal' />
+            <column-instance column='[CCCOUNT]' derivation='Sum' name='[sum:CCCOUNT:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_4285738028405477383]' derivation='Sum' name='[sum:Calculation_4285738028405477383:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[EDCOUNT]' derivation='Sum' name='[sum:EDCOUNT:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[NACOUNT]' derivation='Sum' name='[sum:NACOUNT:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[RICount]' derivation='Sum' name='[sum:RICount:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SRCount]' derivation='Sum' name='[sum:SRCount:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[WICount]' derivation='Sum' name='[sum:WICount:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation1]' derivation='User' name='[usr:Calculation1:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' />
+            </column-instance>
+            <column-instance column='[Calculation_4285738028406288392]' derivation='User' name='[usr:Calculation_4285738028406288392:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:SRCount:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:CCCOUNT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:EDCOUNT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:NACOUNT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:RICount:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:WICount:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation1:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:Calculation_4285738028405477383:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation_4285738028406288392:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:SRCount:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:CCCOUNT:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:EDCOUNT:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:NACOUNT:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:RICount:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:WICount:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028389318656:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4285738028389318656:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028747186188:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4285738028747186188:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028389318656:nk]</column>
+            <column>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]</column>
+            <column>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028747186188:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]' value='76' />
+            <format attr='text-format' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation_4285738028406288392:qk]' value='p0.00%' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:FC:nk]' value='104' />
+            <format attr='width' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Delivery Date:ok]' value='100' />
+            <format attr='width' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:PartnerPrimaryOrderID:nk]' value='88' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Delivery Date:ok]' value='*m/d/yy' />
+            <format attr='text-format' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:EventDate:ok]' value='*m/d/yy' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>([federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:PartnerPrimaryOrderID:nk] / ([federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:partnerID:ok] / ([federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:FC:nk] / ([federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Zone:nk] / ([federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Delivery Date:ok] / [federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:EventDate:ok])))))</rows>
+        <cols>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{9D1A2177-660A-4146-9D20-63C8BDBE22D2}' />
+    </worksheet>
+    <worksheet name='Rescheduled Deliveries By FC'>
+      <repository-location id='RescheduledDeliveriesByFC' path='/t/fragilepaktableau/workbooks/RescheduledDeliveriesByFC' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query+ (tagnet)' name='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2022-04-17#'>
+              <calculation class='tableau' formula='#2022-04-17#' />
+            </column>
+            <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2022-05-10#'>
+              <calculation class='tableau' formula='#2022-05-10#' />
+            </column>
+            <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+              <calculation class='tableau' formula='&quot;Day&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0wnyvvf172zqu21e5h76l0vp9nso'>
+            <column datatype='integer' name='[CCCOUNT]' role='measure' type='quantitative' />
+            <column caption='Date Filter' datatype='boolean' name='[Calculation_4285738028389318656]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; Then [EventDate] &gt;= [Parameters].[Parameter 1] and [EventDate] &lt;= [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Month&apos; Then [EventDate] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 1]) AND [EventDate] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2])&#13;&#10;WHEN &apos;Year&apos; Then [EventDate] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 1]) AND [EventDate] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2])&#13;&#10;END' />
+            </column>
+            <column caption='SR Counts' datatype='integer' name='[Calculation_4285738028405477383]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [SRCount] &gt; 0 then 1&#13;&#10;else 0&#13;&#10;END' />
+            </column>
+            <column caption='Percent SR Code' datatype='real' name='[Calculation_4285738028406288392]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='sum([Calculation_4285738028405477383])/count([PartnerPrimaryOrderID])' />
+            </column>
+            <column caption='Customer Multi-Select' datatype='boolean' name='[Calculation_4285738028747186188]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Customer Set]' />
+            </column>
+            <column datatype='string' name='[Customer]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[EDCOUNT]' role='measure' type='quantitative' />
+            <column caption='Scheduled' datatype='datetime' name='[EventDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[FC]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[NACOUNT]' role='measure' type='quantitative' />
+            <column caption='PRO' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[RICount]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[SRCount]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[WICount]' role='measure' type='quantitative' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_4285738028389318656]' derivation='None' name='[none:Calculation_4285738028389318656:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_4285738028747186188]' derivation='None' name='[none:Calculation_4285738028747186188:nk]' pivot='key' type='nominal' />
+            <column-instance column='[FC]' derivation='None' name='[none:FC:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[pcto:cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Columns' type='PctTotal' />
+            </column-instance>
+            <column-instance column='[CCCOUNT]' derivation='Sum' name='[sum:CCCOUNT:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_4285738028405477383]' derivation='Sum' name='[sum:Calculation_4285738028405477383:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[EDCOUNT]' derivation='Sum' name='[sum:EDCOUNT:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[NACOUNT]' derivation='Sum' name='[sum:NACOUNT:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[RICount]' derivation='Sum' name='[sum:RICount:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[SRCount]' derivation='Sum' name='[sum:SRCount:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[WICount]' derivation='Sum' name='[sum:WICount:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_4285738028406288392]' derivation='User' name='[usr:Calculation_4285738028406288392:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[cnt:PartnerPrimaryOrderID:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[pcto:cnt:PartnerPrimaryOrderID:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:Calculation_4285738028405477383:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation_4285738028406288392:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:SRCount:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:CCCOUNT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:EDCOUNT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:NACOUNT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:RICount:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:WICount:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[cnt:PartnerPrimaryOrderID:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[pcto:cnt:PartnerPrimaryOrderID:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:Calculation_4285738028405477383:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation_4285738028406288392:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:SRCount:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028389318656:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4285738028389318656:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028747186188:nk]'>
+            <groupfilter function='member' level='[none:Calculation_4285738028747186188:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028389318656:nk]</column>
+            <column>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]</column>
+            <column>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028747186188:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]' value='104' />
+            <format attr='text-format' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[usr:Calculation_4285738028406288392:qk]' value='p0.00%' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:FC:nk]' value='64' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows total='true'>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:FC:nk]</rows>
+        <cols>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{30469798-AE05-4DE5-8577-10415DE9248C}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Delivery Data Dashboard'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/RescheduledDeliveriesByFC/DeliveryDataDashboard?rev=' id='DeliveryDataDashboard' path='/t/fragilepaktableau/workbooks/RescheduledDeliveriesByFC' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1200' maxwidth='1200' minheight='1200' minwidth='1200' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Custom SQL Query+ (tagnet)' name='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2022-04-17#'>
+          <calculation class='tableau' formula='#2022-04-17#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2022-05-10#'>
+          <calculation class='tableau' formula='#2022-05-10#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='89228' id='7' param='horz' type-v2='layout-flow' w='98666' x='667' y='10105'>
+            <zone h='89228' id='5' type-v2='layout-basic' w='85333' x='667' y='10105'>
+              <zone h='89228' id='3' name='Delivery Data' w='85333' x='667' y='10105'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='89228' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='13333' x='86000' y='10105'>
+              <zone h='89228' id='8' type-v2='empty' w='13333' x='86000' y='10105'>
+                <zone h='89228' id='8' name='Delivery Data' param='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer Set]' type-v2='setMembership' w='13333' x='86000' y='10105'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='4719' id='11' type-v2='layout-flow' w='98666' x='667' y='667'>
+            <zone h='4719' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98666' x='667' y='667'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='4719' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98666' x='667' y='5386'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='17' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98666' id='16' param='vert' type-v2='layout-flow' w='98666' x='667' y='667'>
+                <zone h='4719' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98666' x='667' y='667'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4719' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98666' x='667' y='5386'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='89228' id='8' type-v2='empty' w='13333' x='86000' y='10105'>
+                  <zone h='89228' id='8' name='Delivery Data' param='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer Set]' type-v2='setMembership' w='13333' x='86000' y='10105'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='89228' id='3' is-fixed='true' name='Delivery Data' w='85333' x='667' y='10105'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{75D3B777-60CF-4E47-BB14-F2E75AFC73F7}' />
+    </dashboard>
+    <dashboard name='Rescheduled Deliveries By FC Dashboard'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/RescheduledDeliveriesByFC/RescheduledDeliveriesByFCDashboard?rev=' id='RescheduledDeliveriesByFCDashboard' path='/t/fragilepaktableau/workbooks/RescheduledDeliveriesByFC' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='1200' maxwidth='1200' minheight='1200' minwidth='1200' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Custom SQL Query+ (tagnet)' name='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2022-04-17#'>
+          <calculation class='tableau' formula='#2022-04-17#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2022-05-10#'>
+          <calculation class='tableau' formula='#2022-05-10#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0wnyvvf172zqu21e5h76l0vp9nso' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='89228' id='5' param='horz' type-v2='layout-flow' w='98666' x='667' y='10105'>
+            <zone h='89228' id='3' type-v2='layout-basic' w='85333' x='667' y='10105'>
+              <zone h='89228' id='1' name='Rescheduled Deliveries By FC' w='85333' x='667' y='10105'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='89228' id='4' is-fixed='true' param='vert' type-v2='layout-flow' w='13333' x='86000' y='10105'>
+              <zone h='89228' id='6' type-v2='empty' w='13333' x='86000' y='10105'>
+                <zone h='89228' id='6' name='Rescheduled Deliveries By FC' param='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer Set]' type-v2='setMembership' w='13333' x='86000' y='10105'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='4719' id='9' type-v2='layout-flow' w='98666' x='667' y='667'>
+            <zone h='4719' id='7' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98666' x='667' y='667'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='4719' id='8' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98666' x='667' y='5386'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='15' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='14' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='4719' id='7' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98666' x='667' y='667'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='4719' id='8' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98666' x='667' y='5386'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='89228' id='6' type-v2='empty' w='13333' x='86000' y='10105'>
+                  <zone h='89228' id='6' name='Rescheduled Deliveries By FC' param='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer Set]' type-v2='setMembership' w='13333' x='86000' y='10105'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='89228' id='1' is-fixed='true' name='Rescheduled Deliveries By FC' w='85333' x='667' y='10105'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{2DF9A204-434E-46A1-826A-685110C2421A}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Rescheduled Deliveries By FC'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028389318656:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028391215107:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028410888203:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028747186188:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Customer:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Date Filter (copy)_4285738028399747078:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:FC:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:NoteCode:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Zone:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{3569699F-7AFF-4706-95D9-2CE635D427A9}' />
+    </window>
+    <window class='worksheet' name='Delivery Data'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0wnyvvf172zqu21e5h76l0vp9nso].[Customer Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028389318656:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028391215107:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028410888203:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Calculation_4285738028747186188:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Customer:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Date Filter (copy)_4285738028399747078:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Delivery Date:ok]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:EventDate:ok]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:FC:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:NoteCode:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:Zone:nk]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[none:partnerID:ok]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[sum:partnerID:ok]</field>
+            <field>[federated.0wnyvvf172zqu21e5h76l0vp9nso].[yr:Delivery Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6463F24C-DE11-48F2-BF69-27F5E9D0447E}' />
+    </window>
+    <window class='dashboard' name='Rescheduled Deliveries By FC Dashboard'>
+      <viewpoints>
+        <viewpoint name='Rescheduled Deliveries By FC' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{79D22B99-DF78-46F9-8A8D-F81DC5CF09E2}' />
+    </window>
+    <window class='dashboard' name='Delivery Data Dashboard'>
+      <viewpoints>
+        <viewpoint name='Delivery Data' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{86E48109-75EB-4147-990C-8E12E80D2C9E}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,9 @@
+Started    : 2026-10-29 13:28:30   (log: Python/logs/nqr_20261029_132830.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261022/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261029/formulas
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : populate, finalize, xlsb
+
+This week's folder does not exist yet: /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261029/formulas
+Run the full run (with prepare) to create it from last week's workbooks, or use --date YYYYMMDD for an existing week.

@@ -1,0 +1,748 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0711.1807                               -->
+<workbook original-version='18.1' source-build='2024.2.0 (20242.24.0711.1807)' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AccessibleZoneTabOrder.true...AccessibleZoneTabOrder />
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelExtractV2.true...ObjectModelExtractV2 />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/DMRegistrationDeliveries?rev=1.0' id='DMRegistrationDeliveries' path='/t/fragilepaktableau/workbooks' revision='1.1' site='fragilepaktableau' />
+  <preferences />
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='StartDate' datatype='date' name='[Parámetro 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-01-01#'>
+        <calculation class='tableau' formula='#2024-01-01#' />
+      </column>
+      <column caption='Endate' datatype='date' name='[Parámetro 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-06-19#'>
+        <calculation class='tableau' formula='#2024-06-19#' />
+      </column>
+    </datasource>
+    <datasource caption='Consulta SQL personalizada (tagnet)' inline='true' name='federated.006wirl1ynz2gp160yvuj08g6tgn' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.16lhst715tgkal1h99j4z18odqk1'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' sslmode='require' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.16lhst715tgkal1h99j4z18odqk1' name='Consulta SQL personalizada' type='text'>SELECT DateAdded, PartnerID , COUNT(1) as Registration FROM tagnet_AppointmentSPN_PartnerOrderHeaders&#13;
+WHERE &#13;
+&#13;
+DateAdded &gt;&gt; dateadd(month,-12,getdate())&#13;
+AND PartnerID in (825,861,863,941,1000)&#13;
+&#13;
+group by DateAdded, PartnerID</_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.16lhst715tgkal1h99j4z18odqk1' name='Consulta SQL personalizada' type='text'>SELECT DateAdded, PartnerID , COUNT(1) as Registration FROM tagnet_AppointmentSPN_PartnerOrderHeaders&#13;
+WHERE &#13;
+&#13;
+DateAdded &gt;&gt; dateadd(month,-12,getdate())&#13;
+AND PartnerID in (825,861,863,941,1000)&#13;
+&#13;
+group by DateAdded, PartnerID</_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B0337099275D4E318D47ECD114BA9567]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B0337099275D4E318D47ECD114BA9567]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Registration</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Registration]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Registration</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B0337099275D4E318D47ECD114BA9567]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Period' datatype='string' name='[Calculation_1485343483004153856]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF datetrunc(&apos;week&apos;, [DateAdded]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;ELSEIF   DATETRUNC(&apos;year&apos;,[DateAdded]) = DATETRUNC(&apos;year&apos;,TODAY()) then &apos;YTD&apos;&#13;&#10;END' />
+      </column>
+      <column caption='Registration no null' datatype='integer' name='[Calculation_1485343483008749569]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ZN([Registration])' />
+      </column>
+      <column caption='zn(LOOKUP(SUM([Registration no null]),0))' datatype='integer' name='[Calculation_1485343483013152772]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='zn(LOOKUP(SUM([Calculation_1485343483008749569]),0))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='YTD' datatype='integer' name='[Calculation_1485343483041386501]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='count(IF  DATETRUNC(&apos;year&apos;,[DateAdded]) = DATETRUNC(&apos;year&apos;,TODAY()) then &apos;YTD&apos; END)' />
+      </column>
+      <column caption='Cálculo1' datatype='string' name='[Calculation_1485343483042349065]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF datetrunc(&apos;year&apos;, [DateAdded]) = datetrunc(&apos;year&apos;, today()) THEN     &#13;&#10;IF datetrunc(&apos;week&apos;, [DateAdded]) = (datetrunc(&apos;week&apos;, today()) - 7) THEN &apos;Last Week&apos;     &#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) THEN &apos;Last Month&apos;     &#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) THEN &apos;Previous Month&apos; &#13;&#10;ELSE &apos;YTD&apos; &#13;&#10;END&#13;&#10;END' />
+      </column>
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column caption='Last Week' datatype='integer' name='[Period (copia 2)_1485343483041951751]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='count(IF datetrunc(&apos;week&apos;, [DateAdded]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;END)' />
+      </column>
+      <column caption='Last Month' datatype='integer' name='[Period (copia 3)_1485343483041964040]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT( IF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;END)' />
+      </column>
+      <column caption='Previous Month' datatype='integer' name='[Period (copia)_1485343483041939462]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT(IF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;&#13;&#10;END)' />
+      </column>
+      <_.fcp.ObjectModelTableType.true...column caption='Consulta SQL personalizada' datatype='table' name='[__tableau_internal_object_id__].[_B0337099275D4E318D47ECD114BA9567]' role='measure' type='quantitative' />
+      <extract _.fcp.ObjectModelExtractV2.true...object-id='' _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='87231e61-f852-441c-8370-1b4280dde046' extract-engine='true' schema='Extract' sslmode='' tablename='Extract' update-time='07/21/2024 01:01:29 PM'>
+          <_.fcp.ObjectModelEncapsulateLegacy.false...relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <_.fcp.ObjectModelEncapsulateLegacy.true...relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>DateAdded</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[DateAdded]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>DateAdded</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Consulta SQL personalizada</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>11817</approx-count>
+              <contains-null>true</contains-null>
+              <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B0337099275D4E318D47ECD114BA9567]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>PartnerID</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[PartnerID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>PartnerID</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Consulta SQL personalizada</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B0337099275D4E318D47ECD114BA9567]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Registration</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Registration]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Registration</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Consulta SQL personalizada</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B0337099275D4E318D47ECD114BA9567]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Consulta SQL personalizada' id='_B0337099275D4E318D47ECD114BA9567'>
+            <properties context=''>
+              <relation connection='sqlserver.16lhst715tgkal1h99j4z18odqk1' name='Consulta SQL personalizada' type='text'>SELECT DateAdded, PartnerID , COUNT(1) as Registration FROM tagnet_AppointmentSPN_PartnerOrderHeaders&#13;
+WHERE &#13;
+&#13;
+DateAdded &gt;&gt; dateadd(month,-12,getdate())&#13;
+AND PartnerID in (825,861,863,941,1000)&#13;
+&#13;
+group by DateAdded, PartnerID</relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+    <datasource caption='Consulta SQL personalizada (tagnet) (2)' inline='true' name='federated.19vbwk51c9dv6o1dyqf0r0tzyjok' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.05w14w41br08k817mo5q30t5wtg7'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.05w14w41br08k817mo5q30t5wtg7' name='Consulta SQL personalizada' type='text'>SELECT DLActualArrive, PartnerID, COUNT(DISTINCT PartnerPrimaryOrderID) as Deliveries FROM tagnet_AppointmentSPN_Orders &#13;
+WHERE &#13;
+OrderState IN (5,26)&#13;
+AND PartnerID in (825,861,863,941,1000)&#13;
+AND DLActualArrive &gt;&gt; dateadd(month,-12,getdate())&#13;
+&#13;
+group by DLActualArrive, PartnerID</_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.05w14w41br08k817mo5q30t5wtg7' name='Consulta SQL personalizada' type='text'>SELECT DLActualArrive, PartnerID, COUNT(DISTINCT PartnerPrimaryOrderID) as Deliveries FROM tagnet_AppointmentSPN_Orders &#13;
+WHERE &#13;
+OrderState IN (5,26)&#13;
+AND PartnerID in (825,861,863,941,1000)&#13;
+AND DLActualArrive &gt;&gt; dateadd(month,-12,getdate())&#13;
+&#13;
+group by DLActualArrive, PartnerID</_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>DLActualArrive</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DLActualArrive]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>DLActualArrive</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E29867C9CE494072B2A2195A7D5430BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E29867C9CE494072B2A2195A7D5430BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Deliveries</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Deliveries]</local-name>
+            <parent-name>[Consulta SQL personalizada]</parent-name>
+            <remote-alias>Deliveries</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E29867C9CE494072B2A2195A7D5430BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Period' datatype='string' name='[Calculation_1485343483011203074]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF datetrunc(&apos;week&apos;, [DLActualArrive]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;END' />
+      </column>
+      <column caption='zn(LOOKUP(sum([Deliveries]),0))' datatype='integer' name='[Calculation_1485343483012747267]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='zn(LOOKUP(sum([Deliveries]),0))'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Last Week' datatype='integer' name='[Calculation_1485343483047301130]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='count(IF datetrunc(&apos;week&apos;, [DLActualArrive]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;END)' />
+      </column>
+      <column caption='Last Month' datatype='integer' name='[Calculation_1485343483047448587]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT( IF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;END)' />
+      </column>
+      <column caption='Previous Month' datatype='integer' name='[Calculation_1485343483047596044]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT(IF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;&#13;&#10;END)' />
+      </column>
+      <column caption='YTD' datatype='integer' name='[Calculation_1485343483047706637]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='count(IF  DATETRUNC(&apos;year&apos;,[DLActualArrive]) = DATETRUNC(&apos;year&apos;,TODAY()) then &apos;YTD&apos; END)' />
+      </column>
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Consulta SQL personalizada' datatype='table' name='[__tableau_internal_object_id__].[_E29867C9CE494072B2A2195A7D5430BC]' role='measure' type='quantitative' />
+      <extract _.fcp.ObjectModelExtractV2.true...object-id='' _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='da7ce084-ec68-4831-be75-ad2d0fbaba32' extract-engine='true' schema='Extract' sslmode='' tablename='Extract' update-time='07/21/2024 01:01:31 PM'>
+          <_.fcp.ObjectModelEncapsulateLegacy.false...relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <_.fcp.ObjectModelEncapsulateLegacy.true...relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>DLActualArrive</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[DLActualArrive]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>DLActualArrive</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Consulta SQL personalizada</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>9284</approx-count>
+              <contains-null>true</contains-null>
+              <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E29867C9CE494072B2A2195A7D5430BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>PartnerID</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[PartnerID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>PartnerID</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Consulta SQL personalizada</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E29867C9CE494072B2A2195A7D5430BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Deliveries</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Deliveries]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Deliveries</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Consulta SQL personalizada</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>79</approx-count>
+              <contains-null>true</contains-null>
+              <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E29867C9CE494072B2A2195A7D5430BC]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Estados Unidos&quot;' />
+      </semantic-values>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Consulta SQL personalizada' id='_E29867C9CE494072B2A2195A7D5430BC'>
+            <properties context=''>
+              <relation connection='sqlserver.05w14w41br08k817mo5q30t5wtg7' name='Consulta SQL personalizada' type='text'>SELECT DLActualArrive, PartnerID, COUNT(DISTINCT PartnerPrimaryOrderID) as Deliveries FROM tagnet_AppointmentSPN_Orders &#13;
+WHERE &#13;
+OrderState IN (5,26)&#13;
+AND PartnerID in (825,861,863,941,1000)&#13;
+AND DLActualArrive &gt;&gt; dateadd(month,-12,getdate())&#13;
+&#13;
+group by DLActualArrive, PartnerID</relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Deliveries'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Consulta SQL personalizada (tagnet) (2)' name='federated.19vbwk51c9dv6o1dyqf0r0tzyjok' />
+          </datasources>
+          <datasource-dependencies datasource='federated.19vbwk51c9dv6o1dyqf0r0tzyjok'>
+            <column caption='Period' datatype='string' name='[Calculation_1485343483011203074]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF datetrunc(&apos;week&apos;, [DLActualArrive]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;ELSEIF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;END' />
+            </column>
+            <column caption='Last Week' datatype='integer' name='[Calculation_1485343483047301130]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='count(IF datetrunc(&apos;week&apos;, [DLActualArrive]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;END)' />
+            </column>
+            <column caption='Last Month' datatype='integer' name='[Calculation_1485343483047448587]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT( IF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;END)' />
+            </column>
+            <column caption='Previous Month' datatype='integer' name='[Calculation_1485343483047596044]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT(IF datetrunc(&apos;month&apos;, [DLActualArrive]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;&#13;&#10;END)' />
+            </column>
+            <column caption='YTD' datatype='integer' name='[Calculation_1485343483047706637]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='count(IF  DATETRUNC(&apos;year&apos;,[DLActualArrive]) = DATETRUNC(&apos;year&apos;,TODAY()) then &apos;YTD&apos; END)' />
+            </column>
+            <column datatype='datetime' name='[DLActualArrive]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column-instance column='[Calculation_1485343483011203074]' derivation='None' name='[none:Calculation_1485343483011203074:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1485343483047301130]' derivation='User' name='[usr:Calculation_1485343483047301130:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1485343483047448587]' derivation='User' name='[usr:Calculation_1485343483047448587:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1485343483047596044]' derivation='User' name='[usr:Calculation_1485343483047596044:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1485343483047706637]' derivation='User' name='[usr:Calculation_1485343483047706637:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[usr:Calculation_1485343483047448587:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[usr:Calculation_1485343483047301130:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[usr:Calculation_1485343483047596044:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[usr:Calculation_1485343483047706637:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[usr:Calculation_1485343483047301130:qk]&quot;</bucket>
+              <bucket>&quot;[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[usr:Calculation_1485343483047448587:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:Calculation_1485343483011203074:nk]'>
+            <groupfilter function='except' user:ui-domain='relevant' user:ui-enumeration='exclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:Calculation_1485343483011203074:nk]' />
+              <groupfilter function='member' level='[none:Calculation_1485343483011203074:nk]' member='%null%' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:PartnerID:ok]'>
+            <groupfilter from='825' function='range' level='[none:PartnerID:ok]' to='1000' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:PartnerID:ok]</column>
+            <column>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:Calculation_1485343483011203074:nk]</column>
+            <column>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:Calculation_1485343483011203074:nk]' value='98' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:PartnerID:ok]' value='PartnerID Delivered&#10;'>
+              <formatted-text>
+                <run>PartnerID Delivered&#10;</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <text column='[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='size' value='2.9944751262664795' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:PartnerID:ok]</rows>
+        <cols>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{D0979319-1852-40B4-B91E-5ED910EFBD95}' />
+    </worksheet>
+    <worksheet name='Registrations'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Consulta SQL personalizada (tagnet)' name='federated.006wirl1ynz2gp160yvuj08g6tgn' />
+          </datasources>
+          <datasource-dependencies datasource='federated.006wirl1ynz2gp160yvuj08g6tgn'>
+            <column caption='YTD' datatype='integer' name='[Calculation_1485343483041386501]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='count(IF  DATETRUNC(&apos;year&apos;,[DateAdded]) = DATETRUNC(&apos;year&apos;,TODAY()) then &apos;YTD&apos; END)' />
+            </column>
+            <column datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column caption='Last Week' datatype='integer' name='[Period (copia 2)_1485343483041951751]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='count(IF datetrunc(&apos;week&apos;, [DateAdded]) = (datetrunc(&apos;week&apos;, today())-7) then &apos;Last Week&apos;&#13;&#10;END)' />
+            </column>
+            <column caption='Last Month' datatype='integer' name='[Period (copia 3)_1485343483041964040]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT( IF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -1, datetrunc(&apos;month&apos;, today())) then &apos;Last Month&apos;&#13;&#10;END)' />
+            </column>
+            <column caption='Previous Month' datatype='integer' name='[Period (copia)_1485343483041939462]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT(IF datetrunc(&apos;month&apos;, [DateAdded]) = dateadd(&apos;month&apos;, -2, datetrunc(&apos;month&apos;, today())) then &apos;previous month&apos;&#13;&#10;&#13;&#10;END)' />
+            </column>
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_1485343483041386501]' derivation='User' name='[usr:Calculation_1485343483041386501:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Period (copia 2)_1485343483041951751]' derivation='User' name='[usr:Period (copia 2)_1485343483041951751:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Period (copia 3)_1485343483041964040]' derivation='User' name='[usr:Period (copia 3)_1485343483041964040:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Period (copia)_1485343483041939462]' derivation='User' name='[usr:Period (copia)_1485343483041939462:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.006wirl1ynz2gp160yvuj08g6tgn].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Period (copia 3)_1485343483041964040:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Period (copia 2)_1485343483041951751:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Period (copia)_1485343483041939462:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Calculation_1485343483041386501:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]'>
+            <groupfilter function='level-members' level='[none:PartnerID:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]</column>
+            <column>[federated.006wirl1ynz2gp160yvuj08g6tgn].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='80' />
+            <format attr='text-align' value='center' />
+            <format attr='font-size' value='9' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]' value='92' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' field='[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]' value='9' />
+            <format attr='text-align' value='center' />
+            <format attr='font-size' value='9' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='9' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <text column='[federated.006wirl1ynz2gp160yvuj08g6tgn].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='3.0828728675842285' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]</rows>
+        <cols>[federated.006wirl1ynz2gp160yvuj08g6tgn].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{6DC0C3F3-50C1-4EBA-BC53-F63DF0B3107F}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard _.fcp.AccessibleZoneTabOrder.true...enable-sort-zone-taborder='true' name='DM Registered/Delivered Loads'>
+      <repository-location id='DMRegisteredDeliveredLoads' path='/t/fragilepaktableau/workbooks/DMRegistrationDeliveries' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='600' maxwidth='600' minheight='600' minwidth='600' preset-index='4' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='97334' id='7' param='horz' type-v2='layout-flow' w='97334' x='1333' y='1333'>
+            <zone h='97334' id='5' type-v2='layout-basic' w='97334' x='1333' y='1333'>
+              <zone h='48667' id='3' name='Registrations' w='97334' x='1333' y='1333'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='48667' id='11' name='Deliveries' w='97334' x='1333' y='50000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='17' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97334' id='16' param='vert' type-v2='layout-flow' w='97334' x='1333' y='1333'>
+                <zone fixed-size='280' h='48667' id='3' is-fixed='true' name='Registrations' w='97334' x='1333' y='1333'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='48667' id='11' is-fixed='true' name='Deliveries' w='97334' x='1333' y='50000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{57C501B3-C06C-45B3-853A-1996217DD775}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='51'>
+    <window class='worksheet' name='Registrations'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]' type='filter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parámetro 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[attr:PartnerID:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Calculation_1485343483004153856:nk]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Calculation_1485343483004153856:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Calculation_1485343483041386501:nk]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Calculation_1485343483042349065:nk]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:DateAdded:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:PartnerID:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Period (copia 2)_1485343483041951751:nk]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Period (copia 3)_1485343483041964040:nk]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[none:Period (copia)_1485343483041939462:nk]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[sum:PartnerID:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Calculation_1485343483041386501:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Period (copia 2)_1485343483041951751:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Period (copia 3)_1485343483041964040:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[usr:Period (copia)_1485343483041939462:ok]</field>
+            <field>[federated.006wirl1ynz2gp160yvuj08g6tgn].[yr:Calculation_1485343483004153856:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{9A62A3FF-8E6C-4D62-97CF-B8AD12B3D403}' />
+    </window>
+    <window class='worksheet' name='Deliveries'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:Calculation_1485343483011203074:nk]</field>
+            <field>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:DLActualArrive:ok]</field>
+            <field>[federated.19vbwk51c9dv6o1dyqf0r0tzyjok].[none:PartnerID:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{E4409146-A2D3-4D32-96F4-27C9C7FA10D1}' />
+    </window>
+    <window class='dashboard' maximized='true' name='DM Registered/Delivered Loads'>
+      <viewpoints>
+        <viewpoint name='Deliveries'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Registrations'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{8F119890-A0CA-472D-A8BC-3B919CBE212C}' />
+    </window>
+  </windows>
+</workbook>

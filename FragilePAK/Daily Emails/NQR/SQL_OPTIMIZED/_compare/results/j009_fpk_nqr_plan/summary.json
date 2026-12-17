@@ -1,0 +1,13 @@
+[
+ {
+  "name": "FragilePak_NQR",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_NQR.sql",
+  "seconds": 52.25,
+  "rows": 4869,
+  "cols": 79,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ }
+]

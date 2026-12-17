@@ -1,0 +1,2420 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20241.24.0313.2343                               -->
+<workbook original-version='18.1' source-build='2023.3.3 (20233.24.0202.1238)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://tableau.example.com/workbooks/AAFESTVOrders?rev=1.3' id='AAFESTVOrders' path='/t/fragilepaktableau/workbooks' revision='1.0' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219906049]' caption='StartDate' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+        <calculation class='tableau' formula='#2024-03-21#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219844608]' caption='EndDate' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+        <calculation class='tableau' formula='#2024-03-21#' />
+      </column>
+      <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+        <calculation class='tableau' formula='&quot;Day&quot;' />
+        <members>
+          <member value='&quot;Day&quot;' />
+          <member value='&quot;Month&quot;' />
+          <member value='&quot;Year&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0m9d7yf0nzx0vo14kqvme1ligwn0' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0j3mejh1fna13s1d53lxs1yobtxn'>
+            <connection authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0j3mejh1fna13s1d53lxs1yobtxn' name='Custom SQL Query' type='text'><![CDATA[SELECT
+poh.partnerprimaryorderID PRONum,
+poh.partnerid,
+poh.dateadded as [Registered Date],
+poh.ShipperName,
+poh.ServiceLevel,
+ul.city [City],
+ul.state [State],
+ul.Name [Name],
+orde.ServiceProviderID,
+ome.lastscan [LastScanDate],
+notes.note [LastNote],
+orde.orderstatus [OrderStatus],
+
+STUFF((SELECT REPLICATE(STUFF(sk.Sku, 1, 0, ', '), sk.Quantity )
+FROM dbo.tagnet_AppointmentSPN_PartnerFreightItems sk
+WHERE sk.PartnerID = poh.partnerid
+AND sk.PartnerPrimaryOrderID = poh.partnerprimaryorderid
+FOR xml PATH ('')), 1, 1, '') Skus
+
+
+from [dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders] poh
+
+outer apply (SELECT top 1
+					AddressType,
+					Name,
+					City,
+					State,
+					Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints UL
+				WHERE Addresstype = 'UL'
+					and poh.PartnerID = UL.PartnerID
+					and poh.PartnerPrimaryOrderID = UL.PartnerPrimaryOrderID
+				) UL
+
+outer apply (select top 1 serviceproviderID, OrderStatus
+				from dbo.tagnet_AppointmentSPN_Orders as fc
+				where fc.partnerID = poh.PartnerID
+				and fc.partnerprimaryorderID = poh.PartnerPrimaryOrderID
+				and jobtype = 'Delivery'
+				AND fc.ServiceProviderID NOT IN (
+					SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+					WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+				) ) orde
+
+outer apply(select top 1 ome.movementdate lastscan
+				from dbo.tagnet_AppointmentSPN_OrderMovementEvents ome
+				join dbo.tagnet_appointmentSPN_Orders ord2 on ord2.JobRecID = ome.JobRecID
+				where poh.PartnerID = ord2.PartnerID
+				AND poh.PartnerPrimaryOrderID = ord2.PartnerPrimaryOrderID
+				order by ome.movementdate desc
+				) ome
+
+outer apply(select top 1 notes.Note
+				from dbo.tagnet_AppointmentSPN_Ordernotes notes
+				where poh.PartnerID = notes.PartnerID
+				and poh.PartnerPrimaryOrderID = notes.PartnerPrimaryOrderID
+				order by NoteDate desc
+				) notes
+
+where poh.PartnerID IN('263','53')
+	AND poh.PartnerPrimaryOrderID IN(
+	SELECT PartnerPrimaryOrderID FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID IN('263','53')
+			and pfi.Description IN(
+			'65 CLASS RU8000 SMART 4K UHD TV (2019)',
+			'Crosley Furniture Cambridge Low Profile 60 in. TV ',
+			'HISENSE 65 IN. 4K UHD ROKU SMART TV 65R6090G5',
+			'HISENSE 75 IN. 4K ULED SMART TV WITH QUANTUM DOT TECHNOLOGY ',
+			'LG 48 in. C1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 55 IN. OLED EVO 4K HDR SMART TV WITH AI THINQ AND G-SYNC ',
+			'LG 55 OLED TV OLED55A1PUA',
+			'LG 65 8K TV 65NANO99UNA',
+			'LG 65 IN. 85-SERIES NANOCELL 4K TRUMOTION HDR SMART TV WITH ',
+			'LG 65 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'LG 65 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 65 IN. NANOCELL 4K HDR SMART TV WITH AI THINQ 65NANO75UQA',
+			'LG 65 OLED TV OLED65A1PUA',
+			'LG 70 4K HDR SMART TV 70UP7070PUE',
+			'LG 70 IN. 4K HDR SMART TV WITH AI THINQ 70UQ7590PUB',
+			'LG 75 IN. NANOCELL 4K HDR SMART TV WITH AI THINQ 75NANO75UQA',
+			'LG 77 OLED TV OLED77CXPUA',
+			'LG 86 4K TV 86UN8570PUC',
+			'LG 86 in. 75 Series NanoCell 4K HDR Smart TV with ',
+			'LG 86 in. NanoCell 4K HDR Smart TV with AI ThinQ 8',
+			'QTY [1] SAMSUNG 70IN 4K TV UN70TU7000FXZA 2298136 (60 x 35 x 6.7)',
+			'SAMSUNG 65 UHD TV UN65NU6070FXZA',
+			'SAMSUNG 75 4K SMART TV UN75AU8000FXZA',
+			'SAMSUNG 75 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'SAMSUNG 75 IN. CLASS Q900TS QLED 8K UHD HDR SMART TV QN75Q90',
+			'SAMSUNG 75 IN. CLASS RU8000 4K UHD SMART TV UN75RU8000FXZA',
+			'SAMSUNG 75 IN. CLASS TU8000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 82 IN. QLED HDR 4K 120HZ SMART TV QN82Q6FNAFXZA',
+			'SAMSUNG 85 4K TV QLED QN85Q80AAFXZA',
+			'SAMSUNG 85 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN85AU80	',
+			'SAMSUNG 85 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV QN85',
+			'SAMSUNG 85 IN. CLASS Q80B QLED SMART 4K TV QN85Q80BAFXZA',
+			'SAMSUNG QN60Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75QN900BFXZA NEO QLED 8K SMART TV (2022)',
+			'SAMSUNG QN75QN90BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG UN86TU9000FXZA 86IN CRYSTAL UHD 4K SMART TV CLASS TU',
+			'SONY 65 4K TV KD65X750H',
+			'SONY 65 4K TV XBR65A8H',
+			'SONY 65 IN. 4K HDR LED TV KD65X85K',
+			'SONY 75 4K TV XBR75X900H',
+			'SONY 75 IN. 4K HDR MINI LED TV XR75X95K',
+			'SONY 75 IN. X80K SERIES 4K UHD HDR LED SMART TV KD75X80K',
+			'SONY 77 IN. 4K HDR OLED SMART TV XR77A80K',
+			'SONY 85 IN. 4K HDR MINI LED TV XR85X95K',
+			'SONY KD75X85K 4K HDR LED TV',
+			'SONY XR55A95K 4K HDR OLED TV',
+			'SONY XR65X90J 4K HDR LED TV',
+			'SONY XR75Z9K 8K HDR MINI LED TV',
+			'VIZIO M-SERIES 55 IN. QUANTUM 4K UHD HDR SMART TV M55Q7-J01',
+			'VIZIO M-SERIES QUANTUM 65 CLASS 4K HDR SMART TV',
+			'VIZIO TV',
+			'VIZIO TV',
+			'WESTINGHOUSE 75IN. UHD HDR10 ROKU TV WR75UX4210E',
+			'HISENSE 75 IN. QUANTUM 4K ULED ANDROID SMART TV 75U7G',
+			'LG 42 in. OLED 4K HDR Smart TV with AI ThinQ and G',
+			'LG 65 IN. C1 OLED 4K UHD HDR SMART TV WITH AI THINQ OLED65C1',
+			'LG 70 IN. 4K UHD HDR SMART TV 70UK6570PUB',
+			'LG 70 IN. 4K UHD HDR SMART TV 70UN7070PUA',
+			'LG 75 IN. QNED 120HZ 4K HDR SMART TV WITH AI THINQ 75QNED80U',
+			'LG 77 in. A1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 86 4K MINI-LED TV 86QNED90UPA',
+			'LG 86 4K NANO TV 86NANO90UPA',
+			'LG 86 4K TV 86UP8770PUA',
+			'LG 86 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'SAMSUNG 65 4K TV NQLED QN65QN90AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q80T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75 IN. CLASS TU7000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 85 IN. CLASS Q70A QLED SMART 4K TV QN85Q70AAFXZA',
+			'SAMSUNG 85 IN. NEO QLED 8K SMART TV CLASS QN800B QN85QN800BF',
+			'SAMSUNG 86 IN. CRYSTAL UHD 4K CLASS TU9010 SMART TV UN86TU90',
+			'SAMSUNG QN55LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SAMSUNG QN65QN90BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q60BAFXZA 75 IN. QLED SMART 4K TV CLASS Q60B',
+			'SONY 75 IN. 950H SERIES 4K ULTRA HD HDR LED SMART TV',
+			'Sony 75 in. X85J Series 4K UHD HDR LED Smart TV KD',
+			'SONY 85 IN. 4K UHD HDR LED SMART TV XBR85X900H',
+			'SONY XR65A95K 4K HDR OLED TV',
+			'SONY XR75X95J 4K HDR LED TV',
+			'TCL 6 SERIES 65 IN 4K HDR ROKU SMART TV 65R635',
+			'VIZIO 70 IN. 4K HDR SMART TV V705-H13',
+			'VIZIO 70 SMART TV',
+			'VIZIO TV',
+			'VIZIO TV',
+			'XR77A80J SONY 4K HDR OLED TV',
+			'82 CLASS Q60R QLED SMART 4K UHD TV (2019)',
+			'Amazon Fire TV Stick (3rd Gen) with Alexa Voice Re',
+			'Antennas Direct Multidirectional HDTV Antenna 70+ ',
+			'HISENSE 40 IN. 1080P H4 SERIES ROKU SMART TV 40H4F',
+			'HISENSE 55 4K ULED QUANTUM DOT TECHNOLOGY GOOGLE SMART TV MU',
+			'LG 50 in. 75-Series NanoCell 4K HDR Smart TV with ',
+			'LG 55 IN. C1 OLED 4K UHD HDR SMART TV WITH AI THINQ OLED55C1',
+			'LG 55 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 55 in. OLED 4K HDR Smart TV with AI ThinQ OLED5',
+			'LG 65 4K HDR SMART TV 65UP7000PUA',
+			'LG 65 4K TV 65SM8600PUA',
+			'LG 65 4K TV 65UP8000PUA',
+			'LG 65 in. 90-Series MiniLED 4K UHD HDR Smart TV wi',
+			'LG 65 in. C1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 65 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 75 IN. 4K UHD HDR SMART TV 75UN7070PUC',
+			'LG 77 in. OLED 4K HDR Smart TV with AI ThinQ and G',
+			'LG 83" C1 OLED 4K UHD HDR Smart TV with AI ThinQ O',
+			'SAMSUNG 65 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN65AU80',
+			'SAMSUNG 70 IN. QLED 4K SMART TV CLASS Q60B QN70Q60BAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q60AAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q80AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75IN 4K TV QN75Q90TAFXZA',
+			'Samsung 82in 4K TV  UN82TU7000AFXZA',
+			'SAMSUNG 85 4K TV QLED QN85Q60AAFXZA',
+			'SAMSUNG 85IN 4K TV QN85Q80TAFXZA',
+			'SAMSUNG 85IN 4K TV UN85TU7000FXZA',
+			'SAMSUNG QN65Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q80BAFXZA 75 IN. QLED SMART 4K TV CLASS Q80B',
+			'SAMSUNG QN75QN85BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SONY 55 IN. BRAVIA XR A80J SERIES 4K UHD HDR OLED SMART TV X',
+			'SONY 65 IN. A9G OLED 4K UHD HDR SMART TV',
+			'SONY 75 4K TV XBR75X800H',
+			'SONY 75 IN. 4K HDR FULL ARRAY LED TV XR75X90K',
+			'SONY 75 IN. X90J SERIES 4K UHD HDR LED SMART TV XR75X90J',
+			'SONY 85 4K TV XBR85X800H',
+			'SONY KD65X85J 4K HDR LED TV',
+			'TCL 5 SERIES 65 IN 4K HDR ROKU SMART TV 65S535',
+			'TCL 5 SERIES 75 IN 4K HDR ROKU SMART TV 75S535',
+			'VIZIO TV',
+			'XR83A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR ',
+			'XR83A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR AND',
+			'65 SONY A8G SERIES OLED TV',
+			'67 TV STAND WILLOW',
+			'Amazon Fire TV Stick 4K with Alexa Voice Remote in',
+			'Apple TV 4K 32GB',
+			'Apple TV 4K 64GB',
+			'HISENSE 65 R7E 4KTV',
+			'HISENSE 75 4K ANDROID SMART TV 75A6G',
+			'LG 50 in. 80-Series NanoCell 4K HDR Smart TV with ',
+			'LG 65 IN. 4K HDR SMART TV WITH AI THINQ 65UQ7570PUJ',
+			'LG 65 IN. CX OLED 4K HDR SMART TV WITH AI THINQ OLED65CXPUA',
+			'LG 65 IN. OLED 120HZ 4K HDR SMART TV WITH AI THINQ AND G-SYN',
+			'LG 65 IN. QNED MINI-LED 120HZ 4K HDR SMART TV WITH AI THINQ ',
+			'LG 65 OLED TV OLED65BXPUA',
+			'LG 75 4K HDR SMART TV 75UP7070PUD',
+			'LG 75 IN. 4K HDR SMART TV WITH AI THINQ 75UQ7590PUB',
+			'LG 75 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'LG 75 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'LG 77 IN. C1 OLED 4K HDR SMART TV WITH AI THINQ OLED77C1PUB',
+			'LG 77 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 82 4K TV 82UN8570PUC',
+			'LG 82 4K TV 82UP8770PUA',
+			'LG 86 4K TV 86NANO90UNA',
+			'LG 86 in. QNED 120Hz 4K HDR Smart TV with AI ThinQ',
+			'QTY [1] SONY KD85X85J 4K HDR LED TV 2714808 (79 x 48 x 12)q',
+			'SAMSUNG 65 IN. CLASS TU8000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75 4K FRAME TV QN75LS03AAFXZA',
+			'SAMSUNG 75 8K TV NQLED QN75QN800AFXZA',
+			'Samsung 75 in. Class Q60A QLED Smart 4K TV QN75Q60AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q800T QLED 8K UHD HDR SMART TV',
+			'SAMSUNG 75 IN. CLASS QN90A NEO QLED SMART 4K TV QN75QN90AFXZ',
+			'SAMSUNG 75 IN. QLED FRAME 4K SMART TV CLASS LS03B QN75LS03BA',
+			'SAMSUNG 82 IN. CLASS Q800T QLED 8K UHD HDR SMART TV',
+			'SAMSUNG QN65LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SAMSUNG QN65Q80BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN85LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SONY 85 IN. 4K HDR LED SMART TV KD85X85K',
+			'SONY 85 IN. X80K SERIES 4K UHD HDR LED SMART TV KD85X80K',
+			'SONY KD85X85J 4K HDR LED TV',
+			'SONY XR65A80K 4K HDR OLED TV',
+			'SONY XR75X95K 4K HDR MINI LED TV',
+			'HISENSE 75 4K  ANDROID SMART TV 75A6G',
+			'LG 43 IN. UP8000 4K UHD HDR SMART TV WITH AI THINQ 43UP8000P',
+			'LG 55 in. GX Gallery 4K UHD HDR OLED Smart TV with',
+			'LG 55 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 65 4K NANO TV 65NANO75UPA',
+			'LG 75 IN. UN8570 4K 240 TRUMOTION HDR SMART TV WITH AI THINQ',
+			'LG 75 IN. UP8070 4K UHD HDR SMART TV WITH AI THINQ 75UP8070P',
+			'LG 77 IN. OLED EVO 120HZ 4K HDR SMART TV WITH AI THINQ AND G',
+			'LG 77 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 83 in. OLED Evo 4K HDR Smart TV with AI ThinQ a',
+			'LG 86 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'LG OLED65B9PUA 65IN. OLED 4K HDR SMART TV W/ AI THINQ&#XAE;',
+			'RCA 32 LED TV RTR3260',
+			'SAMSUNG 50 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'SAMSUNG 55 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 65 4K TV QLED QN65Q80AAFXZA',
+			'SAMSUNG 65 IN. OLED 4K SMART TV CLASS S95B QN65S95BAFXZA',
+			'SAMSUNG 70IN 4K TV UN70TU7000FXZA',
+			'SAMSUNG 75 4K TV NQLED QN75QN85AAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q70AAFXZA',
+			'SAMSUNG 75 8K TV NQLED QN75QN900AFXZA',
+			'Samsung 75 in. Class Q90T QLED 4K UHD HDR Smart TV',
+			'SAMSUNG 75IN 4K TV QN75LS03TAFXZA',
+			'SAMSUNG 85 IN. NEO QLED 4K SMART TV CLASS QN85B QN85QN85BAFX',
+			'SAMSUNG 85IN 4K TV UN85TU8000FXZA',
+			'SAMSUNG QN65QN85BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q80BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG UN82TU7000FXZA 82 IN. SMART 4K UHD TV',
+			'SMSG 55 4K TV UN55NU6900',
+			'SMSG 65 4K CRV TV UN65MU8500',
+			'SONY 75 IN. X85J SERIES 4K UHD HDR LED SMART TV KD75X85J',
+			'SONY 75 IN. Z9J SERIES 4K HDR LED SMART TV XR75Z9J',
+			'SONY 85 IN. X91J SERIES 4K UHD HDR LED SMART TV KD85X91J',
+			'SONY 85 IN. X95J SERIES 4K HDR LED SMART TV XR85X95J',
+			'SONY KD55X85J 4K HDR LED TV',
+			'SONY XR65A80J 4K HDR OLED TV',
+			'SONY XR65X95J 4K HDR LED TV',
+			'VIZIO M-SERIES 70 IN. CLASS 4K HDR SMART TV M70Q6-J03',
+			'VIZIO TV',
+			'WESTINGHOUSE 50IN. UHD HDR10 ROKU TV WR50UX4210E',
+			'XR65A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR AND',
+			'70 4K UHD ROKU SMART TV',
+			'8585913 BUDMORE60INCHTVSTAND',
+			'Amazon Fire TV Stick 4K Max Streaming Device, Wi-F',
+			'Antennas Direct ClearStream HDTV Outdoor Antenna 6',
+			'HISENSE 55 IN. 4K ULTRA HD ANDROID SMART TV',
+			'HISENSE 75 4K GOOGLE SMART TV MULTI VOLTAGE WITH DOLBY VISIO',
+			'LG 24 in. 720p LED TV 24LJ4540',
+			'LG 50 IN. 4K UHD HDR SMART TV WITH AI THINQ 50UN7300PUF',
+			'LG 55 4K TV 55UP8000PUA',
+			'LG 65 in. OLED 4K HDR Smart TV with AI ThinQ OLED6',
+			'LG 75 4K MINI-LED TV 75QNED90UPA',
+			'LG 75 4K NANO TV 75NANO90UPA',
+			'LG 75 IN. 4K HDR SMART LED UHD TV 75UK6190PUB',
+			'LG 83 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 86 IN. 120HZ 4K HDR SMART TV WITH AI THINQ 86UQ7590PUD',
+			'LG 86 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'Samsung 43 in. Class TU8000 Crystal 4K Ultra HD HDR Smart TV	',
+			'SAMSUNG 43 IN. QLED FRAME 4K SMART TV CLASS LS03B QN43LS03BA',
+			'SAMSUNG 65 4K FRAME TV QN65LS03AAFXZA',
+			'SAMSUNG 65 4K TV NQLED QN65QN85AAFXZA',
+			'SAMSUNG 65 8K TV NQLED QN65QN800AFXZA',
+			'Samsung 75 in. Class Q60A QLED Smart 4K TV QN75Q60AAFXZA',
+			'SAMSUNG 75 UHD TV UN75NU6080FXZA',
+			'SAMSUNG 82 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 82 IN. CLASS Q90R QLED 4K UHD SMART TV',
+			'SAMSUNG 82 IN. SMART 4K UHD SMART TV UN82TU6950FXZA',
+			'SAMSUNG 85 4K TV NQLED QN85QN90AAFXZA',
+			'SAMSUNG 85 8K TV NQLED QN85QN800AFXZA',
+			'SAMSUNG 85 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN85AU80',
+			'SAMSUNG 85 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'Samsung 85 in. Class Q60T QLED 4K UHD Smart TV QN85Q60TAFXZA',
+			'SAMSUNG QN85Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SANUS VUEPOINT F62 ALL WALL FIXED-POSITION TV MOUNT',
+			'SONY 65 4K TV XBR65X800H',
+			'SONY 65 IN. 4K HDR MINI LED TV XR65X95K',
+			'SONY 85 IN. 950H SERIES 4K ULTRA HD HDR LED SMART TV',
+			'SONY KD75X80J 4K HDR LED TV',
+			'SONY XR65X90K 4K HDR FULL ARRAY LED TV',
+			'SONY XR85X90K 4K HDR FULL ARRAY LED TV',
+			'TCL 4 SERIES 55 IN 4K ULTRA HD ROKU SMART TV 55S435',
+			'TCL 4 SERIES 75 IN 4K ULTRA HD ROKU SMART TV 75S435',
+			'TCL 85 IN. 4 SERIES 4K ULTRA HD ROKU SMART TV 85S435',
+			'VIZIO V-SERIES 65 CLASS (64.5 DIAG.) 4K HDR SMART TV'
+		)
+
+
+		OR sku in (
+			'1831500',
+			'2063674',
+			'2571739',
+			'2903431',
+			'2725564',
+			'3196982',
+			'2725575',
+			'2326186',
+			'2326183',
+			'2725565',
+			'2725578',
+			'3197020',
+			'2725572',
+			'2859314',
+			'3196991',
+			'3197019',
+			'2326192',
+			'2326209',
+			'2725584',
+			'3197016',
+			'2298136',
+			'2042202',
+			'2718993',
+			'2298139',
+			'2347836',
+			'1831503',
+			'2298159',
+			'1129456',
+			'2718919',
+			'2718990',
+			'2298146',
+			'3182110',
+			'3182099',
+			'3182105',
+			'3182084',
+			'2773914',
+			'2319326',
+			'2304777',
+			'3168679',
+			'2310853',
+			'3161784',
+			'3139958',
+			'3185758',
+			'3161782',
+			'3185751',
+			'3168677',
+			'2714802',
+			'3185750',
+			'2761620',
+			'2992808',
+			'M58Q7-J01',
+			'P65Q9-J01',
+			'3161776',
+			'2728017',
+			'3196995',
+			'2725569',
+			'1090394',
+			'2404825',
+			'3197021',
+			'2724921',
+			'2724908',
+			'2725588',
+			'2725568',
+			'2725559',
+			'2714612',
+			'2298153',
+			'2298135',
+			'2720153',
+			'3182100',
+			'3210971',
+			'3182074',
+			'3182086',
+			'3182109',
+			'2296568',
+			'2714807',
+			'2310854',
+			'3168675',
+			'2770700',
+			'2348223',
+			'2469822',
+			'2737785',
+			'M58Q7',
+			'P75Q9-J01',
+			'2728010',
+			'1831492',
+			'2763154',
+			'7068166',
+			'1873809',
+			'3174072',
+			'2725580',
+			'2725561',
+			'2725571',
+			'3196983',
+			'2859319',
+			'1848861',
+			'2725576',
+			'2724917',
+			'2725569',
+			'3196992',
+			'2404824',
+			'3197005',
+			'2725574',
+			'2718996',
+			'3182089',
+			'2719057',
+			'2718977',
+			'2298143',
+			'2319355',
+			'2871605',
+			'2719052',
+			'2298152',
+			'3210970',
+			'3182092',
+			'3182114',
+			'3182118',
+			'2728008',
+			'1835601',
+			'2287112',
+			'3161795',
+			'2714804',
+			'2287113',
+			'2714797',
+			'2348227',
+			'2348222',
+			'M75Q7-J03',
+			'2728006',
+			'2728006',
+			'1835607',
+			'6108540',
+			'2989327',
+			'2780065',
+			'2780064',
+			'1828441',
+			'2728020',
+			'2725583',
+			'3197002',
+			'2326194',
+			'3196976',
+			'3197022',
+			'2326185',
+			'2859311',
+			'3196989',
+			'2725562',
+			'3196971',
+			'2725567',
+			'2725577',
+			'2326210',
+			'2725570',
+			'2326187',
+			'3196974',
+			'2714808',
+			'2298160',
+			'2719040',
+			'2719001',
+			'2719057',
+			'2319353',
+			'2714617',
+			'3182087',
+			'2319352',
+			'3182072',
+			'3182115',
+			'3182085',
+			'3174063',
+			'3254871',
+			'2714808',
+			'3174064',
+			'3161784',
+			'2728020',
+			'2725563',
+			'2326199',
+			'3197003',
+			'2725585',
+			'2326211',
+			'2725573',
+			'3196990',
+			'3197009',
+			'3196985',
+			'3196970',
+			'2037666',
+			'1710257',
+			'2298144',
+			'2298149',
+			'2718985',
+			'3182102',
+			'2298136',
+			'2714614',
+			'2720154',
+			'2714631',
+			'2319355',
+			'2347826',
+			'3182076',
+			'2298158',
+			'3182120',
+			'3182114',
+			'2871605',
+			'1542746',
+			'8406413',
+			'2714807',
+			'2783793',
+			'2770696',
+			'2770701',
+			'2714803',
+			'2728011',
+			'2770698',
+			'2902869',
+			'M70Q7-J03',
+			'3161777',
+			'2728004',
+			'2689678',
+			'2989328',
+			'7067642',
+			'2750999',
+			'3174080',
+			'8402311',
+			'2326198',
+			'2725558',
+			'3196981',
+			'2724915',
+			'2725582',
+			'1543873',
+			'3197008',
+			'3197013',
+			'3196974',
+			'3182117',
+			'2719064',
+			'2714616',
+			'2719031',
+			'2042203',
+			'2298141',
+			'1828442',
+			'2495099',
+			'2714615',
+			'2719037',
+			'2718990',
+			'2298151',
+			'2298151',
+			'3182108',
+			'2400393',
+			'2287111',
+			'3161791',
+			'2296566',
+			'2729272',
+			'3161786',
+			'3161793',
+			'2770957',
+			'2770958',
+			'2820929',
+			'2823800'
+			)
+		)
+and CAST(DateAdded as date) >>= <[Parameters].[Parameter 1]>
+and CAST(DateAdded as date) <<= <[Parameters].[Parameter 2]>
+
+GROUP BY
+poh.partnerprimaryorderID,
+poh.partnerid,
+poh.dateadded,
+poh.ShipperName,
+poh.ServiceLevel,
+ul.city,
+ul.state,
+ul.Name,
+orde.ServiceProviderID,
+ome.lastscan,
+notes.note,
+orde.orderstatus]]></_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.0j3mejh1fna13s1d53lxs1yobtxn' name='Custom SQL Query' type='text'><![CDATA[SELECT
+poh.partnerprimaryorderID PRONum,
+poh.partnerid,
+poh.dateadded as [Registered Date],
+poh.ShipperName,
+poh.ServiceLevel,
+ul.city [City],
+ul.state [State],
+ul.Name [Name],
+orde.ServiceProviderID,
+ome.lastscan [LastScanDate],
+notes.note [LastNote],
+orde.orderstatus [OrderStatus],
+
+STUFF((SELECT REPLICATE(STUFF(sk.Sku, 1, 0, ', '), sk.Quantity )
+FROM dbo.tagnet_AppointmentSPN_PartnerFreightItems sk
+WHERE sk.PartnerID = poh.partnerid
+AND sk.PartnerPrimaryOrderID = poh.partnerprimaryorderid
+FOR xml PATH ('')), 1, 1, '') Skus
+
+
+from [dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders] poh
+
+outer apply (SELECT top 1
+					AddressType,
+					Name,
+					City,
+					State,
+					Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints UL
+				WHERE Addresstype = 'UL'
+					and poh.PartnerID = UL.PartnerID
+					and poh.PartnerPrimaryOrderID = UL.PartnerPrimaryOrderID
+				) UL
+
+outer apply (select top 1 serviceproviderID, OrderStatus
+				from dbo.tagnet_AppointmentSPN_Orders as fc
+				where fc.partnerID = poh.PartnerID
+				and fc.partnerprimaryorderID = poh.PartnerPrimaryOrderID
+				and jobtype = 'Delivery'
+				AND fc.ServiceProviderID NOT IN (
+					SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+					WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+				) ) orde
+
+outer apply(select top 1 ome.movementdate lastscan
+				from dbo.tagnet_AppointmentSPN_OrderMovementEvents ome
+				join dbo.tagnet_appointmentSPN_Orders ord2 on ord2.JobRecID = ome.JobRecID
+				where poh.PartnerID = ord2.PartnerID
+				AND poh.PartnerPrimaryOrderID = ord2.PartnerPrimaryOrderID
+				order by ome.movementdate desc
+				) ome
+
+outer apply(select top 1 notes.Note
+				from dbo.tagnet_AppointmentSPN_Ordernotes notes
+				where poh.PartnerID = notes.PartnerID
+				and poh.PartnerPrimaryOrderID = notes.PartnerPrimaryOrderID
+				order by NoteDate desc
+				) notes
+
+where poh.PartnerID IN('263','53')
+	AND poh.PartnerPrimaryOrderID IN(
+	SELECT PartnerPrimaryOrderID FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID IN('263','53')
+			and pfi.Description IN(
+			'65 CLASS RU8000 SMART 4K UHD TV (2019)',
+			'Crosley Furniture Cambridge Low Profile 60 in. TV ',
+			'HISENSE 65 IN. 4K UHD ROKU SMART TV 65R6090G5',
+			'HISENSE 75 IN. 4K ULED SMART TV WITH QUANTUM DOT TECHNOLOGY ',
+			'LG 48 in. C1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 55 IN. OLED EVO 4K HDR SMART TV WITH AI THINQ AND G-SYNC ',
+			'LG 55 OLED TV OLED55A1PUA',
+			'LG 65 8K TV 65NANO99UNA',
+			'LG 65 IN. 85-SERIES NANOCELL 4K TRUMOTION HDR SMART TV WITH ',
+			'LG 65 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'LG 65 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 65 IN. NANOCELL 4K HDR SMART TV WITH AI THINQ 65NANO75UQA',
+			'LG 65 OLED TV OLED65A1PUA',
+			'LG 70 4K HDR SMART TV 70UP7070PUE',
+			'LG 70 IN. 4K HDR SMART TV WITH AI THINQ 70UQ7590PUB',
+			'LG 75 IN. NANOCELL 4K HDR SMART TV WITH AI THINQ 75NANO75UQA',
+			'LG 77 OLED TV OLED77CXPUA',
+			'LG 86 4K TV 86UN8570PUC',
+			'LG 86 in. 75 Series NanoCell 4K HDR Smart TV with ',
+			'LG 86 in. NanoCell 4K HDR Smart TV with AI ThinQ 8',
+			'QTY [1] SAMSUNG 70IN 4K TV UN70TU7000FXZA 2298136 (60 x 35 x 6.7)',
+			'SAMSUNG 65 UHD TV UN65NU6070FXZA',
+			'SAMSUNG 75 4K SMART TV UN75AU8000FXZA',
+			'SAMSUNG 75 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'SAMSUNG 75 IN. CLASS Q900TS QLED 8K UHD HDR SMART TV QN75Q90',
+			'SAMSUNG 75 IN. CLASS RU8000 4K UHD SMART TV UN75RU8000FXZA',
+			'SAMSUNG 75 IN. CLASS TU8000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 82 IN. QLED HDR 4K 120HZ SMART TV QN82Q6FNAFXZA',
+			'SAMSUNG 85 4K TV QLED QN85Q80AAFXZA',
+			'SAMSUNG 85 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN85AU80	',
+			'SAMSUNG 85 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV QN85',
+			'SAMSUNG 85 IN. CLASS Q80B QLED SMART 4K TV QN85Q80BAFXZA',
+			'SAMSUNG QN60Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75QN900BFXZA NEO QLED 8K SMART TV (2022)',
+			'SAMSUNG QN75QN90BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG UN86TU9000FXZA 86IN CRYSTAL UHD 4K SMART TV CLASS TU',
+			'SONY 65 4K TV KD65X750H',
+			'SONY 65 4K TV XBR65A8H',
+			'SONY 65 IN. 4K HDR LED TV KD65X85K',
+			'SONY 75 4K TV XBR75X900H',
+			'SONY 75 IN. 4K HDR MINI LED TV XR75X95K',
+			'SONY 75 IN. X80K SERIES 4K UHD HDR LED SMART TV KD75X80K',
+			'SONY 77 IN. 4K HDR OLED SMART TV XR77A80K',
+			'SONY 85 IN. 4K HDR MINI LED TV XR85X95K',
+			'SONY KD75X85K 4K HDR LED TV',
+			'SONY XR55A95K 4K HDR OLED TV',
+			'SONY XR65X90J 4K HDR LED TV',
+			'SONY XR75Z9K 8K HDR MINI LED TV',
+			'VIZIO M-SERIES 55 IN. QUANTUM 4K UHD HDR SMART TV M55Q7-J01',
+			'VIZIO M-SERIES QUANTUM 65 CLASS 4K HDR SMART TV',
+			'VIZIO TV',
+			'VIZIO TV',
+			'WESTINGHOUSE 75IN. UHD HDR10 ROKU TV WR75UX4210E',
+			'HISENSE 75 IN. QUANTUM 4K ULED ANDROID SMART TV 75U7G',
+			'LG 42 in. OLED 4K HDR Smart TV with AI ThinQ and G',
+			'LG 65 IN. C1 OLED 4K UHD HDR SMART TV WITH AI THINQ OLED65C1',
+			'LG 70 IN. 4K UHD HDR SMART TV 70UK6570PUB',
+			'LG 70 IN. 4K UHD HDR SMART TV 70UN7070PUA',
+			'LG 75 IN. QNED 120HZ 4K HDR SMART TV WITH AI THINQ 75QNED80U',
+			'LG 77 in. A1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 86 4K MINI-LED TV 86QNED90UPA',
+			'LG 86 4K NANO TV 86NANO90UPA',
+			'LG 86 4K TV 86UP8770PUA',
+			'LG 86 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'SAMSUNG 65 4K TV NQLED QN65QN90AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q80T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75 IN. CLASS TU7000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 85 IN. CLASS Q70A QLED SMART 4K TV QN85Q70AAFXZA',
+			'SAMSUNG 85 IN. NEO QLED 8K SMART TV CLASS QN800B QN85QN800BF',
+			'SAMSUNG 86 IN. CRYSTAL UHD 4K CLASS TU9010 SMART TV UN86TU90',
+			'SAMSUNG QN55LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SAMSUNG QN65QN90BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q60BAFXZA 75 IN. QLED SMART 4K TV CLASS Q60B',
+			'SONY 75 IN. 950H SERIES 4K ULTRA HD HDR LED SMART TV',
+			'Sony 75 in. X85J Series 4K UHD HDR LED Smart TV KD',
+			'SONY 85 IN. 4K UHD HDR LED SMART TV XBR85X900H',
+			'SONY XR65A95K 4K HDR OLED TV',
+			'SONY XR75X95J 4K HDR LED TV',
+			'TCL 6 SERIES 65 IN 4K HDR ROKU SMART TV 65R635',
+			'VIZIO 70 IN. 4K HDR SMART TV V705-H13',
+			'VIZIO 70 SMART TV',
+			'VIZIO TV',
+			'VIZIO TV',
+			'XR77A80J SONY 4K HDR OLED TV',
+			'82 CLASS Q60R QLED SMART 4K UHD TV (2019)',
+			'Amazon Fire TV Stick (3rd Gen) with Alexa Voice Re',
+			'Antennas Direct Multidirectional HDTV Antenna 70+ ',
+			'HISENSE 40 IN. 1080P H4 SERIES ROKU SMART TV 40H4F',
+			'HISENSE 55 4K ULED QUANTUM DOT TECHNOLOGY GOOGLE SMART TV MU',
+			'LG 50 in. 75-Series NanoCell 4K HDR Smart TV with ',
+			'LG 55 IN. C1 OLED 4K UHD HDR SMART TV WITH AI THINQ OLED55C1',
+			'LG 55 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 55 in. OLED 4K HDR Smart TV with AI ThinQ OLED5',
+			'LG 65 4K HDR SMART TV 65UP7000PUA',
+			'LG 65 4K TV 65SM8600PUA',
+			'LG 65 4K TV 65UP8000PUA',
+			'LG 65 in. 90-Series MiniLED 4K UHD HDR Smart TV wi',
+			'LG 65 in. C1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 65 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 75 IN. 4K UHD HDR SMART TV 75UN7070PUC',
+			'LG 77 in. OLED 4K HDR Smart TV with AI ThinQ and G',
+			'LG 83" C1 OLED 4K UHD HDR Smart TV with AI ThinQ O',
+			'SAMSUNG 65 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN65AU80',
+			'SAMSUNG 70 IN. QLED 4K SMART TV CLASS Q60B QN70Q60BAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q60AAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q80AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75IN 4K TV QN75Q90TAFXZA',
+			'Samsung 82in 4K TV  UN82TU7000AFXZA',
+			'SAMSUNG 85 4K TV QLED QN85Q60AAFXZA',
+			'SAMSUNG 85IN 4K TV QN85Q80TAFXZA',
+			'SAMSUNG 85IN 4K TV UN85TU7000FXZA',
+			'SAMSUNG QN65Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q80BAFXZA 75 IN. QLED SMART 4K TV CLASS Q80B',
+			'SAMSUNG QN75QN85BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SONY 55 IN. BRAVIA XR A80J SERIES 4K UHD HDR OLED SMART TV X',
+			'SONY 65 IN. A9G OLED 4K UHD HDR SMART TV',
+			'SONY 75 4K TV XBR75X800H',
+			'SONY 75 IN. 4K HDR FULL ARRAY LED TV XR75X90K',
+			'SONY 75 IN. X90J SERIES 4K UHD HDR LED SMART TV XR75X90J',
+			'SONY 85 4K TV XBR85X800H',
+			'SONY KD65X85J 4K HDR LED TV',
+			'TCL 5 SERIES 65 IN 4K HDR ROKU SMART TV 65S535',
+			'TCL 5 SERIES 75 IN 4K HDR ROKU SMART TV 75S535',
+			'VIZIO TV',
+			'XR83A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR ',
+			'XR83A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR AND',
+			'65 SONY A8G SERIES OLED TV',
+			'67 TV STAND WILLOW',
+			'Amazon Fire TV Stick 4K with Alexa Voice Remote in',
+			'Apple TV 4K 32GB',
+			'Apple TV 4K 64GB',
+			'HISENSE 65 R7E 4KTV',
+			'HISENSE 75 4K ANDROID SMART TV 75A6G',
+			'LG 50 in. 80-Series NanoCell 4K HDR Smart TV with ',
+			'LG 65 IN. 4K HDR SMART TV WITH AI THINQ 65UQ7570PUJ',
+			'LG 65 IN. CX OLED 4K HDR SMART TV WITH AI THINQ OLED65CXPUA',
+			'LG 65 IN. OLED 120HZ 4K HDR SMART TV WITH AI THINQ AND G-SYN',
+			'LG 65 IN. QNED MINI-LED 120HZ 4K HDR SMART TV WITH AI THINQ ',
+			'LG 65 OLED TV OLED65BXPUA',
+			'LG 75 4K HDR SMART TV 75UP7070PUD',
+			'LG 75 IN. 4K HDR SMART TV WITH AI THINQ 75UQ7590PUB',
+			'LG 75 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'LG 75 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'LG 77 IN. C1 OLED 4K HDR SMART TV WITH AI THINQ OLED77C1PUB',
+			'LG 77 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 82 4K TV 82UN8570PUC',
+			'LG 82 4K TV 82UP8770PUA',
+			'LG 86 4K TV 86NANO90UNA',
+			'LG 86 in. QNED 120Hz 4K HDR Smart TV with AI ThinQ',
+			'QTY [1] SONY KD85X85J 4K HDR LED TV 2714808 (79 x 48 x 12)q',
+			'SAMSUNG 65 IN. CLASS TU8000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75 4K FRAME TV QN75LS03AAFXZA',
+			'SAMSUNG 75 8K TV NQLED QN75QN800AFXZA',
+			'Samsung 75 in. Class Q60A QLED Smart 4K TV QN75Q60AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q800T QLED 8K UHD HDR SMART TV',
+			'SAMSUNG 75 IN. CLASS QN90A NEO QLED SMART 4K TV QN75QN90AFXZ',
+			'SAMSUNG 75 IN. QLED FRAME 4K SMART TV CLASS LS03B QN75LS03BA',
+			'SAMSUNG 82 IN. CLASS Q800T QLED 8K UHD HDR SMART TV',
+			'SAMSUNG QN65LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SAMSUNG QN65Q80BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN85LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SONY 85 IN. 4K HDR LED SMART TV KD85X85K',
+			'SONY 85 IN. X80K SERIES 4K UHD HDR LED SMART TV KD85X80K',
+			'SONY KD85X85J 4K HDR LED TV',
+			'SONY XR65A80K 4K HDR OLED TV',
+			'SONY XR75X95K 4K HDR MINI LED TV',
+			'HISENSE 75 4K  ANDROID SMART TV 75A6G',
+			'LG 43 IN. UP8000 4K UHD HDR SMART TV WITH AI THINQ 43UP8000P',
+			'LG 55 in. GX Gallery 4K UHD HDR OLED Smart TV with',
+			'LG 55 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 65 4K NANO TV 65NANO75UPA',
+			'LG 75 IN. UN8570 4K 240 TRUMOTION HDR SMART TV WITH AI THINQ',
+			'LG 75 IN. UP8070 4K UHD HDR SMART TV WITH AI THINQ 75UP8070P',
+			'LG 77 IN. OLED EVO 120HZ 4K HDR SMART TV WITH AI THINQ AND G',
+			'LG 77 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 83 in. OLED Evo 4K HDR Smart TV with AI ThinQ a',
+			'LG 86 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'LG OLED65B9PUA 65IN. OLED 4K HDR SMART TV W/ AI THINQ&#XAE;',
+			'RCA 32 LED TV RTR3260',
+			'SAMSUNG 50 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'SAMSUNG 55 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 65 4K TV QLED QN65Q80AAFXZA',
+			'SAMSUNG 65 IN. OLED 4K SMART TV CLASS S95B QN65S95BAFXZA',
+			'SAMSUNG 70IN 4K TV UN70TU7000FXZA',
+			'SAMSUNG 75 4K TV NQLED QN75QN85AAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q70AAFXZA',
+			'SAMSUNG 75 8K TV NQLED QN75QN900AFXZA',
+			'Samsung 75 in. Class Q90T QLED 4K UHD HDR Smart TV',
+			'SAMSUNG 75IN 4K TV QN75LS03TAFXZA',
+			'SAMSUNG 85 IN. NEO QLED 4K SMART TV CLASS QN85B QN85QN85BAFX',
+			'SAMSUNG 85IN 4K TV UN85TU8000FXZA',
+			'SAMSUNG QN65QN85BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q80BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG UN82TU7000FXZA 82 IN. SMART 4K UHD TV',
+			'SMSG 55 4K TV UN55NU6900',
+			'SMSG 65 4K CRV TV UN65MU8500',
+			'SONY 75 IN. X85J SERIES 4K UHD HDR LED SMART TV KD75X85J',
+			'SONY 75 IN. Z9J SERIES 4K HDR LED SMART TV XR75Z9J',
+			'SONY 85 IN. X91J SERIES 4K UHD HDR LED SMART TV KD85X91J',
+			'SONY 85 IN. X95J SERIES 4K HDR LED SMART TV XR85X95J',
+			'SONY KD55X85J 4K HDR LED TV',
+			'SONY XR65A80J 4K HDR OLED TV',
+			'SONY XR65X95J 4K HDR LED TV',
+			'VIZIO M-SERIES 70 IN. CLASS 4K HDR SMART TV M70Q6-J03',
+			'VIZIO TV',
+			'WESTINGHOUSE 50IN. UHD HDR10 ROKU TV WR50UX4210E',
+			'XR65A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR AND',
+			'70 4K UHD ROKU SMART TV',
+			'8585913 BUDMORE60INCHTVSTAND',
+			'Amazon Fire TV Stick 4K Max Streaming Device, Wi-F',
+			'Antennas Direct ClearStream HDTV Outdoor Antenna 6',
+			'HISENSE 55 IN. 4K ULTRA HD ANDROID SMART TV',
+			'HISENSE 75 4K GOOGLE SMART TV MULTI VOLTAGE WITH DOLBY VISIO',
+			'LG 24 in. 720p LED TV 24LJ4540',
+			'LG 50 IN. 4K UHD HDR SMART TV WITH AI THINQ 50UN7300PUF',
+			'LG 55 4K TV 55UP8000PUA',
+			'LG 65 in. OLED 4K HDR Smart TV with AI ThinQ OLED6',
+			'LG 75 4K MINI-LED TV 75QNED90UPA',
+			'LG 75 4K NANO TV 75NANO90UPA',
+			'LG 75 IN. 4K HDR SMART LED UHD TV 75UK6190PUB',
+			'LG 83 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 86 IN. 120HZ 4K HDR SMART TV WITH AI THINQ 86UQ7590PUD',
+			'LG 86 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'Samsung 43 in. Class TU8000 Crystal 4K Ultra HD HDR Smart TV	',
+			'SAMSUNG 43 IN. QLED FRAME 4K SMART TV CLASS LS03B QN43LS03BA',
+			'SAMSUNG 65 4K FRAME TV QN65LS03AAFXZA',
+			'SAMSUNG 65 4K TV NQLED QN65QN85AAFXZA',
+			'SAMSUNG 65 8K TV NQLED QN65QN800AFXZA',
+			'Samsung 75 in. Class Q60A QLED Smart 4K TV QN75Q60AAFXZA',
+			'SAMSUNG 75 UHD TV UN75NU6080FXZA',
+			'SAMSUNG 82 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 82 IN. CLASS Q90R QLED 4K UHD SMART TV',
+			'SAMSUNG 82 IN. SMART 4K UHD SMART TV UN82TU6950FXZA',
+			'SAMSUNG 85 4K TV NQLED QN85QN90AAFXZA',
+			'SAMSUNG 85 8K TV NQLED QN85QN800AFXZA',
+			'SAMSUNG 85 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN85AU80',
+			'SAMSUNG 85 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'Samsung 85 in. Class Q60T QLED 4K UHD Smart TV QN85Q60TAFXZA',
+			'SAMSUNG QN85Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SANUS VUEPOINT F62 ALL WALL FIXED-POSITION TV MOUNT',
+			'SONY 65 4K TV XBR65X800H',
+			'SONY 65 IN. 4K HDR MINI LED TV XR65X95K',
+			'SONY 85 IN. 950H SERIES 4K ULTRA HD HDR LED SMART TV',
+			'SONY KD75X80J 4K HDR LED TV',
+			'SONY XR65X90K 4K HDR FULL ARRAY LED TV',
+			'SONY XR85X90K 4K HDR FULL ARRAY LED TV',
+			'TCL 4 SERIES 55 IN 4K ULTRA HD ROKU SMART TV 55S435',
+			'TCL 4 SERIES 75 IN 4K ULTRA HD ROKU SMART TV 75S435',
+			'TCL 85 IN. 4 SERIES 4K ULTRA HD ROKU SMART TV 85S435',
+			'VIZIO V-SERIES 65 CLASS (64.5 DIAG.) 4K HDR SMART TV'
+		)
+
+
+		OR sku in (
+			'1831500',
+			'2063674',
+			'2571739',
+			'2903431',
+			'2725564',
+			'3196982',
+			'2725575',
+			'2326186',
+			'2326183',
+			'2725565',
+			'2725578',
+			'3197020',
+			'2725572',
+			'2859314',
+			'3196991',
+			'3197019',
+			'2326192',
+			'2326209',
+			'2725584',
+			'3197016',
+			'2298136',
+			'2042202',
+			'2718993',
+			'2298139',
+			'2347836',
+			'1831503',
+			'2298159',
+			'1129456',
+			'2718919',
+			'2718990',
+			'2298146',
+			'3182110',
+			'3182099',
+			'3182105',
+			'3182084',
+			'2773914',
+			'2319326',
+			'2304777',
+			'3168679',
+			'2310853',
+			'3161784',
+			'3139958',
+			'3185758',
+			'3161782',
+			'3185751',
+			'3168677',
+			'2714802',
+			'3185750',
+			'2761620',
+			'2992808',
+			'M58Q7-J01',
+			'P65Q9-J01',
+			'3161776',
+			'2728017',
+			'3196995',
+			'2725569',
+			'1090394',
+			'2404825',
+			'3197021',
+			'2724921',
+			'2724908',
+			'2725588',
+			'2725568',
+			'2725559',
+			'2714612',
+			'2298153',
+			'2298135',
+			'2720153',
+			'3182100',
+			'3210971',
+			'3182074',
+			'3182086',
+			'3182109',
+			'2296568',
+			'2714807',
+			'2310854',
+			'3168675',
+			'2770700',
+			'2348223',
+			'2469822',
+			'2737785',
+			'M58Q7',
+			'P75Q9-J01',
+			'2728010',
+			'1831492',
+			'2763154',
+			'7068166',
+			'1873809',
+			'3174072',
+			'2725580',
+			'2725561',
+			'2725571',
+			'3196983',
+			'2859319',
+			'1848861',
+			'2725576',
+			'2724917',
+			'2725569',
+			'3196992',
+			'2404824',
+			'3197005',
+			'2725574',
+			'2718996',
+			'3182089',
+			'2719057',
+			'2718977',
+			'2298143',
+			'2319355',
+			'2871605',
+			'2719052',
+			'2298152',
+			'3210970',
+			'3182092',
+			'3182114',
+			'3182118',
+			'2728008',
+			'1835601',
+			'2287112',
+			'3161795',
+			'2714804',
+			'2287113',
+			'2714797',
+			'2348227',
+			'2348222',
+			'M75Q7-J03',
+			'2728006',
+			'2728006',
+			'1835607',
+			'6108540',
+			'2989327',
+			'2780065',
+			'2780064',
+			'1828441',
+			'2728020',
+			'2725583',
+			'3197002',
+			'2326194',
+			'3196976',
+			'3197022',
+			'2326185',
+			'2859311',
+			'3196989',
+			'2725562',
+			'3196971',
+			'2725567',
+			'2725577',
+			'2326210',
+			'2725570',
+			'2326187',
+			'3196974',
+			'2714808',
+			'2298160',
+			'2719040',
+			'2719001',
+			'2719057',
+			'2319353',
+			'2714617',
+			'3182087',
+			'2319352',
+			'3182072',
+			'3182115',
+			'3182085',
+			'3174063',
+			'3254871',
+			'2714808',
+			'3174064',
+			'3161784',
+			'2728020',
+			'2725563',
+			'2326199',
+			'3197003',
+			'2725585',
+			'2326211',
+			'2725573',
+			'3196990',
+			'3197009',
+			'3196985',
+			'3196970',
+			'2037666',
+			'1710257',
+			'2298144',
+			'2298149',
+			'2718985',
+			'3182102',
+			'2298136',
+			'2714614',
+			'2720154',
+			'2714631',
+			'2319355',
+			'2347826',
+			'3182076',
+			'2298158',
+			'3182120',
+			'3182114',
+			'2871605',
+			'1542746',
+			'8406413',
+			'2714807',
+			'2783793',
+			'2770696',
+			'2770701',
+			'2714803',
+			'2728011',
+			'2770698',
+			'2902869',
+			'M70Q7-J03',
+			'3161777',
+			'2728004',
+			'2689678',
+			'2989328',
+			'7067642',
+			'2750999',
+			'3174080',
+			'8402311',
+			'2326198',
+			'2725558',
+			'3196981',
+			'2724915',
+			'2725582',
+			'1543873',
+			'3197008',
+			'3197013',
+			'3196974',
+			'3182117',
+			'2719064',
+			'2714616',
+			'2719031',
+			'2042203',
+			'2298141',
+			'1828442',
+			'2495099',
+			'2714615',
+			'2719037',
+			'2718990',
+			'2298151',
+			'2298151',
+			'3182108',
+			'2400393',
+			'2287111',
+			'3161791',
+			'2296566',
+			'2729272',
+			'3161786',
+			'3161793',
+			'2770957',
+			'2770958',
+			'2820929',
+			'2823800'
+			)
+		)
+and CAST(DateAdded as date) >>= <[Parameters].[Parameter 1]>
+and CAST(DateAdded as date) <<= <[Parameters].[Parameter 2]>
+
+GROUP BY
+poh.partnerprimaryorderID,
+poh.partnerid,
+poh.dateadded,
+poh.ShipperName,
+poh.ServiceLevel,
+ul.city,
+ul.state,
+ul.Name,
+orde.ServiceProviderID,
+ome.lastscan,
+notes.note,
+orde.orderstatus]]></_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PRONum</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PRONum]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PRONum</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnerid</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerid]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerid</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Registered Date</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Registered Date]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Registered Date</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ShipperName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ShipperName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ShipperName</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>60</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>City</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[City]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>City</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>State</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[State]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>State</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Name]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Name</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>128</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastScanDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[LastScanDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LastScanDate</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastNote</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LastNote]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>LastNote</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderStatus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OrderStatus</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Skus</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Skus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Skus</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_3FCF9116DBD349569FBD105D2322F89D]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Today' datatype='date' name='[Calculation_1363746304219844608]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='30daysago' datatype='date' name='[Calculation_1363746304219906049]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-30' />
+      </column>
+      <column caption='Aggregation Selected' datatype='date' name='[Calculation_1867586495232917505]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [Registered Date]&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Registered Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Registered Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+      </column>
+      <column caption='DateFilter' datatype='boolean' name='[Calculation_1867586495233404930]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1867586495232917505] &gt;= [Parameters].[Parameter 1] and [Calculation_1867586495232917505] &lt;= [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1867586495232917505] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 1]) AND [Calculation_1867586495232917505] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1867586495232917505] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 1]) AND [Calculation_1867586495232917505] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2])&#13;&#10;END' />
+      </column>
+      <column caption='OrderStatus Select' datatype='boolean' name='[Calculation_1867586495234400259]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[OrderStatus Set]' />
+      </column>
+      <column datatype='string' name='[City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+      <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_3FCF9116DBD349569FBD105D2322F89D]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+      <group caption='Order Status Select' name='[OrderStatus Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;AM Delivery&quot;' function='range' level='[OrderStatus]' to='&quot;Will Call&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219906049]' caption='StartDate' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+          <calculation class='tableau' formula='#2024-03-21#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219844608]' caption='EndDate' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+          <calculation class='tableau' formula='#2024-03-21#' />
+        </column>
+        <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+          <calculation class='tableau' formula='&quot;Day&quot;' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_3FCF9116DBD349569FBD105D2322F89D'>
+            <properties context=''>
+              <relation connection='sqlserver.0j3mejh1fna13s1d53lxs1yobtxn' name='Custom SQL Query' type='text'><![CDATA[SELECT
+poh.partnerprimaryorderID PRONum,
+poh.partnerid,
+poh.dateadded as [Registered Date],
+poh.ShipperName,
+poh.ServiceLevel,
+ul.city [City],
+ul.state [State],
+ul.Name [Name],
+orde.ServiceProviderID,
+ome.lastscan [LastScanDate],
+notes.note [LastNote],
+orde.orderstatus [OrderStatus],
+
+STUFF((SELECT REPLICATE(STUFF(sk.Sku, 1, 0, ', '), sk.Quantity )
+FROM dbo.tagnet_AppointmentSPN_PartnerFreightItems sk
+WHERE sk.PartnerID = poh.partnerid
+AND sk.PartnerPrimaryOrderID = poh.partnerprimaryorderid
+FOR xml PATH ('')), 1, 1, '') Skus
+
+
+from [dbo].[tagnet_AppointmentSPN_PartnerOrderHeaders] poh
+
+outer apply (SELECT top 1
+					AddressType,
+					Name,
+					City,
+					State,
+					Zipcode
+				FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints UL
+				WHERE Addresstype = 'UL'
+					and poh.PartnerID = UL.PartnerID
+					and poh.PartnerPrimaryOrderID = UL.PartnerPrimaryOrderID
+				) UL
+
+outer apply (select top 1 serviceproviderID, OrderStatus
+				from dbo.tagnet_AppointmentSPN_Orders as fc
+				where fc.partnerID = poh.PartnerID
+				and fc.partnerprimaryorderID = poh.PartnerPrimaryOrderID
+				and jobtype = 'Delivery'
+				AND fc.ServiceProviderID NOT IN (
+					SELECT ServiceProviderID FROM tagnet_AppointmentSPN_ServiceProviders
+					WHERE ISNULL(MasterSPCode, '' ) <<>> ''
+				) ) orde
+
+outer apply(select top 1 ome.movementdate lastscan
+				from dbo.tagnet_AppointmentSPN_OrderMovementEvents ome
+				join dbo.tagnet_appointmentSPN_Orders ord2 on ord2.JobRecID = ome.JobRecID
+				where poh.PartnerID = ord2.PartnerID
+				AND poh.PartnerPrimaryOrderID = ord2.PartnerPrimaryOrderID
+				order by ome.movementdate desc
+				) ome
+
+outer apply(select top 1 notes.Note
+				from dbo.tagnet_AppointmentSPN_Ordernotes notes
+				where poh.PartnerID = notes.PartnerID
+				and poh.PartnerPrimaryOrderID = notes.PartnerPrimaryOrderID
+				order by NoteDate desc
+				) notes
+
+where poh.PartnerID IN('263','53')
+	AND poh.PartnerPrimaryOrderID IN(
+	SELECT PartnerPrimaryOrderID FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID IN('263','53')
+			and pfi.Description IN(
+			'65 CLASS RU8000 SMART 4K UHD TV (2019)',
+			'Crosley Furniture Cambridge Low Profile 60 in. TV ',
+			'HISENSE 65 IN. 4K UHD ROKU SMART TV 65R6090G5',
+			'HISENSE 75 IN. 4K ULED SMART TV WITH QUANTUM DOT TECHNOLOGY ',
+			'LG 48 in. C1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 55 IN. OLED EVO 4K HDR SMART TV WITH AI THINQ AND G-SYNC ',
+			'LG 55 OLED TV OLED55A1PUA',
+			'LG 65 8K TV 65NANO99UNA',
+			'LG 65 IN. 85-SERIES NANOCELL 4K TRUMOTION HDR SMART TV WITH ',
+			'LG 65 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'LG 65 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 65 IN. NANOCELL 4K HDR SMART TV WITH AI THINQ 65NANO75UQA',
+			'LG 65 OLED TV OLED65A1PUA',
+			'LG 70 4K HDR SMART TV 70UP7070PUE',
+			'LG 70 IN. 4K HDR SMART TV WITH AI THINQ 70UQ7590PUB',
+			'LG 75 IN. NANOCELL 4K HDR SMART TV WITH AI THINQ 75NANO75UQA',
+			'LG 77 OLED TV OLED77CXPUA',
+			'LG 86 4K TV 86UN8570PUC',
+			'LG 86 in. 75 Series NanoCell 4K HDR Smart TV with ',
+			'LG 86 in. NanoCell 4K HDR Smart TV with AI ThinQ 8',
+			'QTY [1] SAMSUNG 70IN 4K TV UN70TU7000FXZA 2298136 (60 x 35 x 6.7)',
+			'SAMSUNG 65 UHD TV UN65NU6070FXZA',
+			'SAMSUNG 75 4K SMART TV UN75AU8000FXZA',
+			'SAMSUNG 75 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'SAMSUNG 75 IN. CLASS Q900TS QLED 8K UHD HDR SMART TV QN75Q90',
+			'SAMSUNG 75 IN. CLASS RU8000 4K UHD SMART TV UN75RU8000FXZA',
+			'SAMSUNG 75 IN. CLASS TU8000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 82 IN. QLED HDR 4K 120HZ SMART TV QN82Q6FNAFXZA',
+			'SAMSUNG 85 4K TV QLED QN85Q80AAFXZA',
+			'SAMSUNG 85 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN85AU80	',
+			'SAMSUNG 85 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV QN85',
+			'SAMSUNG 85 IN. CLASS Q80B QLED SMART 4K TV QN85Q80BAFXZA',
+			'SAMSUNG QN60Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75QN900BFXZA NEO QLED 8K SMART TV (2022)',
+			'SAMSUNG QN75QN90BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG UN86TU9000FXZA 86IN CRYSTAL UHD 4K SMART TV CLASS TU',
+			'SONY 65 4K TV KD65X750H',
+			'SONY 65 4K TV XBR65A8H',
+			'SONY 65 IN. 4K HDR LED TV KD65X85K',
+			'SONY 75 4K TV XBR75X900H',
+			'SONY 75 IN. 4K HDR MINI LED TV XR75X95K',
+			'SONY 75 IN. X80K SERIES 4K UHD HDR LED SMART TV KD75X80K',
+			'SONY 77 IN. 4K HDR OLED SMART TV XR77A80K',
+			'SONY 85 IN. 4K HDR MINI LED TV XR85X95K',
+			'SONY KD75X85K 4K HDR LED TV',
+			'SONY XR55A95K 4K HDR OLED TV',
+			'SONY XR65X90J 4K HDR LED TV',
+			'SONY XR75Z9K 8K HDR MINI LED TV',
+			'VIZIO M-SERIES 55 IN. QUANTUM 4K UHD HDR SMART TV M55Q7-J01',
+			'VIZIO M-SERIES QUANTUM 65 CLASS 4K HDR SMART TV',
+			'VIZIO TV',
+			'VIZIO TV',
+			'WESTINGHOUSE 75IN. UHD HDR10 ROKU TV WR75UX4210E',
+			'HISENSE 75 IN. QUANTUM 4K ULED ANDROID SMART TV 75U7G',
+			'LG 42 in. OLED 4K HDR Smart TV with AI ThinQ and G',
+			'LG 65 IN. C1 OLED 4K UHD HDR SMART TV WITH AI THINQ OLED65C1',
+			'LG 70 IN. 4K UHD HDR SMART TV 70UK6570PUB',
+			'LG 70 IN. 4K UHD HDR SMART TV 70UN7070PUA',
+			'LG 75 IN. QNED 120HZ 4K HDR SMART TV WITH AI THINQ 75QNED80U',
+			'LG 77 in. A1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 86 4K MINI-LED TV 86QNED90UPA',
+			'LG 86 4K NANO TV 86NANO90UPA',
+			'LG 86 4K TV 86UP8770PUA',
+			'LG 86 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'SAMSUNG 65 4K TV NQLED QN65QN90AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q80T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75 IN. CLASS TU7000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 85 IN. CLASS Q70A QLED SMART 4K TV QN85Q70AAFXZA',
+			'SAMSUNG 85 IN. NEO QLED 8K SMART TV CLASS QN800B QN85QN800BF',
+			'SAMSUNG 86 IN. CRYSTAL UHD 4K CLASS TU9010 SMART TV UN86TU90',
+			'SAMSUNG QN55LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SAMSUNG QN65QN90BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q60BAFXZA 75 IN. QLED SMART 4K TV CLASS Q60B',
+			'SONY 75 IN. 950H SERIES 4K ULTRA HD HDR LED SMART TV',
+			'Sony 75 in. X85J Series 4K UHD HDR LED Smart TV KD',
+			'SONY 85 IN. 4K UHD HDR LED SMART TV XBR85X900H',
+			'SONY XR65A95K 4K HDR OLED TV',
+			'SONY XR75X95J 4K HDR LED TV',
+			'TCL 6 SERIES 65 IN 4K HDR ROKU SMART TV 65R635',
+			'VIZIO 70 IN. 4K HDR SMART TV V705-H13',
+			'VIZIO 70 SMART TV',
+			'VIZIO TV',
+			'VIZIO TV',
+			'XR77A80J SONY 4K HDR OLED TV',
+			'82 CLASS Q60R QLED SMART 4K UHD TV (2019)',
+			'Amazon Fire TV Stick (3rd Gen) with Alexa Voice Re',
+			'Antennas Direct Multidirectional HDTV Antenna 70+ ',
+			'HISENSE 40 IN. 1080P H4 SERIES ROKU SMART TV 40H4F',
+			'HISENSE 55 4K ULED QUANTUM DOT TECHNOLOGY GOOGLE SMART TV MU',
+			'LG 50 in. 75-Series NanoCell 4K HDR Smart TV with ',
+			'LG 55 IN. C1 OLED 4K UHD HDR SMART TV WITH AI THINQ OLED55C1',
+			'LG 55 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 55 in. OLED 4K HDR Smart TV with AI ThinQ OLED5',
+			'LG 65 4K HDR SMART TV 65UP7000PUA',
+			'LG 65 4K TV 65SM8600PUA',
+			'LG 65 4K TV 65UP8000PUA',
+			'LG 65 in. 90-Series MiniLED 4K UHD HDR Smart TV wi',
+			'LG 65 in. C1 OLED 4K UHD HDR Smart TV with AI Thin',
+			'LG 65 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 75 IN. 4K UHD HDR SMART TV 75UN7070PUC',
+			'LG 77 in. OLED 4K HDR Smart TV with AI ThinQ and G',
+			'LG 83" C1 OLED 4K UHD HDR Smart TV with AI ThinQ O',
+			'SAMSUNG 65 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN65AU80',
+			'SAMSUNG 70 IN. QLED 4K SMART TV CLASS Q60B QN70Q60BAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q60AAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q80AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75IN 4K TV QN75Q90TAFXZA',
+			'Samsung 82in 4K TV  UN82TU7000AFXZA',
+			'SAMSUNG 85 4K TV QLED QN85Q60AAFXZA',
+			'SAMSUNG 85IN 4K TV QN85Q80TAFXZA',
+			'SAMSUNG 85IN 4K TV UN85TU7000FXZA',
+			'SAMSUNG QN65Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q80BAFXZA 75 IN. QLED SMART 4K TV CLASS Q80B',
+			'SAMSUNG QN75QN85BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SONY 55 IN. BRAVIA XR A80J SERIES 4K UHD HDR OLED SMART TV X',
+			'SONY 65 IN. A9G OLED 4K UHD HDR SMART TV',
+			'SONY 75 4K TV XBR75X800H',
+			'SONY 75 IN. 4K HDR FULL ARRAY LED TV XR75X90K',
+			'SONY 75 IN. X90J SERIES 4K UHD HDR LED SMART TV XR75X90J',
+			'SONY 85 4K TV XBR85X800H',
+			'SONY KD65X85J 4K HDR LED TV',
+			'TCL 5 SERIES 65 IN 4K HDR ROKU SMART TV 65S535',
+			'TCL 5 SERIES 75 IN 4K HDR ROKU SMART TV 75S535',
+			'VIZIO TV',
+			'XR83A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR ',
+			'XR83A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR AND',
+			'65 SONY A8G SERIES OLED TV',
+			'67 TV STAND WILLOW',
+			'Amazon Fire TV Stick 4K with Alexa Voice Remote in',
+			'Apple TV 4K 32GB',
+			'Apple TV 4K 64GB',
+			'HISENSE 65 R7E 4KTV',
+			'HISENSE 75 4K ANDROID SMART TV 75A6G',
+			'LG 50 in. 80-Series NanoCell 4K HDR Smart TV with ',
+			'LG 65 IN. 4K HDR SMART TV WITH AI THINQ 65UQ7570PUJ',
+			'LG 65 IN. CX OLED 4K HDR SMART TV WITH AI THINQ OLED65CXPUA',
+			'LG 65 IN. OLED 120HZ 4K HDR SMART TV WITH AI THINQ AND G-SYN',
+			'LG 65 IN. QNED MINI-LED 120HZ 4K HDR SMART TV WITH AI THINQ ',
+			'LG 65 OLED TV OLED65BXPUA',
+			'LG 75 4K HDR SMART TV 75UP7070PUD',
+			'LG 75 IN. 4K HDR SMART TV WITH AI THINQ 75UQ7590PUB',
+			'LG 75 in. 99 Series MiniLED 8K UHD HDR Smart TV wi',
+			'LG 75 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'LG 77 IN. C1 OLED 4K HDR SMART TV WITH AI THINQ OLED77C1PUB',
+			'LG 77 in. G1 Gallery OLED 4K UHD HDR Smart TV with',
+			'LG 82 4K TV 82UN8570PUC',
+			'LG 82 4K TV 82UP8770PUA',
+			'LG 86 4K TV 86NANO90UNA',
+			'LG 86 in. QNED 120Hz 4K HDR Smart TV with AI ThinQ',
+			'QTY [1] SONY KD85X85J 4K HDR LED TV 2714808 (79 x 48 x 12)q',
+			'SAMSUNG 65 IN. CLASS TU8000 CRYSTAL 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 75 4K FRAME TV QN75LS03AAFXZA',
+			'SAMSUNG 75 8K TV NQLED QN75QN800AFXZA',
+			'Samsung 75 in. Class Q60A QLED Smart 4K TV QN75Q60AAFXZA',
+			'SAMSUNG 75 IN. CLASS Q800T QLED 8K UHD HDR SMART TV',
+			'SAMSUNG 75 IN. CLASS QN90A NEO QLED SMART 4K TV QN75QN90AFXZ',
+			'SAMSUNG 75 IN. QLED FRAME 4K SMART TV CLASS LS03B QN75LS03BA',
+			'SAMSUNG 82 IN. CLASS Q800T QLED 8K UHD HDR SMART TV',
+			'SAMSUNG QN65LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SAMSUNG QN65Q80BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG QN85LS03BAFXZA THE FRAME QLED 4K SMART TV (2022)',
+			'SONY 85 IN. 4K HDR LED SMART TV KD85X85K',
+			'SONY 85 IN. X80K SERIES 4K UHD HDR LED SMART TV KD85X80K',
+			'SONY KD85X85J 4K HDR LED TV',
+			'SONY XR65A80K 4K HDR OLED TV',
+			'SONY XR75X95K 4K HDR MINI LED TV',
+			'HISENSE 75 4K  ANDROID SMART TV 75A6G',
+			'LG 43 IN. UP8000 4K UHD HDR SMART TV WITH AI THINQ 43UP8000P',
+			'LG 55 in. GX Gallery 4K UHD HDR OLED Smart TV with',
+			'LG 55 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 65 4K NANO TV 65NANO75UPA',
+			'LG 75 IN. UN8570 4K 240 TRUMOTION HDR SMART TV WITH AI THINQ',
+			'LG 75 IN. UP8070 4K UHD HDR SMART TV WITH AI THINQ 75UP8070P',
+			'LG 77 IN. OLED EVO 120HZ 4K HDR SMART TV WITH AI THINQ AND G',
+			'LG 77 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 83 in. OLED Evo 4K HDR Smart TV with AI ThinQ a',
+			'LG 86 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'LG OLED65B9PUA 65IN. OLED 4K HDR SMART TV W/ AI THINQ&#XAE;',
+			'RCA 32 LED TV RTR3260',
+			'SAMSUNG 50 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'SAMSUNG 55 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 65 4K TV QLED QN65Q80AAFXZA',
+			'SAMSUNG 65 IN. OLED 4K SMART TV CLASS S95B QN65S95BAFXZA',
+			'SAMSUNG 70IN 4K TV UN70TU7000FXZA',
+			'SAMSUNG 75 4K TV NQLED QN75QN85AAFXZA',
+			'SAMSUNG 75 4K TV QLED QN75Q70AAFXZA',
+			'SAMSUNG 75 8K TV NQLED QN75QN900AFXZA',
+			'Samsung 75 in. Class Q90T QLED 4K UHD HDR Smart TV',
+			'SAMSUNG 75IN 4K TV QN75LS03TAFXZA',
+			'SAMSUNG 85 IN. NEO QLED 4K SMART TV CLASS QN85B QN85QN85BAFX',
+			'SAMSUNG 85IN 4K TV UN85TU8000FXZA',
+			'SAMSUNG QN65QN85BAFXZA NEO QLED 4K SMART TV (2022)',
+			'SAMSUNG QN75Q80BAFXZA QLED 4K SMART TV (2022)',
+			'SAMSUNG UN82TU7000FXZA 82 IN. SMART 4K UHD TV',
+			'SMSG 55 4K TV UN55NU6900',
+			'SMSG 65 4K CRV TV UN65MU8500',
+			'SONY 75 IN. X85J SERIES 4K UHD HDR LED SMART TV KD75X85J',
+			'SONY 75 IN. Z9J SERIES 4K HDR LED SMART TV XR75Z9J',
+			'SONY 85 IN. X91J SERIES 4K UHD HDR LED SMART TV KD85X91J',
+			'SONY 85 IN. X95J SERIES 4K HDR LED SMART TV XR85X95J',
+			'SONY KD55X85J 4K HDR LED TV',
+			'SONY XR65A80J 4K HDR OLED TV',
+			'SONY XR65X95J 4K HDR LED TV',
+			'VIZIO M-SERIES 70 IN. CLASS 4K HDR SMART TV M70Q6-J03',
+			'VIZIO TV',
+			'WESTINGHOUSE 50IN. UHD HDR10 ROKU TV WR50UX4210E',
+			'XR65A90J SONY 4K HDR OLED TV WITH COGNITIVE PROCESSOR XR AND',
+			'70 4K UHD ROKU SMART TV',
+			'8585913 BUDMORE60INCHTVSTAND',
+			'Amazon Fire TV Stick 4K Max Streaming Device, Wi-F',
+			'Antennas Direct ClearStream HDTV Outdoor Antenna 6',
+			'HISENSE 55 IN. 4K ULTRA HD ANDROID SMART TV',
+			'HISENSE 75 4K GOOGLE SMART TV MULTI VOLTAGE WITH DOLBY VISIO',
+			'LG 24 in. 720p LED TV 24LJ4540',
+			'LG 50 IN. 4K UHD HDR SMART TV WITH AI THINQ 50UN7300PUF',
+			'LG 55 4K TV 55UP8000PUA',
+			'LG 65 in. OLED 4K HDR Smart TV with AI ThinQ OLED6',
+			'LG 75 4K MINI-LED TV 75QNED90UPA',
+			'LG 75 4K NANO TV 75NANO90UPA',
+			'LG 75 IN. 4K HDR SMART LED UHD TV 75UK6190PUB',
+			'LG 83 in. OLED Evo Gallery 4K HDR Smart TV with G-',
+			'LG 86 IN. 120HZ 4K HDR SMART TV WITH AI THINQ 86UQ7590PUD',
+			'LG 86 in. QNED Mini-LED 120Hz 4K HDR Smart TV with',
+			'Samsung 43 in. Class TU8000 Crystal 4K Ultra HD HDR Smart TV	',
+			'SAMSUNG 43 IN. QLED FRAME 4K SMART TV CLASS LS03B QN43LS03BA',
+			'SAMSUNG 65 4K FRAME TV QN65LS03AAFXZA',
+			'SAMSUNG 65 4K TV NQLED QN65QN85AAFXZA',
+			'SAMSUNG 65 8K TV NQLED QN65QN800AFXZA',
+			'Samsung 75 in. Class Q60A QLED Smart 4K TV QN75Q60AAFXZA',
+			'SAMSUNG 75 UHD TV UN75NU6080FXZA',
+			'SAMSUNG 82 IN. CLASS Q70T QLED 4K ULTRA HD HDR SMART TV',
+			'SAMSUNG 82 IN. CLASS Q90R QLED 4K UHD SMART TV',
+			'SAMSUNG 82 IN. SMART 4K UHD SMART TV UN82TU6950FXZA',
+			'SAMSUNG 85 4K TV NQLED QN85QN90AAFXZA',
+			'SAMSUNG 85 8K TV NQLED QN85QN800AFXZA',
+			'SAMSUNG 85 IN. CLASS AU8000 CRYSTAL UHD 4K SMART TV UN85AU80',
+			'SAMSUNG 85 IN. CLASS Q60T QLED 4K UHD SMART TV',
+			'Samsung 85 in. Class Q60T QLED 4K UHD Smart TV QN85Q60TAFXZA',
+			'SAMSUNG QN85Q60BAFXZA QLED 4K SMART TV (2022)',
+			'SANUS VUEPOINT F62 ALL WALL FIXED-POSITION TV MOUNT',
+			'SONY 65 4K TV XBR65X800H',
+			'SONY 65 IN. 4K HDR MINI LED TV XR65X95K',
+			'SONY 85 IN. 950H SERIES 4K ULTRA HD HDR LED SMART TV',
+			'SONY KD75X80J 4K HDR LED TV',
+			'SONY XR65X90K 4K HDR FULL ARRAY LED TV',
+			'SONY XR85X90K 4K HDR FULL ARRAY LED TV',
+			'TCL 4 SERIES 55 IN 4K ULTRA HD ROKU SMART TV 55S435',
+			'TCL 4 SERIES 75 IN 4K ULTRA HD ROKU SMART TV 75S435',
+			'TCL 85 IN. 4 SERIES 4K ULTRA HD ROKU SMART TV 85S435',
+			'VIZIO V-SERIES 65 CLASS (64.5 DIAG.) 4K HDR SMART TV'
+		)
+
+
+		OR sku in (
+			'1831500',
+			'2063674',
+			'2571739',
+			'2903431',
+			'2725564',
+			'3196982',
+			'2725575',
+			'2326186',
+			'2326183',
+			'2725565',
+			'2725578',
+			'3197020',
+			'2725572',
+			'2859314',
+			'3196991',
+			'3197019',
+			'2326192',
+			'2326209',
+			'2725584',
+			'3197016',
+			'2298136',
+			'2042202',
+			'2718993',
+			'2298139',
+			'2347836',
+			'1831503',
+			'2298159',
+			'1129456',
+			'2718919',
+			'2718990',
+			'2298146',
+			'3182110',
+			'3182099',
+			'3182105',
+			'3182084',
+			'2773914',
+			'2319326',
+			'2304777',
+			'3168679',
+			'2310853',
+			'3161784',
+			'3139958',
+			'3185758',
+			'3161782',
+			'3185751',
+			'3168677',
+			'2714802',
+			'3185750',
+			'2761620',
+			'2992808',
+			'M58Q7-J01',
+			'P65Q9-J01',
+			'3161776',
+			'2728017',
+			'3196995',
+			'2725569',
+			'1090394',
+			'2404825',
+			'3197021',
+			'2724921',
+			'2724908',
+			'2725588',
+			'2725568',
+			'2725559',
+			'2714612',
+			'2298153',
+			'2298135',
+			'2720153',
+			'3182100',
+			'3210971',
+			'3182074',
+			'3182086',
+			'3182109',
+			'2296568',
+			'2714807',
+			'2310854',
+			'3168675',
+			'2770700',
+			'2348223',
+			'2469822',
+			'2737785',
+			'M58Q7',
+			'P75Q9-J01',
+			'2728010',
+			'1831492',
+			'2763154',
+			'7068166',
+			'1873809',
+			'3174072',
+			'2725580',
+			'2725561',
+			'2725571',
+			'3196983',
+			'2859319',
+			'1848861',
+			'2725576',
+			'2724917',
+			'2725569',
+			'3196992',
+			'2404824',
+			'3197005',
+			'2725574',
+			'2718996',
+			'3182089',
+			'2719057',
+			'2718977',
+			'2298143',
+			'2319355',
+			'2871605',
+			'2719052',
+			'2298152',
+			'3210970',
+			'3182092',
+			'3182114',
+			'3182118',
+			'2728008',
+			'1835601',
+			'2287112',
+			'3161795',
+			'2714804',
+			'2287113',
+			'2714797',
+			'2348227',
+			'2348222',
+			'M75Q7-J03',
+			'2728006',
+			'2728006',
+			'1835607',
+			'6108540',
+			'2989327',
+			'2780065',
+			'2780064',
+			'1828441',
+			'2728020',
+			'2725583',
+			'3197002',
+			'2326194',
+			'3196976',
+			'3197022',
+			'2326185',
+			'2859311',
+			'3196989',
+			'2725562',
+			'3196971',
+			'2725567',
+			'2725577',
+			'2326210',
+			'2725570',
+			'2326187',
+			'3196974',
+			'2714808',
+			'2298160',
+			'2719040',
+			'2719001',
+			'2719057',
+			'2319353',
+			'2714617',
+			'3182087',
+			'2319352',
+			'3182072',
+			'3182115',
+			'3182085',
+			'3174063',
+			'3254871',
+			'2714808',
+			'3174064',
+			'3161784',
+			'2728020',
+			'2725563',
+			'2326199',
+			'3197003',
+			'2725585',
+			'2326211',
+			'2725573',
+			'3196990',
+			'3197009',
+			'3196985',
+			'3196970',
+			'2037666',
+			'1710257',
+			'2298144',
+			'2298149',
+			'2718985',
+			'3182102',
+			'2298136',
+			'2714614',
+			'2720154',
+			'2714631',
+			'2319355',
+			'2347826',
+			'3182076',
+			'2298158',
+			'3182120',
+			'3182114',
+			'2871605',
+			'1542746',
+			'8406413',
+			'2714807',
+			'2783793',
+			'2770696',
+			'2770701',
+			'2714803',
+			'2728011',
+			'2770698',
+			'2902869',
+			'M70Q7-J03',
+			'3161777',
+			'2728004',
+			'2689678',
+			'2989328',
+			'7067642',
+			'2750999',
+			'3174080',
+			'8402311',
+			'2326198',
+			'2725558',
+			'3196981',
+			'2724915',
+			'2725582',
+			'1543873',
+			'3197008',
+			'3197013',
+			'3196974',
+			'3182117',
+			'2719064',
+			'2714616',
+			'2719031',
+			'2042203',
+			'2298141',
+			'1828442',
+			'2495099',
+			'2714615',
+			'2719037',
+			'2718990',
+			'2298151',
+			'2298151',
+			'3182108',
+			'2400393',
+			'2287111',
+			'3161791',
+			'2296566',
+			'2729272',
+			'3161786',
+			'3161793',
+			'2770957',
+			'2770958',
+			'2820929',
+			'2823800'
+			)
+		)
+and CAST(DateAdded as date) >>= <[Parameters].[Parameter 1]>
+and CAST(DateAdded as date) <<= <[Parameters].[Parameter 2]>
+
+GROUP BY
+poh.partnerprimaryorderID,
+poh.partnerid,
+poh.dateadded,
+poh.ShipperName,
+poh.ServiceLevel,
+ul.city,
+ul.state,
+ul.Name,
+orde.ServiceProviderID,
+ome.lastscan,
+notes.note,
+orde.orderstatus]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Link To Tagnet' name='[Action1_08D3C31264C84A218F60160B04847033]'>
+      <source dashboard='AAFES TV Orders' type='sheet' worksheet='TV Active Order Report' />
+      <link caption='' expression='http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&amp;pi=&lt;[partnerid]&gt;&amp;ppoi=&lt;[PRONum]&gt;' />
+    </action>
+    <datasources>
+      <datasource caption='Custom SQL Query (tagnet)' name='federated.0m9d7yf0nzx0vo14kqvme1ligwn0' />
+    </datasources>
+    <datasource-dependencies datasource='federated.0m9d7yf0nzx0vo14kqvme1ligwn0'>
+      <column datatype='string' name='[PRONum]' role='dimension' type='nominal' />
+      <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='TV Active Order Report'>
+      <repository-location id='TVActiveOrderReport' path='/t/fragilepaktableau/workbooks/AAFESTVOrders' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0m9d7yf0nzx0vo14kqvme1ligwn0' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219906049]' caption='StartDate' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+              <calculation class='tableau' formula='#2024-03-21#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219844608]' caption='EndDate' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+              <calculation class='tableau' formula='#2024-03-21#' />
+            </column>
+            <column caption='Aggregation' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;Day&quot;'>
+              <calculation class='tableau' formula='&quot;Day&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.0m9d7yf0nzx0vo14kqvme1ligwn0'>
+            <column caption='Today' datatype='date' name='[Calculation_1363746304219844608]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()' />
+            </column>
+            <column caption='30daysago' datatype='date' name='[Calculation_1363746304219906049]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()-30' />
+            </column>
+            <column caption='Aggregation Selected' datatype='date' name='[Calculation_1867586495232917505]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='DATE(&#13;&#10;CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; THEN [Registered Date]&#13;&#10;WHEN &apos;Month&apos; THEN DATETRUNC(&apos;month&apos;,[Registered Date])&#13;&#10;When &apos;Year&apos; Then DATETRUNC(&apos;year&apos;,[Registered Date])&#13;&#10;&#13;&#10;END&#13;&#10;)' />
+            </column>
+            <column caption='DateFilter' datatype='boolean' name='[Calculation_1867586495233404930]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [Parameters].[Parameter 3]&#13;&#10;WHEN &apos;Day&apos; Then [Calculation_1867586495232917505] &gt;= [Parameters].[Parameter 1] and [Calculation_1867586495232917505] &lt;= [Parameters].[Parameter 2]&#13;&#10;WHEN &apos;Month&apos; Then [Calculation_1867586495232917505] &gt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 1]) AND [Calculation_1867586495232917505] &lt;= DATEADD(&apos;month&apos;,0,[Parameters].[Parameter 2])&#13;&#10;WHEN &apos;Year&apos; Then [Calculation_1867586495232917505] &gt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 1]) AND [Calculation_1867586495232917505] &lt;= DATEADD(&apos;year&apos;,0,[Parameters].[Parameter 2])&#13;&#10;END' />
+            </column>
+            <column caption='OrderStatus Select' datatype='boolean' name='[Calculation_1867586495234400259]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[OrderStatus Set]' />
+            </column>
+            <column datatype='string' name='[City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column datatype='string' name='[LastNote]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[LastScanDate]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[Name]' role='dimension' type='nominal' />
+            <column datatype='string' name='[OrderStatus]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PRONum]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[Registered Date]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ShipperName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[State]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1867586495233404930]' derivation='None' name='[none:Calculation_1867586495233404930:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_1867586495234400259]' derivation='None' name='[none:Calculation_1867586495234400259:nk]' pivot='key' type='nominal' />
+            <column-instance column='[City]' derivation='None' name='[none:City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LastNote]' derivation='None' name='[none:LastNote:nk]' pivot='key' type='nominal' />
+            <column-instance column='[LastScanDate]' derivation='None' name='[none:LastScanDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Name]' derivation='None' name='[none:Name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OrderStatus]' derivation='None' name='[none:OrderStatus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PRONum]' derivation='None' name='[none:PRONum:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Registered Date]' derivation='None' name='[none:Registered Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ShipperName]' derivation='None' name='[none:ShipperName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[State]' derivation='None' name='[none:State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[partnerid]' derivation='None' name='[none:partnerid:ok]' pivot='key' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[partnerid]' role='dimension' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Calculation_1867586495233404930:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1867586495233404930:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Calculation_1867586495234400259:nk]'>
+            <groupfilter function='member' level='[none:Calculation_1867586495234400259:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Calculation_1867586495233404930:nk]</column>
+            <column>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Calculation_1867586495234400259:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Registered Date:ok]' value='148' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:City:nk]' value='156' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:LastNote:nk]' value='384' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:LastScanDate:ok]' value='104' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ShipperName:nk]' value='112' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Name:nk]' value='200' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ServiceLevel:nk]' value='100' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:OrderStatus:nk]' value='180' />
+            <format attr='width' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:PRONum:nk]' value='120' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[OrderStatus Set]' value='Order Status Select'>
+              <formatted-text>
+                <run>Order Status Select</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:PRONum:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:partnerid:ok] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Registered Date:ok] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ServiceProviderID:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Name:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:City:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:State:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ServiceLevel:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:OrderStatus:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:LastNote:nk] / ([federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:LastScanDate:ok] / [federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ShipperName:nk])))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{B9AC324B-3916-44F1-9354-424953344A39}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='AAFES TV Orders'>
+      <repository-location derived-from='https://tableau.example.com/workbooks/AAFESTVOrders/AAFESTVOrders?rev=' id='AAFESTVOrders' path='/t/fragilepaktableau/workbooks/AAFESTVOrders' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Custom SQL Query (tagnet)' name='federated.0m9d7yf0nzx0vo14kqvme1ligwn0' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219906049]' caption='StartDate' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+          <calculation class='tableau' formula='#2024-03-21#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[Calculation_1363746304219844608]' caption='EndDate' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-03-21#'>
+          <calculation class='tableau' formula='#2024-03-21#' />
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.0m9d7yf0nzx0vo14kqvme1ligwn0' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='7' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='5' type-v2='layout-basic' w='82400' x='800' y='1000'>
+              <zone h='98000' id='3' name='TV Active Order Report' w='82400' x='800' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone fixed-size='160' h='98000' id='6' is-fixed='true' param='vert' type-v2='layout-flow' w='16000' x='83200' y='1000'>
+              <zone h='6500' id='8' type-v2='empty' w='16000' x='83200' y='1000'>
+                <zone h='6500' id='8' mode='checkdropdown' name='TV Active Order Report' param='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[OrderStatus Set]' type-v2='setMembership' w='16000' x='83200' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='6500' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='7500'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='6500' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='16000' x='83200' y='14000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='22' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='21' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone h='6500' id='8' type-v2='empty' w='16000' x='83200' y='1000'>
+                  <zone h='6500' id='8' mode='checkdropdown' name='TV Active Order Report' param='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[OrderStatus Set]' type-v2='setMembership' w='16000' x='83200' y='1000'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='TV Active Order Report' w='82400' x='800' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='9' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='16000' x='83200' y='7500'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6500' id='10' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='16000' x='83200' y='14000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{CA82823B-D5EA-4985-B0E6-D7784C4D284A}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='TV Active Order Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[OrderStatus Set]' type='setMembership' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Calculation_1867586495233404930:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Calculation_1867586495234400259:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:City:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:LastNote:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:LastScanDate:ok]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Name:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:OrderStatus:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:PRONum:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:Registered Date:ok]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ServiceLevel:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ServiceProviderID:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:ShipperName:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:State:nk]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[none:partnerid:ok]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[yr:LastScanDate:ok]</field>
+            <field>[federated.0m9d7yf0nzx0vo14kqvme1ligwn0].[yr:Registered Date:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{21D37B3D-752A-48E8-AA29-1D5517888070}' />
+    </window>
+    <window class='dashboard' name='AAFES TV Orders'>
+      <viewpoints>
+        <viewpoint name='TV Active Order Report' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{BFEA8383-92EE-4F1E-9A39-254A300C8DEA}' />
+    </window>
+  </windows>
+</workbook>

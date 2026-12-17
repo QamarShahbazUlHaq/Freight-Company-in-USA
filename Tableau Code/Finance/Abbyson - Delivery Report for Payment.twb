@@ -1,0 +1,589 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0711.1807                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/Abbyson-DeliveryReportforPayment?rev=1.1' id='Abbyson-DeliveryReportforPayment' path='/t/fragilepaktableau/workbooks' revision='1.2' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[Calculation_3961197388723175425]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-15#'>
+        <calculation class='tableau' formula='#2024-07-15#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[Calculation_3961197388723101696]' caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-21#'>
+        <calculation class='tableau' formula='#2024-07-21#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0xd9b7x0vgfx691bqy8gp18qz3mb' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0r9pe9u0deqxsp1gu3det1e6amkh'>
+            <connection IsolationLevel='ReadUncommitted' authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='sqlserver.0r9pe9u0deqxsp1gu3det1e6amkh' name='Custom SQL Query' type='text'><![CDATA[SELECT DISTINCT poh.PartnerID,
+partners.PartnerName,
+poh.PartnerPrimaryOrderID,
+poh.Reference1 as SO,
+poh.Reference2 as PO,
+poh.DateAdded,
+ISNULL(ql.Base, JSON_VALUE(QuoteResponseJSON,'$.data.LastMileCharge')) as Base,
+ISNULL(ql.Beyond, JSON_VALUE(QuoteResponseJSON,'$.data.Beyond')) as Beyond,
+ISNULL(ql.Transportation, JSON_VALUE(QuoteResponseJSON,'$.data.TransportationCharge')) as Transportation,
+ISNULL(ql.FSC, JSON_VALUE(QuoteResponseJSON,'$.data.FuelSurcharge')) as FSC,
+ql.FSC_Perc,
+ql.Accessorials,
+orders.DLName,
+orders.DLState,
+Orders.DLZipcode,
+cast(pod.PODDate as date) as POD
+FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+left join tagnet_AppointmentSPN_orders orders on poh.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+LEFT JOIN tagnet_SPNQuoting_OrderQuoteLog ql on ql.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+left join tagnet_AppointmentSPN_Partners partners on poh.PartnerID = partners.PartnerID
+left join [tagnet_PAPI_Auto_Quote_Log] papi on orders.PartnerPrimaryOrderID = papi.PartnerPrimaryOrderID
+OUTER APPLY (SELECT MAX(DLActualArrive) PODDate FROM tagnet_AppointmentSPN_Orders WHERE PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+AND jobtype = 'delivery') pod
+
+ 
+WHERE  pod.PODDate >>= <[Parameters].[Parameter 1]>
+AND pod.poddate <<= <[Parameters].[Parameter 2]>
+and orders.PartnerID in ('40', '335', '435', '439')
+and orders.JobType = 'delivery']]></_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation connection='sqlserver.0r9pe9u0deqxsp1gu3det1e6amkh' name='Custom SQL Query' type='text'><![CDATA[SELECT DISTINCT poh.PartnerID,
+partners.PartnerName,
+poh.PartnerPrimaryOrderID,
+poh.Reference1 as SO,
+poh.Reference2 as PO,
+poh.DateAdded,
+ISNULL(ql.Base, JSON_VALUE(QuoteResponseJSON,'$.data.LastMileCharge')) as Base,
+ISNULL(ql.Beyond, JSON_VALUE(QuoteResponseJSON,'$.data.Beyond')) as Beyond,
+ISNULL(ql.Transportation, JSON_VALUE(QuoteResponseJSON,'$.data.TransportationCharge')) as Transportation,
+ISNULL(ql.FSC, JSON_VALUE(QuoteResponseJSON,'$.data.FuelSurcharge')) as FSC,
+ql.FSC_Perc,
+ql.Accessorials,
+orders.DLName,
+orders.DLState,
+Orders.DLZipcode,
+cast(pod.PODDate as date) as POD
+FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+left join tagnet_AppointmentSPN_orders orders on poh.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+LEFT JOIN tagnet_SPNQuoting_OrderQuoteLog ql on ql.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+left join tagnet_AppointmentSPN_Partners partners on poh.PartnerID = partners.PartnerID
+left join [tagnet_PAPI_Auto_Quote_Log] papi on orders.PartnerPrimaryOrderID = papi.PartnerPrimaryOrderID
+OUTER APPLY (SELECT MAX(DLActualArrive) PODDate FROM tagnet_AppointmentSPN_Orders WHERE PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+AND jobtype = 'delivery') pod
+
+ 
+WHERE  pod.PODDate >>= <[Parameters].[Parameter 1]>
+AND pod.poddate <<= <[Parameters].[Parameter 2]>
+and orders.PartnerID in ('40', '335', '435', '439')
+and orders.JobType = 'delivery']]></_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerName</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SO</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[SO]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>SO</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PO</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PO]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PO</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Base</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Base]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Base</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Beyond</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Beyond]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Beyond</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Transportation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Transportation]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Transportation</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FSC</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC_Perc</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC_Perc]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FSC_Perc</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Accessorials</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Accessorials]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Accessorials</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DLName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DLName</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLState</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DLState]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DLState</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLZipcode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DLZipcode]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DLZipcode</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>POD</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[POD]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>POD</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_E17FA3DD8294436E90C26330236A1EF3]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Accessorials]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Base]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Beyond]' role='measure' type='quantitative' />
+      <column caption='yesterday' datatype='date' name='[Calculation_3961197388723101696]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-1' />
+      </column>
+      <column caption='7 days ago' datatype='date' name='[Calculation_3961197388723175425]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()-7' />
+      </column>
+      <column datatype='string' name='[DLZipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[FSC]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='n#,##0.0;-#,##0.0' name='[FSC_Perc]' role='measure' type='quantitative' />
+      <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Transportation]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_E17FA3DD8294436E90C26330236A1EF3]' role='measure' type='quantitative' />
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[Calculation_3961197388723175425]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-15#'>
+          <calculation class='tableau' formula='#2024-07-15#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[Calculation_3961197388723101696]' caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-21#'>
+          <calculation class='tableau' formula='#2024-07-21#' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_E17FA3DD8294436E90C26330236A1EF3'>
+            <properties context=''>
+              <relation connection='sqlserver.0r9pe9u0deqxsp1gu3det1e6amkh' name='Custom SQL Query' type='text'><![CDATA[SELECT DISTINCT poh.PartnerID,
+partners.PartnerName,
+poh.PartnerPrimaryOrderID,
+poh.Reference1 as SO,
+poh.Reference2 as PO,
+poh.DateAdded,
+ISNULL(ql.Base, JSON_VALUE(QuoteResponseJSON,'$.data.LastMileCharge')) as Base,
+ISNULL(ql.Beyond, JSON_VALUE(QuoteResponseJSON,'$.data.Beyond')) as Beyond,
+ISNULL(ql.Transportation, JSON_VALUE(QuoteResponseJSON,'$.data.TransportationCharge')) as Transportation,
+ISNULL(ql.FSC, JSON_VALUE(QuoteResponseJSON,'$.data.FuelSurcharge')) as FSC,
+ql.FSC_Perc,
+ql.Accessorials,
+orders.DLName,
+orders.DLState,
+Orders.DLZipcode,
+cast(pod.PODDate as date) as POD
+FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+left join tagnet_AppointmentSPN_orders orders on poh.PartnerPrimaryOrderID = orders.PartnerPrimaryOrderID
+LEFT JOIN tagnet_SPNQuoting_OrderQuoteLog ql on ql.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+left join tagnet_AppointmentSPN_Partners partners on poh.PartnerID = partners.PartnerID
+left join [tagnet_PAPI_Auto_Quote_Log] papi on orders.PartnerPrimaryOrderID = papi.PartnerPrimaryOrderID
+OUTER APPLY (SELECT MAX(DLActualArrive) PODDate FROM tagnet_AppointmentSPN_Orders WHERE PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+AND jobtype = 'delivery') pod
+
+ 
+WHERE  pod.PODDate >>= <[Parameters].[Parameter 1]>
+AND pod.poddate <<= <[Parameters].[Parameter 2]>
+and orders.PartnerID in ('40', '335', '435', '439')
+and orders.JobType = 'delivery']]></relation>
+            </properties>
+          </object>
+        </objects>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Abbyson Delivery Report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/Abbyson-DeliveryReportforPayment/AbbysonDeliveryReport?rev=' id='AbbysonDeliveryReport' path='/t/fragilepaktableau/workbooks/Abbyson-DeliveryReportforPayment' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0xd9b7x0vgfx691bqy8gp18qz3mb' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0xd9b7x0vgfx691bqy8gp18qz3mb'>
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Accessorials]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Base]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Beyond]' role='measure' type='quantitative' />
+            <column datatype='string' name='[DLName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[DLState]' role='dimension' type='nominal' />
+            <column datatype='string' name='[DLZipcode]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column datatype='datetime' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[FSC]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='n#,##0.0;-#,##0.0' name='[FSC_Perc]' role='measure' type='quantitative' />
+            <column datatype='date' name='[POD]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PO]' role='dimension' type='nominal' />
+            <column aggregation='Sum' datatype='integer' name='[PartnerID]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[SO]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Transportation]' role='measure' type='quantitative' />
+            <column-instance column='[DLName]' derivation='None' name='[none:DLName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DLState]' derivation='None' name='[none:DLState:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DLZipcode]' derivation='None' name='[none:DLZipcode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateAdded]' derivation='None' name='[none:DateAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PO]' derivation='None' name='[none:PO:nk]' pivot='key' type='nominal' />
+            <column-instance column='[POD]' derivation='None' name='[none:POD:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerID]' derivation='None' name='[none:PartnerID:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerName]' derivation='None' name='[none:PartnerName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[SO]' derivation='None' name='[none:SO:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Accessorials]' derivation='Sum' name='[sum:Accessorials:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Base]' derivation='Sum' name='[sum:Base:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Beyond]' derivation='Sum' name='[sum:Beyond:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FSC]' derivation='Sum' name='[sum:FSC:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FSC_Perc]' derivation='Sum' name='[sum:FSC_Perc:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Transportation]' derivation='Sum' name='[sum:Transportation:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Base:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Beyond:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Transportation:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:FSC:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:FSC_Perc:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Accessorials:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Base:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Beyond:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:Transportation:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[sum:FSC:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:PartnerID:ok] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:PartnerName:nk] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:PartnerPrimaryOrderID:nk] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:SO:nk] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:PO:nk] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:DateAdded:ok] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:DLName:nk] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:DLState:nk] / ([federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:DLZipcode:nk] / [federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[none:POD:ok])))))))))</rows>
+        <cols>[federated.0xd9b7x0vgfx691bqy8gp18qz3mb].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{FC55476C-6FCD-47A7-807E-4076F6501BD2}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='Abbyson Delivery Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='200'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='38'>
+            <card type='columns' />
+          </strip>
+          <strip size='38'>
+            <card type='rows' />
+          </strip>
+          <strip size='38'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E2C48E75-64A2-401A-A654-73E9E698B540}' />
+    </window>
+  </windows>
+</workbook>

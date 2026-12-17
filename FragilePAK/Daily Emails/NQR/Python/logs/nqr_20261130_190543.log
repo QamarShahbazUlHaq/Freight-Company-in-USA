@@ -1,0 +1,22 @@
+Started    : 2026-11-30 19:05:43   (log: Python/logs/nqr_20261130_190543.log)
+NQR folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR
+Report week: Monday 30 Nov 2026  (source: Monday 23 Nov 2026)
+SQL 'today': Mon 30 Nov 2026
+Last week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261123/formulas
+This week  : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas   <- exists, files will be replaced
+SQL folder : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/sql
+Steps      : prepare, populate, finalize, xlsb
+Preparing Excel File : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261123/formulas/Poly And Bark 11-15-26 to 11-21-26 Formulas.xlsx
+    copy_last_column_to_next took 1.336 seconds
+    replace_second_last_column_with_values took 1.517 seconds
+    delete_rows_from_3_to_end Delivered and approved took 0.329 seconds
+    delete_rows_from_3_to_end Orders took 0.274 seconds
+Populating Data From Database: Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsx
+    Delivered and Approved: 0 rows (query 3.4s, write 0.0s)
+    Orders: 33 rows (query 9.1s, write 0.3s)
+Finalizing Excel file: Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsx
+Converting to xlsB: Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsx -> Poly And Bark 11-22-26 to 11-28-26 Formulas.xlsb
+Done in 19.1 seconds
+Output     : /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/final
+             /Users/user/Documents/FragilePak/FragilePAK/Daily Emails/NQR/20261130/formulas_xlsb

@@ -1,0 +1,1183 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20242.24.0628.2216                               -->
+<workbook original-version='18.1' source-build='2024.1.3 (20241.24.0515.0324)' source-platform='win' version='18.1' xml:base='https://us-west-2b.online.tableau.com' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <_.fcp.AnimationOnByDefault.true...AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <_.fcp.MarkAnimation.true...MarkAnimation />
+    <_.fcp.ObjectModelEncapsulateLegacy.true...ObjectModelEncapsulateLegacy />
+    <_.fcp.ObjectModelTableType.true...ObjectModelTableType />
+    <_.fcp.ParameterDefaultValues.true...ParameterDefaultValues />
+    <_.fcp.SchemaViewerObjectModel.true...SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ResourcesReport?rev=2.0' id='ResourcesReport' path='/t/fragilepaktableau/workbooks' revision='2.1' site='fragilepaktableau' />
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <_.fcp.AnimationOnByDefault.false...style>
+    <_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule element='animation'>
+      <_.fcp.AnimationOnByDefault.false...format attr='animation-on' value='ao-on' />
+    </_.fcp.AnimationOnByDefault.false..._.fcp.MarkAnimation.true...style-rule>
+  </_.fcp.AnimationOnByDefault.false...style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041053696]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-09#'>
+        <calculation class='tableau' formula='#2024-07-09#' />
+      </column>
+      <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041119233]' caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-23#'>
+        <calculation class='tableau' formula='#2024-07-23#' />
+      </column>
+      <column caption='Transit Opportunity Filter' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+        <calculation class='tableau' formula='&quot;All&quot;' />
+        <members>
+          <member value='&quot;All&quot;' />
+          <member value='&quot;Negative&quot;' />
+          <member value='&quot;Positive&quot;' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.1fxgdyy0lr6shf14w5kpz1c5e8k4' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1u03lzo1yb9470114o3260mqke71'>
+            <connection SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+          <named-connection caption='FC_Region' name='cloudfile:googledrive-excel-direct.0mjwk8g01fzdks12u30nr01xobul'>
+            <connection class='cloudfile:googledrive-excel-direct' cleaning='no' cloudFileExtension='xlsx' cloudFileId='1nLET5hrgIiaLApPpQEJBCpVpQhHlmQ3Ly0MEHhv3h20' cloudFileMetadata_-_folder='root' cloudFileName='.xlsx' cloudFileProvider='googledrive' cloudFileRequestURL='https://www.googleapis.com/drive/v3/files/1nLET5hrgIiaLApPpQEJBCpVpQhHlmQ3Ly0MEHhv3h20/export?mimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' compat='no' dataRefreshTime='' filename='.xlsx.xlsx' google-sheets-upgraded='true' interpretationMode='1' server='' server-oauth='server-custom' userLanguage='en' username='masked_user' validate='no' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <_.fcp.ObjectModelEncapsulateLegacy.false...relation connection='cloudfile:googledrive-excel-direct.0mjwk8g01fzdks12u30nr01xobul' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:B123:no:A1:B123:0' header='yes' outcome='2'>
+            <column datatype='string' name='FC' ordinal='0' />
+            <column datatype='string' name='Region' ordinal='1' />
+          </columns>
+        </_.fcp.ObjectModelEncapsulateLegacy.false...relation>
+        <_.fcp.ObjectModelEncapsulateLegacy.true...relation type='collection'>
+          <relation connection='sqlserver.1u03lzo1yb9470114o3260mqke71' name='Custom SQL Query' type='text'><![CDATA[--DECLARE @startdate datetime, @enddate datetime
+--SELECT @startdate = '2020-10-15', @enddate = '2020-10-17'--, @locationcode = 'ME002';*/
+SELECT a.ServiceProviderID,
+       a.Route,
+     --  resourcesneeded.PartnerPrimaryOrderID,
+	   CASE WHEN zone.zone IS NULL THEN 'None' ELSE zone.zone END as zone,
+       a.EventDate,
+       a.OrderCapacity [Capacity],
+	   --substractfromopen.substractfromopen,
+	   CASE WHEN TRIM(COALESCE(a.ResourceSpecialInstructions, '')) LIKE '' THEN 0
+	        ELSE LEN(TRIM(COALESCE(a.ResourceSpecialInstructions, ''))) - LEN(REPLACE(TRIM(COALESCE(a.ResourceSpecialInstructions, '')), ',', '')) + 1
+	   END to_remove,
+       ISNULL(d.orders, 0) [Scheduled],
+       CASE
+           WHEN ISNULL(a.OrderCapacity, 0) - ISNULL(d.orders, 0) << 0 THEN
+               0
+           ELSE
+               ISNULL(a.OrderCapacity, 0) - ISNULL(d.orders, 0)
+       END [Open],
+       ISNULL(readytoschedule.rtsorders, 0) [Ready to Schedule],
+       ISNULL(resourcesneeded.rnorders, 0) [Reasources Needed],
+       CASE
+           WHEN ISNULL(a.OrderCapacity, 0) - ISNULL(d.orders, 0) << ISNULL(readytoschedule.rtsorders, 0)
+                                                                             + ISNULL(resourcesneeded.rnorders, 0) THEN
+               'Yes'
+           ELSE
+               'No'
+       END [Attention Needed],
+       a.IsMilitary,
+       a.IsReturn,
+       a.ResourceSpecialInstructions,
+       a.ResourceLocked,
+       CASE
+           WHEN a.ResourceLocked IS NOT NULL THEN
+               'T'
+           ELSE
+               'F'
+       END [Resource Locked T/F]
+FROM tagnet_AppointmentDispatchSPN_DailyResources a
+
+
+  left outer JOIN tagnet_AppointmentDispatchSPN_Job2Resource c2r
+        ON a.ResourceID = c2r.ResourceID
+		left outer join dbo.tagnet_appointmentSPN_Orders ord on ord.jobrecid = c2r.JobRecID
+ --   OUTER APPLY (
+	--	SELECT COUNT(1) total
+	--	FROM STRING_SPLIT(COALESCE(a.ResourceSpecialInstructions, ''), ',') pros
+	--		 JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh ON poh.PartnerPrimaryOrderID = pros.value
+	--) test_join
+    left join
+    (
+        SELECT b.ResourceID,
+               COUNT(c.PartnerPrimaryOrderID) orders
+        FROM tagnet_AppointmentDispatchSPN_Job2Resource b
+            LEFT JOIN tagnet_AppointmentSPN_Orders c
+                ON b.JobRecID = c.JobRecID
+        GROUP BY b.ResourceID
+	
+    ) d
+       on d.ResourceID = a.ResourceID
+    LEFT JOIN
+    (
+        SELECT orders.ServiceProviderID,
+               ziproutes.Route,
+               COUNT(PartnerPrimaryOrderID) rtsorders
+        FROM dbo.tagnet_AppointmentSPN_Orders orders
+            LEFT JOIN tagnet_Geo_Zipcode2RouteSPN ziproutes
+                ON ziproutes.Zipcode = orders.DLZipcode
+                   AND ziproutes.ServiceProviderID = orders.ServiceProviderID
+        WHERE OrderState IN ( 15 )
+              AND JobType = 'Delivery'
+        GROUP BY orders.ServiceProviderID,
+                 ziproutes.Route
+    ) readytoschedule
+        ON readytoschedule.Route = a.Route
+           AND readytoschedule.ServiceProviderID = a.ServiceProviderID
+    LEFT JOIN
+    (
+        SELECT orders.ServiceProviderID,
+               ziproutes.Route,
+               COUNT(PartnerPrimaryOrderID) rnorders,
+               PartnerPrimaryOrderID
+        FROM dbo.tagnet_AppointmentSPN_Orders orders
+            LEFT JOIN tagnet_Geo_Zipcode2RouteSPN ziproutes
+                ON ziproutes.Zipcode = orders.DLZipcode
+                   AND ziproutes.ServiceProviderID = orders.ServiceProviderID
+        WHERE OrderState IN ( 36 )
+              AND JobType = 'Delivery'
+        GROUP BY orders.ServiceProviderID,
+                 ziproutes.Route,
+                 PartnerPrimaryOrderID
+    ) resourcesneeded
+        ON resourcesneeded.Route = a.Route
+           AND resourcesneeded.ServiceProviderID = a.ServiceProviderID
+
+OUTER apply (select z.[zone]
+
+from tagnet_Geo_Zipcode2Zone_NormalizedZones z
+where z.Destination_Zipcode = ord.DLZipcode
+
+
+) zone
+WHERE EventDate >>= <[Parameters].[Parameter 1]>
+and EventDate  << DATEADD(DAY,1,<[Parameters].[Parameter 2]>)
+      --AND a.ResourceLocked  IS NULL -- ADD TO SELECT AND CREATE TOGGLE IN TABLEAU
+     -- AND a.ServiceProviderID = 'CA074'
+GROUP BY a.Route,
+         a.ServiceProviderID,
+         a.EventDate,
+		 zone.zone,
+		 A.OrderCapacity,
+		 d.orders,
+         a.ResourceLocked,
+         readytoschedule.rtsorders,
+         resourcesneeded.rnorders,
+         a.IsMilitary,
+         resourcesneeded.PartnerPrimaryOrderID,
+         a.IsReturn,
+         a.ResourceSpecialInstructions
+--SELECT * FROM tagnet_AppointmentDispatchSPN_DailyResources a]]></relation>
+          <relation connection='cloudfile:googledrive-excel-direct.0mjwk8g01fzdks12u30nr01xobul' name='Sheet1' table='[Sheet1$]' type='table'>
+            <columns gridOrigin='A1:B123:no:A1:B123:0' header='yes' outcome='2'>
+              <column datatype='string' name='FC' ordinal='0' />
+              <column datatype='string' name='Region' ordinal='1' />
+            </columns>
+          </relation>
+        </_.fcp.ObjectModelEncapsulateLegacy.true...relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>2</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:B123:no:A1:B123:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Route</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Route]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Route</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>zone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[zone]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>zone</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EventDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EventDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EventDate</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Capacity</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Capacity]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Capacity</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>to_remove</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[to_remove]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>to_remove</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Scheduled</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Scheduled]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Scheduled</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Open</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Open]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Open</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Ready to Schedule</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Ready to Schedule]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Ready to Schedule</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reasources Needed</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[Reasources Needed]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Reasources Needed</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Attention Needed</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Attention Needed]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Attention Needed</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsMilitary</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsMilitary]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>IsMilitary</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsReturn</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsReturn]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>IsReturn</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ResourceSpecialInstructions</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ResourceSpecialInstructions]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ResourceSpecialInstructions</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>400</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ResourceLocked</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[ResourceLocked]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ResourceLocked</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Resource Locked T/F</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Resource Locked T/F]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Resource Locked T/F</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>1</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[_B7CA450190714BFF9824CEE1AB1B6F39]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FC</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[FC]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>FC</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_23E8F6665A11478EAC69BB3EEEB9AC9E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <_.fcp.ObjectModelEncapsulateLegacy.true...object-id>[Sheet1_23E8F6665A11478EAC69BB3EEEB9AC9E]</_.fcp.ObjectModelEncapsulateLegacy.true...object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Ready to Schedule:qk]&quot;' value='R2S' />
+          <alias key='&quot;[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Reasources Needed:qk]&quot;' value='RN' />
+        </aliases>
+      </column>
+      <column caption='ATTN' datatype='string' name='[Attention Needed]' role='dimension' type='nominal' />
+      <column caption='Open' datatype='integer' name='[Calculation_2417588624769183744]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Open]-[to_remove]' />
+      </column>
+      <column caption='Region Selected' datatype='boolean' name='[Calculation_2451647090219040768]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Region Set]' />
+      </column>
+      <column caption='Start Date Filter' datatype='date' name='[Calculation_2590977221041053696]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()' />
+      </column>
+      <column caption='End Date Filter' datatype='date' name='[Calculation_2590977221041119233]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='TODAY()+14' />
+      </column>
+      <column caption='Calculation2' datatype='integer' name='[Calculation_2781535784968024065]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD([ResourceLocked])' />
+      </column>
+      <column caption='Transit Opportunity' datatype='integer' name='[Calculation_509188266054696960]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_2417588624769183744]-[Ready to Schedule]-[Reasources Needed]' />
+      </column>
+      <column caption='Calculation1' datatype='boolean' name='[Calculation_558446409567576064]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='case [Parameters].[Parameter 3]&#13;&#10;&#13;&#10;When &apos;All&apos; then [Calculation_509188266054696960] &gt;= 0 or [Calculation_509188266054696960] &lt;= 0&#13;&#10;when &apos;Negative&apos; then [Calculation_509188266054696960] &lt; 0 &#13;&#10;when &apos;Positive&apos; then [Calculation_509188266054696960] &gt; 0 END' />
+      </column>
+      <column caption='SP Select' datatype='boolean' name='[Calculation_678917680579997696]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ServiceProviderID Set]' />
+      </column>
+      <column caption='RL Select' datatype='boolean' name='[Calculation_678917680580313089]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[Resource Locked T/F Set]' />
+      </column>
+      <column caption='Date Filter ' datatype='boolean' name='[Calculation_678917680581885954]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [EventDate] &gt;= [Parameters].[Parameter 1] AND [EventDate] &lt; [Parameters].[Parameter 2] + 7 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+      </column>
+      <column caption='Row Count' datatype='integer' name='[Calculation_678917680637616133]' role='measure' type='ordinal'>
+        <calculation class='tableau' formula='index()'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column aggregation='CountD' datatype='integer' name='[Capacity]' role='measure' type='quantitative' />
+      <column caption='FC1' datatype='string' name='[FC]' role='dimension' type='nominal' />
+      <column caption='Open2' datatype='integer' name='[Open]' role='measure' type='quantitative' />
+      <column caption='R2S' datatype='integer' name='[Ready to Schedule]' role='measure' type='quantitative' />
+      <column caption='RN' datatype='integer' name='[Reasources Needed]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column caption='Locked' datatype='string' name='[Resource Locked T/F]' role='dimension' type='nominal' />
+      <column caption='Instructions' datatype='string' name='[ResourceSpecialInstructions]' role='dimension' type='nominal' />
+      <column caption='FC' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <_.fcp.ObjectModelTableType.true...column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_23E8F6665A11478EAC69BB3EEEB9AC9E]' role='measure' type='quantitative' />
+      <_.fcp.ObjectModelTableType.true...column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_B7CA450190714BFF9824CEE1AB1B6F39]' role='measure' type='quantitative' />
+      <column caption='Zone' datatype='string' name='[zone]' role='dimension' type='nominal' />
+      <column-instance column='[Ready to Schedule]' derivation='Sum' name='[sum:Ready to Schedule:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Reasources Needed]' derivation='Sum' name='[sum:Reasources Needed:qk]' pivot='key' type='quantitative' />
+      <group caption='Region Set' name='[Region Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Region]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='Resource Locked T/F Set' name='[Resource Locked T/F Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[Resource Locked T/F]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <group caption='ServiceProviderID Set' name='[ServiceProviderID Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter function='level-members' level='[ServiceProviderID]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+      </group>
+      <layout _.fcp.SchemaViewerObjectModel.false...dim-percentage='0.5' _.fcp.SchemaViewerObjectModel.false...measure-percentage='0.4' dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041053696]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-09#'>
+          <calculation class='tableau' formula='#2024-07-09#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041119233]' caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-23#'>
+          <calculation class='tableau' formula='#2024-07-23#' />
+        </column>
+        <column caption='Transit Opportunity Filter' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+        </column>
+      </datasource-dependencies>
+      <_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_23E8F6665A11478EAC69BB3EEEB9AC9E'>
+            <properties context=''>
+              <relation connection='cloudfile:googledrive-excel-direct.0mjwk8g01fzdks12u30nr01xobul' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:B123:no:A1:B123:0' header='yes' outcome='2'>
+                  <column datatype='string' name='FC' ordinal='0' />
+                  <column datatype='string' name='Region' ordinal='1' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query' id='_B7CA450190714BFF9824CEE1AB1B6F39'>
+            <properties context=''>
+              <relation connection='sqlserver.1u03lzo1yb9470114o3260mqke71' name='Custom SQL Query' type='text'><![CDATA[--DECLARE @startdate datetime, @enddate datetime
+--SELECT @startdate = '2020-10-15', @enddate = '2020-10-17'--, @locationcode = 'ME002';*/
+SELECT a.ServiceProviderID,
+       a.Route,
+     --  resourcesneeded.PartnerPrimaryOrderID,
+	   CASE WHEN zone.zone IS NULL THEN 'None' ELSE zone.zone END as zone,
+       a.EventDate,
+       a.OrderCapacity [Capacity],
+	   --substractfromopen.substractfromopen,
+	   CASE WHEN TRIM(COALESCE(a.ResourceSpecialInstructions, '')) LIKE '' THEN 0
+	        ELSE LEN(TRIM(COALESCE(a.ResourceSpecialInstructions, ''))) - LEN(REPLACE(TRIM(COALESCE(a.ResourceSpecialInstructions, '')), ',', '')) + 1
+	   END to_remove,
+       ISNULL(d.orders, 0) [Scheduled],
+       CASE
+           WHEN ISNULL(a.OrderCapacity, 0) - ISNULL(d.orders, 0) << 0 THEN
+               0
+           ELSE
+               ISNULL(a.OrderCapacity, 0) - ISNULL(d.orders, 0)
+       END [Open],
+       ISNULL(readytoschedule.rtsorders, 0) [Ready to Schedule],
+       ISNULL(resourcesneeded.rnorders, 0) [Reasources Needed],
+       CASE
+           WHEN ISNULL(a.OrderCapacity, 0) - ISNULL(d.orders, 0) << ISNULL(readytoschedule.rtsorders, 0)
+                                                                             + ISNULL(resourcesneeded.rnorders, 0) THEN
+               'Yes'
+           ELSE
+               'No'
+       END [Attention Needed],
+       a.IsMilitary,
+       a.IsReturn,
+       a.ResourceSpecialInstructions,
+       a.ResourceLocked,
+       CASE
+           WHEN a.ResourceLocked IS NOT NULL THEN
+               'T'
+           ELSE
+               'F'
+       END [Resource Locked T/F]
+FROM tagnet_AppointmentDispatchSPN_DailyResources a
+
+
+  left outer JOIN tagnet_AppointmentDispatchSPN_Job2Resource c2r
+        ON a.ResourceID = c2r.ResourceID
+		left outer join dbo.tagnet_appointmentSPN_Orders ord on ord.jobrecid = c2r.JobRecID
+ --   OUTER APPLY (
+	--	SELECT COUNT(1) total
+	--	FROM STRING_SPLIT(COALESCE(a.ResourceSpecialInstructions, ''), ',') pros
+	--		 JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh ON poh.PartnerPrimaryOrderID = pros.value
+	--) test_join
+    left join
+    (
+        SELECT b.ResourceID,
+               COUNT(c.PartnerPrimaryOrderID) orders
+        FROM tagnet_AppointmentDispatchSPN_Job2Resource b
+            LEFT JOIN tagnet_AppointmentSPN_Orders c
+                ON b.JobRecID = c.JobRecID
+        GROUP BY b.ResourceID
+	
+    ) d
+       on d.ResourceID = a.ResourceID
+    LEFT JOIN
+    (
+        SELECT orders.ServiceProviderID,
+               ziproutes.Route,
+               COUNT(PartnerPrimaryOrderID) rtsorders
+        FROM dbo.tagnet_AppointmentSPN_Orders orders
+            LEFT JOIN tagnet_Geo_Zipcode2RouteSPN ziproutes
+                ON ziproutes.Zipcode = orders.DLZipcode
+                   AND ziproutes.ServiceProviderID = orders.ServiceProviderID
+        WHERE OrderState IN ( 15 )
+              AND JobType = 'Delivery'
+        GROUP BY orders.ServiceProviderID,
+                 ziproutes.Route
+    ) readytoschedule
+        ON readytoschedule.Route = a.Route
+           AND readytoschedule.ServiceProviderID = a.ServiceProviderID
+    LEFT JOIN
+    (
+        SELECT orders.ServiceProviderID,
+               ziproutes.Route,
+               COUNT(PartnerPrimaryOrderID) rnorders,
+               PartnerPrimaryOrderID
+        FROM dbo.tagnet_AppointmentSPN_Orders orders
+            LEFT JOIN tagnet_Geo_Zipcode2RouteSPN ziproutes
+                ON ziproutes.Zipcode = orders.DLZipcode
+                   AND ziproutes.ServiceProviderID = orders.ServiceProviderID
+        WHERE OrderState IN ( 36 )
+              AND JobType = 'Delivery'
+        GROUP BY orders.ServiceProviderID,
+                 ziproutes.Route,
+                 PartnerPrimaryOrderID
+    ) resourcesneeded
+        ON resourcesneeded.Route = a.Route
+           AND resourcesneeded.ServiceProviderID = a.ServiceProviderID
+
+OUTER apply (select z.[zone]
+
+from tagnet_Geo_Zipcode2Zone_NormalizedZones z
+where z.Destination_Zipcode = ord.DLZipcode
+
+
+) zone
+WHERE EventDate >>= <[Parameters].[Parameter 1]>
+and EventDate  << DATEADD(DAY,1,<[Parameters].[Parameter 2]>)
+      --AND a.ResourceLocked  IS NULL -- ADD TO SELECT AND CREATE TOGGLE IN TABLEAU
+     -- AND a.ServiceProviderID = 'CA074'
+GROUP BY a.Route,
+         a.ServiceProviderID,
+         a.EventDate,
+		 zone.zone,
+		 A.OrderCapacity,
+		 d.orders,
+         a.ResourceLocked,
+         readytoschedule.rtsorders,
+         resourcesneeded.rnorders,
+         a.IsMilitary,
+         resourcesneeded.PartnerPrimaryOrderID,
+         a.IsReturn,
+         a.ResourceSpecialInstructions
+--SELECT * FROM tagnet_AppointmentDispatchSPN_DailyResources a]]></relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID]' />
+              <expression op='[FC]' />
+            </expression>
+            <first-end-point object-id='_B7CA450190714BFF9824CEE1AB1B6F39' />
+            <second-end-point object-id='Sheet1_23E8F6665A11478EAC69BB3EEEB9AC9E' />
+          </relationship>
+        </relationships>
+      </_.fcp.ObjectModelEncapsulateLegacy.true...object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Resources Report'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ResourcesReport/ResourcesReport?rev=' id='ResourcesReport' path='/t/fragilepaktableau/workbooks/ResourcesReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.1fxgdyy0lr6shf14w5kpz1c5e8k4' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041053696]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-09#'>
+              <calculation class='tableau' formula='#2024-07-09#' />
+            </column>
+            <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041119233]' caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-23#'>
+              <calculation class='tableau' formula='#2024-07-23#' />
+            </column>
+            <column caption='Transit Opportunity Filter' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+              <calculation class='tableau' formula='&quot;All&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.1fxgdyy0lr6shf14w5kpz1c5e8k4'>
+            <column caption='Open' datatype='integer' name='[Calculation_2417588624769183744]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Open]-[to_remove]' />
+            </column>
+            <column caption='Region Selected' datatype='boolean' name='[Calculation_2451647090219040768]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Region Set]' />
+            </column>
+            <column caption='Start Date Filter' datatype='date' name='[Calculation_2590977221041053696]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()' />
+            </column>
+            <column caption='End Date Filter' datatype='date' name='[Calculation_2590977221041119233]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='TODAY()+14' />
+            </column>
+            <column caption='Transit Opportunity' datatype='integer' name='[Calculation_509188266054696960]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_2417588624769183744]-[Ready to Schedule]-[Reasources Needed]' />
+            </column>
+            <column caption='Calculation1' datatype='boolean' name='[Calculation_558446409567576064]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='case [Parameters].[Parameter 3]&#13;&#10;&#13;&#10;When &apos;All&apos; then [Calculation_509188266054696960] &gt;= 0 or [Calculation_509188266054696960] &lt;= 0&#13;&#10;when &apos;Negative&apos; then [Calculation_509188266054696960] &lt; 0 &#13;&#10;when &apos;Positive&apos; then [Calculation_509188266054696960] &gt; 0 END' />
+            </column>
+            <column caption='SP Select' datatype='boolean' name='[Calculation_678917680579997696]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[ServiceProviderID Set]' />
+            </column>
+            <column caption='RL Select' datatype='boolean' name='[Calculation_678917680580313089]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[Resource Locked T/F Set]' />
+            </column>
+            <column caption='Date Filter ' datatype='boolean' name='[Calculation_678917680581885954]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [EventDate] &gt;= [Parameters].[Parameter 1] AND [EventDate] &lt; [Parameters].[Parameter 2] + 7 THEN TRUE&#13;&#10;ELSE FALSE&#13;&#10;END' />
+            </column>
+            <column aggregation='CountD' datatype='integer' name='[Capacity]' role='measure' type='quantitative' />
+            <column datatype='datetime' name='[EventDate]' role='dimension' type='ordinal' />
+            <column datatype='boolean' name='[IsMilitary]' role='dimension' type='nominal' />
+            <column datatype='boolean' name='[IsReturn]' role='dimension' type='nominal' />
+            <column caption='Open2' datatype='integer' name='[Open]' role='measure' type='quantitative' />
+            <column caption='R2S' datatype='integer' name='[Ready to Schedule]' role='measure' type='quantitative' />
+            <column caption='RN' datatype='integer' name='[Reasources Needed]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column caption='Locked' datatype='string' name='[Resource Locked T/F]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[ResourceLocked]' role='dimension' type='ordinal' />
+            <column caption='Instructions' datatype='string' name='[ResourceSpecialInstructions]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Route]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Scheduled]' role='measure' type='quantitative' />
+            <column caption='FC' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_2451647090219040768]' derivation='None' name='[none:Calculation_2451647090219040768:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_558446409567576064]' derivation='None' name='[none:Calculation_558446409567576064:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_678917680579997696]' derivation='None' name='[none:Calculation_678917680579997696:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_678917680580313089]' derivation='None' name='[none:Calculation_678917680580313089:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_678917680581885954]' derivation='None' name='[none:Calculation_678917680581885954:nk]' pivot='key' type='nominal' />
+            <column-instance column='[EventDate]' derivation='None' name='[none:EventDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[IsMilitary]' derivation='None' name='[none:IsMilitary:nk]' pivot='key' type='nominal' />
+            <column-instance column='[IsReturn]' derivation='None' name='[none:IsReturn:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Resource Locked T/F]' derivation='None' name='[none:Resource Locked T/F:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ResourceLocked]' derivation='None' name='[none:ResourceLocked:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ResourceSpecialInstructions]' derivation='None' name='[none:ResourceSpecialInstructions:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Route]' derivation='None' name='[none:Route:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[zone]' derivation='None' name='[none:zone:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2417588624769183744]' derivation='Sum' name='[sum:Calculation_2417588624769183744:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_509188266054696960]' derivation='Sum' name='[sum:Calculation_509188266054696960:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Capacity]' derivation='Sum' name='[sum:Capacity:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Ready to Schedule]' derivation='Sum' name='[sum:Ready to Schedule:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Reasources Needed]' derivation='Sum' name='[sum:Reasources Needed:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Scheduled]' derivation='Sum' name='[sum:Scheduled:ok]' pivot='key' type='ordinal' />
+            <column datatype='integer' name='[to_remove]' role='measure' type='quantitative' />
+            <column caption='Zone' datatype='string' name='[zone]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_2451647090219040768:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2451647090219040768:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_558446409567576064:nk]'>
+            <groupfilter function='member' level='[none:Calculation_558446409567576064:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_678917680579997696:nk]'>
+            <groupfilter function='member' level='[none:Calculation_678917680579997696:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_678917680580313089:nk]'>
+            <groupfilter function='member' level='[none:Calculation_678917680580313089:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_678917680581885954:nk]'>
+            <groupfilter function='member' level='[none:Calculation_678917680581885954:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <natural-sort column='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ServiceProviderID:nk]' direction='ASC' />
+          <slices>
+            <column>[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_678917680579997696:nk]</column>
+            <column>[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_678917680580313089:nk]</column>
+            <column>[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_678917680581885954:nk]</column>
+            <column>[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_2451647090219040768:nk]</column>
+            <column>[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Calculation_558446409567576064:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ResourceSpecialInstructions:nk]' value='288' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Resource Locked T/F:nk]' value='60' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:EventDate:ok]' value='84' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Route:nk]' value='112' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ServiceProviderID:nk]' value='64' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ResourceLocked:ok]' value='164' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:IsReturn:nk]' value='72' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:IsMilitary:nk]' value='76' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Calculation_2417588624769183744:ok]' value='56' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Ready to Schedule:ok]' value='64' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Reasources Needed:ok]' value='52' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Calculation_509188266054696960:ok]' value='64' />
+            <format attr='width' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:zone:nk]' value='72' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:EventDate:ok]' value='*m/d/yy' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Resource Locked T/F Set]' value='Resources Locked:'>
+              <formatted-text>
+                <run underline='true'>Resources Locked:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[ServiceProviderID Set]' value='FC:'>
+              <formatted-text>
+                <run underline='true'>FC:</run>
+              </formatted-text>
+            </format>
+            <format attr='title' field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Region Set]' value='Region:'>
+              <formatted-text>
+                <run underline='true'>Region:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Polygon' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ServiceProviderID:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Region:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Route:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:zone:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:EventDate:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:IsReturn:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:IsMilitary:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:Resource Locked T/F:nk] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ResourceLocked:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Capacity:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Calculation_2417588624769183744:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Ready to Schedule:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Reasources Needed:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Calculation_509188266054696960:ok] / ([federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[sum:Scheduled:ok] / [federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[none:ResourceSpecialInstructions:nk])))))))))))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{1EA03843-D386-4406-9FD0-9CEBFB2A8BE1}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Dashboard 1'>
+      <repository-location derived-from='https://us-west-2b.online.tableau.com/t/fragilepaktableau/workbooks/ResourcesReport/Dashboard1?rev=' id='Dashboard1' path='/t/fragilepaktableau/workbooks/ResourcesReport' revision='' site='fragilepaktableau' />
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+        <datasource caption='Custom SQL Query (tagnet)' name='federated.1fxgdyy0lr6shf14w5kpz1c5e8k4' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041053696]' caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-09#'>
+          <calculation class='tableau' formula='#2024-07-09#' />
+        </column>
+        <column _.fcp.ParameterDefaultValues.true...default-value-field='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Calculation_2590977221041119233]' caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2024-07-23#'>
+          <calculation class='tableau' formula='#2024-07-23#' />
+        </column>
+        <column caption='Transit Opportunity Filter' datatype='string' name='[Parameter 3]' param-domain-type='list' role='measure' type='nominal' value='&quot;All&quot;'>
+          <calculation class='tableau' formula='&quot;All&quot;' />
+          <members>
+            <member value='&quot;All&quot;' />
+            <member value='&quot;Negative&quot;' />
+            <member value='&quot;Positive&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource='federated.1fxgdyy0lr6shf14w5kpz1c5e8k4' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='74111' id='7' param='horz' type-v2='layout-flow' w='98858' x='571' y='25000'>
+            <zone h='74111' id='5' type-v2='layout-basic' w='98858' x='571' y='25000'>
+              <zone h='74111' id='3' name='Resources Report' w='98858' x='571' y='25000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='6222' id='13' param='horz' type-v2='layout-flow' w='98858' x='571' y='889'>
+            <zone h='6222' id='8' type-v2='empty' w='12000' x='571' y='889'>
+              <zone h='6222' id='8' mode='dropdown' name='Resources Report' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Resource Locked T/F Set]' type-v2='setMembership' w='12000' x='571' y='889'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone custom-title='true' h='6222' id='26' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='86858' x='12571' y='889'>
+              <formatted-text>
+                <run underline='true'>Transit Opportunity Filter:</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone h='4222' id='9' type-v2='empty' w='98858' x='571' y='7111'>
+            <zone h='4222' id='9' mode='checkdropdown' name='Resources Report' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[ServiceProviderID Set]' type-v2='setMembership' w='98858' x='571' y='7111'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone custom-title='true' h='4889' id='12' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98858' x='571' y='20111'>
+            <formatted-text>
+              <run underline='true'>End:</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone custom-title='true' h='5000' id='11' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98858' x='571' y='15111'>
+            <formatted-text>
+              <run underline='true'>Start:</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='3778' id='10' type-v2='empty' w='98858' x='571' y='11333'>
+            <zone h='3778' id='10' mode='checkdropdown' name='Resources Report' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Region Set]' type-v2='setMembership' w='98858' x='571' y='11333'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='64' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98222' id='63' param='vert' type-v2='layout-flow' w='98858' x='571' y='889'>
+                <zone custom-title='true' h='6222' id='26' mode='compact' param='[Parameters].[Parameter 3]' type-v2='paramctrl' w='86858' x='12571' y='889'>
+                  <formatted-text>
+                    <run underline='true'>Transit Opportunity Filter:</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone custom-title='true' h='5000' id='11' mode='datetime' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='98858' x='571' y='15111'>
+                  <formatted-text>
+                    <run underline='true'>Start:</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone custom-title='true' h='4889' id='12' mode='datetime' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='98858' x='571' y='20111'>
+                  <formatted-text>
+                    <run underline='true'>End:</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6222' id='8' type-v2='empty' w='12000' x='571' y='889'>
+                  <zone h='6222' id='8' mode='dropdown' name='Resources Report' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Resource Locked T/F Set]' type-v2='setMembership' w='12000' x='571' y='889'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='4222' id='9' type-v2='empty' w='98858' x='571' y='7111'>
+                  <zone h='4222' id='9' mode='checkdropdown' name='Resources Report' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[ServiceProviderID Set]' type-v2='setMembership' w='98858' x='571' y='7111'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone h='3778' id='10' type-v2='empty' w='98858' x='571' y='11333'>
+                  <zone h='3778' id='10' mode='checkdropdown' name='Resources Report' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Region Set]' type-v2='setMembership' w='98858' x='571' y='11333'>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                      <format attr='padding' value='0' />
+                    </zone-style>
+                  </zone>
+                </zone>
+                <zone fixed-size='280' h='74111' id='3' is-fixed='true' name='Resources Report' w='98858' x='571' y='25000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{FC5C3A00-F5E6-48F3-9658-458E1578BA6D}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='37'>
+    <window class='worksheet' maximized='true' name='Resources Report'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='dropdown' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Resource Locked T/F Set]' type='setMembership' />
+            <card mode='checkdropdown' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[ServiceProviderID Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.1fxgdyy0lr6shf14w5kpz1c5e8k4].[Region Set]' type='setMembership' />
+            <card mode='compact' param='[Parameters].[Parameter 3]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{7F6B1223-00D3-4A5D-A36D-00D3F4A9EA20}' />
+    </window>
+    <window class='dashboard' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Resources Report' />
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{27AE7BB3-5FEA-4ED5-BEAA-4A517AA764C4}' />
+    </window>
+  </windows>
+</workbook>

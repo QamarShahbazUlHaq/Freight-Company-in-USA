@@ -1,0 +1,302 @@
+[
+ {
+  "name": "AAFES_Orders",
+  "label": "orig",
+  "file": "sql/AAFES_Orders.sql",
+  "seconds": 11.66,
+  "rows": 3717,
+  "cols": 12
+ },
+ {
+  "name": "AAFES_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/AAFES_Orders.sql",
+  "seconds": 7.74,
+  "rows": 3717,
+  "cols": 12
+ },
+ {
+  "name": "Abbyson_Orders",
+  "label": "orig",
+  "file": "sql/Abbyson_Orders.sql",
+  "seconds": 10.55,
+  "rows": 342,
+  "cols": 12
+ },
+ {
+  "name": "Abbyson_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Abbyson_Orders.sql",
+  "seconds": 1.02,
+  "rows": 342,
+  "cols": 12
+ },
+ {
+  "name": "Article_Orders",
+  "label": "orig",
+  "file": "sql/Article_Orders.sql",
+  "seconds": 8.71,
+  "rows": 6403,
+  "cols": 13
+ },
+ {
+  "name": "Article_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Article_Orders.sql",
+  "seconds": 3.18,
+  "rows": 6403,
+  "cols": 13
+ },
+ {
+  "name": "BTX_Orders",
+  "label": "orig",
+  "file": "sql/BTX_Orders.sql",
+  "seconds": 3.01,
+  "rows": 1437,
+  "cols": 12
+ },
+ {
+  "name": "BTX_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/BTX_Orders.sql",
+  "seconds": 0.87,
+  "rows": 1437,
+  "cols": 12
+ },
+ {
+  "name": "Cornerstone_Orders",
+  "label": "orig",
+  "file": "sql/Cornerstone_Orders.sql",
+  "seconds": 14.29,
+  "rows": 6664,
+  "cols": 12
+ },
+ {
+  "name": "Cornerstone_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Cornerstone_Orders.sql",
+  "seconds": 4.05,
+  "rows": 6664,
+  "cols": 12
+ },
+ {
+  "name": "Crate_Orders",
+  "label": "orig",
+  "file": "sql/Crate_Orders.sql",
+  "seconds": 13.97,
+  "rows": 9332,
+  "cols": 12
+ },
+ {
+  "name": "Crate_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Crate_Orders.sql",
+  "seconds": 6.12,
+  "rows": 9332,
+  "cols": 12
+ },
+ {
+  "name": "Design_Orders",
+  "label": "orig",
+  "file": "sql/Design_Orders.sql",
+  "seconds": 23.46,
+  "rows": 4148,
+  "cols": 13
+ },
+ {
+  "name": "Design_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Design_Orders.sql",
+  "seconds": 5.59,
+  "rows": 4148,
+  "cols": 13
+ },
+ {
+  "name": "Eshipping_Orders",
+  "label": "orig",
+  "file": "sql/Eshipping_Orders.sql",
+  "seconds": 11.51,
+  "rows": 7844,
+  "cols": 12
+ },
+ {
+  "name": "Eshipping_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Eshipping_Orders.sql",
+  "seconds": 4.63,
+  "rows": 7844,
+  "cols": 12
+ },
+ {
+  "name": "FragilePakDM_Orders",
+  "label": "orig",
+  "file": "sql/FragilePakDM_Orders.sql",
+  "seconds": 11.17,
+  "rows": 963,
+  "cols": 12
+ },
+ {
+  "name": "FragilePakDM_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePakDM_Orders.sql",
+  "seconds": 7.94,
+  "rows": 963,
+  "cols": 12
+ },
+ {
+  "name": "FragilePak_Orders",
+  "label": "orig",
+  "file": "sql/FragilePak_Orders.sql",
+  "seconds": 13.87,
+  "rows": 17092,
+  "cols": 12
+ },
+ {
+  "name": "FragilePak_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/FragilePak_Orders.sql",
+  "seconds": 21.84,
+  "rows": 17092,
+  "cols": 12
+ },
+ {
+  "name": "Harbor_Orders",
+  "label": "orig",
+  "file": "sql/Harbor_Orders.sql",
+  "seconds": 14.07,
+  "rows": 2762,
+  "cols": 12
+ },
+ {
+  "name": "Harbor_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Harbor_Orders.sql",
+  "seconds": 3.58,
+  "rows": 2762,
+  "cols": 12
+ },
+ {
+  "name": "Havenly_Orders",
+  "label": "orig",
+  "file": "sql/Havenly_Orders.sql",
+  "seconds": 3.59,
+  "rows": 1189,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Havenly_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Havenly_Orders.sql",
+  "seconds": 0.89,
+  "rows": 1189,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_Orders",
+  "label": "orig",
+  "file": "sql/InExpress_Orders.sql",
+  "seconds": 12.54,
+  "rows": 1168,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "InExpress_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/InExpress_Orders.sql",
+  "seconds": 1.25,
+  "rows": 1168,
+  "cols": 13,
+  "messages": [
+   "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Warning: Null value is eliminated by an aggregate or other SET operation."
+  ]
+ },
+ {
+  "name": "Life_Orders",
+  "label": "orig",
+  "file": "sql/Life_Orders.sql",
+  "seconds": 10.9,
+  "rows": 617,
+  "cols": 12
+ },
+ {
+  "name": "Life_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Life_Orders.sql",
+  "seconds": 1.13,
+  "rows": 617,
+  "cols": 12
+ },
+ {
+  "name": "LoveSac_Orders",
+  "label": "orig",
+  "file": "sql/LoveSac_Orders.sql",
+  "seconds": 11.36,
+  "rows": 5832,
+  "cols": 12
+ },
+ {
+  "name": "LoveSac_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/LoveSac_Orders.sql",
+  "seconds": 4.21,
+  "rows": 5832,
+  "cols": 12
+ },
+ {
+  "name": "Rocket_Orders",
+  "label": "orig",
+  "file": "sql/Rocket_Orders.sql",
+  "seconds": 3.98,
+  "rows": 524,
+  "cols": 12
+ },
+ {
+  "name": "Rocket_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Rocket_Orders.sql",
+  "seconds": 0.85,
+  "rows": 524,
+  "cols": 12
+ },
+ {
+  "name": "Surya_Orders",
+  "label": "orig",
+  "file": "sql/Surya_Orders.sql",
+  "seconds": 14.27,
+  "rows": 2952,
+  "cols": 13
+ },
+ {
+  "name": "Surya_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/Surya_Orders.sql",
+  "seconds": 3.75,
+  "rows": 2952,
+  "cols": 13
+ },
+ {
+  "name": "TempurSealy_Orders",
+  "label": "orig",
+  "file": "sql/TempurSealy_Orders.sql",
+  "seconds": 10.68,
+  "rows": 2679,
+  "cols": 12
+ },
+ {
+  "name": "TempurSealy_Orders",
+  "label": "opt",
+  "file": "SQL_OPTIMIZED/TempurSealy_Orders.sql",
+  "seconds": 1.99,
+  "rows": 2679,
+  "cols": 12
+ }
+]

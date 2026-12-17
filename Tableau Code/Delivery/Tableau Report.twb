@@ -1,0 +1,2160 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0723.1135                               -->
+<workbook locale='en_US' original-version='18.1' source-build='2025.2.0 (20252.25.0723.1135)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport?rev=1.2' id='TableauReport' path='/t/fragilepaktableau/workbooks' revision='1.3' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-08-01#'>
+        <calculation class='tableau' formula='#2025-08-01#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-08-03#'>
+        <calculation class='tableau' formula='#2025-08-03#' />
+      </column>
+    </datasource>
+    <datasource caption='Custom SQL Query (tagnet)' inline='true' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.1w0zx650s4yvxb11vn1bh007abtc'>
+            <connection SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query' type='text'><![CDATA[SELECT PartnerPrimaryOrderID, ServiceProviderID, EventResourceDate, OverrideWindowStart, DLActualArrive
+-- CASE WHEN DLActualArrive >>=  Convert(datetime, Convert(char(10), EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) AND DLActualArrive <<=  Convert(datetime, Convert(char(10), EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) THEN 'True' ELSE 'False' END as WithinWindow
+-- OverrideWindowStart, EventResourceDate
+-- , CAST(CONCAT( CAST(EventResourceDate as Date), 'T',CAST(OverrideWindowEnd as time)) as datetime)  
+FROM tagnet_AppointmentDispatchSPN_OrderInfo oi 
+WHERE EventResourceDate >>= <[Parameters].[Parameter 1]>
+and eventresourcedate << <[Parameters].[Parameter 2]>
+AND OverrideWindowStart IS NULL]]></relation>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query1' type='text'><![CDATA[SELECT PartnerPrimaryOrderID, AccessorialCode, AccessorialInternalNote
+, tao.EventResourceDate, tao.DriverUsername, tao.ServiceProviderID
+ FROM tagnet_AppointmentSPN_OrderAccessorials occ 
+INNER JOIN tagnet_AppointmentDispatchSPN_OrderInfo tao on tao.JobRecID = occ.JobRecID
+WHERE occ.AccessorialCode = 'Service Failure'
+AND occ.CreatedDate >>= <[Parameters].[Parameter 1]>
+AND occ.CreatedDate << <[Parameters].[Parameter 2]>]]></relation>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query2' type='text'><![CDATA[SELECT oi.PartnerPrimaryOrderID, oi.ServiceProviderID, EventResourceDate
+, oi.DLSignature, oi.OrderStatus, isIdp.BusinessTypeId
+ FROM tagnet_AppointmentDispatchSPN_OrderInfo oi 
+ INNER JOIN tagnet_AppointmentSPN_Orders isIdp on oi.JobControlNumber = isIdp.JobControlNumber
+ AND BusinessTypeId IS NULL
+WHERE oi.OrderState = 5 and EventResourceDate IS NULL 
+AND oi.DLActualArrive >>= <[Parameters].[Parameter 1]>
+AND oi.DLActualArrive << <[Parameters].[Parameter 2]>]]></relation>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query3' type='text'><![CDATA[SELECT  ton.username, spn.ServiceProviderID, NOteCode, NoteDate, ton.PartnerPrimaryOrderID, Note FROM tagnet_AppointmentSPN_OrderNotes ton 
+INNER JOIN tagnet_UserSPN2ServiceProviderID spn on spn.username = ton.username
+WHERE NoteCode IN ('NA', 'RI', 'SR', 'TB', 'FF') -- FF Freight not Found, OH - Over DOT Hours
+AND NoteDate >>= <[Parameters].[Parameter 1]>
+AND NoteDate << <[Parameters].[Parameter 2]>]]></relation>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query4' type='text'><![CDATA[SELECT EventResourceDate, ServiceProviderID, NoteCode, NoteDate, oi.DLActualArrive,oi.PartnerPrimaryOrderID, oi.ServiceLevel,DriverUsername 
+FROM tagnet_AppointmentDispatchSPN_OrderInfo oi 
+INNER JOIN tagnet_AppointmentSPN_OrderNotes pc on pc.PartnerPrimaryOrderID = oi.PartnerPrimaryOrderID
+AND NoteDate >>= CAST(EventResourceDate as Date)
+AND NoteDate << CAST(DATEADD(d,1,EventResourceDate) as Date)
+and pc.NoteCode IN ('PC')
+WHERE EventResourceDate >>= <[Parameters].[Parameter 1]>
+and EventResourceDate << <[Parameters].[Parameter 2]>]]></relation>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query5' type='text'><![CDATA[SELECT 
+	oi.PartnerPrimaryOrderID, 
+	oi.ServiceProviderID,
+	Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) WindowStart,
+	Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) WindowEnd,
+	oi.DLActualArrive,
+	oi.PUActualArrive,
+	CASE 
+		WHEN 
+			oi.DLActualArrive <<  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) 
+			THEN 'Before'
+		WHEN 
+			oi.DLActualArrive >>=  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) 
+			AND oi.DLActualArrive <<=  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) 
+			THEN 'Within'
+		WHEN 
+			oi.DLActualArrive >>  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) 
+			THEN 'After'
+		ELSE 'False' 
+	END as WithinWindow,
+	coalesce(n.PreCall,'FAIL') precall
+
+FROM tagnet_AppointmentDispatchSPN_OrderInfo oi
+left join 
+(
+	SELECT   oi.PartnerPrimaryOrderID,
+	CASE 
+		WHEN 
+				pc.NoteDate >>=  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) 
+				AND pc.NoteDate <<  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) 
+				THEN 'PASS'
+				ELSE 'FAIL'
+		END as PreCall,
+		ROW_NUMBER() OVER(partition by oi.PartnerPrimaryOrderID order by NoteDate desc ) r
+	--EventResourceDate, ServiceProviderID, NoteCode, NoteDate, oi.DLActualArrive, oi.ServiceLevel,DriverUsername
+	FROM tagnet_AppointmentDispatchSPN_OrderInfo oi
+	INNER JOIN tagnet_AppointmentSPN_OrderNotes pc
+		on pc.PartnerPrimaryOrderID = oi.PartnerPrimaryOrderID
+		AND NoteDate >>= CAST(EventResourceDate as Date)
+		AND NoteDate << CAST(DATEADD(d,1,EventResourceDate) as Date)
+		and pc.NoteCode IN ('PC')
+	WHERE EventResourceDate >>= DATEADD(DAY, -30, <[Parameters].[Parameter 1]>) 
+	and EventResourceDate << <[Parameters].[Parameter 2]>
+)n 
+on oi.PartnerPrimaryOrderID = n.PartnerPrimaryOrderID
+and n.r=1 
+WHERE oi.EventResourceDate >>= <[Parameters].[Parameter 1]>
+and oi.EventResourceDate << <[Parameters].[Parameter 2]>
+AND oi.DLActualArrive IS NOT NULL]]></relation>
+          <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query6' type='text'><![CDATA[SELECT * FROM tagnet_AppointmentSPN_OrderNotes
+WHERE NoteCode = 'ZD'
+AND NoteDate >>= <[Parameters].[Parameter 1]>
+AND NoteDate << <[Parameters].[Parameter 2]>
+AND (Note like '%Compliment%' OR Note Like '%Complaint%')]]></relation>
+        </relation>
+        <cols>
+          <map key='[AccessorialCode]' value='[Custom SQL Query1].[AccessorialCode]' />
+          <map key='[AccessorialInternalNote]' value='[Custom SQL Query1].[AccessorialInternalNote]' />
+          <map key='[BusinessTypeId]' value='[Custom SQL Query2].[BusinessTypeId]' />
+          <map key='[DLActualArrive (Custom SQL Query4)]' value='[Custom SQL Query4].[DLActualArrive]' />
+          <map key='[DLActualArrive (Custom SQL Query5)]' value='[Custom SQL Query5].[DLActualArrive]' />
+          <map key='[DLActualArrive]' value='[Custom SQL Query].[DLActualArrive]' />
+          <map key='[DLSignature]' value='[Custom SQL Query2].[DLSignature]' />
+          <map key='[DriverUsername (Custom SQL Query4)]' value='[Custom SQL Query4].[DriverUsername]' />
+          <map key='[DriverUsername]' value='[Custom SQL Query1].[DriverUsername]' />
+          <map key='[EventResourceDate (Custom SQL Query1)]' value='[Custom SQL Query1].[EventResourceDate]' />
+          <map key='[EventResourceDate (Custom SQL Query2)]' value='[Custom SQL Query2].[EventResourceDate]' />
+          <map key='[EventResourceDate (Custom SQL Query4)]' value='[Custom SQL Query4].[EventResourceDate]' />
+          <map key='[EventResourceDate]' value='[Custom SQL Query].[EventResourceDate]' />
+          <map key='[IsVisiableToServicePartner]' value='[Custom SQL Query6].[IsVisiableToServicePartner]' />
+          <map key='[IsVisibleToCustomer]' value='[Custom SQL Query6].[IsVisibleToCustomer]' />
+          <map key='[JobType]' value='[Custom SQL Query6].[JobType]' />
+          <map key='[NOteCode]' value='[Custom SQL Query3].[NOteCode]' />
+          <map key='[Note (Custom SQL Query6)]' value='[Custom SQL Query6].[Note]' />
+          <map key='[NoteCode (Custom SQL Query6)]' value='[Custom SQL Query6].[NoteCode]' />
+          <map key='[NoteCode]' value='[Custom SQL Query4].[NoteCode]' />
+          <map key='[NoteDate (Custom SQL Query4)]' value='[Custom SQL Query4].[NoteDate]' />
+          <map key='[NoteDate (Custom SQL Query6)]' value='[Custom SQL Query6].[NoteDate]' />
+          <map key='[NoteDate]' value='[Custom SQL Query3].[NoteDate]' />
+          <map key='[Note]' value='[Custom SQL Query3].[Note]' />
+          <map key='[OrderStatus]' value='[Custom SQL Query2].[OrderStatus]' />
+          <map key='[Order_RE]' value='[Custom SQL Query6].[Order_RE]' />
+          <map key='[OverrideWindowStart]' value='[Custom SQL Query].[OverrideWindowStart]' />
+          <map key='[PUActualArrive]' value='[Custom SQL Query5].[PUActualArrive]' />
+          <map key='[PartnerID]' value='[Custom SQL Query6].[PartnerID]' />
+          <map key='[PartnerPrimaryOrderID (Custom SQL Query1)]' value='[Custom SQL Query1].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID (Custom SQL Query2)]' value='[Custom SQL Query2].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID (Custom SQL Query3)]' value='[Custom SQL Query3].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID (Custom SQL Query4)]' value='[Custom SQL Query4].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID (Custom SQL Query5)]' value='[Custom SQL Query5].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID (Custom SQL Query6)]' value='[Custom SQL Query6].[PartnerPrimaryOrderID]' />
+          <map key='[PartnerPrimaryOrderID]' value='[Custom SQL Query].[PartnerPrimaryOrderID]' />
+          <map key='[ServiceLevel]' value='[Custom SQL Query4].[ServiceLevel]' />
+          <map key='[ServiceProviderID (Custom SQL Query1)]' value='[Custom SQL Query1].[ServiceProviderID]' />
+          <map key='[ServiceProviderID (Custom SQL Query2)]' value='[Custom SQL Query2].[ServiceProviderID]' />
+          <map key='[ServiceProviderID (Custom SQL Query3)]' value='[Custom SQL Query3].[ServiceProviderID]' />
+          <map key='[ServiceProviderID (Custom SQL Query4)]' value='[Custom SQL Query4].[ServiceProviderID]' />
+          <map key='[ServiceProviderID (Custom SQL Query5)]' value='[Custom SQL Query5].[ServiceProviderID]' />
+          <map key='[ServiceProviderID]' value='[Custom SQL Query].[ServiceProviderID]' />
+          <map key='[TimeZoneOffsetForOrderNoteDate]' value='[Custom SQL Query6].[TimeZoneOffsetForOrderNoteDate]' />
+          <map key='[WindowEnd]' value='[Custom SQL Query5].[WindowEnd]' />
+          <map key='[WindowStart]' value='[Custom SQL Query5].[WindowStart]' />
+          <map key='[WithinWindow]' value='[Custom SQL Query5].[WithinWindow]' />
+          <map key='[noteID]' value='[Custom SQL Query6].[noteID]' />
+          <map key='[precall]' value='[Custom SQL Query5].[precall]' />
+          <map key='[username (Custom SQL Query6)]' value='[Custom SQL Query6].[username]' />
+          <map key='[username]' value='[Custom SQL Query3].[username]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_FC4575DCEF694C699930C6902E823EEE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_FC4575DCEF694C699930C6902E823EEE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EventResourceDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EventResourceDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>EventResourceDate</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_FC4575DCEF694C699930C6902E823EEE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OverrideWindowStart</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[OverrideWindowStart]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OverrideWindowStart</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_FC4575DCEF694C699930C6902E823EEE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLActualArrive</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DLActualArrive]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DLActualArrive</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_FC4575DCEF694C699930C6902E823EEE]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (Custom SQL Query1)]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_939B065106B14A4083A5E776007194BB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AccessorialCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AccessorialCode]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>AccessorialCode</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_939B065106B14A4083A5E776007194BB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AccessorialInternalNote</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AccessorialInternalNote]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>AccessorialInternalNote</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>400</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_939B065106B14A4083A5E776007194BB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EventResourceDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EventResourceDate (Custom SQL Query1)]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>EventResourceDate</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_939B065106B14A4083A5E776007194BB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DriverUsername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DriverUsername]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>DriverUsername</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_939B065106B14A4083A5E776007194BB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID (Custom SQL Query1)]</local-name>
+            <parent-name>[Custom SQL Query1]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_939B065106B14A4083A5E776007194BB]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (Custom SQL Query2)]</local-name>
+            <parent-name>[Custom SQL Query2]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_89035E89E5BC4085B9161364760F175E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID (Custom SQL Query2)]</local-name>
+            <parent-name>[Custom SQL Query2]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_89035E89E5BC4085B9161364760F175E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EventResourceDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EventResourceDate (Custom SQL Query2)]</local-name>
+            <parent-name>[Custom SQL Query2]</parent-name>
+            <remote-alias>EventResourceDate</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_89035E89E5BC4085B9161364760F175E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLSignature</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DLSignature]</local-name>
+            <parent-name>[Custom SQL Query2]</parent-name>
+            <remote-alias>DLSignature</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_89035E89E5BC4085B9161364760F175E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderStatus]</local-name>
+            <parent-name>[Custom SQL Query2]</parent-name>
+            <remote-alias>OrderStatus</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_89035E89E5BC4085B9161364760F175E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BusinessTypeId</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[BusinessTypeId]</local-name>
+            <parent-name>[Custom SQL Query2]</parent-name>
+            <remote-alias>BusinessTypeId</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <object-id>[_89035E89E5BC4085B9161364760F175E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>username</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[username]</local-name>
+            <parent-name>[Custom SQL Query3]</parent-name>
+            <remote-alias>username</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4F50DFAEAB874E43A6ACA69E22FDD1C5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID (Custom SQL Query3)]</local-name>
+            <parent-name>[Custom SQL Query3]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4F50DFAEAB874E43A6ACA69E22FDD1C5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NOteCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[NOteCode]</local-name>
+            <parent-name>[Custom SQL Query3]</parent-name>
+            <remote-alias>NOteCode</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4F50DFAEAB874E43A6ACA69E22FDD1C5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[NoteDate]</local-name>
+            <parent-name>[Custom SQL Query3]</parent-name>
+            <remote-alias>NoteDate</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_4F50DFAEAB874E43A6ACA69E22FDD1C5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (Custom SQL Query3)]</local-name>
+            <parent-name>[Custom SQL Query3]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4F50DFAEAB874E43A6ACA69E22FDD1C5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Note</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Note]</local-name>
+            <parent-name>[Custom SQL Query3]</parent-name>
+            <remote-alias>Note</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_4F50DFAEAB874E43A6ACA69E22FDD1C5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EventResourceDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[EventResourceDate (Custom SQL Query4)]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>EventResourceDate</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID (Custom SQL Query4)]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[NoteCode]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>NoteCode</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[NoteDate (Custom SQL Query4)]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>NoteDate</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLActualArrive</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DLActualArrive (Custom SQL Query4)]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>DLActualArrive</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (Custom SQL Query4)]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DriverUsername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DriverUsername (Custom SQL Query4)]</local-name>
+            <parent-name>[Custom SQL Query4]</parent-name>
+            <remote-alias>DriverUsername</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_8B8980896A92496384ED890569C64CE1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (Custom SQL Query5)]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ServiceProviderID (Custom SQL Query5)]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>5</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WindowStart</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[WindowStart]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>WindowStart</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WindowEnd</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[WindowEnd]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>WindowEnd</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLActualArrive</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DLActualArrive (Custom SQL Query5)]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>DLActualArrive</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PUActualArrive</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[PUActualArrive]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>PUActualArrive</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>WithinWindow</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[WithinWindow]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>WithinWindow</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>6</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>precall</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[precall]</local-name>
+            <parent-name>[Custom SQL Query5]</parent-name>
+            <remote-alias>precall</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>4</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_B7E162D3167F4B95A69474F6490C7A2F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>noteID</remote-name>
+            <remote-type>72</remote-type>
+            <local-name>[noteID]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>noteID</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_GUID&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_GUID&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerID</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[PartnerID]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>PartnerID</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID (Custom SQL Query6)]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[NoteDate (Custom SQL Query6)]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>NoteDate</remote-alias>
+            <ordinal>49</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_TIMESTAMP&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_TIMESTAMP&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>username</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[username (Custom SQL Query6)]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>username</remote-alias>
+            <ordinal>50</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>255</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>NoteCode</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[NoteCode (Custom SQL Query6)]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>NoteCode</remote-alias>
+            <ordinal>51</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Note</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Note (Custom SQL Query6)]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>Note</remote-alias>
+            <ordinal>52</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2000</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Order_RE</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Order_RE]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>Order_RE</remote-alias>
+            <ordinal>53</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsVisibleToCustomer</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsVisibleToCustomer]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>IsVisibleToCustomer</remote-alias>
+            <ordinal>54</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>IsVisiableToServicePartner</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[IsVisiableToServicePartner]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>IsVisiableToServicePartner</remote-alias>
+            <ordinal>55</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>JobType</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[JobType]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>JobType</remote-alias>
+            <ordinal>56</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TimeZoneOffsetForOrderNoteDate</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[TimeZoneOffsetForOrderNoteDate]</local-name>
+            <parent-name>[Custom SQL Query6]</parent-name>
+            <remote-alias>TimeZoneOffsetForOrderNoteDate</remote-alias>
+            <ordinal>57</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[_5048BE8C2FD64483B3E501E941D30FA9]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='FCP Select' datatype='boolean' name='[Calculation_2547348552447803392]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP Set]' />
+      </column>
+      <column caption='FCP Select ' datatype='boolean' name='[Calculation_2547348552448016385]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP  Set]' />
+      </column>
+      <column caption='FCP Select  ' datatype='boolean' name='[Calculation_2547348552448315394]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP   Set]' />
+      </column>
+      <column caption='FCP Selecteed' datatype='boolean' name='[Calculation_2547348552448598019]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[FCP    Set]' />
+      </column>
+      <column caption='FCP Selected' datatype='boolean' name='[Calculation_2547348552448905220]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ServiceProviderID (Custom SQL Query4) Set]' />
+      </column>
+      <column caption='FCP Selected ' datatype='boolean' name='[Calculation_2547348552449228805]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[ServiceProviderID (Custom SQL Query5) Set]' />
+      </column>
+      <column caption='EventResourceDate ' datatype='datetime' name='[EventResourceDate (Custom SQL Query1)]' role='dimension' type='ordinal' />
+      <column caption='NoteCode' datatype='string' name='[NOteCode]' role='dimension' type='nominal' />
+      <column caption='Note ' datatype='string' name='[Note (Custom SQL Query6)]' role='dimension' type='nominal' />
+      <column caption='NoteCode ' datatype='string' name='[NoteCode (Custom SQL Query6)]' role='dimension' type='nominal' />
+      <column caption='NoteDate ' datatype='datetime' name='[NoteDate (Custom SQL Query6)]' role='dimension' type='ordinal' />
+      <column caption='PRO Num ' datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query1)]' role='dimension' type='nominal' />
+      <column caption='PRO Num  ' datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query2)]' role='dimension' type='nominal' />
+      <column caption='PRO #' datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query3)]' role='dimension' type='nominal' />
+      <column caption='PRO #  ' datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query6)]' role='dimension' type='nominal' />
+      <column caption='PRO Num' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+      <column caption='FCP ' datatype='string' name='[ServiceProviderID (Custom SQL Query1)]' role='dimension' type='nominal' />
+      <column caption='FCP  ' datatype='string' name='[ServiceProviderID (Custom SQL Query2)]' role='dimension' type='nominal' />
+      <column caption='FCP   ' datatype='string' name='[ServiceProviderID (Custom SQL Query3)]' role='dimension' type='nominal' />
+      <column caption='FCP    ' datatype='string' name='[ServiceProviderID (Custom SQL Query4)]' role='dimension' type='nominal' />
+      <column datatype='string' name='[ServiceProviderID (Custom SQL Query5)]' role='dimension' type='nominal' />
+      <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+      <column caption='Reschedules' datatype='table' name='[__tableau_internal_object_id__].[_4F50DFAEAB874E43A6ACA69E22FDD1C5]' role='measure' type='quantitative' />
+      <column caption='Custom SQL Query6' datatype='table' name='[__tableau_internal_object_id__].[_5048BE8C2FD64483B3E501E941D30FA9]' role='measure' type='quantitative' />
+      <column caption='Tagnet Not Used' datatype='table' name='[__tableau_internal_object_id__].[_89035E89E5BC4085B9161364760F175E]' role='measure' type='quantitative' />
+      <column caption='PreCall' datatype='table' name='[__tableau_internal_object_id__].[_8B8980896A92496384ED890569C64CE1]' role='measure' type='quantitative' />
+      <column caption='Service Failure' datatype='table' name='[__tableau_internal_object_id__].[_939B065106B14A4083A5E776007194BB]' role='measure' type='quantitative' />
+      <column caption='Completed Within Four Hours' datatype='table' name='[__tableau_internal_object_id__].[_B7E162D3167F4B95A69474F6490C7A2F]' role='measure' type='quantitative' />
+      <column caption='No Window' datatype='table' name='[__tableau_internal_object_id__].[_FC4575DCEF694C699930C6902E823EEE]' role='measure' type='quantitative' />
+      <group caption='FCP    Set' name='[FCP    Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;AL001&quot;' function='range' level='[ServiceProviderID (Custom SQL Query3)]' to='&quot;WY001&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='FCP   Set' name='[FCP   Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;ABYCA&quot;' function='range' level='[ServiceProviderID (Custom SQL Query2)]' to='&quot;ZPDIB&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='FCP  Set' name='[FCP  Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;AL001&quot;' function='range' level='[ServiceProviderID (Custom SQL Query1)]' to='&quot;WI012&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='FCP Set' name='[FCP Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;CA034&quot;' function='range' level='[ServiceProviderID]' to='&quot;TN003&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='ServiceProviderID (Custom SQL Query4) Set' name='[ServiceProviderID (Custom SQL Query4) Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;CA073&quot;' function='range' level='[ServiceProviderID (Custom SQL Query4)]' to='&quot;WY001&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <group caption='ServiceProviderID (Custom SQL Query5) Set' name='[ServiceProviderID (Custom SQL Query5) Set]' name-style='unqualified' user:ui-builder='filter-group'>
+        <groupfilter from='&quot;AL001&quot;' function='range' level='[ServiceProviderID (Custom SQL Query5)]' to='&quot;WY001&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+      </group>
+      <drill-paths>
+        <drill-path name='FCP'>
+          <field>[ServiceProviderID (Custom SQL Query4)]</field>
+          <field>[PartnerPrimaryOrderID (Custom SQL Query4)]</field>
+          <field>[ServiceLevel]</field>
+          <field>[NoteDate (Custom SQL Query4)]</field>
+          <field>[EventResourceDate (Custom SQL Query4)]</field>
+          <field>[DLActualArrive (Custom SQL Query4)]</field>
+          <field>[DriverUsername (Custom SQL Query4)]</field>
+        </drill-path>
+        <drill-path name='FCP   , NoteCode'>
+          <field>[ServiceProviderID (Custom SQL Query3)]</field>
+          <field>[NOteCode]</field>
+          <field>[PartnerPrimaryOrderID (Custom SQL Query3)]</field>
+          <field>[NoteDate]</field>
+          <field>[username]</field>
+        </drill-path>
+        <drill-path name='FCP  , PRO Num  '>
+          <field>[ServiceProviderID (Custom SQL Query2)]</field>
+          <field>[PartnerPrimaryOrderID (Custom SQL Query2)]</field>
+          <field>[DLSignature]</field>
+        </drill-path>
+        <drill-path name='FCP , PRO Num '>
+          <field>[ServiceProviderID (Custom SQL Query1)]</field>
+          <field>[PartnerPrimaryOrderID (Custom SQL Query1)]</field>
+          <field>[AccessorialInternalNote]</field>
+          <field>[EventResourceDate (Custom SQL Query1)]</field>
+        </drill-path>
+        <drill-path name='FCP, PRO Num'>
+          <field>[ServiceProviderID]</field>
+          <field>[PartnerPrimaryOrderID]</field>
+          <field>[EventResourceDate]</field>
+          <field>[DLActualArrive]</field>
+        </drill-path>
+      </drill-paths>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-08-01#'>
+          <calculation class='tableau' formula='#2025-08-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-08-03#'>
+          <calculation class='tableau' formula='#2025-08-03#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Reschedules' id='_4F50DFAEAB874E43A6ACA69E22FDD1C5'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query3' type='text'><![CDATA[SELECT  ton.username, spn.ServiceProviderID, NOteCode, NoteDate, ton.PartnerPrimaryOrderID, Note FROM tagnet_AppointmentSPN_OrderNotes ton 
+INNER JOIN tagnet_UserSPN2ServiceProviderID spn on spn.username = ton.username
+WHERE NoteCode IN ('NA', 'RI', 'SR', 'TB', 'FF') -- FF Freight not Found, OH - Over DOT Hours
+AND NoteDate >>= <[Parameters].[Parameter 1]>
+AND NoteDate << <[Parameters].[Parameter 2]>]]></relation>
+            </properties>
+          </object>
+          <object caption='Custom SQL Query6' id='_5048BE8C2FD64483B3E501E941D30FA9'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query6' type='text'><![CDATA[SELECT * FROM tagnet_AppointmentSPN_OrderNotes
+WHERE NoteCode = 'ZD'
+AND NoteDate >>= <[Parameters].[Parameter 1]>
+AND NoteDate << <[Parameters].[Parameter 2]>
+AND (Note like '%Compliment%' OR Note Like '%Complaint%')]]></relation>
+            </properties>
+          </object>
+          <object caption='Tagnet Not Used' id='_89035E89E5BC4085B9161364760F175E'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query2' type='text'><![CDATA[SELECT oi.PartnerPrimaryOrderID, oi.ServiceProviderID, EventResourceDate
+, oi.DLSignature, oi.OrderStatus, isIdp.BusinessTypeId
+ FROM tagnet_AppointmentDispatchSPN_OrderInfo oi 
+ INNER JOIN tagnet_AppointmentSPN_Orders isIdp on oi.JobControlNumber = isIdp.JobControlNumber
+ AND BusinessTypeId IS NULL
+WHERE oi.OrderState = 5 and EventResourceDate IS NULL 
+AND oi.DLActualArrive >>= <[Parameters].[Parameter 1]>
+AND oi.DLActualArrive << <[Parameters].[Parameter 2]>]]></relation>
+            </properties>
+          </object>
+          <object caption='PreCall' id='_8B8980896A92496384ED890569C64CE1'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query4' type='text'><![CDATA[SELECT EventResourceDate, ServiceProviderID, NoteCode, NoteDate, oi.DLActualArrive,oi.PartnerPrimaryOrderID, oi.ServiceLevel,DriverUsername 
+FROM tagnet_AppointmentDispatchSPN_OrderInfo oi 
+INNER JOIN tagnet_AppointmentSPN_OrderNotes pc on pc.PartnerPrimaryOrderID = oi.PartnerPrimaryOrderID
+AND NoteDate >>= CAST(EventResourceDate as Date)
+AND NoteDate << CAST(DATEADD(d,1,EventResourceDate) as Date)
+and pc.NoteCode IN ('PC')
+WHERE EventResourceDate >>= <[Parameters].[Parameter 1]>
+and EventResourceDate << <[Parameters].[Parameter 2]>]]></relation>
+            </properties>
+          </object>
+          <object caption='Service Failure' id='_939B065106B14A4083A5E776007194BB'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query1' type='text'><![CDATA[SELECT PartnerPrimaryOrderID, AccessorialCode, AccessorialInternalNote
+, tao.EventResourceDate, tao.DriverUsername, tao.ServiceProviderID
+ FROM tagnet_AppointmentSPN_OrderAccessorials occ 
+INNER JOIN tagnet_AppointmentDispatchSPN_OrderInfo tao on tao.JobRecID = occ.JobRecID
+WHERE occ.AccessorialCode = 'Service Failure'
+AND occ.CreatedDate >>= <[Parameters].[Parameter 1]>
+AND occ.CreatedDate << <[Parameters].[Parameter 2]>]]></relation>
+            </properties>
+          </object>
+          <object caption='Completed Within Four Hours' id='_B7E162D3167F4B95A69474F6490C7A2F'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query5' type='text'><![CDATA[SELECT 
+	oi.PartnerPrimaryOrderID, 
+	oi.ServiceProviderID,
+	Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) WindowStart,
+	Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) WindowEnd,
+	oi.DLActualArrive,
+	oi.PUActualArrive,
+	CASE 
+		WHEN 
+			oi.DLActualArrive <<  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) 
+			THEN 'Before'
+		WHEN 
+			oi.DLActualArrive >>=  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) 
+			AND oi.DLActualArrive <<=  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) 
+			THEN 'Within'
+		WHEN 
+			oi.DLActualArrive >>  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) 
+			THEN 'After'
+		ELSE 'False' 
+	END as WithinWindow,
+	coalesce(n.PreCall,'FAIL') precall
+
+FROM tagnet_AppointmentDispatchSPN_OrderInfo oi
+left join 
+(
+	SELECT   oi.PartnerPrimaryOrderID,
+	CASE 
+		WHEN 
+				pc.NoteDate >>=  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) 
+				AND pc.NoteDate <<  Convert(datetime, Convert(char(10), oi.EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) 
+				THEN 'PASS'
+				ELSE 'FAIL'
+		END as PreCall,
+		ROW_NUMBER() OVER(partition by oi.PartnerPrimaryOrderID order by NoteDate desc ) r
+	--EventResourceDate, ServiceProviderID, NoteCode, NoteDate, oi.DLActualArrive, oi.ServiceLevel,DriverUsername
+	FROM tagnet_AppointmentDispatchSPN_OrderInfo oi
+	INNER JOIN tagnet_AppointmentSPN_OrderNotes pc
+		on pc.PartnerPrimaryOrderID = oi.PartnerPrimaryOrderID
+		AND NoteDate >>= CAST(EventResourceDate as Date)
+		AND NoteDate << CAST(DATEADD(d,1,EventResourceDate) as Date)
+		and pc.NoteCode IN ('PC')
+	WHERE EventResourceDate >>= DATEADD(DAY, -30, <[Parameters].[Parameter 1]>) 
+	and EventResourceDate << <[Parameters].[Parameter 2]>
+)n 
+on oi.PartnerPrimaryOrderID = n.PartnerPrimaryOrderID
+and n.r=1 
+WHERE oi.EventResourceDate >>= <[Parameters].[Parameter 1]>
+and oi.EventResourceDate << <[Parameters].[Parameter 2]>
+AND oi.DLActualArrive IS NOT NULL]]></relation>
+            </properties>
+          </object>
+          <object caption='No Window' id='_FC4575DCEF694C699930C6902E823EEE'>
+            <properties context=''>
+              <relation connection='sqlserver.1w0zx650s4yvxb11vn1bh007abtc' name='Custom SQL Query' type='text'><![CDATA[SELECT PartnerPrimaryOrderID, ServiceProviderID, EventResourceDate, OverrideWindowStart, DLActualArrive
+-- CASE WHEN DLActualArrive >>=  Convert(datetime, Convert(char(10), EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowStart, 108), 103) AND DLActualArrive <<=  Convert(datetime, Convert(char(10), EventResourceDate, 103) + ' ' + Convert(char(8), OverrideWindowEnd, 108), 103) THEN 'True' ELSE 'False' END as WithinWindow
+-- OverrideWindowStart, EventResourceDate
+-- , CAST(CONCAT( CAST(EventResourceDate as Date), 'T',CAST(OverrideWindowEnd as time)) as datetime)  
+FROM tagnet_AppointmentDispatchSPN_OrderInfo oi 
+WHERE EventResourceDate >>= <[Parameters].[Parameter 1]>
+and eventresourcedate << <[Parameters].[Parameter 2]>
+AND OverrideWindowStart IS NULL]]></relation>
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID (Custom SQL Query2)]' />
+              <expression op='[ServiceProviderID (Custom SQL Query3)]' />
+            </expression>
+            <first-end-point object-id='_89035E89E5BC4085B9161364760F175E' />
+            <second-end-point object-id='_4F50DFAEAB874E43A6ACA69E22FDD1C5' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[PartnerPrimaryOrderID (Custom SQL Query5)]' />
+              <expression op='[PartnerPrimaryOrderID (Custom SQL Query6)]' />
+            </expression>
+            <first-end-point object-id='_B7E162D3167F4B95A69474F6490C7A2F' />
+            <second-end-point object-id='_5048BE8C2FD64483B3E501E941D30FA9' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID (Custom SQL Query1)]' />
+              <expression op='[ServiceProviderID (Custom SQL Query2)]' />
+            </expression>
+            <first-end-point object-id='_939B065106B14A4083A5E776007194BB' />
+            <second-end-point object-id='_89035E89E5BC4085B9161364760F175E' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID (Custom SQL Query3)]' />
+              <expression op='[ServiceProviderID (Custom SQL Query4)]' />
+            </expression>
+            <first-end-point object-id='_4F50DFAEAB874E43A6ACA69E22FDD1C5' />
+            <second-end-point object-id='_8B8980896A92496384ED890569C64CE1' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID]' />
+              <expression op='[ServiceProviderID (Custom SQL Query1)]' />
+            </expression>
+            <first-end-point object-id='_FC4575DCEF694C699930C6902E823EEE' />
+            <second-end-point object-id='_939B065106B14A4083A5E776007194BB' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ServiceProviderID (Custom SQL Query4)]' />
+              <expression op='[ServiceProviderID (Custom SQL Query5)]' />
+            </expression>
+            <first-end-point object-id='_8B8980896A92496384ED890569C64CE1' />
+            <second-end-point object-id='_B7E162D3167F4B95A69474F6490C7A2F' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Complaints'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/Complaints?rev=' id='Complaints' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column datatype='boolean' name='[IsVisiableToServicePartner]' role='dimension' type='nominal' />
+            <column datatype='boolean' name='[IsVisibleToCustomer]' role='dimension' type='nominal' />
+            <column caption='Note ' datatype='string' name='[Note (Custom SQL Query6)]' role='dimension' type='nominal' />
+            <column caption='NoteCode ' datatype='string' name='[NoteCode (Custom SQL Query6)]' role='dimension' type='nominal' />
+            <column caption='NoteDate ' datatype='datetime' name='[NoteDate (Custom SQL Query6)]' role='dimension' type='ordinal' />
+            <column caption='PRO #  ' datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query6)]' role='dimension' type='nominal' />
+            <column-instance column='[IsVisiableToServicePartner]' derivation='None' name='[none:IsVisiableToServicePartner:nk]' pivot='key' type='nominal' />
+            <column-instance column='[IsVisibleToCustomer]' derivation='None' name='[none:IsVisibleToCustomer:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Note (Custom SQL Query6)]' derivation='None' name='[none:Note (Custom SQL Query6):nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteCode (Custom SQL Query6)]' derivation='None' name='[none:NoteCode (Custom SQL Query6):nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteDate (Custom SQL Query6)]' derivation='None' name='[none:NoteDate (Custom SQL Query6):ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID (Custom SQL Query6)]' derivation='None' name='[none:PartnerPrimaryOrderID (Custom SQL Query6):nk]' pivot='key' type='nominal' />
+            <column-instance column='[noteID]' derivation='None' name='[none:noteID:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[noteID]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='5' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteCode (Custom SQL Query6):nk]' value='128' />
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:IsVisibleToCustomer:nk]' value='172' />
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:IsVisiableToServicePartner:nk]' value='220' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query6):nk] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteDate (Custom SQL Query6):ok] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:noteID:nk] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteCode (Custom SQL Query6):nk] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Note (Custom SQL Query6):nk] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:IsVisibleToCustomer:nk] / [federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:IsVisiableToServicePartner:nk]))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{B1550199-2403-4ABB-B88F-8B50F5C70F4D}' />
+    </worksheet>
+    <worksheet name='No Window'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/NoWindow?rev=' id='NoWindow' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column caption='FCP Select' datatype='boolean' name='[Calculation_2547348552447803392]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP Set]' />
+            </column>
+            <column datatype='datetime' name='[DLActualArrive]' role='dimension' type='ordinal' />
+            <column datatype='datetime' name='[EventResourceDate]' role='dimension' type='ordinal' />
+            <column caption='PRO Num' datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column caption='FCP' datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='Count' name='[cnt:PartnerPrimaryOrderID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2547348552447803392]' derivation='None' name='[none:Calculation_2547348552447803392:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DLActualArrive]' derivation='None' name='[none:DLActualArrive:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[EventResourceDate]' derivation='None' name='[none:EventResourceDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552447803392:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2547348552447803392:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552447803392:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate:ok]' value='160' />
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLActualArrive:ok]' value='148' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate:ok]' value='*m/d/yyyy' />
+            <format attr='text-format' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLActualArrive:ok]' value='*m/d/yyyy' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP Set]' value='FCP:'>
+              <formatted-text>
+                <run>FCP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[cnt:PartnerPrimaryOrderID:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID:nk] / [federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID:nk])</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{0EA0775B-5E80-4F24-BE81-E3747DD7867B}' />
+    </worksheet>
+    <worksheet name='PreCall'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/PreCall?rev=' id='PreCall' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column caption='FCP Selected' datatype='boolean' name='[Calculation_2547348552448905220]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[ServiceProviderID (Custom SQL Query4) Set]' />
+            </column>
+            <column caption='FCP    ' datatype='string' name='[ServiceProviderID (Custom SQL Query4)]' role='dimension' type='nominal' />
+            <column caption='PreCall' datatype='table' name='[__tableau_internal_object_id__].[_8B8980896A92496384ED890569C64CE1]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[_8B8980896A92496384ED890569C64CE1]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:_8B8980896A92496384ED890569C64CE1:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2547348552448905220]' derivation='None' name='[none:Calculation_2547348552448905220:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID (Custom SQL Query4)]' derivation='None' name='[none:ServiceProviderID (Custom SQL Query4):nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448905220:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2547348552448905220:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448905220:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='71' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[ServiceProviderID (Custom SQL Query4) Set]' value='FCP:'>
+              <formatted-text>
+                <run>FCP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[__tableau_internal_object_id__].[cnt:_8B8980896A92496384ED890569C64CE1:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query4):nk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{B6C67B6A-1D6C-4476-94D3-44489B83EDEE}' />
+    </worksheet>
+    <worksheet name='Reschedules'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/Reschedules?rev=' id='Reschedules' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column caption='FCP Selecteed' datatype='boolean' name='[Calculation_2547348552448598019]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP    Set]' />
+            </column>
+            <column caption='NoteCode' datatype='string' name='[NOteCode]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[NoteDate]' role='dimension' type='ordinal' />
+            <column caption='FCP   ' datatype='string' name='[ServiceProviderID (Custom SQL Query3)]' role='dimension' type='nominal' />
+            <column caption='Reschedules' datatype='table' name='[__tableau_internal_object_id__].[_4F50DFAEAB874E43A6ACA69E22FDD1C5]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[_4F50DFAEAB874E43A6ACA69E22FDD1C5]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:_4F50DFAEAB874E43A6ACA69E22FDD1C5:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2547348552448598019]' derivation='None' name='[none:Calculation_2547348552448598019:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NOteCode]' derivation='None' name='[none:NOteCode:nk]' pivot='key' type='nominal' />
+            <column-instance column='[NoteDate]' derivation='None' name='[none:NoteDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ServiceProviderID (Custom SQL Query3)]' derivation='None' name='[none:ServiceProviderID (Custom SQL Query3):nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448598019:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2547348552448598019:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448598019:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteDate:ok]' value='*m/d/yyyy' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP    Set]' value='FCP:'>
+              <formatted-text>
+                <run>FCP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[__tableau_internal_object_id__].[cnt:_4F50DFAEAB874E43A6ACA69E22FDD1C5:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query3):nk] / [federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NOteCode:nk])</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{693088AC-0270-4FCF-B505-673D12C66F27}' />
+    </worksheet>
+    <worksheet name='Service Failures'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/ServiceFailures?rev=' id='ServiceFailures' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column datatype='string' name='[AccessorialInternalNote]' role='dimension' type='nominal' />
+            <column caption='FCP Select ' datatype='boolean' name='[Calculation_2547348552448016385]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP  Set]' />
+            </column>
+            <column caption='EventResourceDate ' datatype='datetime' name='[EventResourceDate (Custom SQL Query1)]' role='dimension' type='ordinal' />
+            <column caption='PRO Num ' datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query1)]' role='dimension' type='nominal' />
+            <column caption='FCP ' datatype='string' name='[ServiceProviderID (Custom SQL Query1)]' role='dimension' type='nominal' />
+            <column caption='Service Failure' datatype='table' name='[__tableau_internal_object_id__].[_939B065106B14A4083A5E776007194BB]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[_939B065106B14A4083A5E776007194BB]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:_939B065106B14A4083A5E776007194BB:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[AccessorialInternalNote]' derivation='None' name='[none:AccessorialInternalNote:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2547348552448016385]' derivation='None' name='[none:Calculation_2547348552448016385:nk]' pivot='key' type='nominal' />
+            <column-instance column='[EventResourceDate (Custom SQL Query1)]' derivation='None' name='[none:EventResourceDate (Custom SQL Query1):ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID (Custom SQL Query1)]' derivation='None' name='[none:PartnerPrimaryOrderID (Custom SQL Query1):nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID (Custom SQL Query1)]' derivation='None' name='[none:ServiceProviderID (Custom SQL Query1):nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448016385:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2547348552448016385:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448016385:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:AccessorialInternalNote:nk]' value='556' />
+            <format attr='width' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate (Custom SQL Query1):ok]' value='156' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate (Custom SQL Query1):ok]' value='*m/d/yyyy' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP  Set]' value='FCP:'>
+              <formatted-text>
+                <run>FCP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[__tableau_internal_object_id__].[cnt:_939B065106B14A4083A5E776007194BB:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query1):nk] / [federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query1):nk])</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{EEC1D5AB-62F8-482E-BDFE-3E5E6428E144}' />
+    </worksheet>
+    <worksheet name='Tagnet Not Used'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/TagnetNotUsed?rev=' id='TagnetNotUsed' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column caption='FCP Select  ' datatype='boolean' name='[Calculation_2547348552448315394]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[FCP   Set]' />
+            </column>
+            <column caption='FCP  ' datatype='string' name='[ServiceProviderID (Custom SQL Query2)]' role='dimension' type='nominal' />
+            <column caption='Tagnet Not Used' datatype='table' name='[__tableau_internal_object_id__].[_89035E89E5BC4085B9161364760F175E]' role='measure' type='quantitative' />
+            <column-instance column='[__tableau_internal_object_id__].[_89035E89E5BC4085B9161364760F175E]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:_89035E89E5BC4085B9161364760F175E:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_2547348552448315394]' derivation='None' name='[none:Calculation_2547348552448315394:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID (Custom SQL Query2)]' derivation='None' name='[none:ServiceProviderID (Custom SQL Query2):nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448315394:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2547348552448315394:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448315394:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP   Set]' value='FCP:'>
+              <formatted-text>
+                <run>FCP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[__tableau_internal_object_id__].[cnt:_89035E89E5BC4085B9161364760F175E:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query2):nk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{25017482-9031-43A9-A48D-AB8471562CE0}' />
+    </worksheet>
+    <worksheet name='Within Four Hour Window'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/TableauReport/WithinFourHourWindow?rev=' id='WithinFourHourWindow' path='/t/fragilepaktableau/workbooks/TableauReport' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Custom SQL Query (tagnet)' name='federated.0nkkfzg0qs48t112e62n80lxr7tp' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0nkkfzg0qs48t112e62n80lxr7tp'>
+            <column caption='FCP Selected ' datatype='boolean' name='[Calculation_2547348552449228805]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[ServiceProviderID (Custom SQL Query5) Set]' />
+            </column>
+            <column datatype='datetime' name='[DLActualArrive (Custom SQL Query5)]' role='dimension' type='ordinal' />
+            <column datatype='datetime' name='[PUActualArrive]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID (Custom SQL Query5)]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ServiceProviderID (Custom SQL Query5)]' role='dimension' type='nominal' />
+            <column datatype='datetime' name='[WindowEnd]' role='dimension' type='ordinal' />
+            <column datatype='datetime' name='[WindowStart]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[WithinWindow]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_2547348552449228805]' derivation='None' name='[none:Calculation_2547348552449228805:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DLActualArrive (Custom SQL Query5)]' derivation='None' name='[none:DLActualArrive (Custom SQL Query5):ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PUActualArrive]' derivation='None' name='[none:PUActualArrive:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PartnerPrimaryOrderID (Custom SQL Query5)]' derivation='None' name='[none:PartnerPrimaryOrderID (Custom SQL Query5):nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID (Custom SQL Query5)]' derivation='None' name='[none:ServiceProviderID (Custom SQL Query5):nk]' pivot='key' type='nominal' />
+            <column-instance column='[WindowEnd]' derivation='None' name='[none:WindowEnd:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[WindowStart]' derivation='None' name='[none:WindowStart:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[WithinWindow]' derivation='None' name='[none:WithinWindow:nk]' pivot='key' type='nominal' />
+            <column-instance column='[precall]' derivation='None' name='[none:precall:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[precall]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552449228805:nk]'>
+            <groupfilter function='member' level='[none:Calculation_2547348552449228805:nk]' member='true' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552449228805:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='quick-filter'>
+            <format attr='title' field='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[ServiceProviderID (Custom SQL Query5) Set]' value='FCP:'>
+              <formatted-text>
+                <run>FCP:</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query5):nk] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query5):nk] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:WindowStart:ok] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:WindowEnd:ok] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLActualArrive (Custom SQL Query5):ok] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PUActualArrive:ok] / ([federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:WithinWindow:nk] / [federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:precall:nk])))))))</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{C0CDF004-4612-4F6E-BDB2-7C5FF5194C98}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' name='No Window'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552447803392:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLActualArrive:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:OverrideWindowStart:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{3962508D-AE62-4FF8-BD93-53A0782A2237}' />
+    </window>
+    <window class='worksheet' name='Service Failures'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP  Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:AccessorialCode:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:AccessorialInternalNote:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448016385:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate (Custom SQL Query1):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query1):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query1):nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6BE0B223-A943-45F1-A450-1AA945B4FA33}' />
+    </window>
+    <window class='worksheet' name='Tagnet Not Used'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP   Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448315394:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLSignature:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate (Custom SQL Query2):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query2):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query2):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[yr:EventResourceDate (Custom SQL Query2):ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{F63F5ED9-F37D-435B-80B1-4E69A9EFCED4}' />
+    </window>
+    <window class='worksheet' name='Reschedules'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP    Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[FCP    Set]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448598019:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NOteCode:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteDate:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query3):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query3):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:username:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[yr:NoteDate:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6C9C7DFC-84AA-4630-9027-9C07B03D0F3C}' />
+    </window>
+    <window class='worksheet' name='PreCall'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='checkdropdown' param='[federated.0nkkfzg0qs48t112e62n80lxr7tp].[ServiceProviderID (Custom SQL Query4) Set]' type='setMembership' />
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552448905220:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLActualArrive (Custom SQL Query4):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DriverUsername (Custom SQL Query4):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:EventResourceDate (Custom SQL Query4):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteCode:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteDate (Custom SQL Query4):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query4):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceLevel:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query4):nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{23ADC8B1-1638-448B-B5B0-EB7B32912CB8}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Within Four Hour Window'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[io:ServiceProviderID (Custom SQL Query5) Set:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Calculation_2547348552449228805:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:DLActualArrive (Custom SQL Query5):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PUActualArrive:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query5):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PreCall:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:ServiceProviderID (Custom SQL Query5):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:WindowEnd:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:WindowStart:ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:WithinWindow:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:precall:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[yr:DLActualArrive (Custom SQL Query5):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[yr:PUActualArrive:ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{6E574657-1C28-47A3-AB21-662AE1EED9C7}' />
+    </window>
+    <window class='worksheet' name='Complaints'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:IsVisiableToServicePartner:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:IsVisibleToCustomer:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:Note (Custom SQL Query6):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteCode (Custom SQL Query6):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:NoteDate (Custom SQL Query6):ok]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:PartnerPrimaryOrderID (Custom SQL Query6):nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[none:noteID:nk]</field>
+            <field>[federated.0nkkfzg0qs48t112e62n80lxr7tp].[yr:NoteDate (Custom SQL Query6):ok]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{60EE0D0B-0550-4002-9D5D-001F0E520F88}' />
+    </window>
+  </windows>
+</workbook>

@@ -1,0 +1,1129 @@
+ 
+SET NOCOUNT ON;
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+
+
+DROP TABLE IF EXISTS caching.FCT_tagnet_SPNReporting_PerfectPartnerReport;
+
+DECLARE @cut_off_days INT = - 365
+DECLARE @Table TABLE (
+	PartnerID INT
+	,PartnerPrimaryOrderID VARCHAR(100)
+	);
+
+INSERT INTO @Table
+SELECT DISTINCT PartnerID
+	,PartnerPrimaryOrderID
+FROM tagnet_AppointmentSPN_Orders
+WHERE OrderState IN (86)
+	AND CreatedDate >= DATEADD(DAY, @cut_off_days, GETDATE());
+
+-- Full Union SELECT
+SELECT *
+into caching.FCT_tagnet_SPNReporting_PerfectPartnerReport
+FROM (
+	--Block 1: Load Required Crossdocks
+	SELECT CONCAT (
+			'Load Required '
+			,'('
+			,delivery.ServiceProviderID
+			,')'
+			) OrderStatus
+		,poh.ShipperName
+		,tao.PartnerPrimaryOrderID AS PRO#
+		,om1.MovementFacilityId AS ServiceProviderID
+		,delivery.DLName AS ConsigneeName
+		,MAX(om1.MovementDate) AS 'Last Scan'
+		,99 [OrderState]
+		,dbo.[Nicolas_GetWeekDayDiff_24h](MAX(om1.MovementDate), GETDATE()) AS NumberOfDays
+		,--> This calls the same Function.
+		dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE --> This is a Function.
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,tao.JobType JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN tagnet_AppointmentSPN_Orders tao ON tao.PartnerID = poh.PartnerID
+		AND tao.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+	JOIN tagnet_AppointmentSPN_OrderMovementEvents_Reporting om1 --> We get all Movementevents for the jobrecid
+		ON tao.JobRecID = om1.JobRecID
+	LEFT JOIN tagnet_AppointmentSPN_OrderMovementEvents_Reporting om2 ON om2.PartnerID = poh.PartnerID
+		AND om2.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		AND om1.MovementItem = om2.MovementItem
+		AND om2.MovementDate > om1.MovementDate
+		AND om2.MovementCode IN (
+			'SetOnboardScan'
+			,'SetTruckload'
+			,'SetTruckUnload'
+			,'OutForDelivery'
+			,'Inventory'
+			)
+	INNER JOIN tagnet_AppointmentSPN_Orders delivery ON delivery.PartnerID = tao.PartnerID
+		AND delivery.PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+		AND delivery.OrderState NOT IN (
+			5
+			,10
+			,50
+			,16
+			,13
+			,60
+			,44
+			,9
+			,70
+			,68
+			,79
+			,115
+			,116
+			,117
+			,69
+			,66
+			)
+		AND delivery.JobType = 'DELIVERY'
+		AND ISNULL(delivery.BillingStatusCode, '') = ''
+	LEFT JOIN tagnet_AppointmentSPN_OrderNotes ton(NOLOCK) ON ton.PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+		AND ton.NoteCode IN (
+			'RE'
+			,'DF'
+			,'HF'
+			,'RL'
+			)
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID = poh.PartnerID
+			AND pfi.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND poh.DateAdded >= DATEADD(DAY, @cut_off_days, GETDATE())
+		AND om2.JobRecID IS NULL
+		AND om1.MovementFacilityId <> delivery.ServiceProviderID
+		AND om1.MovementDate < DATEADD(d, - 10, GETDATE())
+		AND om1.MovementFacilityId IN (
+			'CA099'
+			,'CA032'
+			,'TX099'
+			,'IN099'
+			,'PA099'
+			,'GA099'
+			,'NC014'
+			)
+		AND ton.noteID IS NULL
+		AND tao.JobType IN (
+			'LINEHAUL'
+			,'VENDOR_PICKUP'
+			,'PICKUP'
+			)
+		AND om1.MovementCode IN (
+			'SetOnboardScan'
+			,'SetTruckUnload'
+			)
+		AND tao.PartnerID NOT IN (
+			3
+			,999
+			,9263
+			)
+	GROUP BY
+		-- [OrderStatus]
+		delivery.ServiceProviderID
+		,poh.ShipperName
+		,tao.PartnerPrimaryOrderID
+		,om1.MovementFacilityId
+		,delivery.DLName
+		,tao.JobType
+		,firstscan.MovementDate
+		,cnw.Weight
+		,cnw.Cubes
+		,asnexp.PartnerPrimaryOrderID
+	
+	UNION
+	
+	-- Block 2: Load Required FC  
+	SELECT CONCAT (
+			'Load Required '
+			,'('
+			,delivery.ServiceProviderID
+			,')'
+			) OrderStatus
+		,
+		-- ,delivery.ServiceProviderID as FinalMile
+		poh.ShipperName
+		,tao.PartnerPrimaryOrderID AS PRO#
+		,om1.MovementFacilityId AS ServiceProviderID
+		,delivery.DLName AS ConsigneeName
+		,MAX(om1.MovementDate) AS 'Last Scan'
+		,99 [OrderState]
+		,dbo.[Nicolas_GetWeekDayDiff_24h](MAX(om1.MovementDate), GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,tao.JobType JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN tagnet_AppointmentSPN_Orders tao ON tao.PartnerID = poh.PartnerID
+		AND tao.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+	JOIN tagnet_AppointmentSPN_OrderMovementEvents_Reporting om1 ON tao.JobRecID = om1.JobRecID
+	LEFT JOIN tagnet_AppointmentSPN_OrderMovementEvents_Reporting om2 ON om2.PartnerID = poh.PartnerID
+		AND om2.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		AND om1.MovementItem = om2.MovementItem
+		AND om2.MovementDate > om1.MovementDate
+		AND om2.MovementCode IN (
+			'SetOnboardScan'
+			,'SetTruckload'
+			,'SetTruckUnload'
+			,'OutForDelivery'
+			,'Inventory'
+			)
+	-- AND om2.MovementFacilityId <> om1.MovementFacilityId
+	INNER JOIN tagnet_AppointmentSPN_Orders delivery ON delivery.PartnerID = tao.PartnerID
+		AND delivery.PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+		AND delivery.OrderState NOT IN (
+			5
+			,10
+			,50
+			,16
+			,13
+			,60
+			,44
+			,9
+			,70
+			,68
+			,79
+			,115
+			,116
+			,117
+			,69
+			,66
+			)
+		AND delivery.JobType = 'DELIVERY'
+		AND ISNULL(delivery.BillingStatusCode, '') = ''
+	LEFT JOIN tagnet_AppointmentSPN_OrderNotes ton(NOLOCK) ON ton.PartnerID = tao.PartnerID
+		AND ton.PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+		AND ton.NoteCode IN (
+			'RE'
+			,'DF'
+			,'HF'
+			,'RL'
+			)
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND poh.DateAdded >= DATEADD(DAY, @cut_off_days, GETDATE())
+		AND om1.MovementDate < DATEADD(d, - 14, GETDATE())
+		AND om2.JobRecID IS NULL
+		AND om1.MovementFacilityId <> delivery.ServiceProviderID
+		AND om1.MovementFacilityId NOT IN (
+			'CA099'
+			,'CA032'
+			,'TX099'
+			,'IN099'
+			,'PA099'
+			,'GA099'
+			,'NC014'
+			)
+		AND ton.noteID IS NULL
+		AND om1.MovementCode IN (
+			'SetOnboardScan'
+			,'SetTruckUnload'
+			)
+		AND tao.PartnerID NOT IN (
+			3
+			,999
+			,9263
+			)
+	GROUP BY delivery.ServiceProviderID
+		,poh.ShipperName
+		,tao.PartnerPrimaryOrderID
+		,om1.MovementFacilityId
+		,delivery.DLName
+		,tao.JobType
+		,firstscan.MovementDate
+		,cnw.Weight
+		,cnw.Cubes
+		,asnexp.PartnerPrimaryOrderID
+	-- Block 3: Standard Logic
+	
+	UNION
+	
+	SELECT (
+			CASE 
+				WHEN oif.OrderState = 36
+					THEN CONCAT (
+							oif.[OrderStatus]
+							,' '
+							,'Route: '
+							,geo.Route
+							)
+				ELSE oif.OrderStatus
+				END
+			) AS OrderStatus
+		,poh.ShipperName
+		,oif.[PartnerPrimaryOrderID] AS PRO#
+		,(
+			CASE 
+				WHEN oif.OrderState IN (
+						87
+						,111
+						)
+					AND oif.JobType = 'DELIVERY'
+					THEN oif.ServiceProviderID
+				WHEN oif.OrderState IN (
+						87
+						,111
+						)
+					AND oif.JobType <> 'DELIVERY'
+					THEN LEFT(DLName, 5)
+				WHEN oif.JobType = 'PICKUP'
+					AND ISNULL(oif.ServiceProviderID, 'Null') IN (
+						'Null'
+						,''
+						)
+					THEN LEFT(DLName, 5)
+						-- WHEN @ServiceProviderID IS NOT NULL THEN @ServiceProviderID
+				WHEN ISNULL(oif.[ServiceProviderID], '') = ''
+					THEN LEFT(oif.DLName, 5)
+				ELSE oif.[ServiceProviderID]
+				END
+			) AS ServiceProviderID
+		,[DLName] AS ConsigneeName
+		,lastscan.MovementDate AS [Last Scan]
+		,oif.OrderState
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN ISNULL(ppr.AuditDate, '1991-01-01') < oif.SnoozeUntil
+						THEN oif.SnoozeUntil
+					WHEN ppr.AuditDate IS NULL
+						THEN GETDATE()
+					ELSE ppr.AuditDate
+					END
+				), GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,oif.JobType AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN poh2p.ParameterId IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN dbo.tagnet_AppointmentDispatchSPN_OrderInfo oif ON oif.PartnerID = poh.PartnerID
+		AND oif.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+	LEFT JOIN tagnet_Geo_Zipcode2RouteSPN geo ON geo.ServiceProviderID = oif.ServiceProviderID
+		AND geo.Zipcode = (
+			CASE 
+				WHEN oif.JobType = 'PICKUP'
+					THEN oif.PUZipcode
+				ELSE oif.DLZipcode
+				END
+			)
+	INNER JOIN tagnet_AppointmentSPN_Partners par ON par.PartnerID = poh.PartnerID
+	LEFT JOIN (
+		SELECT *
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter
+		WHERE parameterid = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) poh2p ON poh2p.PartnerId = poh.PartnerID
+		AND poh.PartnerPrimaryOrderID = poh2p.PartnerPrimaryOrderId
+	OUTER APPLY (
+		SELECT TOP 1 *
+		FROM audit.SPNOrders
+		WHERE JobRecId = oif.JobRecID
+			AND NewOrderStateId = oif.OrderState
+		ORDER BY AuditDate DESC
+		) ppr
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate DESC
+		) lastscan
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM dbo.tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID = poh.PartnerID
+			AND pfi.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	WHERE 1 = 1
+		AND poh.DateAdded >= DATEADD(DAY, @cut_off_days, GETDATE())
+		AND oif.OrderState IN (
+			36
+			,54
+			,/*Removed 12.7.21 51,*/ 11
+			,80
+			,53
+			,87
+			,91
+			,88
+			,111
+			,63
+			,35
+			)
+		AND oif.PartnerID NOT IN (
+			3
+			,9263
+			)
+		AND (
+			oif.SnoozeUntil IS NULL
+			OR oif.SnoozeUntil < GETDATE()
+			)
+		OR (
+			poh2p.ParameterId IS NOT NULL
+			AND oif.OrderState = 110
+			)
+	--    Block 4
+	
+	UNION
+	
+	SELECT (
+			CASE 
+				WHEN oif.OrderState = 36
+					THEN CONCAT (
+							oif.[OrderStatus]
+							,' '
+							,'Route: '
+							,geo.Route
+							)
+				ELSE oif.OrderStatus
+				END
+			) AS OrderStatus
+		,poh.ShipperName
+		,oif.[PartnerPrimaryOrderID] AS PRO#
+		,(
+			CASE 
+				WHEN oif.OrderState IN (
+						87
+						,111
+						)
+					AND oif.JobType = 'DELIVERY'
+					THEN oif.ServiceProviderID
+				WHEN oif.OrderState IN (
+						87
+						,111
+						)
+					AND oif.JobType <> 'DELIVERY'
+					THEN LEFT(DLName, 5)
+				WHEN oif.JobType = 'PICKUP'
+					AND ISNULL(oif.ServiceProviderID, 'Null') IN (
+						'Null'
+						,''
+						)
+					THEN LEFT(DLName, 5)
+						-- WHEN @ServiceProviderID IS NOT NULL THEN @ServiceProviderID
+				WHEN ISNULL(oif.[ServiceProviderID], '') = ''
+					THEN LEFT(oif.PUName, 5)
+				ELSE oif.[ServiceProviderID]
+				END
+			) AS ServiceProviderID
+		,[DLName] AS ConsigneeName
+		,lastscan.MovementDate AS [Last Scan]
+		,oif.OrderState
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN ppr.AuditDate IS NULL
+						THEN GETDATE()
+					ELSE ppr.AuditDate
+					END
+				), GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,oif.JobType AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN dbo.tagnet_AppointmentDispatchSPN_OrderInfo oif ON oif.PartnerID = poh.PartnerID
+		AND oif.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+	LEFT JOIN tagnet_Geo_Zipcode2RouteSPN geo ON geo.ServiceProviderID = oif.ServiceProviderID
+		AND geo.Zipcode = (
+			CASE 
+				WHEN oif.JobType = 'PICKUP'
+					THEN oif.PUZipcode
+				ELSE oif.DLZipcode
+				END
+			)
+	INNER JOIN tagnet_AppointmentSPN_Partners par ON par.PartnerID = oif.PartnerID
+	OUTER APPLY (
+		SELECT TOP 1 *
+		FROM audit.SPNOrders
+		WHERE JobRecId = oif.JobRecID
+			AND NewOrderStateId = oif.OrderState
+		ORDER BY AuditDate DESC
+		) ppr
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate DESC
+		) lastscan
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND poh.DateAdded >= DATEADD(DAY, @cut_off_days, GETDATE())
+		AND (
+			oif.OrderState IN (86)
+			AND oif.PartnerID NOT IN (
+				3
+				,9263
+				)
+			)
+		AND (
+			oif.SnoozeUntil IS NULL
+			OR oif.SnoozeUntil < GETDATE()
+			)
+	--		Block 5
+	
+	UNION
+	
+	SELECT --This is a return PRO for 263U331734 re: 56U434009 <a target="_blank" href="http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&pi=263&ppoi=263U331734">
+		REPLACE(CONCAT (
+				CL.Note
+				,' re: '
+				,CL.PartnerPrimaryOrderID
+				,' '
+				,'<a target="_blank" href="http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&pi='
+				,head.PartnerID
+				,'&ppoi='
+				,RIGHT(TRIM(CL.Note), CHARINDEX(' ', REVERSE(TRIM(CL.Note))) - 1)
+				,'">'
+				,RIGHT(TRIM(CL.Note), CHARINDEX(' ', REVERSE(TRIM(CL.Note))) - 1)
+				,'</a>'
+				), 'This is a return PRO for ', 'Original Pro: ') AS OrderStatus
+		,poh.ShipperName
+		,CL.[PartnerPrimaryOrderID] AS PRO#
+		,rno.ServiceProviderID AS ServiceProviderID
+		,rno.[DLName] AS ConsigneeName
+		,CL.NoteDate AS [Last Scan]
+		,86
+		,dbo.[Nicolas_GetWeekDayDiff_24h](CL.NoteDate, GETDATE()) AS NumberOfDays
+		,0 AS DaysSinceOnboard
+		,'Original' AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN @Table tbl ON tbl.PartnerID = poh.PartnerID
+		AND tbl.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+	JOIN dbo.tagnet_AppointmentSPN_OrderNotes CL ON CL.PartnerID = poh.PartnerID
+		AND CL.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		AND CL.NoteCode IN (
+			'CL'
+			,'IN'
+			)
+	CROSS APPLY (
+		SELECT TOP 1 PartnerID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders
+		WHERE PartnerPrimaryOrderID = RIGHT(TRIM(CL.Note), CHARINDEX(' ', REVERSE(TRIM(CL.Note))) - 1)
+		) head
+	CROSS APPLY (
+		SELECT TOP 1 ServiceProviderID
+			,DLName
+			,JobType
+			,SnoozeUntil
+		FROM tagnet_AppointmentSPN_Orders
+		WHERE PartnerID = CL.PartnerID
+			AND PartnerPrimaryOrderID = CL.PartnerPrimaryOrderID
+			AND JobType = 'DELIVERY'
+			AND OrderState NOT IN (
+				10
+				,50
+				,82
+				)
+		) del
+	CROSS APPLY (
+		SELECT TOP 1 ServiceProviderID
+			,DLName
+			,JobType
+			,SnoozeUntil
+		FROM tagnet_AppointmentSPN_Orders
+		WHERE PartnerID = CL.PartnerID
+			AND PartnerPrimaryOrderID = CL.PartnerPrimaryOrderID
+			AND OrderState IN (86)
+		) rno
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems
+		WHERE PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND cl.NoteDate >= DATEADD(DAY, @cut_off_days, GETDATE())
+		AND (
+			LEFT(Note, 14) = 'Original Pro: '
+			OR LEFT(Note, 24) = 'This is a return PRO for '
+			)
+		AND (
+			del.SnoozeUntil IS NULL
+			OR del.SnoozeUntil < GETDATE()
+			)
+	--Block 6: 51
+	
+	UNION
+	
+	SELECT 'Dock Search' AS OrderStatus
+		,poh.ShipperName
+		,tao.[PartnerPrimaryOrderID] AS PRO#
+		,(
+			CASE 
+				WHEN dsl.[Location] IS NULL
+					THEN tao.ServiceProviderID
+				ELSE dsl.[Location]
+				END
+			) AS ServiceProviderID
+		,[DLName] AS ConsigneeName
+		,lastscan.MovementDate AS [Last Scan]
+		,tao.OrderState
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN dls1.CreatedDate IS NOT NULL
+						THEN dls1.CreatedDate
+					WHEN ppr.AuditDate IS NULL
+						THEN GETDATE()
+					ELSE ppr.AuditDate
+					END
+				), GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,tao.JobType AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN tagnet_AppointmentSPN_Orders tao ON poh.PartnerID = tao.PartnerID
+		AND poh.PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+		AND tao.OrderState = 51
+		AND tao.PartnerID NOT IN (
+			3
+			,9263
+			)
+		AND tao.JobType = 'DELIVERY'
+	LEFT JOIN [tagnet_DockSearchLog] dsl ON dsl.PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+	OUTER APPLY (
+		SELECT TOP 1 CreatedDate
+		FROM tagnet_DockSearchLog
+		WHERE PartnerPrimaryOrderID = tao.PartnerPrimaryOrderID
+			AND [Location] = dsl.[Location]
+		ORDER BY CreatedDate DESC
+		) dls1
+	OUTER APPLY (
+		SELECT TOP 1 AuditDate
+		FROM audit.SPNOrders
+		WHERE JobRecId = tao.JobRecID
+			AND NewOrderStateId = tao.OrderState
+		ORDER BY AuditDate DESC
+		) ppr
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate DESC
+		) lastscan
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID = poh.PartnerID
+			AND pfi.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND poh.DateAdded >= DATEADD(DAY, @cut_off_days, GETDATE())
+	--    --Block 7: Reschedules
+	
+	UNION
+	
+	SELECT --This is a return PRO for 263U331734 re: 56U434009 <a target="_blank" href="http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&pi=263&ppoi=263U331734">
+		CONCAT (
+			'Reschedule Detected via '
+			,CL.NoteCode
+			,' NoteCode'
+			) AS OrderStatus
+		,poh.ShipperName
+		,CL.[PartnerPrimaryOrderID] AS PRO#
+		,(
+			CASE 
+				WHEN pick.ServiceProviderID IS NULL
+					THEN del.ServiceProviderID
+				ELSE pick.ServiceProviderID
+				END
+			) AS ServiceProviderID
+		,del.[DLName] AS ConsigneeName
+		,CL.NoteDate AS [Last Scan]
+		,999
+		,dbo.[Nicolas_GetWeekDayDiff_24h](CL.NoteDate, GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,(
+			CASE 
+				WHEN pick.ServiceProviderID IS NULL
+					THEN 'DELIVERY'
+				ELSE 'PICKUP'
+				END
+			) AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN dbo.tagnet_AppointmentSPN_OrderNotes CL ON CL.PartnerID = poh.PartnerID
+		AND CL.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		AND CL.NoteCode IN (
+			'SR'
+			,'NC'
+			,'TB'
+			)
+		AND CL.NoteDate > DATEADD(d, - 1, GETDATE())
+	CROSS APPLY (
+		SELECT TOP 1 ServiceProviderID
+			,DLName
+			,JobType
+			,SnoozeUntil
+		FROM tagnet_AppointmentSPN_Orders
+		WHERE PartnerID = CL.PartnerID
+			AND PartnerPrimaryOrderID = CL.PartnerPrimaryOrderID
+			AND JobType = 'DELIVERY'
+			AND OrderState NOT IN (
+				10
+				,50
+				,82
+				)
+		) del
+	OUTER APPLY (
+		SELECT TOP 1 ServiceProviderID
+			,DLName
+			,JobType
+			,SnoozeUntil
+		FROM tagnet_AppointmentSPN_Orders o
+		WHERE o.PartnerID = poh.PartnerID
+			AND o.PartnerPrimaryOrderID = CL.PartnerPrimaryOrderID
+			AND JobType = 'PICKUP'
+			AND OrderState IN (
+				15
+				,120
+				,3
+				,34
+				)
+		) pick
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems pfi
+		WHERE pfi.PartnerID = poh.PartnerID
+			AND pfi.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND poh.DateAdded > DATEADD(DAY, @cut_off_days, GETDATE())
+	--    --Block 8: PPR
+	
+	UNION
+	
+	SELECT --This is a return PRO for 263U331734 re: 56U434009 <a target="_blank" href="http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&pi=263&ppoi=263U331734">
+		--  CONCAT('Reschedule Detected via ', CL.NoteCode, ' NoteCode') as OrderStatus
+		CL.Note AS OrderStatus
+		,poh.ShipperName
+		,CL.[PartnerPrimaryOrderID] AS PRO#
+		,(
+			CASE 
+				WHEN pick.ServiceProviderID IS NULL
+					THEN del.ServiceProviderID
+				ELSE pick.ServiceProviderID
+				END
+			) AS ServiceProviderID
+		,del.[DLName] AS ConsigneeName
+		,CL.NoteDate AS [Last Scan]
+		,999
+		,dbo.[Nicolas_GetWeekDayDiff_24h](CL.NoteDate, GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,(
+			CASE 
+				WHEN pick.ServiceProviderID IS NULL
+					THEN 'DELIVERY'
+				ELSE 'PICKUP'
+				END
+			) AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	JOIN dbo.tagnet_AppointmentSPN_OrderNotes CL ON CL.PartnerID = poh.PartnerID
+		AND CL.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		AND CL.NoteCode IN ('PPR')
+		AND CL.NoteDate > DATEADD(d, - 30, GETDATE())
+	CROSS APPLY (
+		SELECT TOP 1 ServiceProviderID
+			,DLName
+			,JobType
+			,SnoozeUntil
+		FROM tagnet_AppointmentSPN_Orders
+		WHERE PartnerID = CL.PartnerID
+			AND PartnerPrimaryOrderID = CL.PartnerPrimaryOrderID
+			AND JobType = 'DELIVERY'
+			AND OrderState NOT IN (
+				10
+				,50
+				,82
+				)
+		) del
+	OUTER APPLY (
+		SELECT TOP 1 ServiceProviderID
+			,DLName
+			,JobType
+			,SnoozeUntil
+		FROM tagnet_AppointmentSPN_Orders
+		WHERE PartnerID = CL.PartnerID
+			AND PartnerPrimaryOrderID = CL.PartnerPrimaryOrderID
+			AND JobType = 'PICKUP'
+			AND OrderState IN (
+				15
+				,120
+				,3
+				,34
+				)
+		) pick
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			-- ome.JobRecID IN
+			-- 	  (
+			-- 		  SELECT JobRecID
+			-- 		  FROM tagnet_AppointmentSPN_Orders
+			-- 		  WHERE PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			-- 	  )
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems
+		WHERE PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE 1 = 1
+		AND poh.DateAdded >= DATEADD(DAY, @cut_off_days, GETDATE())
+	-- Resources Needed : RP note action required (cannot accomodate)
+	
+	UNION
+	
+	SELECT
+		--This is a return PRO for 263U331734 re: 56U434009 <a target="_blank" href="http://agentgrid.net/tagnet/AppointmentSPN_OrderStatus.aspx?show=detail&pi=263&ppoi=263U331734">
+		CONCAT (
+			del.OrderStatus
+			,': Resource Issue'
+			) AS OrderStatus
+		--CL.Note as OrderStatus
+		,poh.ShipperName
+		,note.[PartnerPrimaryOrderID] AS PRO#
+		,del.ServiceProviderID AS ServiceProviderID
+		,del.[DLName] AS ConsigneeName
+		,note.NoteDate AS [Last Scan]
+		,36 -- should always be 36 (Resources Needed) do we need to clarify Pickup/delivery?   
+		,dbo.[Nicolas_GetWeekDayDiff_24h](note.NoteDate, GETDATE()) AS NumberOfDays
+		,dbo.[Nicolas_GetWeekDayDiff_24h]((
+				CASE 
+					WHEN firstscan.MovementDate IS NULL
+						THEN GETDATE()
+					ELSE firstscan.MovementDate
+					END
+				), GETDATE()) AS DaysSinceOnboard
+		,del.JobType AS JobType
+		,cnw.Weight
+		,cnw.Cubes
+		,CASE 
+			WHEN asnexp.PartnerPrimaryOrderID IS NOT NULL
+				THEN 1
+			ELSE 0
+			END AS ASNExp
+	FROM tagnet_AppointmentSPN_PartnerOrderHeaders poh
+	CROSS APPLY (
+		SELECT TOP 1 *
+		FROM tagnet_AppointmentSPN_OrderNotes n
+		WHERE PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND NoteCode IN ('RP')
+		) note
+	CROSS APPLY (
+		SELECT TOP 1
+			--*
+			JobType
+			,OrderStatus
+			,ServiceProviderID
+			,DLName
+		FROM tagnet_AppointmentSPN_Orders
+		WHERE PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND OrderState IN (36)
+			AND JobType = 'DELIVERY'
+		) del
+	OUTER APPLY (
+		SELECT TOP 1 ome.MovementDate
+		FROM [tagnet_AppointmentSPN_OrderMovementEvents_Reporting] ome
+		WHERE ome.PartnerID = poh.PartnerID
+			AND ome.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND ome.MovementCode IN (
+				'SetTruckLoad'
+				,'SetTruckUnload'
+				,'SetOnboardScan'
+				,'Inventory'
+				)
+		ORDER BY ome.MovementDate ASC
+		) firstscan
+	CROSS APPLY (
+		SELECT SUM(Weight) AS Weight
+			,SUM(Qbft) AS Cubes
+		FROM tagnet_AppointmentSPN_PartnerFreightItems
+		WHERE PartnerID = poh.PartnerID
+			AND PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+		) cnw
+	OUTER APPLY (
+		SELECT TOP 1 par.PartnerPrimaryOrderID
+		FROM tagnet_AppointmentSPN_PartnerOrderHeaders2Parameter par
+		WHERE par.PartnerID = poh.PartnerID
+			AND par.PartnerPrimaryOrderID = poh.PartnerPrimaryOrderID
+			AND par.ParameterId = 'F3B55BCE-8D1E-4336-B76F-3403D4C2B6EE'
+		) asnexp
+	WHERE note.NoteDate > DATEADD(DAY, - 60, GETDATE())
+	) x
+ORDER BY CASE 
+		WHEN x.OrderState = 36
+			THEN 1
+		WHEN x.OrderState = 54
+			THEN 2
+		WHEN x.OrderState = 51
+			THEN 3
+		WHEN x.OrderState = 11
+			THEN 4
+		WHEN x.OrderState = 80
+			THEN 5
+		WHEN x.OrderState = 53
+			THEN 6
+		ELSE x.OrderState
+		END
+	,CASE 
+		WHEN x.OrderState = 86
+			THEN x.[PRO#]
+		ELSE CAST(NumberOfDays AS VARCHAR(10))
+		END DESC
+	,x.ServiceProviderID;
+
+	
+

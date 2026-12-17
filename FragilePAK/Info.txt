@@ -1,0 +1,62 @@
+appserver02.example.local
+
+DOMAIN\masked_user
+username: masked_user
+password: ********
+
+user_408400@example.com
+********
+
+user_8dbd9e@example.com
+********
+
+
+vpn.example.com
+
+Agent Grid AD      
+username: masked_user
+password:	********
+
+
+SQL server user to access data from Tableau  
+u: masked_ro_user
+p: ********
+
+
+User for scheduling new python scripts on RDP 
+SVC-MASKED-ACCT
+********
+
+ 
+********
+ 
+
+sqlserver01.example.local
+sqlserver02.example.local
+
+
+Five9 SFTP files: 
+Port: 22
+Home Directory /home/user/
+Username: masked_user
+Password: ********
+S: sftp://sftp.example.com
+U: masked_user
+P: "********" (without quotes)
+
+ # SERVER/DATABASE default to Control Tower's SQL001_* values if left blank.
+ATHENA_DBA_SQL_SERVER=sqlserver01.example.local
+ATHENA_DBA_SQL_DATABASE=tagnet
+ATHENA_DBA_SQL_USER=masked_user
+ATHENA_DBA_SQL_PASSWORD=********
+
+name claude-ai
+tableau api secret ********	
+		
+    "DRIVER={ODBC Driver 17 for SQL Server};"
+    "SERVER=masked-server.example.local;"
+    "DATABASE=tagnet_reporting;"
+    "UID=masked_user;"
+    "PWD=********"	
+	
+

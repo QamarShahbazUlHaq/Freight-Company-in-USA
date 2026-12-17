@@ -1,0 +1,1257 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20252.25.0723.1135                               -->
+<workbook locale='en_US' original-version='18.1' source-build='2025.2.0 (20252.25.0723.1135)' version='18.1' xml:base='http://localhost:9100' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CustomerInvoiceReportwithSKUs?rev=1.1' id='CustomerInvoiceReportwithSKUs' path='/t/fragilepaktableau/workbooks' revision='1.2' site='fragilepaktableau' />
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-01#'>
+        <calculation class='tableau' formula='#2025-01-01#' />
+      </column>
+      <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-30#'>
+        <calculation class='tableau' formula='#2025-06-30#' />
+      </column>
+    </datasource>
+    <datasource caption='Invoice Report with SKUs' inline='true' name='federated.1ydq7w81hkgjh7126thpn1v238b6' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sqlserver01.example.local' name='sqlserver.0vrz5b80yy055u1a3licx1fkl0nh'>
+            <connection IsolationLevel='ReadUncommitted' SESSION_USER='masked_user' SESSION_USERDISPLAY='masked_user' SESSION_USER_SHORT_DOMAIN='masked_user' authentication='sqlserver' class='sqlserver' dbname='tagnet' minimum-driver-version='SQL Server Native Client 10.0' odbc-native-protocol='yes' one-time-sql='' server='sqlserver01.example.local' server-oauth='' username='masked_ro_user' workgroup-auth-mode='prompt' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.0vrz5b80yy055u1a3licx1fkl0nh' name='Custom SQL Query' type='text'><![CDATA[SELECT 
+        par.partnerid,
+        par.partnername,
+        cops.HIInvoiceNo InvoiceNo,
+        j2c.COPSControlNumber ControlNumber,
+        ord.PartnerPrimaryOrderID,
+        poh.Reference1,
+	    poh.Reference2,
+        CAST(poh.DateAdded as date) DateAdded,
+        CAST(onb.minob as date) [Onboard/FirstScan],
+        CAST(dl.maxdl as date) POD,
+        CAST(Cops.HIInvoiceDate as date) InvoiceDate,
+        ord.PUName,
+        ld.city [OR City],
+	    ld.state [OR State],
+	    ld.zipcode [OR Zip],
+        ord.DLName,
+        ul.city [DL City],
+	    ul.state [DL State],
+	    ul.zipcode [DL Zip],
+zone.[Zone],
+distance.distance,
+
+        
+       
+	
+  	ISNULL(
+		STUFF((SELECT ', '+ ord2.ServiceLevel
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'delivery'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceLevel
+			FOR xml PATH ('')), 1, 1, ''),
+
+		STUFF((SELECT ', '+ ord2.ServiceLevel
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'pickup'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceLevel
+			FOR xml PATH ('')), 1, 1, '')
+	) ServiceLevel,
+
+	ISNULL(
+		STUFF((SELECT ', '+ ord2.ServiceProviderID
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'delivery'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceProviderID
+			FOR xml PATH ('')), 1, 1, ''),
+
+		STUFF((SELECT ', '+ ord2.ServiceProviderID
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'pickup'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceProviderID
+			FOR xml PATH ('')), 1, 1, '')
+	) ServiceProviderID,
+
+	pfi.QuantityOnboarded OnbPieces,
+	pfi.Weight Weight,
+	pfi.Qbft CubicFeet,
+	--isnull(oer.FinalCuFt, pfi.qbft) [Cubiscan],
+	
+	Cops.Total [Total] ,
+	SUM(ISNULL(RevenueAddOns,0)) AddOnTotal,
+	SUM(ISNULL(RevenueBaseRate,0)) Base, 
+	SUM(ISNULL(RevenueBeyond,0)) Beyond,
+    SUM(ISNULL(RevenueTechnology,0)) Other,
+	SUM(ISNULL(RevenueFSC,0)) As FSC,
+    SUM(ISNULL(oa.Transportation,0)) Transportation,
+	SUM(ISNULL(RevenueAddOns,0)) - SUM(ISNULL(oa.Transportation,0)) Accessorials,	
+	STUFF((SELECT REPLICATE(STUFF(sk.Sku, 1, 0, ', '), sk.Quantity)
+FROM dbo.tagnet_AppointmentSPN_PartnerFreightItems sk
+WHERE sk.PartnerPrimaryOrderID = ord.partnerprimaryorderid
+FOR xml PATH ('')), 1, 1, '') Skus
+	
+	
+
+	FROM tagnet_AppointmentSPN_Orders ord
+
+	LEFT JOIN dbo.tagnet_AppointmentSPN_Partners par on par.PartnerID = ord.partnerID
+
+	LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh on poh.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+	JOIN tagnet_AppointmentSPN_JobRecID2COPSControlNumber j2c on j2c.JobRecID = ord.JobRecID
+
+	LEFT JOIN (SELECT b.JobRecID, 
+			SUM(a.AccessorialRevenueAmount) Transportation
+			FROM tagnet_AppointmentSPN_OrderAccessorials a
+			INNER JOIN tagnet_AppointmentSPN_Orders b on b.JobRecID = a.JobRecID
+			WHERE  a.AccessorialCode = 'Transportation'
+			GROUP BY b.JobRecID
+		) oa on oa.JobRecID = ord.jobrecid
+	
+	JOIN (SELECT ControlNumber,
+                        customernumber,
+			HIInvoiceDate,
+			HIInvoiceNo,
+			RateAmount01+RateAmount02+RateAmount03+RateAmount04+RateAmount05+RateAmount06+RateAmount07+RateAmount08+RateAmount09+RateAmount10+RateAmount11 Total
+			FROM dbo.tagnet_COPS_OrderFile
+			WHERE StatusCode = 'H'
+			AND (RateAmount01+RateAmount02+RateAmount03+RateAmount04+RateAmount05+RateAmount06+RateAmount07+RateAmount08+RateAmount09+RateAmount10+RateAmount11) != 0
+		
+			AND CAST(HIInvoiceDate as date) >>= <[Parameters].[Parameter 1]>
+			AND CAST(HIInvoiceDate as Date) <<= <[Parameters].[Parameter 2]>
+		) cops on cops.ControlNumber = j2c.COPSControlNumber
+
+	LEFT JOIN (SELECT partnerprimaryorderid, 
+			AddressType, 
+			Name, 
+			City, 
+			State, 
+			Zipcode
+			FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints
+			WHERE Addresstype = 'LD'
+		) LD on ord.PartnerPrimaryOrderID = LD.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT partnerprimaryorderid, 
+			AddressType, 
+			Name, 
+			City, 
+			State, 
+			Zipcode
+			FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints
+			WHERE Addresstype = 'UL'
+		) UL on ord.PartnerPrimaryOrderID = UL.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT 
+			partnerprimaryorderid,
+			SUM(QuantityOnboarded) QuantityOnboarded,
+			SUM(Weight) Weight,
+			SUM(Qbft) Qbft
+			FROM tagnet_AppointmentSPN_PartnerFreightItems
+			GROUP BY partnerprimaryorderid
+		) pfi on pfi.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) maxdl
+			FROM tagnet_AppointmentSPN_Orders
+			WHERE jobtype  = 'delivery'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY PartnerPrimaryOrderID
+		) dl on dl.partnerprimaryorderid = ord.partnerprimaryorderid
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, MIN(MovementDate) minob 
+		FROM tagnet_AppointmentSPN_OrderMovementEvents ome
+		JOIN tagnet_AppointmentSPN_Orders o ON o.JobRecID = ome.JobRecID 
+		--WHERE MovementCode = 'SetOnboardScan'
+		GROUP BY PartnerPrimaryOrderID
+		) onb on onb.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+
+
+	left join (select PartnerPrimaryOrderID, sum(FinalCuFt) FinalCuFt
+	 FROM dbo.tagnet_Cubiscan_FreightDIMS oer
+	 group by PartnerPrimaryOrderId
+	 ) oer on oer.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+   OUTER APPLY(SELECT TOP 1 REPLACE(REPLACE(Note, 'mi', ''), ',', '') as Distance FROM
+tagnet_AppointmentSPN_PartnerOrderNotes ordn
+WHERE NoteCode = 'Distance' and ord.PartnerPrimaryOrderID = ordn.PartnerPrimaryOrderID) distance
+
+outer apply (SELECT  top 1 Zone
+FROM dbo.tagnet_Geo_Zipcode2Zone AS GeoZ
+WHERE GeoZ.Destination_Zipcode = ord.DLZipcode
+AND GeoZ.Origin_Zipcode = ord.PUZipcode) zone
+	
+where ord.orderstate in (5)
+
+
+	GROUP BY 
+        par.partnername,
+        par.partnerid,
+	cops.HIInvoiceNo,
+	j2c.COPSControlNumber,
+	ord.PartnerPrimaryOrderID,
+	dl.maxdl,
+	onb.minob,
+	poh.DateAdded,
+	poh.Reference1,
+	poh.Reference2,
+        cops.customernumber,
+            ord.PUName,
+	ld.city,
+	ld.state,
+	ld.zipcode,
+     ord.DLName,
+	ul.city,
+	ul.state,
+	ul.zipcode,
+    zone.[Zone],
+    distance.distance,
+  	pfi.QuantityOnboarded,
+	pfi.Weight,
+	oer.FinalCuFt,
+	pfi.Qbft,
+	Cops.HIInvoiceDate,
+	Cops.Total]]></relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>partnerid</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[partnerid]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnerid</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>partnername</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[partnername]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>partnername</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>InvoiceNo</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[InvoiceNo]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>InvoiceNo</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_NUMERIC&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ControlNumber</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ControlNumber]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ControlNumber</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>8</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PartnerPrimaryOrderID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PartnerPrimaryOrderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PartnerPrimaryOrderID</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>false</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference1</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference1]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Reference1</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Reference2</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Reference2]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Reference2</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>23</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DateAdded</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[DateAdded]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DateAdded</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Onboard/FirstScan</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[Onboard/FirstScan]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Onboard/FirstScan</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>POD</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[POD]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>POD</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>InvoiceDate</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[InvoiceDate]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>InvoiceDate</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_TYPE_DATE&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_TYPE_DATE&quot;</attribute>
+              <attribute datatype='boolean' name='TypeIsDateTime2orDate'>true</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>PUName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[PUName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>PUName</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OR City</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OR City]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OR City</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OR State</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OR State]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OR State</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OR Zip</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OR Zip]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OR Zip</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DLName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DLName]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DLName</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>50</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DL City</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DL City]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DL City</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>20</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DL State</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DL State]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DL State</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>2</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DL Zip</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DL Zip]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>DL Zip</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Zone</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Zone]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Zone</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>distance</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[distance]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>distance</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>8000</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_VARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceLevel</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[ServiceLevel]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceLevel</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ServiceProviderID</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[ServiceProviderID]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>ServiceProviderID</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OnbPieces</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[OnbPieces]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>OnbPieces</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Weight</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Weight]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Weight</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>0</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CubicFeet</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[CubicFeet]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>CubicFeet</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Total</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Total]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Total</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_NUMERIC&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AddOnTotal</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[AddOnTotal]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>AddOnTotal</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Base</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Base]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Base</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Beyond</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Beyond]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Beyond</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Other</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Other]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Other</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FSC</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[FSC]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>FSC</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Transportation</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Transportation]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Transportation</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Accessorials</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[Accessorials]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Accessorials</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>38</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Skus</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Skus]</local-name>
+            <parent-name>[Custom SQL Query]</parent-name>
+            <remote-alias>Skus</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='2147483649' name='LEN_RUS_S2_VWIN' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column aggregation='Sum' datatype='integer' name='[ControlNumber]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[DL City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[DL State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[DL Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column aggregation='Sum' datatype='integer' name='[InvoiceNo]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[OR City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[OR State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[OR Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column caption='Custom SQL Query' datatype='table' name='[__tableau_internal_object_id__].[_AB746140C4CB4038AF9D279B04D3B8DD]' role='measure' type='quantitative' />
+      <column caption='PartnerName' datatype='string' name='[partnername]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Colombia&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='Start Date' datatype='date' name='[Parameter 1]' param-domain-type='any' role='measure' type='quantitative' value='#2025-01-01#'>
+          <calculation class='tableau' formula='#2025-01-01#' />
+        </column>
+        <column caption='End Date' datatype='date' name='[Parameter 2]' param-domain-type='any' role='measure' type='quantitative' value='#2025-06-30#'>
+          <calculation class='tableau' formula='#2025-06-30#' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Custom SQL Query' id='_AB746140C4CB4038AF9D279B04D3B8DD'>
+            <properties context=''>
+              <relation connection='sqlserver.0vrz5b80yy055u1a3licx1fkl0nh' name='Custom SQL Query' type='text'><![CDATA[SELECT 
+        par.partnerid,
+        par.partnername,
+        cops.HIInvoiceNo InvoiceNo,
+        j2c.COPSControlNumber ControlNumber,
+        ord.PartnerPrimaryOrderID,
+        poh.Reference1,
+	    poh.Reference2,
+        CAST(poh.DateAdded as date) DateAdded,
+        CAST(onb.minob as date) [Onboard/FirstScan],
+        CAST(dl.maxdl as date) POD,
+        CAST(Cops.HIInvoiceDate as date) InvoiceDate,
+        ord.PUName,
+        ld.city [OR City],
+	    ld.state [OR State],
+	    ld.zipcode [OR Zip],
+        ord.DLName,
+        ul.city [DL City],
+	    ul.state [DL State],
+	    ul.zipcode [DL Zip],
+zone.[Zone],
+distance.distance,
+
+        
+       
+	
+  	ISNULL(
+		STUFF((SELECT ', '+ ord2.ServiceLevel
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'delivery'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceLevel
+			FOR xml PATH ('')), 1, 1, ''),
+
+		STUFF((SELECT ', '+ ord2.ServiceLevel
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'pickup'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceLevel
+			FOR xml PATH ('')), 1, 1, '')
+	) ServiceLevel,
+
+	ISNULL(
+		STUFF((SELECT ', '+ ord2.ServiceProviderID
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'delivery'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceProviderID
+			FOR xml PATH ('')), 1, 1, ''),
+
+		STUFF((SELECT ', '+ ord2.ServiceProviderID
+			FROM dbo.tagnet_AppointmentSPN_orders ord2
+			WHERE ord2.partnerprimaryorderid = ord.partnerprimaryorderid
+			AND jobtype = 'pickup'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY ord2.partnerprimaryorderid, ord2.ServiceProviderID
+			FOR xml PATH ('')), 1, 1, '')
+	) ServiceProviderID,
+
+	pfi.QuantityOnboarded OnbPieces,
+	pfi.Weight Weight,
+	pfi.Qbft CubicFeet,
+	--isnull(oer.FinalCuFt, pfi.qbft) [Cubiscan],
+	
+	Cops.Total [Total] ,
+	SUM(ISNULL(RevenueAddOns,0)) AddOnTotal,
+	SUM(ISNULL(RevenueBaseRate,0)) Base, 
+	SUM(ISNULL(RevenueBeyond,0)) Beyond,
+    SUM(ISNULL(RevenueTechnology,0)) Other,
+	SUM(ISNULL(RevenueFSC,0)) As FSC,
+    SUM(ISNULL(oa.Transportation,0)) Transportation,
+	SUM(ISNULL(RevenueAddOns,0)) - SUM(ISNULL(oa.Transportation,0)) Accessorials,	
+	STUFF((SELECT REPLICATE(STUFF(sk.Sku, 1, 0, ', '), sk.Quantity)
+FROM dbo.tagnet_AppointmentSPN_PartnerFreightItems sk
+WHERE sk.PartnerPrimaryOrderID = ord.partnerprimaryorderid
+FOR xml PATH ('')), 1, 1, '') Skus
+	
+	
+
+	FROM tagnet_AppointmentSPN_Orders ord
+
+	LEFT JOIN dbo.tagnet_AppointmentSPN_Partners par on par.PartnerID = ord.partnerID
+
+	LEFT JOIN dbo.tagnet_AppointmentSPN_PartnerOrderHeaders poh on poh.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+	JOIN tagnet_AppointmentSPN_JobRecID2COPSControlNumber j2c on j2c.JobRecID = ord.JobRecID
+
+	LEFT JOIN (SELECT b.JobRecID, 
+			SUM(a.AccessorialRevenueAmount) Transportation
+			FROM tagnet_AppointmentSPN_OrderAccessorials a
+			INNER JOIN tagnet_AppointmentSPN_Orders b on b.JobRecID = a.JobRecID
+			WHERE  a.AccessorialCode = 'Transportation'
+			GROUP BY b.JobRecID
+		) oa on oa.JobRecID = ord.jobrecid
+	
+	JOIN (SELECT ControlNumber,
+                        customernumber,
+			HIInvoiceDate,
+			HIInvoiceNo,
+			RateAmount01+RateAmount02+RateAmount03+RateAmount04+RateAmount05+RateAmount06+RateAmount07+RateAmount08+RateAmount09+RateAmount10+RateAmount11 Total
+			FROM dbo.tagnet_COPS_OrderFile
+			WHERE StatusCode = 'H'
+			AND (RateAmount01+RateAmount02+RateAmount03+RateAmount04+RateAmount05+RateAmount06+RateAmount07+RateAmount08+RateAmount09+RateAmount10+RateAmount11) != 0
+		
+			AND CAST(HIInvoiceDate as date) >>= <[Parameters].[Parameter 1]>
+			AND CAST(HIInvoiceDate as Date) <<= <[Parameters].[Parameter 2]>
+		) cops on cops.ControlNumber = j2c.COPSControlNumber
+
+	LEFT JOIN (SELECT partnerprimaryorderid, 
+			AddressType, 
+			Name, 
+			City, 
+			State, 
+			Zipcode
+			FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints
+			WHERE Addresstype = 'LD'
+		) LD on ord.PartnerPrimaryOrderID = LD.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT partnerprimaryorderid, 
+			AddressType, 
+			Name, 
+			City, 
+			State, 
+			Zipcode
+			FROM dbo.tagnet_AppointmentSPN_PartnerAddressPoints
+			WHERE Addresstype = 'UL'
+		) UL on ord.PartnerPrimaryOrderID = UL.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT 
+			partnerprimaryorderid,
+			SUM(QuantityOnboarded) QuantityOnboarded,
+			SUM(Weight) Weight,
+			SUM(Qbft) Qbft
+			FROM tagnet_AppointmentSPN_PartnerFreightItems
+			GROUP BY partnerprimaryorderid
+		) pfi on pfi.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, MAX(DLActualArrive) maxdl
+			FROM tagnet_AppointmentSPN_Orders
+			WHERE jobtype  = 'delivery'
+			AND OrderState NOT IN(10,50,82)
+			GROUP BY PartnerPrimaryOrderID
+		) dl on dl.partnerprimaryorderid = ord.partnerprimaryorderid
+
+	LEFT JOIN (SELECT PartnerPrimaryOrderID, MIN(MovementDate) minob 
+		FROM tagnet_AppointmentSPN_OrderMovementEvents ome
+		JOIN tagnet_AppointmentSPN_Orders o ON o.JobRecID = ome.JobRecID 
+		--WHERE MovementCode = 'SetOnboardScan'
+		GROUP BY PartnerPrimaryOrderID
+		) onb on onb.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+
+
+	left join (select PartnerPrimaryOrderID, sum(FinalCuFt) FinalCuFt
+	 FROM dbo.tagnet_Cubiscan_FreightDIMS oer
+	 group by PartnerPrimaryOrderId
+	 ) oer on oer.PartnerPrimaryOrderID = ord.PartnerPrimaryOrderID
+
+   OUTER APPLY(SELECT TOP 1 REPLACE(REPLACE(Note, 'mi', ''), ',', '') as Distance FROM
+tagnet_AppointmentSPN_PartnerOrderNotes ordn
+WHERE NoteCode = 'Distance' and ord.PartnerPrimaryOrderID = ordn.PartnerPrimaryOrderID) distance
+
+outer apply (SELECT  top 1 Zone
+FROM dbo.tagnet_Geo_Zipcode2Zone AS GeoZ
+WHERE GeoZ.Destination_Zipcode = ord.DLZipcode
+AND GeoZ.Origin_Zipcode = ord.PUZipcode) zone
+	
+where ord.orderstate in (5)
+
+
+	GROUP BY 
+        par.partnername,
+        par.partnerid,
+	cops.HIInvoiceNo,
+	j2c.COPSControlNumber,
+	ord.PartnerPrimaryOrderID,
+	dl.maxdl,
+	onb.minob,
+	poh.DateAdded,
+	poh.Reference1,
+	poh.Reference2,
+        cops.customernumber,
+            ord.PUName,
+	ld.city,
+	ld.state,
+	ld.zipcode,
+     ord.DLName,
+	ul.city,
+	ul.state,
+	ul.zipcode,
+    zone.[Zone],
+    distance.distance,
+  	pfi.QuantityOnboarded,
+	pfi.Weight,
+	oer.FinalCuFt,
+	pfi.Qbft,
+	Cops.HIInvoiceDate,
+	Cops.Total]]></relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Customer Invoice Report - with SKUs'>
+      <repository-location derived-from='http://localhost:9100/t/fragilepaktableau/workbooks/CustomerInvoiceReportwithSKUs/CustomerInvoiceReport-withSKUs?rev=' id='CustomerInvoiceReport-withSKUs' path='/t/fragilepaktableau/workbooks/CustomerInvoiceReportwithSKUs' revision='' site='fragilepaktableau' />
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Invoice Report with SKUs' name='federated.1ydq7w81hkgjh7126thpn1v238b6' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1ydq7w81hkgjh7126thpn1v238b6'>
+            <column datatype='real' name='[Accessorials]' role='measure' type='quantitative' />
+            <column datatype='real' name='[AddOnTotal]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Base]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Beyond]' role='measure' type='quantitative' />
+            <column aggregation='Sum' datatype='integer' name='[ControlNumber]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[CubicFeet]' role='measure' type='quantitative' />
+            <column datatype='string' name='[DL City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column datatype='string' name='[DL State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column datatype='string' name='[DL Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column datatype='string' name='[DLName]' role='dimension' type='nominal' />
+            <column datatype='date' name='[DateAdded]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[FSC]' role='measure' type='quantitative' />
+            <column datatype='date' name='[InvoiceDate]' role='dimension' type='ordinal' />
+            <column aggregation='Sum' datatype='integer' name='[InvoiceNo]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[OR City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column datatype='string' name='[OR State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column datatype='string' name='[OR Zip]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+            <column datatype='integer' name='[OnbPieces]' role='measure' type='quantitative' />
+            <column datatype='date' name='[Onboard/FirstScan]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[Other]' role='measure' type='quantitative' />
+            <column datatype='date' name='[POD]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[PUName]' role='dimension' type='nominal' />
+            <column datatype='string' name='[PartnerPrimaryOrderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Reference1]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Reference2]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ServiceLevel]' role='dimension' type='nominal' />
+            <column datatype='string' name='[ServiceProviderID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Skus]' role='dimension' type='nominal' />
+            <column datatype='real' name='[Total]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Transportation]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Weight]' role='measure' type='quantitative' />
+            <column datatype='string' name='[Zone]' role='dimension' type='nominal' />
+            <column datatype='string' name='[distance]' role='dimension' type='nominal' />
+            <column-instance column='[ControlNumber]' derivation='None' name='[none:ControlNumber:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[DL City]' derivation='None' name='[none:DL City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DL State]' derivation='None' name='[none:DL State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DL Zip]' derivation='None' name='[none:DL Zip:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DLName]' derivation='None' name='[none:DLName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[DateAdded]' derivation='None' name='[none:DateAdded:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[InvoiceDate]' derivation='None' name='[none:InvoiceDate:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[InvoiceNo]' derivation='None' name='[none:InvoiceNo:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[OR City]' derivation='None' name='[none:OR City:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OR State]' derivation='None' name='[none:OR State:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OR Zip]' derivation='None' name='[none:OR Zip:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Onboard/FirstScan]' derivation='None' name='[none:Onboard/FirstScan:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[POD]' derivation='None' name='[none:POD:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[PUName]' derivation='None' name='[none:PUName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[PartnerPrimaryOrderID]' derivation='None' name='[none:PartnerPrimaryOrderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Reference1]' derivation='None' name='[none:Reference1:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Reference2]' derivation='None' name='[none:Reference2:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceLevel]' derivation='None' name='[none:ServiceLevel:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ServiceProviderID]' derivation='None' name='[none:ServiceProviderID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Skus]' derivation='None' name='[none:Skus:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Zone]' derivation='None' name='[none:Zone:nk]' pivot='key' type='nominal' />
+            <column-instance column='[distance]' derivation='None' name='[none:distance:nk]' pivot='key' type='nominal' />
+            <column-instance column='[partnername]' derivation='None' name='[none:partnername:nk]' pivot='key' type='nominal' />
+            <column caption='PartnerName' datatype='string' name='[partnername]' role='dimension' type='nominal' />
+            <column-instance column='[Accessorials]' derivation='Sum' name='[sum:Accessorials:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[AddOnTotal]' derivation='Sum' name='[sum:AddOnTotal:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Base]' derivation='Sum' name='[sum:Base:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Beyond]' derivation='Sum' name='[sum:Beyond:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[CubicFeet]' derivation='Sum' name='[sum:CubicFeet:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[FSC]' derivation='Sum' name='[sum:FSC:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[OnbPieces]' derivation='Sum' name='[sum:OnbPieces:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Other]' derivation='Sum' name='[sum:Other:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Total]' derivation='Sum' name='[sum:Total:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Transportation]' derivation='Sum' name='[sum:Transportation:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Weight]' derivation='Sum' name='[sum:Weight:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1ydq7w81hkgjh7126thpn1v238b6].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:OnbPieces:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Weight:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:CubicFeet:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Total:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:AddOnTotal:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Base:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Beyond:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Other:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:FSC:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Transportation:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Accessorials:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.1ydq7w81hkgjh7126thpn1v238b6].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:OnbPieces:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:Weight:qk]&quot;</bucket>
+              <bucket>&quot;[federated.1ydq7w81hkgjh7126thpn1v238b6].[sum:CubicFeet:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <filter class='categorical' column='[federated.1ydq7w81hkgjh7126thpn1v238b6].[none:partnername:nk]'>
+            <groupfilter function='member' level='[none:partnername:nk]' member='&quot;Power Plate&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1ydq7w81hkgjh7126thpn1v238b6].[:Measure Names]</column>
+            <column>[federated.1ydq7w81hkgjh7126thpn1v238b6].[none:partnername:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1ydq7w81hkgjh7126thpn1v238b6].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:partnername:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:InvoiceNo:ok] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:ControlNumber:ok] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:PartnerPrimaryOrderID:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:Reference1:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:Reference2:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:DateAdded:ok] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:Onboard/FirstScan:ok] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:POD:ok] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:InvoiceDate:ok] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:PUName:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:OR City:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:OR State:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:OR Zip:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:DLName:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:DL City:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:DL State:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:DL Zip:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:Zone:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:distance:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:ServiceLevel:nk] / ([federated.1ydq7w81hkgjh7126thpn1v238b6].[none:ServiceProviderID:nk] / [federated.1ydq7w81hkgjh7126thpn1v238b6].[none:Skus:nk]))))))))))))))))))))))</rows>
+        <cols>[federated.1ydq7w81hkgjh7126thpn1v238b6].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{8BF6296C-636F-4ECF-B282-D191D2B952D4}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='37'>
+    <window class='worksheet' maximized='true' name='Customer Invoice Report - with SKUs'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='datetime' param='[Parameters].[Parameter 1]' type='parameter' />
+            <card mode='datetime' param='[Parameters].[Parameter 2]' type='parameter' />
+            <card mode='checkdropdown' param='[federated.1ydq7w81hkgjh7126thpn1v238b6].[none:partnername:nk]' type='filter' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{94EC6389-DD1A-42F4-B936-4F33F13E9293}' />
+    </window>
+  </windows>
+</workbook>
